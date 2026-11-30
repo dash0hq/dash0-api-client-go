@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.37.0
+
+
+### Bug Fixes
+- keep dash0.com/origin when converting a PersesDashboard and when stripping server fields (#96)
+
 ## v1.36.0
 
 
