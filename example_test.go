@@ -1506,7 +1506,7 @@ func ExampleClient_CreateGenerativeAiEvaluation() {
 			Display: dash0.GenerativeAiEvaluationDisplay{Name: "Answer relevance"},
 			Enabled: true,
 			Judge: dash0.GenerativeAiEvaluationJudge{
-				Model:        dash0.GenerativeAiEvaluationModelStandard,
+				Model:        dash0.GenerativeAiEvaluationModelLight,
 				Output:       output,
 				SystemPrompt: "You judge whether an answer is relevant.",
 				UserPrompt:   "Is the answer relevant to the question?",

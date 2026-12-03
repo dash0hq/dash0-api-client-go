@@ -29,7 +29,7 @@ func newTestGenerativeAiEvaluation(t *testing.T) *GenerativeAiEvaluationDefiniti
 			"display": {"name": "Answer relevance"},
 			"enabled": true,
 			"judge": {
-				"model": "standard",
+				"model": "light",
 				"output": {"kind": "boolean"},
 				"systemPrompt": "You judge whether an answer is relevant.",
 				"userPrompt": "Is the answer relevant to the question?"
