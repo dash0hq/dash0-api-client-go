@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.38.0
+
+
+### Features
+- manage repository AutoMerge settings (#98)
+- add AlignDatasetPermissionLevels to compare level grants with the stored bundle (#102)
+
 ## v1.37.0
 
 

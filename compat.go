@@ -775,22 +775,22 @@ const Yaml = WebEventExportFormatYaml
 
 // Approve is a deprecated alias for [DarkplaneAutoApprovalDecisionApprove].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneAutoApprovalDecisionApprove] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneAutoApprovalDecisionApprove] instead.
 const Approve = DarkplaneAutoApprovalDecisionApprove
 
 // Auto is a deprecated alias for [Agent0ModelSpecReasoningSummaryAuto].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [Agent0ModelSpecReasoningSummaryAuto] instead.
+// Deprecated: since v1.38.0. Use [Agent0ModelSpecReasoningSummaryAuto] instead.
 const Auto = Agent0ModelSpecReasoningSummaryAuto
 
 // AutoApprove is a deprecated alias for [DarkplaneAutoApprovalModeAutoApprove].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneAutoApprovalModeAutoApprove] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneAutoApprovalModeAutoApprove] instead.
 const AutoApprove = DarkplaneAutoApprovalModeAutoApprove
 
 // AutoMerge is a deprecated alias for [DarkplaneAutoApprovalModeAutoMerge].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneAutoApprovalModeAutoMerge] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneAutoApprovalModeAutoMerge] instead.
 const AutoMerge = DarkplaneAutoApprovalModeAutoMerge
 
 // Create is a deprecated alias for [LinearWebhookActionCreate].
@@ -800,62 +800,62 @@ const Create = LinearWebhookActionCreate
 
 // DarkplaneAutoApprovalEvaluationId is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalEvaluationId].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalEvaluationId] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalEvaluationId] instead.
 const DarkplaneAutoApprovalEvaluationId = DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalEvaluationId
 
 // DarkplaneAutoApprovalReasoning is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalReasoning].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalReasoning] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalReasoning] instead.
 const DarkplaneAutoApprovalReasoning = DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalReasoning
 
 // DarkplaneAutoApprovalScore is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalScore].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalScore] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalScore] instead.
 const DarkplaneAutoApprovalScore = DarkplaneEvaluationTriggerVariableNameDarkplaneAutoApprovalScore
 
 // DarkplaneCommitSha is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplaneCommitSha].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneCommitSha] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneCommitSha] instead.
 const DarkplaneCommitSha = DarkplaneEvaluationTriggerVariableNameDarkplaneCommitSha
 
 // DarkplanePullRequestId is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestId].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestId] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestId] instead.
 const DarkplanePullRequestId = DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestId
 
 // DarkplanePullRequestNumber is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestNumber].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestNumber] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestNumber] instead.
 const DarkplanePullRequestNumber = DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestNumber
 
 // DarkplanePullRequestUrl is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestUrl].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestUrl] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestUrl] instead.
 const DarkplanePullRequestUrl = DarkplaneEvaluationTriggerVariableNameDarkplanePullRequestUrl
 
 // DarkplaneRepository is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplaneRepository].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneRepository] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneRepository] instead.
 const DarkplaneRepository = DarkplaneEvaluationTriggerVariableNameDarkplaneRepository
 
 // DarkplaneRepositoryId is a deprecated alias for [DarkplaneEvaluationTriggerVariableNameDarkplaneRepositoryId].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneRepositoryId] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneEvaluationTriggerVariableNameDarkplaneRepositoryId] instead.
 const DarkplaneRepositoryId = DarkplaneEvaluationTriggerVariableNameDarkplaneRepositoryId
 
 // DryRun is a deprecated alias for [DarkplaneAutoApprovalModeDryRun].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneAutoApprovalModeDryRun] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneAutoApprovalModeDryRun] instead.
 const DryRun = DarkplaneAutoApprovalModeDryRun
 
 // Hold is a deprecated alias for [DarkplaneAutoApprovalDecisionHold].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneAutoApprovalDecisionHold] instead.
+// Deprecated: since v1.38.0. Use [DarkplaneAutoApprovalDecisionHold] instead.
 const Hold = DarkplaneAutoApprovalDecisionHold
 
 // Off is a deprecated alias for [SyntheticCheckRetriesOffKindOff].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [SyntheticCheckRetriesOffKindOff] instead.
+// Deprecated: since v1.38.0. Use [SyntheticCheckRetriesOffKindOff] instead.
 const Off = SyntheticCheckRetriesOffKindOff
 
 // Remove is a deprecated alias for [LinearWebhookActionRemove].
