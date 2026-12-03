@@ -3085,3 +3085,24 @@ func ExampleAssetMetadata() {
 	// origin: checkout-latency
 	// id: high-error-rate
 }
+
+func ExampleAlignDatasetPermissionLevels() {
+	desired := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetPermission{
+		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetAction{dash0.DatasetRead, dash0.DatasetWrite}},
+	}}}
+	// GET returns the edit bundle the server stored for [dataset:read, dataset:write].
+	actual := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetPermission{
+		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetAction{
+			dash0.DatasetRead,
+			dash0.DatasetCreateSyntheticCheck,
+			dash0.DatasetCreateCheckRule,
+			dash0.DatasetCreateRecordingRuleGroup,
+			dash0.DatasetCreateSLO,
+			dash0.DatasetManagePlatformVariablesAndSecrets,
+		}},
+	}}}
+
+	dash0.AlignDatasetPermissionLevels(desired, actual)
+	fmt.Println((*actual.Spec.Permissions)[0].Actions)
+	// Output: [dataset:read dataset:write]
+}

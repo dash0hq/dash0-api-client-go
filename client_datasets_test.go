@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
+	"slices"
 	"testing"
 	"time"
 )
@@ -501,4 +503,55 @@ func TestGetDatasetOrigin(t *testing.T) {
 	assertEqual(t, "origin", GetDatasetOrigin(dataset), "tf_dataset")
 	assertEqual(t, "origin without labels", GetDatasetOrigin(&DatasetDefinition{}), "")
 	assertEqual(t, "origin of nil", GetDatasetOrigin(nil), "")
+}
+
+func TestAlignDatasetPermissionLevels(t *testing.T) {
+	view := []DatasetAction{DatasetRead}
+	edit := []DatasetAction{DatasetRead, DatasetWrite}
+	maintain := []DatasetAction{DatasetRead, DatasetWrite, DatasetDelete}
+	editBundle := []DatasetAction{DatasetRead, DatasetCreateSyntheticCheck, DatasetCreateCheckRule, DatasetCreateRecordingRuleGroup, DatasetCreateSLO, DatasetManagePlatformVariablesAndSecrets}
+	maintainBundle := append(slices.Clone(editBundle), DatasetManageSandboxEnvironments, DatasetWrite, DatasetDelete)
+	maintainBundleWithoutWrite := append(slices.Clone(editBundle), DatasetManageSandboxEnvironments, DatasetDelete)
+	reversed := func(actions []DatasetAction) []DatasetAction {
+		res := slices.Clone(actions)
+		slices.Reverse(res)
+		return res
+	}
+	role := DatasetPermission{Role: String("admin")}
+
+	tests := []struct {
+		name      string
+		desired   DatasetPermission
+		actual    DatasetPermission
+		wantAfter []DatasetAction
+	}{
+		{"view level matches view bundle", DatasetPermission{Role: role.Role, Actions: view}, DatasetPermission{Role: role.Role, Actions: view}, view},
+		{"edit level matches edit bundle", DatasetPermission{Role: role.Role, Actions: edit}, DatasetPermission{Role: role.Role, Actions: editBundle}, edit},
+		{"maintain level matches maintain bundle", DatasetPermission{Role: role.Role, Actions: maintain}, DatasetPermission{Role: role.Role, Actions: maintainBundle}, maintain},
+		{"maintain level matches bundle without write", DatasetPermission{Role: role.Role, Actions: maintain}, DatasetPermission{Role: role.Role, Actions: maintainBundleWithoutWrite}, maintain},
+		{"order-insensitive", DatasetPermission{TeamId: String("t1"), Actions: reversed(edit)}, DatasetPermission{TeamId: String("t1"), Actions: reversed(editBundle)}, reversed(edit)},
+		{"granular desired equal to bundle compares literally", DatasetPermission{Role: role.Role, Actions: editBundle}, DatasetPermission{Role: role.Role, Actions: reversed(editBundle)}, reversed(editBundle)},
+		{"actual not a bundle is not touched", DatasetPermission{Role: role.Role, Actions: edit}, DatasetPermission{Role: role.Role, Actions: maintainBundle}, maintainBundle},
+		{"principal mismatch is not touched", DatasetPermission{UserId: String("u1"), Actions: edit}, DatasetPermission{UserId: String("u2"), Actions: editBundle}, editBundle},
+		{"role versus team is a mismatch", DatasetPermission{Role: String("t1"), Actions: edit}, DatasetPermission{TeamId: String("t1"), Actions: editBundle}, editBundle},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			desired := &DatasetDefinition{Spec: DatasetSpec{Permissions: &[]DatasetPermission{tt.desired}}}
+			actual := &DatasetDefinition{Spec: DatasetSpec{Permissions: &[]DatasetPermission{tt.actual}}}
+			AlignDatasetPermissionLevels(desired, actual)
+			if got := (*actual.Spec.Permissions)[0].Actions; !reflect.DeepEqual(got, tt.wantAfter) {
+				t.Errorf("actions = %v, want %v", got, tt.wantAfter)
+			}
+		})
+	}
+
+	t.Run("nil inputs", func(t *testing.T) {
+		withPermissions := &DatasetDefinition{Spec: DatasetSpec{Permissions: &[]DatasetPermission{{Role: role.Role, Actions: edit}}}}
+		AlignDatasetPermissionLevels(nil, nil)
+		AlignDatasetPermissionLevels(withPermissions, nil)
+		AlignDatasetPermissionLevels(nil, withPermissions)
+		AlignDatasetPermissionLevels(&DatasetDefinition{}, withPermissions)
+		AlignDatasetPermissionLevels(withPermissions, &DatasetDefinition{})
+	})
 }
