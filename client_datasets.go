@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"slices"
 )
 
 // ListDatasets retrieves all datasets in the organization.
@@ -213,3 +214,69 @@ func (dataset *DatasetDefinition) GetOrigin() string         { return GetDataset
 func (dataset *DatasetDefinition) GetID() string             { return GetDatasetID(dataset) }
 func (dataset *DatasetDefinition) GetName() string           { return GetDatasetName(dataset) }
 func (*DatasetDefinition) UpsertKeys() (byOrigin, byID bool) { return false, true }
+
+// The actions the server stores when a dataset grant names a permission level.
+// Keep these in sync with the server's dataset permission bundles.
+var (
+	datasetViewLevelActions = []DatasetAction{DatasetRead}
+	datasetEditLevelActions = []DatasetAction{
+		DatasetRead,
+		DatasetCreateSyntheticCheck,
+		DatasetCreateCheckRule,
+		DatasetCreateRecordingRuleGroup,
+		DatasetCreateSLO,
+		DatasetManagePlatformVariablesAndSecrets,
+	}
+	datasetMaintainLevelActions = append(slices.Clone(datasetEditLevelActions),
+		DatasetManageSandboxEnvironments,
+		DatasetWrite,
+		DatasetDelete,
+	)
+	// The server drops dataset:write from the maintain bundle on datasets whose origin does not accept write grants.
+	datasetMaintainLevelActionsWithoutWrite = slices.DeleteFunc(slices.Clone(datasetMaintainLevelActions), func(action DatasetAction) bool {
+		return action == DatasetWrite
+	})
+)
+
+// AlignDatasetPermissionLevels rewrites the grants in actual that the server expanded from a permission level in desired, so a diff of the two shows no drift.
+// The server stores [dataset:read] as the view bundle, [dataset:read, dataset:write] as the edit bundle, and [dataset:read, dataset:write, dataset:delete] as the maintain bundle, and GET returns the stored bundle.
+// For each grant in actual whose role, teamId, and userId match a grant in desired, it sets the actions to desired's when desired names a level and actual holds that level's bundle.
+// Every other grant is left unchanged, so a desired list that spells out a bundle still compares literally.
+// Call it on the dataset GET returned, before comparing it with the desired one.
+func AlignDatasetPermissionLevels(desired, actual *DatasetDefinition) {
+	if desired == nil || actual == nil || desired.Spec.Permissions == nil || actual.Spec.Permissions == nil {
+		return
+	}
+	for i, got := range *actual.Spec.Permissions {
+		for _, want := range *desired.Spec.Permissions {
+			if sameDatasetPrincipal(want, got) {
+				if datasetLevelMatchesBundle(want.Actions, got.Actions) {
+					(*actual.Spec.Permissions)[i].Actions = slices.Clone(want.Actions)
+				}
+				break
+			}
+		}
+	}
+}
+
+func sameDatasetPrincipal(a, b DatasetPermission) bool {
+	eq := func(x, y *string) bool { return (x == nil) == (y == nil) && (x == nil || *x == *y) }
+	return eq(a.Role, b.Role) && eq(a.TeamId, b.TeamId) && eq(a.UserId, b.UserId)
+}
+
+func datasetLevelMatchesBundle(level, stored []DatasetAction) bool {
+	switch {
+	case sameDatasetActions(level, DatasetRead):
+		return sameDatasetActions(stored, datasetViewLevelActions...)
+	case sameDatasetActions(level, DatasetRead, DatasetWrite):
+		return sameDatasetActions(stored, datasetEditLevelActions...)
+	case sameDatasetActions(level, DatasetRead, DatasetWrite, DatasetDelete):
+		return sameDatasetActions(stored, datasetMaintainLevelActions...) || sameDatasetActions(stored, datasetMaintainLevelActionsWithoutWrite...)
+	default:
+		return false
+	}
+}
+
+func sameDatasetActions(a []DatasetAction, b ...DatasetAction) bool {
+	return slices.Equal(slices.Compact(slices.Sorted(slices.Values(a))), slices.Compact(slices.Sorted(slices.Values(b))))
+}
