@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -1182,6 +1183,35 @@ func TestStripSignalToMetricsServerFields_ZeroValue(t *testing.T) {
 
 func TestStripSignalToMetricsServerFields_Nil(t *testing.T) {
 	StripSignalToMetricsServerFields(nil) // should not panic
+}
+
+func TestSignalToMetricsSpec_JSONRoundTrip(t *testing.T) {
+	const in = `{
+		"enabled": true,
+		"display": {"name": "Pod memory"},
+		"match": {"signal": "logs", "filters": []},
+		"output": {"name": "pod_memory", "type": "gauge", "interval": "60s", "value": "body", "gaugeAggregation": "max"}
+	}`
+
+	var spec SignalToMetricsSpec
+	if err := json.Unmarshal([]byte(in), &spec); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	out, err := json.Marshal(spec)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+
+	var want, got any
+	if err := json.Unmarshal([]byte(in), &want); err != nil {
+		t.Fatalf("unmarshal want: %v", err)
+	}
+	if err := json.Unmarshal(out, &got); err != nil {
+		t.Fatalf("unmarshal got: %v", err)
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("round trip lost data:\n got: %s\nwant: %s", out, in)
+	}
 }
 
 func TestGetSignalToMetricsName(t *testing.T) {

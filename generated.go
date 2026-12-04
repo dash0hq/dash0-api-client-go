@@ -22,6 +22,7 @@ import (
 // Defines values for Agent0ModelClassPreference.
 const (
 	Agent0ModelClassPreferenceAdvanced Agent0ModelClassPreference = "advanced"
+	Agent0ModelClassPreferenceAuto     Agent0ModelClassPreference = "auto"
 	Agent0ModelClassPreferenceLight    Agent0ModelClassPreference = "light"
 	Agent0ModelClassPreferencePremium  Agent0ModelClassPreference = "premium"
 	Agent0ModelClassPreferenceStandard Agent0ModelClassPreference = "standard"
@@ -31,6 +32,8 @@ const (
 func (e Agent0ModelClassPreference) Valid() bool {
 	switch e {
 	case Agent0ModelClassPreferenceAdvanced:
+		return true
+	case Agent0ModelClassPreferenceAuto:
 		return true
 	case Agent0ModelClassPreferenceLight:
 		return true
@@ -202,6 +205,48 @@ func (e AgenticWorkflowAction) Valid() bool {
 	}
 }
 
+// Defines values for AgenticWorkflowAgentType.
+const (
+	AgenticWorkflowAgentTypeAdhoc      AgenticWorkflowAgentType = "adhoc"
+	AgenticWorkflowAgentTypeBackground AgenticWorkflowAgentType = "background"
+	AgenticWorkflowAgentTypeCustom     AgenticWorkflowAgentType = "custom"
+	AgenticWorkflowAgentTypeManaged    AgenticWorkflowAgentType = "managed"
+)
+
+// Valid indicates whether the value is a known member of the AgenticWorkflowAgentType enum.
+func (e AgenticWorkflowAgentType) Valid() bool {
+	switch e {
+	case AgenticWorkflowAgentTypeAdhoc:
+		return true
+	case AgenticWorkflowAgentTypeBackground:
+		return true
+	case AgenticWorkflowAgentTypeCustom:
+		return true
+	case AgenticWorkflowAgentTypeManaged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgenticWorkflowBusyThreadPolicy.
+const (
+	AgenticWorkflowBusyThreadPolicyBatch AgenticWorkflowBusyThreadPolicy = "batch"
+	AgenticWorkflowBusyThreadPolicyQueue AgenticWorkflowBusyThreadPolicy = "queue"
+)
+
+// Valid indicates whether the value is a known member of the AgenticWorkflowBusyThreadPolicy enum.
+func (e AgenticWorkflowBusyThreadPolicy) Valid() bool {
+	switch e {
+	case AgenticWorkflowBusyThreadPolicyBatch:
+		return true
+	case AgenticWorkflowBusyThreadPolicyQueue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgenticWorkflowConcurrencyPolicy.
 const (
 	Parallel  AgenticWorkflowConcurrencyPolicy = "parallel"
@@ -235,24 +280,6 @@ const (
 func (e AgenticWorkflowDefinitionKind) Valid() bool {
 	switch e {
 	case Dash0AgenticWorkflow:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AgenticWorkflowSystemVisibility.
-const (
-	AgenticWorkflowSystemVisibilityBackground AgenticWorkflowSystemVisibility = "background"
-	AgenticWorkflowSystemVisibilityManaged    AgenticWorkflowSystemVisibility = "managed"
-)
-
-// Valid indicates whether the value is a known member of the AgenticWorkflowSystemVisibility enum.
-func (e AgenticWorkflowSystemVisibility) Valid() bool {
-	switch e {
-	case AgenticWorkflowSystemVisibilityBackground:
-		return true
-	case AgenticWorkflowSystemVisibilityManaged:
 		return true
 	default:
 		return false
@@ -442,6 +469,24 @@ func (e AnomalyDirection) Valid() bool {
 	}
 }
 
+// Defines values for AppliedPricingTermType.
+const (
+	AppliedPricingTermTypeGracePeriod AppliedPricingTermType = "grace_period"
+	AppliedPricingTermTypePercentage  AppliedPricingTermType = "percentage"
+)
+
+// Valid indicates whether the value is a known member of the AppliedPricingTermType enum.
+func (e AppliedPricingTermType) Valid() bool {
+	switch e {
+	case AppliedPricingTermTypeGracePeriod:
+		return true
+	case AppliedPricingTermTypePercentage:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AttributeFilterOperator.
 const (
 	AttributeFilterOperatorContains         AttributeFilterOperator = "contains"
@@ -513,15 +558,17 @@ func (e AttributeFilterOperator) Valid() bool {
 
 // Defines values for AuthTokenAction.
 const (
-	Asterisk         AuthTokenAction = "*"
-	AsteriskRead     AuthTokenAction = "*:read"
-	EdgeSettingsRead AuthTokenAction = "edge-settings:read"
-	Ingest           AuthTokenAction = "ingest:*"
-	IngestDebuginfo  AuthTokenAction = "ingest:debuginfo"
-	IngestLogs       AuthTokenAction = "ingest:logs"
-	IngestMetrics    AuthTokenAction = "ingest:metrics"
-	IngestProfiles   AuthTokenAction = "ingest:profiles"
-	IngestSpans      AuthTokenAction = "ingest:spans"
+	Asterisk                             AuthTokenAction = "*"
+	AsteriskRead                         AuthTokenAction = "*:read"
+	AuthTokenActionBillingRead           AuthTokenAction = "billing:read"
+	AuthTokenActionCollectorFleetConnect AuthTokenAction = "collector-fleet:connect"
+	EdgeSettingsRead                     AuthTokenAction = "edge-settings:read"
+	Ingest                               AuthTokenAction = "ingest:*"
+	IngestDebuginfo                      AuthTokenAction = "ingest:debuginfo"
+	IngestLogs                           AuthTokenAction = "ingest:logs"
+	IngestMetrics                        AuthTokenAction = "ingest:metrics"
+	IngestProfiles                       AuthTokenAction = "ingest:profiles"
+	IngestSpans                          AuthTokenAction = "ingest:spans"
 )
 
 // Valid indicates whether the value is a known member of the AuthTokenAction enum.
@@ -530,6 +577,10 @@ func (e AuthTokenAction) Valid() bool {
 	case Asterisk:
 		return true
 	case AsteriskRead:
+		return true
+	case AuthTokenActionBillingRead:
+		return true
+	case AuthTokenActionCollectorFleetConnect:
 		return true
 	case EdgeSettingsRead:
 		return true
@@ -700,6 +751,48 @@ func (e AxisScale) Valid() bool {
 	case AxisScaleLinear:
 		return true
 	case AxisScaleLog10:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingPeriodStatus.
+const (
+	BillingPeriodStatusClosed BillingPeriodStatus = "closed"
+	BillingPeriodStatusOpen   BillingPeriodStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the BillingPeriodStatus enum.
+func (e BillingPeriodStatus) Valid() bool {
+	switch e {
+	case BillingPeriodStatusClosed:
+		return true
+	case BillingPeriodStatusOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingUsageGroupBy.
+const (
+	BillingUsageGroupByDataset       BillingUsageGroupBy = "dataset"
+	BillingUsageGroupByModelClass    BillingUsageGroupBy = "model_class"
+	BillingUsageGroupByPrincipal     BillingUsageGroupBy = "principal"
+	BillingUsageGroupByPrincipalKind BillingUsageGroupBy = "principal_kind"
+)
+
+// Valid indicates whether the value is a known member of the BillingUsageGroupBy enum.
+func (e BillingUsageGroupBy) Valid() bool {
+	switch e {
+	case BillingUsageGroupByDataset:
+		return true
+	case BillingUsageGroupByModelClass:
+		return true
+	case BillingUsageGroupByPrincipal:
+		return true
+	case BillingUsageGroupByPrincipalKind:
 		return true
 	default:
 		return false
@@ -1165,6 +1258,27 @@ func (e DatasetDefinitionKind) Valid() bool {
 	}
 }
 
+// Defines values for DatasetGrantAction.
+const (
+	DatasetGrantActionDatasetDelete DatasetGrantAction = "dataset:delete"
+	DatasetGrantActionDatasetRead   DatasetGrantAction = "dataset:read"
+	DatasetGrantActionDatasetWrite  DatasetGrantAction = "dataset:write"
+)
+
+// Valid indicates whether the value is a known member of the DatasetGrantAction enum.
+func (e DatasetGrantAction) Valid() bool {
+	switch e {
+	case DatasetGrantActionDatasetDelete:
+		return true
+	case DatasetGrantActionDatasetRead:
+		return true
+	case DatasetGrantActionDatasetWrite:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DatasetRestriction.
 const (
 	DatasetRestrictionRestricted   DatasetRestriction = "restricted"
@@ -1453,6 +1567,51 @@ func (e FailedCheckTriggerVariableName) Valid() bool {
 	case CheckName:
 		return true
 	case IssueIdentifier:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ForecastBaselineWindow.
+const (
+	ForecastBaselineWindowN1h  ForecastBaselineWindow = "1h"
+	ForecastBaselineWindowN24h ForecastBaselineWindow = "24h"
+	ForecastBaselineWindowN30m ForecastBaselineWindow = "30m"
+	ForecastBaselineWindowN7d  ForecastBaselineWindow = "7d"
+)
+
+// Valid indicates whether the value is a known member of the ForecastBaselineWindow enum.
+func (e ForecastBaselineWindow) Valid() bool {
+	switch e {
+	case ForecastBaselineWindowN1h:
+		return true
+	case ForecastBaselineWindowN24h:
+		return true
+	case ForecastBaselineWindowN30m:
+		return true
+	case ForecastBaselineWindowN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ForecastCycleSource.
+const (
+	ForecastCycleSourceDefault30d   ForecastCycleSource = "default30d"
+	ForecastCycleSourcePostTrial    ForecastCycleSource = "postTrial"
+	ForecastCycleSourceSubscription ForecastCycleSource = "subscription"
+)
+
+// Valid indicates whether the value is a known member of the ForecastCycleSource enum.
+func (e ForecastCycleSource) Valid() bool {
+	switch e {
+	case ForecastCycleSourceDefault30d:
+		return true
+	case ForecastCycleSourcePostTrial:
+		return true
+	case ForecastCycleSourceSubscription:
 		return true
 	default:
 		return false
@@ -4129,6 +4288,42 @@ func (e GitLabTriggerVariableName) Valid() bool {
 	case GitlabProject:
 		return true
 	case GitlabUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HttpOAuth2GrantType.
+const (
+	HttpOAuth2GrantTypeClientCredentials HttpOAuth2GrantType = "client_credentials"
+	HttpOAuth2GrantTypePassword          HttpOAuth2GrantType = "password"
+)
+
+// Valid indicates whether the value is a known member of the HttpOAuth2GrantType enum.
+func (e HttpOAuth2GrantType) Valid() bool {
+	switch e {
+	case HttpOAuth2GrantTypeClientCredentials:
+		return true
+	case HttpOAuth2GrantTypePassword:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HttpOAuth2TokenAuthentication.
+const (
+	HttpOAuth2TokenAuthenticationBasicHeader HttpOAuth2TokenAuthentication = "basic_header"
+	HttpOAuth2TokenAuthenticationBody        HttpOAuth2TokenAuthentication = "body"
+)
+
+// Valid indicates whether the value is a known member of the HttpOAuth2TokenAuthentication enum.
+func (e HttpOAuth2TokenAuthentication) Valid() bool {
+	switch e {
+	case HttpOAuth2TokenAuthenticationBasicHeader:
+		return true
+	case HttpOAuth2TokenAuthenticationBody:
 		return true
 	default:
 		return false
@@ -8797,6 +8992,27 @@ func (e OAuthTokenType) Valid() bool {
 	}
 }
 
+// Defines values for OperationPatternRulesMode.
+const (
+	OperationPatternRulesModeDisable OperationPatternRulesMode = "disable"
+	OperationPatternRulesModeDryRun  OperationPatternRulesMode = "dry_run"
+	OperationPatternRulesModeEnable  OperationPatternRulesMode = "enable"
+)
+
+// Valid indicates whether the value is a known member of the OperationPatternRulesMode enum.
+func (e OperationPatternRulesMode) Valid() bool {
+	switch e {
+	case OperationPatternRulesModeDisable:
+		return true
+	case OperationPatternRulesModeDryRun:
+		return true
+	case OperationPatternRulesModeEnable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OpsgenieConfigInstance.
 const (
 	Eu OpsgenieConfigInstance = "eu"
@@ -9117,13 +9333,16 @@ func (e RepositoryDefinitionKind) Valid() bool {
 
 // Defines values for RepositoryProvider.
 const (
-	RepositoryProviderGithub RepositoryProvider = "github"
-	RepositoryProviderGitlab RepositoryProvider = "gitlab"
+	RepositoryProviderBitbucket RepositoryProvider = "bitbucket"
+	RepositoryProviderGithub    RepositoryProvider = "github"
+	RepositoryProviderGitlab    RepositoryProvider = "gitlab"
 )
 
 // Valid indicates whether the value is a known member of the RepositoryProvider enum.
 func (e RepositoryProvider) Valid() bool {
 	switch e {
+	case RepositoryProviderBitbucket:
+		return true
 	case RepositoryProviderGithub:
 		return true
 	case RepositoryProviderGitlab:
@@ -9577,6 +9796,81 @@ func (e ServiceStatistic) Valid() bool {
 	case ServiceStatisticDurationSum:
 		return true
 	case ServiceStatisticStatusCounts:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SignalKind.
+const (
+	SignalKindAgent0Credit         SignalKind = "agent0Credit"
+	SignalKindConvertedSpanEvent   SignalKind = "convertedSpanEvent"
+	SignalKindExponentialHistogram SignalKind = "exponentialHistogram"
+	SignalKindGauge                SignalKind = "gauge"
+	SignalKindHistogram            SignalKind = "histogram"
+	SignalKindLogRecord            SignalKind = "logRecord"
+	SignalKindProfileSample        SignalKind = "profileSample"
+	SignalKindSessionReplay        SignalKind = "sessionReplay"
+	SignalKindSpan                 SignalKind = "span"
+	SignalKindSpanEvent            SignalKind = "spanEvent"
+	SignalKindStorage120days       SignalKind = "storage120days"
+	SignalKindStorage210days       SignalKind = "storage210days"
+	SignalKindStorage390days       SignalKind = "storage390days"
+	SignalKindStorage60days        SignalKind = "storage60days"
+	SignalKindStorage90days        SignalKind = "storage90days"
+	SignalKindSum                  SignalKind = "sum"
+	SignalKindSummary              SignalKind = "summary"
+	SignalKindSyntheticHttpCheck   SignalKind = "syntheticHttpCheck"
+	SignalKindUniqueCommitter      SignalKind = "uniqueCommitter"
+	SignalKindWebEventLog          SignalKind = "webEventLog"
+	SignalKindWebEventSpan         SignalKind = "webEventSpan"
+)
+
+// Valid indicates whether the value is a known member of the SignalKind enum.
+func (e SignalKind) Valid() bool {
+	switch e {
+	case SignalKindAgent0Credit:
+		return true
+	case SignalKindConvertedSpanEvent:
+		return true
+	case SignalKindExponentialHistogram:
+		return true
+	case SignalKindGauge:
+		return true
+	case SignalKindHistogram:
+		return true
+	case SignalKindLogRecord:
+		return true
+	case SignalKindProfileSample:
+		return true
+	case SignalKindSessionReplay:
+		return true
+	case SignalKindSpan:
+		return true
+	case SignalKindSpanEvent:
+		return true
+	case SignalKindStorage120days:
+		return true
+	case SignalKindStorage210days:
+		return true
+	case SignalKindStorage390days:
+		return true
+	case SignalKindStorage60days:
+		return true
+	case SignalKindStorage90days:
+		return true
+	case SignalKindSum:
+		return true
+	case SignalKindSummary:
+		return true
+	case SignalKindSyntheticHttpCheck:
+		return true
+	case SignalKindUniqueCommitter:
+		return true
+	case SignalKindWebEventLog:
+		return true
+	case SignalKindWebEventSpan:
 		return true
 	default:
 		return false
@@ -10651,6 +10945,27 @@ func (e SyntheticCheckAction) Valid() bool {
 	}
 }
 
+// Defines values for SyntheticCheckAttemptOutcome.
+const (
+	SyntheticCheckAttemptOutcomeCritical SyntheticCheckAttemptOutcome = "critical"
+	SyntheticCheckAttemptOutcomeDegraded SyntheticCheckAttemptOutcome = "degraded"
+	SyntheticCheckAttemptOutcomeHealthy  SyntheticCheckAttemptOutcome = "healthy"
+)
+
+// Valid indicates whether the value is a known member of the SyntheticCheckAttemptOutcome enum.
+func (e SyntheticCheckAttemptOutcome) Valid() bool {
+	switch e {
+	case SyntheticCheckAttemptOutcomeCritical:
+		return true
+	case SyntheticCheckAttemptOutcomeDegraded:
+		return true
+	case SyntheticCheckAttemptOutcomeHealthy:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SyntheticCheckDefinitionKind.
 const (
 	Dash0SyntheticCheck SyntheticCheckDefinitionKind = "Dash0SyntheticCheck"
@@ -10762,6 +11077,24 @@ func (e SyntheticCheckSchedulingStrategy) Valid() bool {
 	}
 }
 
+// Defines values for SyntheticCheckType.
+const (
+	SyntheticCheckTypeBrowser SyntheticCheckType = "browser"
+	SyntheticCheckTypeHttp    SyntheticCheckType = "http"
+)
+
+// Valid indicates whether the value is a known member of the SyntheticCheckType enum.
+func (e SyntheticCheckType) Valid() bool {
+	switch e {
+	case SyntheticCheckTypeBrowser:
+		return true
+	case SyntheticCheckTypeHttp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SyntheticHttpCheckPluginKind.
 const (
 	Http SyntheticHttpCheckPluginKind = "http"
@@ -10779,6 +11112,7 @@ func (e SyntheticHttpCheckPluginKind) Valid() bool {
 
 // Defines values for SyntheticHttpErrorType.
 const (
+	SyntheticHttpErrorTypeAuth                SyntheticHttpErrorType = "auth"
 	SyntheticHttpErrorTypeDns                 SyntheticHttpErrorType = "dns"
 	SyntheticHttpErrorTypeLocationUnavailable SyntheticHttpErrorType = "location_unavailable"
 	SyntheticHttpErrorTypeTcp                 SyntheticHttpErrorType = "tcp"
@@ -10790,6 +11124,8 @@ const (
 // Valid indicates whether the value is a known member of the SyntheticHttpErrorType enum.
 func (e SyntheticHttpErrorType) Valid() bool {
 	switch e {
+	case SyntheticHttpErrorTypeAuth:
+		return true
 	case SyntheticHttpErrorTypeDns:
 		return true
 	case SyntheticHttpErrorTypeLocationUnavailable:
@@ -10960,24 +11296,6 @@ func (e TelemetryTransformationRuleSignalType) Valid() bool {
 	}
 }
 
-// Defines values for TimeSeriesAggregationAttributeModificationKind.
-const (
-	DropAttributes TimeSeriesAggregationAttributeModificationKind = "drop_attributes"
-	KeepAttributes TimeSeriesAggregationAttributeModificationKind = "keep_attributes"
-)
-
-// Valid indicates whether the value is a known member of the TimeSeriesAggregationAttributeModificationKind enum.
-func (e TimeSeriesAggregationAttributeModificationKind) Valid() bool {
-	switch e {
-	case DropAttributes:
-		return true
-	case KeepAttributes:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for TimeSeriesAggregationAttributeModificationContext.
 const (
 	TimeSeriesAggregationAttributeModificationContextDatapoint TimeSeriesAggregationAttributeModificationContext = "datapoint"
@@ -10999,6 +11317,30 @@ func (e TimeSeriesAggregationAttributeModificationContext) Valid() bool {
 	}
 }
 
+// Defines values for TimeSeriesAggregationAttributeModificationKind.
+const (
+	DropAttributes                                           TimeSeriesAggregationAttributeModificationKind = "drop_attributes"
+	TimeSeriesAggregationAttributeModificationKindDropEntity TimeSeriesAggregationAttributeModificationKind = "drop_entity"
+	KeepAttributes                                           TimeSeriesAggregationAttributeModificationKind = "keep_attributes"
+	TimeSeriesAggregationAttributeModificationKindKeepEntity TimeSeriesAggregationAttributeModificationKind = "keep_entity"
+)
+
+// Valid indicates whether the value is a known member of the TimeSeriesAggregationAttributeModificationKind enum.
+func (e TimeSeriesAggregationAttributeModificationKind) Valid() bool {
+	switch e {
+	case DropAttributes:
+		return true
+	case TimeSeriesAggregationAttributeModificationKindDropEntity:
+		return true
+	case KeepAttributes:
+		return true
+	case TimeSeriesAggregationAttributeModificationKindKeepEntity:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TimeSeriesAggregationDefinitionKind.
 const (
 	Dash0TimeSeriesAggregation TimeSeriesAggregationDefinitionKind = "Dash0TimeSeriesAggregation"
@@ -11008,6 +11350,33 @@ const (
 func (e TimeSeriesAggregationDefinitionKind) Valid() bool {
 	switch e {
 	case Dash0TimeSeriesAggregation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TimeSeriesAggregationGaugeAggregation.
+const (
+	TimeSeriesAggregationGaugeAggregationAvg  TimeSeriesAggregationGaugeAggregation = "avg"
+	TimeSeriesAggregationGaugeAggregationLast TimeSeriesAggregationGaugeAggregation = "last"
+	TimeSeriesAggregationGaugeAggregationMax  TimeSeriesAggregationGaugeAggregation = "max"
+	TimeSeriesAggregationGaugeAggregationMin  TimeSeriesAggregationGaugeAggregation = "min"
+	TimeSeriesAggregationGaugeAggregationSum  TimeSeriesAggregationGaugeAggregation = "sum"
+)
+
+// Valid indicates whether the value is a known member of the TimeSeriesAggregationGaugeAggregation enum.
+func (e TimeSeriesAggregationGaugeAggregation) Valid() bool {
+	switch e {
+	case TimeSeriesAggregationGaugeAggregationAvg:
+		return true
+	case TimeSeriesAggregationGaugeAggregationLast:
+		return true
+	case TimeSeriesAggregationGaugeAggregationMax:
+		return true
+	case TimeSeriesAggregationGaugeAggregationMin:
+		return true
+	case TimeSeriesAggregationGaugeAggregationSum:
 		return true
 	default:
 		return false
@@ -11615,12 +11984,19 @@ type AddTeamMembersRequest struct {
 	MemberIds []string `json:"memberIds"`
 }
 
-// Agent0ModelClassPreference A capability/cost tier for Agent0 investigations. The concrete model each tier resolves to
+// Agent0ModelClassPreference The model class a user or organization prefers. The concrete model each class resolves to
 // is a deployment-internal implementation detail and is never exposed here.
-// - `light`: Trivial or high-volume questions where speed and cost matter more than depth.
-// - `standard`: Everyday questions and single-signal analysis.
-// - `advanced`: Failed checks and slow services where the cause spans more than one signal.
-// - `premium`: Live incidents and post-mortems, where being right matters more than being fast.
+//   - `light`: Trivial or high-volume questions where speed and cost matter more than depth.
+//   - `standard`: Everyday questions and single-signal analysis.
+//   - `advanced`: Failed checks and slow services where the cause spans more than one signal.
+//   - `premium`: Live incidents and post-mortems, where being right matters more than being fast.
+//   - `auto`: Agent0 picks `light`, `standard` or `advanced` for each turn, never `premium`.
+//     It applies its pick only where the organization's `agent0AutoModelClass` flag is `on`.
+//     Elsewhere `auto` names no class: it is skipped and the next level in the user >
+//     organization > deployment precedence chain applies, with that level's maker and reasoning
+//     effort. Where the flag is `on` and Agent0 does not pick (it falls back, or no selector
+//     runs), the turn runs that same next level. Saving `auto` needs the flag, and a maker or a
+//     reasoning effort cannot be saved beside it.
 type Agent0ModelClassPreference string
 
 // Agent0ModelMaker Who trains and owns the model an Agent0 model class runs, independent of the
@@ -11652,7 +12028,7 @@ type Agent0ModelMaker string
 type Agent0ModelSelection struct {
 	// Model The `Agent0Model.id` of the picked model, sent back as listed. `class:<class>` is still
 	// accepted as an alias for that class's registry default, for clients and stored
-	// selections that predate model IDs.
+	// selections that predate model IDs. `class:auto` selects the `auto` preference.
 	Model string `json:"model"`
 
 	// ReasoningEffort Omitted means no override at this level; falls through to the next level in the
@@ -11826,20 +12202,40 @@ type Agent0SandboxResources struct {
 // AgenticWorkflowAction defines model for AgenticWorkflowAction.
 type AgenticWorkflowAction string
 
-// AgenticWorkflowAgent Opt-in reusable-agent definition. When present, a person can call this automation from an
-// Agent0 chat as `@<name>`. Absent, the automation is not offered as an agent. Only an
-// organization's own automations may set it: a write that sets it on a platform-owned
-// automation is rejected with 400.
+// AgenticWorkflowAgent The identity of the agent behind this automation. When a `custom` agent is present, a person
+// can call this automation from an Agent0 chat as `@<name>`. Absent, the automation is a
+// `custom` automation without a handle. Clients may only send `type: custom`; a write that
+// sets another type, `managedAgentRef` or `version`, or sets the agent on a platform-owned
+// automation, is rejected with 400.
 type AgenticWorkflowAgent struct {
 	// Description When Agent0 should use this agent: the tasks it handles and the situations it fits.
 	Description string `json:"description"`
 
-	// Name The handle a person types after `@` in Agent0 to call this automation, in kebab case
-	// (lowercase letters and digits separated by single hyphens). Unique within a dataset.
-	// `thread` and `threads` are reserved for the composer's built-in `@thread`, and a request
-	// that sets either is refused with 400.
+	// ManagedAgentRef The key of the Dash0-owned managed agent definition this automation was created from.
+	// Set by Dash0; absent for `custom` agents.
+	ManagedAgentRef *string `json:"managedAgentRef,omitempty"`
+
+	// Name The handle a person types after `@` in Agent0 to call this automation: ASCII letters and
+	// digits separated by single hyphens or underscores. Unique within a dataset, ignoring
+	// case. `thread` and `threads` are reserved for the composer's built-in `@thread`, compared
+	// ignoring case, and a request that sets either is refused with 400.
 	Name string `json:"name"`
+
+	// Type Defaults to `custom`.
+	Type *AgenticWorkflowAgentType `json:"type,omitempty"`
+
+	// Version The version of the Dash0-owned definition this automation runs: the content hash of its
+	// definition files. Set by Dash0 for `managed` and `background` agents; absent for
+	// `custom` agents.
+	Version *string `json:"version,omitempty"`
 }
+
+// AgenticWorkflowAgentType Who defines the agent.
+// - `custom`: a customer automation.
+// - `managed`: an instance of a Dash0-owned managed agent.
+// - `background`: a hidden Dash0-owned agent.
+// - `adhoc`: no saved definition, such as a plain chat thread. No stored automation carries it.
+type AgenticWorkflowAgentType string
 
 // AgenticWorkflowAnnotations defines model for AgenticWorkflowAnnotations.
 type AgenticWorkflowAnnotations struct {
@@ -11862,15 +12258,6 @@ type AgenticWorkflowAnnotations struct {
 	// Dash0Comsharing Comma-separated list of principals to grant read access to. Supported formats: 'team:<team_id>' and 'user:<email>'. Example: 'team:team_01abc,user:alice@example.com'. Sharing is honored only on assets that declare a dash0.com/origin (for example those managed by Terraform, the operator, the CLI, or the API). Setting it on an asset that declares no dash0.com/origin is rejected with a 400 — manage that asset's access via the UI share dialog instead.
 	Dash0Comsharing *string `json:"dash0.com/sharing,omitempty"`
 
-	// Dash0ComsystemVersion The version of the Dash0 definition a system automation runs. Set by Dash0 on
-	// automations whose `dash0.com/origin` starts with `system_`; absent on every other
-	// automation.
-	Dash0ComsystemVersion *string `json:"dash0.com/system-version,omitempty"`
-
-	// Dash0ComsystemVisibility Who sees a Dash0 system automation. Set by Dash0 on automations whose `dash0.com/origin`
-	// starts with `system_`; absent on every other automation.
-	Dash0ComsystemVisibility *AgenticWorkflowSystemVisibility `json:"dash0.com/system-visibility,omitempty"`
-
 	// Dash0ComwebhookSecret The plaintext webhook secret, returned exactly once: immediately after the backend
 	// auto-provisions it on create or update (the first time a webhook trigger is added).
 	// Absent on every other response, including subsequent reads of the same workflow — it
@@ -11885,6 +12272,11 @@ type AgenticWorkflowAnnotations struct {
 	Dash0ComwebhookTriggerEnabled *string `json:"dash0.com/webhook-trigger-enabled,omitempty"`
 }
 
+// AgenticWorkflowBusyThreadPolicy - `queue`: Run this event in its own turn once the thread is free.
+// - `batch`: Run compatible waiting events together in one later turn.
+// Neither policy adds input to or interrupts the running turn.
+type AgenticWorkflowBusyThreadPolicy string
+
 // AgenticWorkflowConcurrency defines model for AgenticWorkflowConcurrency.
 type AgenticWorkflowConcurrency struct {
 	// MaxParallel The maximum number of active executions allowed. Applies to `parallel` and `skip`;
@@ -11898,11 +12290,13 @@ type AgenticWorkflowConcurrency struct {
 
 // AgenticWorkflowConcurrencyPolicy The concurrency policy to apply when an automation is triggered while a previous execution is still running.
 //
-//   - `queue`: Queue the new execution and run it after the current one completes.
-//   - `skip`: Run executions in parallel up to `maxParallel`, then skip further triggers.
-//   - `supersede`: Cancel the current execution and start the new one.
-//   - `parallel`: Run executions in parallel, up to `maxParallel`, then queue further triggers.
-//     The queue holds up to 100 triggers; further triggers are dropped.
+// - `queue`: Queue the new execution and run it after the current one completes.
+// - `skip`: Run executions in parallel up to `maxParallel`, then skip further triggers.
+// - `supersede`: Cancel the current execution and start the new one.
+// - `parallel`: Run executions in parallel, up to `maxParallel`, then queue further triggers.
+//
+// `queue` and `parallel` share a fixed limit of 100 pending triggers per automation. Further
+// triggers are dropped. `skip` does not retain a pending trigger.
 type AgenticWorkflowConcurrencyPolicy string
 
 // AgenticWorkflowCreateRequest defines model for AgenticWorkflowCreateRequest.
@@ -11959,9 +12353,10 @@ type AgenticWorkflowGuardrails struct {
 	// budget. Leave unset for no budget.
 	CreditBudgetWindow *AgenticWorkflowCreditBudget `json:"creditBudgetWindow,omitempty"`
 
-	// Debounce How long to wait before firing if the same trigger fires repeatedly. This is useful to avoid redundant
-	// automation executions when triggers fire in rapid succession. Defaults to 10s, which is also the
-	// minimum: a shorter non-zero value is raised to 10s. Set to "0s" to disable debouncing.
+	// Debounce Wait for a quiet period before running. A new trigger of the same kind replaces the pending
+	// trigger, even if its payload refers to a different resource, and restarts the timer. A trigger
+	// of a different kind flushes the pending trigger. Defaults to 10s, the minimum nonzero value.
+	// Set to "0s" to disable debounce. This setting does not enforce a cooldown between runs.
 	Debounce *Duration `json:"debounce,omitempty"`
 
 	// McpTools Per-automation overrides for MCP server tools. Each entry sets whether a specific MCP
@@ -12017,9 +12412,13 @@ type AgenticWorkflowLabels struct {
 	//
 	// New values may be added over time. Treat an unrecognized value as `api`
 	// rather than rejecting the response.
-	Dash0Comsource    *CrdSource `json:"dash0.com/source,omitempty"`
-	Dash0Comversion   *string    `json:"dash0.com/version,omitempty"`
-	Dash0ComwebhookId *string    `json:"dash0.com/webhook-id,omitempty"`
+	Dash0Comsource *CrdSource `json:"dash0.com/source,omitempty"`
+
+	// Dash0ComtemplateId ID of the dash0-hub automation template this automation was created from. Client-settable;
+	// absent on automations not created from a template.
+	Dash0ComtemplateId *string `json:"dash0.com/template-id,omitempty"`
+	Dash0Comversion    *string `json:"dash0.com/version,omitempty"`
+	Dash0ComwebhookId  *string `json:"dash0.com/webhook-id,omitempty"`
 }
 
 // AgenticWorkflowMcpTool defines model for AgenticWorkflowMcpTool.
@@ -12139,10 +12538,11 @@ type AgenticWorkflowSandbox struct {
 
 // AgenticWorkflowSpec defines model for AgenticWorkflowSpec.
 type AgenticWorkflowSpec struct {
-	// Agent Opt-in reusable-agent definition. When present, a person can call this automation from an
-	// Agent0 chat as `@<name>`. Absent, the automation is not offered as an agent. Only an
-	// organization's own automations may set it: a write that sets it on a platform-owned
-	// automation is rejected with 400.
+	// Agent The identity of the agent behind this automation. When a `custom` agent is present, a person
+	// can call this automation from an Agent0 chat as `@<name>`. Absent, the automation is a
+	// `custom` automation without a handle. Clients may only send `type: custom`; a write that
+	// sets another type, `managedAgentRef` or `version`, or sets the agent on a platform-owned
+	// automation, is rejected with 400.
 	Agent *AgenticWorkflowAgent `json:"agent,omitempty"`
 
 	// Constants Static key-value pairs the automation's author defines, available by name as
@@ -12174,6 +12574,22 @@ type AgenticWorkflowSpec struct {
 	// grouped by outcome, so a run can notify different channels on success and on failure.
 	Notifications *AgenticWorkflowNotifications `json:"notifications,omitempty"`
 
+	// OutputSchema Optional JSON Schema (draft 2020-12) for the result of a run. When set, the run's final
+	// answer must be a JSON value that validates against it, and a run whose answer does not
+	// fails with the `guardrail_failure` status and a summary naming the mismatch. A matching
+	// answer is stored as JSON text in the run's output, which notifications also carry. Absent, the
+	// answer is free text and is not validated.
+	//
+	// The schema must itself be valid and self-contained: a `$ref` to anything outside the
+	// document and the `$async` keyword are rejected with 400. Serialized, it may not exceed
+	// 65536 bytes.
+	//
+	// On a write to an existing automation, omitting the field keeps the stored schema, so a
+	// client that does not model it, such as the UI form, does not remove it. Send an empty
+	// object (`{}`, which accepts any answer) to remove it. A JSON `null` reads the same as
+	// omitting the field.
+	OutputSchema *map[string]interface{} `json:"outputSchema,omitempty"`
+
 	// Parent Establish as a parent-child hierarchy between automations. You will not want to set this explicitly; instead,
 	// this is going to be set by the automation engine when one automation is deciding to create another.
 	Parent *AgenticWorkflowParent `json:"parent,omitempty"`
@@ -12202,14 +12618,6 @@ type AgenticWorkflowSpec struct {
 	Triggers []AgenticWorkflowTrigger `json:"triggers"`
 }
 
-// AgenticWorkflowSystemVisibility Who sees a Dash0 system automation. Neither kind is reachable through the generic
-// automation API.
-//   - `managed`: the customer sees the agent, its runs and threads through the agent's own
-//     API and UI, which also decide what the customer may change.
-//   - `background`: the customer sees only its results inside the owning feature. Its runs and
-//     threads are absent from run history, the thread list and the customer API.
-type AgenticWorkflowSystemVisibility string
-
 // AgenticWorkflowToolParameterOverride Key-value pairs merged into tool arguments at invocation time. Keys are parameter
 // names (use dot notation for nested parameters, e.g. "timeframe.from"), values are
 // the enforced parameter values. Values can contain {{variables}} resolved from
@@ -12236,7 +12644,7 @@ type AgenticWorkflowTriggerDelivery string
 //
 // - `schedule`: Cron-based scheduled trigger.
 // - `failed_check.new`: Triggered directly when a new check failure is detected, without requiring Slack configuration.
-// - `slack_bot.failed_check.new`: Triggered when a new failed check is detected via Slack bot.
+// - `slack_bot.failed_check.new`: Retired. Returned for existing definitions and historical runs only. Use `failed_check.new` for new configurations.
 // - `slack_bot.message`: Triggered when a Slack message matches a pattern.
 // - `slack_bot.reaction`: Triggered when a specific emoji reaction is added in Slack.
 // - `github.deployment`: Triggered when a GitHub deployment event occurs.
@@ -12314,6 +12722,32 @@ type AnyValue struct {
 	KvlistValue *KeyValueList `json:"kvlistValue,omitempty"`
 	StringValue *string       `json:"stringValue,omitempty"`
 }
+
+// AppliedPricingTerm A pricing term and what it took off one invoice.
+type AppliedPricingTerm struct {
+	// Amount US dollars the term took off the invoice, as a positive decimal string.
+	Amount string `json:"amount"`
+
+	// Id Identifier of the pricing term. The same term has the same `id` on every invoice it
+	// lowers.
+	Id string `json:"id"`
+
+	// Label Name of the term, for example `"20% off Logs"`.
+	Label string `json:"label"`
+
+	// SignalType The signal type the term applies to. Absent when it applies to all signal types.
+	SignalType *SignalType `json:"signalType,omitempty"`
+
+	// Type What a pricing term does. New values may be added.
+	// - `grace_period`: The covered usage is free.
+	// - `percentage`: The cost drops by a fixed percentage.
+	Type AppliedPricingTermType `json:"type"`
+}
+
+// AppliedPricingTermType What a pricing term does. New values may be added.
+// - `grace_period`: The covered usage is free.
+// - `percentage`: The cost drops by a fixed percentage.
+type AppliedPricingTermType string
 
 // ArrayValue ArrayValue is a list of AnyValue messages. We need ArrayValue as a message since oneof in AnyValue does not allow repeated fields.
 type ArrayValue struct {
@@ -12430,6 +12864,8 @@ type AttributeFilterStringValue = string
 // - `ingest:logs`, `ingest:metrics`, `ingest:spans`, `ingest:profiles`: send one signal type.
 // - `ingest:debuginfo`: upload debug information for profiles.
 // - `edge-settings:read`: read Signal Control edge settings.
+// - `billing:read`: read the billing periods, usage and forecast of the organization. `*:read` does not give this access.
+// - `collector-fleet:connect`: connect collectors to fleet management over OpAMP.
 type AuthTokenAction string
 
 // AuthTokenAnnotations defines model for AuthTokenAnnotations.
@@ -12772,6 +13208,161 @@ type AwsMetricScrapeConfigSpec struct {
 // AxisScale defines model for AxisScale.
 type AxisScale string
 
+// BillingPeriodStatus Whether the billing period is still running. It does not depend on the invoice: use
+// `invoiceTotal` to know whether the final amount is known.
+//   - `open`: The period has not ended by the server's clock, and the subscription has not
+//     ended. Its usage and cost can still grow.
+//   - `closed`: The period has ended, or the subscription has ended because it was canceled
+//     or its trial ended without a conversion. The last period of an ended subscription keeps
+//     its original `periodEnd`. The invoice of a closed period can be missing for a short
+//     time, and some closed periods never get an `invoiceTotal`, for example a trial period
+//     with a void invoice, or the rest of a period after a cancellation.
+type BillingPeriodStatus string
+
+// BillingUsageBreakdownRow defines model for BillingUsageBreakdownRow.
+type BillingUsageBreakdownRow struct {
+	// CountDecimal Units consumed by this row as a full-precision decimal string, billed or not.
+	CountDecimal string `json:"countDecimal"`
+
+	// Dataset Present when grouping by `dataset`. The usage of `codeAgentCommitters` has no dataset
+	// of its own and shows under `default`.
+	Dataset *string `json:"dataset,omitempty"`
+
+	// DisplayName Present when grouping by `principal` and the principal resolves: for `human`, the
+	// user's full name, or their email address when no name is set; for
+	// `genai_evaluation` and `automation`, the display name of its latest version, deleted
+	// ones included; for `api_token`, the name of the organization's token with that prefix;
+	// for `auto_merge`, the repository as `account/name`. Absent for tokens and repositories
+	// that no longer exist, for usage not made with a stored token, and on every row when the
+	// caller is an auth token.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// ModelClass Present when grouping by `model_class`. Empty for usage that carries no model class.
+	ModelClass *string `json:"modelClass,omitempty"`
+
+	// PrincipalId Present when grouping by `principal`: the Dash0 user id for `human`, the auth token
+	// prefix for `api_token`, the Agent0 automation id for `automation`, the generative AI
+	// evaluation id for `genai_evaluation`, or the AutoMerge repository id (its
+	// `dash0.com/id`) for `auto_merge`. Empty when a row stands for no single principal:
+	// usage without a principal, `human` usage whose user can no longer be resolved (for
+	// example a deleted account), which is folded into one row, and usage under any other
+	// kind. Ids are unique only within a kind, so identify a principal by `principalKind` and
+	// `principalId` together.
+	PrincipalId *string `json:"principalId,omitempty"`
+
+	// PrincipalKind Present when grouping by `principal_kind` or `principal`: `human`, `api_token`,
+	// `automation`, `genai_evaluation` or `auto_merge`. Empty for usage that carries no
+	// principal.
+	PrincipalKind *string `json:"principalKind,omitempty"`
+
+	// TotalAmount Cost of this row in US dollars as a string. Only billed units cost anything, so
+	// dividing it by `countDecimal` does not give the unit price when some units were not
+	// billed.
+	TotalAmount string `json:"totalAmount"`
+}
+
+// BillingUsageGroupBy A dataset or usage tag to break billing usage down by. `principal` returns the principal
+// kind and id together, because ids are only unique within a kind.
+type BillingUsageGroupBy string
+
+// BillingUsageItem defines model for BillingUsageItem.
+type BillingUsageItem struct {
+	// CountDecimal Number of units consumed within this tier as a
+	// full-precision decimal string (e.g. `"12345.6789012345"`).
+	CountDecimal string `json:"countDecimal"`
+
+	// EffectiveFrom A fixed point in time represented as an RFC 3339 date-time string.
+	//
+	// **Format**: `YYYY-MM-DDTHH:MM:SSZ` (UTC) or `YYYY-MM-DDTHH:MM:SS±HH:MM` (with timezone offset)
+	//
+	// **Examples**:
+	// - `2024-01-15T14:30:00Z`
+	// - `2024-01-15T14:30:00+08:00`
+	EffectiveFrom FixedTime `json:"effectiveFrom"`
+
+	// LowerBound Lower bound of the usage range (inclusive).
+	LowerBound int64 `json:"lowerBound"`
+
+	// PricePerUnit Price per unit in US dollars, represented as a string to avoid floating point errors.
+	PricePerUnit string `json:"pricePerUnit"`
+
+	// TotalAmount The cost for this tier in US dollars as a string.
+	TotalAmount string `json:"totalAmount"`
+
+	// Unbilled True only on the one item per group that holds usage without a pricing tier, which is
+	// not billed, for example usage during a trial. That item has no tier range: its
+	// `lowerBound` is 1, it has no `upperBound`, and its price and cost are 0. False on every
+	// pricing tier, also on a tier whose price is 0.
+	Unbilled bool `json:"unbilled"`
+
+	// UpperBound Upper bound of the usage range (inclusive), null means unlimited.
+	UpperBound *int64 `json:"upperBound,omitempty"`
+}
+
+// BillingUsageItemGroup defines model for BillingUsageItemGroup.
+type BillingUsageItemGroup struct {
+	// Breakdown Present only when the request sets `groupBy`, and then on every signal type, as an
+	// empty array for one without usage. One row per combination of the requested values;
+	// the rows sum to `countDecimal` and `totalAmount`.
+	Breakdown *[]BillingUsageBreakdownRow `json:"breakdown,omitempty"`
+
+	// CountDecimal Total number of units consumed for this signal type as a
+	// full-precision decimal string (e.g. `"12345.6789012345"`). This is the
+	// sum of the exact per-item decimal counts. The unit depends on `signalType`: log
+	// records for `logs`, metric data points for `metricDataPoints`, spans and span events
+	// for `spans`, profiling samples for `profiles`, web events for `webEvents`, check runs
+	// for `syntheticApiChecks`, sessions for `sessionReplays`, committers for
+	// `codeAgentCommitters`, and the unit of the matching signal for the `signalControl*`
+	// and `extendedRetention*` types. `agent0Credits` counts AI credits, which Agent0,
+	// generative AI evaluations and AutoMerge use.
+	CountDecimal string `json:"countDecimal"`
+
+	// ExtensionDays Days of retention beyond the included 30 days, for example 30 for `storage60days`.
+	// Present only on a group whose `signalKind` is an extended retention kind.
+	ExtensionDays *int `json:"extensionDays,omitempty"`
+
+	// Items The pricing tiers of this signal type, and the `unbilled` item when some usage was
+	// not billed. The tiers are graduated: the units of a billing period fill the tiers in
+	// order of `lowerBound`, and each unit costs the `pricePerUnit` of the tier it falls in.
+	Items []BillingUsageItem `json:"items"`
+
+	// PrincipalCounts Present only when `groupBy` contains `principal`, on every group; a signal type whose
+	// usage carries no principals reports zeros.
+	PrincipalCounts *BillingUsagePrincipalCounts `json:"principalCounts,omitempty"`
+
+	// SignalKind The signal kind that the prices of this group apply to. Absent when the prices apply
+	// to all signal kinds of the signal type.
+	SignalKind *SignalKind `json:"signalKind,omitempty"`
+
+	// SignalType Enumeration of valid signal types in Dash0.
+	SignalType SignalType `json:"signalType"`
+
+	// TotalAmount Total cost for this signal type in US dollars as a decimal string.
+	TotalAmount string `json:"totalAmount"`
+}
+
+// BillingUsagePrincipalCounts How many distinct principals of each kind consumed any units of a signal type in the period,
+// across all datasets and model classes. Usage that cost nothing, for example unbilled usage,
+// still counts. A user counts even when their account can no longer be resolved and their
+// usage is folded into the breakdown row without a `principalId`. Usage without a principal
+// counts toward none.
+type BillingUsagePrincipalCounts struct {
+	// ApiTokens Distinct `api_token` principals (auth token prefixes).
+	ApiTokens int64 `json:"apiTokens"`
+
+	// Automations Distinct `automation` principals (Agent0 automations).
+	Automations int64 `json:"automations"`
+
+	// Evaluations Distinct `genai_evaluation` principals (generative AI evaluations).
+	Evaluations int64 `json:"evaluations"`
+
+	// Repositories Distinct `auto_merge` principals (AutoMerge repositories).
+	Repositories *int64 `json:"repositories,omitempty"`
+
+	// Users Distinct `human` principals.
+	Users int64 `json:"users"`
+}
+
 // BotMode How much authority the auto-approval bot has on a repository, in
 // ascending order of autonomy.
 // - `off`: The bot does not evaluate pull requests.
@@ -12921,6 +13512,16 @@ type CheckThresholds struct {
 // rather than rejecting the response.
 type CrdSource string
 
+// CriterionMcpTool One MCP server tool a criterion's scorer agent may call.
+type CriterionMcpTool struct {
+	// IntegrationId The ID of the organization's MCP integration (its `dash0.com/id` label).
+	// Renaming the integration keeps the selection.
+	IntegrationId string `json:"integrationId"`
+
+	// Tool The tool name as reported by the MCP server.
+	Tool string `json:"tool"`
+}
+
 // Cursor The cursor to another set of results. The value of this field is opaque to the
 // client and may be used as a parameter to the next request to get the another set of results.
 // Cursors do not implement any ordering.
@@ -12986,6 +13587,21 @@ type DarkplaneEvaluationTriggerDelivery string
 //     wording it writes on its own verdict comment. Branch on the decision, not on this.
 //   - `darkplane.pull_request_url`: Browser URL of the pull request or merge request.
 type DarkplaneEvaluationTriggerVariableName string
+
+// DarkplaneListRepositorySettingsVersionsResponse The stored settings versions, plus the test fingerprint of each one.
+// Same as `ListRepositorySettingsVersionsResponse`, which the Control Plane
+// API also returns, with `scoringFingerprints` added.
+type DarkplaneListRepositorySettingsVersionsResponse struct {
+	// ScoringFingerprints The test fingerprint of each version, keyed by its version number.
+	// Two versions with the same fingerprint score pull requests the same
+	// way, so an AutoMerge test refuses to compare them.
+	ScoringFingerprints *map[string]string `json:"scoringFingerprints,omitempty"`
+
+	// Versions The stored versions, newest first. `metadata.labels."dash0.com/version"`
+	// carries the version number, and `metadata.annotations` when it was
+	// saved and by whom.
+	Versions []RepositorySettingsDefinition `json:"versions"`
+}
 
 // DarkplaneProvider The source control provider evaluated by Darkplane AutoMerge.
 type DarkplaneProvider string
@@ -13196,6 +13812,17 @@ type DatasetGeoLocationStorage struct {
 	// Storage How much geolocation derived from end-user IP addresses is stored.
 	Storage *GeoLocationStorageStrategy `json:"storage,omitempty"`
 }
+
+// DatasetGrant One principal's access to the dataset.
+type DatasetGrant struct {
+	Actions []DatasetGrantAction `json:"actions"`
+	Role    *string              `json:"role,omitempty"`
+	TeamId  *string              `json:"teamId,omitempty"`
+	UserId  *string              `json:"userId,omitempty"`
+}
+
+// DatasetGrantAction An action a dataset grant can hold. Clients must accept values they do not recognize.
+type DatasetGrantAction string
 
 // DatasetIpAddressPrivacy defines model for DatasetIpAddressPrivacy.
 type DatasetIpAddressPrivacy struct {
@@ -13409,12 +14036,23 @@ type DatasetSpec struct {
 	// an omitted or empty list keeps them unchanged. A dataset created without grants gives
 	// `basic_member` `dataset:read`. Reads list role, then user, then team grants, each with
 	// its actions sorted.
-	Permissions *[]DatasetPermission `json:"permissions,omitempty"`
-
-	// PermittedActions What the calling identity may do with this dataset. Read-only and derived per request
-	// from the caller's role, the dataset's permissions and its origin; values supplied on a
-	// write are ignored.
-	PermittedActions *[]DatasetAction `json:"permittedActions,omitempty"`
+	//
+	// Grant one of the access levels the Dash0 UI offers, listing its actions in any order.
+	// Dash0 stores each level as the actions the UI stores for it:
+	//
+	// - View, `[dataset:read]`: `dataset:read`.
+	// - Edit, `[dataset:read, dataset:write]`: `dataset:read`, `dataset:createSyntheticCheck`,
+	//   `dataset:createCheckRule`, `dataset:createRecordingRuleGroup`, `dataset:createSLO` and
+	//   `dataset:managePlatformVariablesAndSecrets`. Edit does not include `dataset:write`.
+	// - Maintain, `[dataset:read, dataset:write, dataset:delete]`: the Edit actions plus
+	//   `dataset:manageSandboxEnvironments`, `dataset:write` and `dataset:delete`. On a dataset
+	//   managed by Terraform or the Dash0 operator, Maintain does not include `dataset:write`.
+	//
+	// Reads return the stored actions, so a grant written as a level reads back as that
+	// level's full action list. Responses can contain `DatasetAction` values other than the
+	// three listed here. Other action lists are accepted for backward compatibility and are
+	// stored as sent.
+	Permissions *[]DatasetGrant `json:"permissions,omitempty"`
 
 	// Preferred Whether this dataset is the organization's preferred dataset, which the Dash0 UI opens by
 	// default. At most one dataset per organization is preferred; setting it here clears the
@@ -13487,6 +14125,54 @@ type DiscordWebhookConfig struct {
 // Duration defines model for Duration.
 type Duration = string
 
+// DynamicForecastItem defines model for DynamicForecastItem.
+type DynamicForecastItem struct {
+	// BaselineUsage Raw usage (billable, unbillable, and trial alike) observed in the baseline window,
+	// as a full-precision decimal string. Agent0 credits use `agent0Baseline`, defaulting to
+	// `7d`, rather than `window`. For `codeAgentCommitters`, the unique committers counted
+	// so far in the subscription's current billing period instead.
+	BaselineUsage string `json:"baselineUsage"`
+
+	// ExtensionDays Days of retention beyond the included 30 days, for example 30 for `storage60days`.
+	// Present only on an item whose `signalKind` is an extended retention kind.
+	ExtensionDays *int `json:"extensionDays,omitempty"`
+
+	// ProjectedCost Cost of the projected usage at the organization's rates, in US dollars as a decimal
+	// string.
+	ProjectedCost string `json:"projectedCost"`
+
+	// ProjectedUsage Usage projected for the full billing cycle, assuming the baseline rate continues,
+	// as a full-precision decimal string. `codeAgentCommitters` are billed once per user per
+	// billing period, so their projection is the count so far in the current period
+	// rather than a rate.
+	ProjectedUsage string `json:"projectedUsage"`
+
+	// SignalKind The signal kind that the prices of this item apply to. Absent when the prices apply
+	// to all signal kinds of the signal type.
+	SignalKind *SignalKind `json:"signalKind,omitempty"`
+
+	// SignalType Enumeration of valid signal types in Dash0.
+	SignalType SignalType `json:"signalType"`
+
+	// Tiers The projected usage split across the pricing tiers of this signal type, from the
+	// lowest tier to the highest. A signal type with a price has all its tiers, also tiers
+	// without usage, so the unit prices are always available. Empty when the signal type
+	// has no price.
+	Tiers []ForecastTierProjection `json:"tiers"`
+}
+
+// EdgeTelemetryTransformationRuleset The enabled transformation rules of one dataset, in the order they run.
+type EdgeTelemetryTransformationRuleset struct {
+	Dataset string `json:"dataset"`
+
+	// Etag The ruleset's entity tag, quoted as in an HTTP `ETag` header. It changes whenever a
+	// rule of the dataset changes.
+	Etag string `json:"etag"`
+
+	// Rules The enabled rules of the dataset, in execution order. `spec.examples` is never set.
+	Rules []TelemetryTransformationRuleDefinition `json:"rules"`
+}
+
 // EmailConfig defines model for EmailConfig.
 //
 // Deprecated: Superseded by EmailV2Config
@@ -13533,7 +14219,7 @@ type ErrorAssertionKind string
 
 // ErrorAssertionSpec defines model for ErrorAssertionSpec.
 type ErrorAssertionSpec struct {
-	// Value `location_unavailable` marks a run that was never dispatched because its location could not run it. It is reported on results only and is rejected in error assertions.
+	// Value `location_unavailable` marks a run that was never dispatched because its location could not run it. It is reported on results only and is rejected in error assertions. `auth` marks a Check Attempt whose OAuth 2.0 token request failed, so the target was never called.
 	Value SyntheticHttpErrorType `json:"value"`
 }
 
@@ -13656,8 +14342,7 @@ type FailedCheckAgenticWorkflowTriggerSpec_AvailableVariables_Item struct {
 	union json.RawMessage
 }
 
-// FailedCheckSilencedTriggerVariableName Variables provided only by the `failed_check.new` trigger. A silenced failed check never
-// reaches Slack, so `slack_bot.failed_check.new` does not provide them.
+// FailedCheckSilencedTriggerVariableName Variables provided by the `failed_check.new` trigger.
 //
 // - `issue.silenced`: `true` when a silence covered the failed check when it fired, `false` otherwise.
 // - `issue.status`: `degraded` or `critical`, the highest status the failed check reached by the time it fired. Absent when the dispatching producer predates the field.
@@ -13697,6 +14382,41 @@ type FixedTime = time.Time
 
 // FixedTimeUnix The time corresponding to the given unix time in seconds and nanoseconds (as decimal places) since January 1, 1970 UTC.
 type FixedTimeUnix = string
+
+// ForecastBaselineWindow Length of the recent window in which the forecast measures the usage rate.
+//   - `30m`: 30 minutes. Dash0 records usage in 5-minute intervals, so this window gives the
+//     roughest estimate.
+//   - `1h`: 1 hour.
+//   - `24h`: 24 hours.
+//   - `7d`: 7 days.
+type ForecastBaselineWindow string
+
+// ForecastCycleSource - `subscription`: The projection cycle is the subscription's current billing period.
+//   - `postTrial`: The organization is in a trial, so the projection covers the first
+//     billing period after the trial ends and uses the rates that start then.
+//   - `default30d`: The latest subscription's billing period has ended, so the projection
+//     covers the 30 days following the request.
+type ForecastCycleSource string
+
+// ForecastTierProjection defines model for ForecastTierProjection.
+type ForecastTierProjection struct {
+	// LowerBound First usage unit of this tier (inclusive). A lower bound of 0 means unit 1, so do not
+	// calculate the size of a tier from its bounds.
+	LowerBound int64 `json:"lowerBound"`
+
+	// PricePerUnit Price per unit in this tier, in US dollars as a full-precision decimal string.
+	PricePerUnit string `json:"pricePerUnit"`
+
+	// ProjectedCost Cost of this tier's projected units, in US dollars as a string.
+	ProjectedCost string `json:"projectedCost"`
+
+	// ProjectedUsage Units of the projected usage that fall into this tier, as a decimal string.
+	ProjectedUsage string `json:"projectedUsage"`
+
+	// UpperBound Last usage unit of this tier (inclusive). Absent for the top tier, which has no
+	// limit.
+	UpperBound *int64 `json:"upperBound,omitempty"`
+}
 
 // GenAIAttributeRedaction Controls whether sensitive GenAI attribute values are redacted by the Collector.
 //
@@ -13842,9 +14562,28 @@ type GenerativeAiEvaluationJudgeOutputNumeric struct {
 // GenerativeAiEvaluationJudgeOutputNumericKind defines model for GenerativeAiEvaluationJudgeOutputNumeric.Kind.
 type GenerativeAiEvaluationJudgeOutputNumericKind string
 
+// GenerativeAiEvaluationJudgeOutputNumericLevel defines model for GenerativeAiEvaluationJudgeOutputNumericLevel.
+type GenerativeAiEvaluationJudgeOutputNumericLevel struct {
+	// Label What a result at this level looks like.
+	Label string `json:"label"`
+
+	// Value The score this level stands for.
+	Value float64 `json:"value"`
+}
+
 // GenerativeAiEvaluationJudgeOutputNumericSpec Scores are between 0 and 1, inclusive. A higher score is always the desirable
 // outcome. Write the rubric so that 1 is the best result.
 type GenerativeAiEvaluationJudgeOutputNumericSpec struct {
+	// Levels Optional score levels that describe what each score means. The judge receives
+	// them as its scoring rubric. There are 2 to 9 levels, in ascending order, and
+	// their values go from `0` to `1` in equal steps, for example `0`, `0.5`, `1` or
+	// `0`, `0.333`, `0.667`, `1`. A value may be up to `0.001` off its exact step, so
+	// values rounded to three decimals are valid.
+	//
+	// Every level has a non-empty label. Absent when the rubric is part of the
+	// system prompt.
+	Levels *[]GenerativeAiEvaluationJudgeOutputNumericLevel `json:"levels,omitempty"`
+
 	// Threshold A value between 0 and 1, inclusive. Absent when the eval declares no
 	// threshold.
 	Threshold *float64 `json:"threshold,omitempty"`
@@ -13947,6 +14686,58 @@ type GetAgenticWorkflowsResponse struct {
 	AgenticWorkflows []AgenticWorkflowDefinition `json:"agenticWorkflows"`
 }
 
+// GetDynamicForecastResponse defines model for GetDynamicForecastResponse.
+type GetDynamicForecastResponse struct {
+	// BaselineEnd End of the measured baseline window (exclusive). This is the last instant usage has
+	// been fully recorded for, several minutes behind the request time, not the request
+	// time itself.
+	BaselineEnd FixedTime `json:"baselineEnd"`
+
+	// BaselineStart Start of the measured `window` baseline (inclusive), not the separate Agent0 baseline.
+	BaselineStart FixedTime `json:"baselineStart"`
+
+	// CycleEnd End of the billing cycle the usage is projected over.
+	CycleEnd FixedTime `json:"cycleEnd"`
+
+	// CycleSource - `subscription`: The projection cycle is the subscription's current billing period.
+	// - `postTrial`: The organization is in a trial, so the projection covers the first
+	//   billing period after the trial ends and uses the rates that start then.
+	// - `default30d`: The latest subscription's billing period has ended, so the projection
+	//   covers the 30 days following the request.
+	CycleSource ForecastCycleSource `json:"cycleSource"`
+
+	// CycleStart Start of the billing cycle the usage is projected over.
+	CycleStart FixedTime `json:"cycleStart"`
+
+	// FreePeriodEnd Present only when the organization's current rates charge nothing for the projected
+	// usage, as in a free period or a proof of concept, and later rates do. It is the time
+	// when the later rates start. The projected costs then use the later rates, for the same
+	// billing cycle. Absent when the current rates charge for the usage. Also absent when no
+	// later rates charge for it, and then the projected costs stay zero.
+	FreePeriodEnd *FixedTime `json:"freePeriodEnd,omitempty"`
+
+	// InsufficientData True when the subscription started less than `window` ago, so the baseline starts
+	// when the subscription started. The projection then uses the shorter time range from
+	// `baselineStart` to `baselineEnd`. When those two are equal, the subscription is too new
+	// for Dash0 to have recorded any usage yet, and every projected value is zero, not an
+	// estimate. Does not apply to the separate Agent0 baseline.
+	InsufficientData bool `json:"insufficientData"`
+
+	// Items One entry per line of the bill. A signal type with the same prices for all signal kinds
+	// has one entry without `signalKind`, also when it has no usage in the baseline window
+	// (all values zero). A signal type with different prices per signal kind has one entry
+	// per signal kind, plus one entry without `signalKind` for usage of a signal kind that
+	// has no price.
+	Items []DynamicForecastItem `json:"items"`
+
+	// TotalProjectedCost Projected cost across all signal types for the full billing cycle, in US dollars as
+	// a decimal string.
+	TotalProjectedCost string `json:"totalProjectedCost"`
+
+	// Window Requested baseline window for signals other than Agent0 credits and code agent committers.
+	Window ForecastBaselineWindow `json:"window"`
+}
+
 // GetLogRecordsRequest defines model for GetLogRecordsRequest.
 type GetLogRecordsRequest struct {
 	// Dataset The slug of a dataset, such as `default`. Where a request may omit it, "Selecting a dataset" in the API introduction describes how the dataset is chosen.
@@ -14002,6 +14793,27 @@ type GetLogRecordsResponse struct {
 
 	// Warnings Attribute scope warnings. Only included when `includeOTLPSchemaExtensions` is `true`.
 	Warnings *[]string `json:"warnings,omitempty"`
+}
+
+// GetOrganizationBillingUsageResponse defines model for GetOrganizationBillingUsageResponse.
+type GetOrganizationBillingUsageResponse struct {
+	// ItemGroup One group per signal type. A signal type with different prices per signal kind also has
+	// one group per signal kind with usage. `/api/billing/usage` leaves out signal types that
+	// Dash0 has not released yet. It also leaves out a signal type that is no longer billed, such as
+	// `codeAgentCommitters`, when the type has no usage in the period, and always when the
+	// request sets `dataset`, because the usage of such a type has no dataset of its own.
+	ItemGroup []BillingUsageItemGroup `json:"itemGroup"`
+
+	// PeriodEnd The `periodEnd` of the request (exclusive).
+	PeriodEnd FixedTime `json:"periodEnd"`
+
+	// PeriodStart The `periodStart` of the request (inclusive).
+	PeriodStart FixedTime `json:"periodStart"`
+
+	// TotalAmount Total cost of the groups in `itemGroup` in US dollars as a decimal string, after
+	// pricing terms and before taxes. It has at least two decimal places and is not rounded
+	// to cents (e.g. `"150.7534"`).
+	TotalAmount string `json:"totalAmount"`
 }
 
 // GetSamplingRulesResponse defines model for GetSamplingRulesResponse.
@@ -14497,7 +15309,12 @@ type GitHubCheckRunAgenticWorkflowTrigger struct {
 	// the check ran on, falling back to the branch when no pull request is associated.
 	Delivery *AgenticWorkflowTriggerDelivery          `json:"delivery,omitempty"`
 	Kind     GitHubCheckRunAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubCheckRunAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy         `json:"onBusyThread,omitempty"`
+	Spec         GitHubCheckRunAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -14666,7 +15483,12 @@ type GitHubCheckSuiteAgenticWorkflowTrigger struct {
 	// the check suite ran on, falling back to the branch when no pull request is associated.
 	Delivery *AgenticWorkflowTriggerDelivery            `json:"delivery,omitempty"`
 	Kind     GitHubCheckSuiteAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubCheckSuiteAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy           `json:"onBusyThread,omitempty"`
+	Spec         GitHubCheckSuiteAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -14950,7 +15772,10 @@ type GitHubDeploymentAgenticWorkflowTrigger struct {
 	// deployment, so its `github.deployment_status` events resume the same thread.
 	Delivery *AgenticWorkflowTriggerDelivery            `json:"delivery,omitempty"`
 	Kind     GitHubDeploymentAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubAgenticWorkflowTriggerSpec           `json:"spec"`
+
+	// OnBusyThread Applies when resuming an existing thread. Defaults to `queue`.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy           `json:"onBusyThread,omitempty"`
+	Spec         GitHubDeploymentAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -14965,13 +15790,135 @@ type GitHubDeploymentAgenticWorkflowTrigger struct {
 // GitHubDeploymentAgenticWorkflowTriggerKind defines model for GitHubDeploymentAgenticWorkflowTrigger.Kind.
 type GitHubDeploymentAgenticWorkflowTriggerKind string
 
+// GitHubDeploymentAgenticWorkflowTriggerSpec defines model for GitHubDeploymentAgenticWorkflowTriggerSpec.
+type GitHubDeploymentAgenticWorkflowTriggerSpec struct {
+	// Accounts Deprecated: use `organizations` instead. Kept for backwards compatibility; reads
+	// mirror the value of `organizations` and writes are folded into it.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Accounts *[]string `json:"accounts,omitempty"`
+
+	// Actions Optional list of GitHub event actions to filter on.
+	// When specified, only events with a matching action trigger the workflow.
+	// When omitted, events with any action match.
+	//
+	// Note: `github.deployment`, `github.deployment_status`, `github.push`, and `github.workflow_dispatch` fire no action field; this filter has no effect for those trigger kinds. `github.deployment_status` filters on `states` instead.
+	//
+	// Valid values per trigger kind:
+	// - `github.pull_request`: `assigned`, `auto_merge_disabled`, `auto_merge_enabled`, `closed`, `converted_to_draft`, `demilestoned`, `dequeued`, `edited`, `enqueued`, `labeled`, `locked`, `milestoned`, `opened`, `ready_for_review`, `reopened`, `review_request_removed`, `review_requested`, `synchronize`, `unassigned`, `unlabeled`, `unlocked`
+	// - `github.pull_request_review`: `dismissed`, `edited`, `submitted`
+	// - `github.pull_request_review_comment`: `created`, `deleted`, `edited`
+	// - `github.issue_comment`: `created`, `deleted`, `edited`, `pinned`, `unpinned`
+	// - `github.release`: `created`, `deleted`, `edited`, `prereleased`, `published`, `released`, `unpublished`
+	// - `github.workflow_run`: `completed`, `requested`, `in_progress`
+	// - `github.workflow_job`: `queued`, `waiting`, `in_progress`, `completed`
+	// - `github.check_run`: `completed`, `created`, `requested_action`, `rerequested`
+	// - `github.check_suite`: `completed`, `requested`, `rerequested`
+	Actions *[]string `json:"actions,omitempty"`
+
+	// AllAccounts Deprecated: use `allOrganizations` instead. Kept for backwards compatibility; reads
+	// mirror the value of `allOrganizations` and writes are folded into it.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	AllAccounts *bool `json:"allAccounts,omitempty"`
+
+	// AllOrganizations When true, the automation deliberately matches events from every organization, now and
+	// in the future. Mutually exclusive with a non-empty `organizations` list. This flag
+	// exists to distinguish an explicit "all organizations" choice from an unconfigured
+	// trigger: a GitHub trigger with no `organizations`, no `allOrganizations`, no
+	// `repositories`, no `allRepositories`, and (for comment kinds) no `keyword` is rejected
+	// on write as an accidental match-everything catch-all.
+	//
+	// `organizations`/`allOrganizations` and `repositories`/`allRepositories` are independent
+	// alternatives, not nested: an event matching either the organization filter or the
+	// repository filter triggers the automation.
+	//
+	// Replaces the deprecated `allAccounts` field. When both are set, they must carry the
+	// same value; requests where they contradict each other are rejected.
+	AllOrganizations *bool `json:"allOrganizations,omitempty"`
+
+	// AllRepositories When true, the automation deliberately matches events from every repository, now and
+	// in the future. Mutually exclusive with a non-empty `repositories` list. This flag
+	// exists to distinguish an explicit "all repositories" choice from an unconfigured
+	// trigger, mirroring `allOrganizations`.
+	AllRepositories *bool `json:"allRepositories,omitempty"`
+
+	// AuthorRegex Optional RE2 regular expression matched against the complete event-specific author
+	// login. Mutually exclusive with `authors`.
+	AuthorRegex *string `json:"authorRegex,omitempty"`
+
+	// Authors Optional list of exact content-author logins. The author is event-specific: for
+	// example, the pull request, review, comment, release, deployment, workflow run, or push
+	// head-commit author. Rejected on `github.workflow_job`, `github.workflow_dispatch`,
+	// `github.check_run`, and `github.check_suite`, whose events carry no author. Matching
+	// is case-insensitive.
+	Authors *[]string `json:"authors,omitempty"`
+
+	// AvailableVariables The trigger-specific variables available as `{{variable.name}}` when this trigger fires.
+	// This is in addition to the built-in variables that are always available.
+	AvailableVariables *[]GitHubTriggerVariableName `json:"availableVariables,omitempty"`
+
+	// CheckRunStatuses Optional list of check run statuses to filter on. Only `github.deployment_status` uses this
+	// filter; it has no effect for other trigger kinds. The `deployment_status` event payload may
+	// carry an associated `check_run`; when specified, only events whose `check_run.status` matches
+	// trigger the automation. When omitted, any check run status (or none) matches.
+	//
+	// Valid values: `queued`, `in_progress`, `completed`, `waiting`, `pending`.
+	CheckRunStatuses *[]string `json:"checkRunStatuses,omitempty"`
+
+	// EnvironmentRegex Optional RE2 regular expression matched against the complete `deployment.environment`
+	// name. Mutually exclusive with `environments` and combined with other filters as AND.
+	// A delivery without a deployment environment cannot match.
+	// Not supported yet; writes reject this field.
+	EnvironmentRegex *string `json:"environmentRegex,omitempty"`
+
+	// Environments Optional exact, case-sensitive names matched against `deployment.environment`.
+	// Any listed name may match. Mutually exclusive with `environmentRegex` and combined
+	// with other filters as AND. A delivery without a deployment environment cannot match.
+	// Not supported yet; writes reject this field.
+	Environments *[]string `json:"environments,omitempty"`
+
+	// Organizations Optional list of GitHub organization logins to filter on (e.g., `my-org`). An
+	// "organization" here is the account the Dash0 GitHub App is installed on — usually a
+	// GitHub organization, but a personal account for personal installations.
+	// When specified, only events from these organizations trigger the automation.
+	// When omitted, events from any organization match.
+	//
+	// Replaces the deprecated `accounts` field. When both are set, they must carry the
+	// same values; requests where they contradict each other are rejected.
+	Organizations *[]string `json:"organizations,omitempty"`
+
+	// Repositories Optional list of repository full names to filter on (e.g., `owner/repo`).
+	// When specified, only events from these repositories trigger the automation.
+	// When omitted, events from any repository match.
+	Repositories *[]string `json:"repositories,omitempty"`
+
+	// SenderRegex Optional RE2 regular expression matched against the complete top-level sender login.
+	// Mutually exclusive with `senders`.
+	SenderRegex *string `json:"senderRegex,omitempty"`
+
+	// Senders Optional list of exact GitHub logins from the webhook's top-level `sender` field.
+	// The sender is the account that triggered the webhook and can represent a person, bot,
+	// or an App's bot account. Matching is case-insensitive.
+	Senders *[]string `json:"senders,omitempty"`
+
+	// States Optional list of deployment statuses to filter on. Only `github.deployment_status` uses
+	// this filter; it has no effect for other trigger kinds. When specified, only
+	// deployment-status events whose `state` matches trigger the automation. When omitted, any
+	// status matches.
+	//
+	// Valid values: `error`, `failure`, `inactive`, `pending`, `success`, `queued`, `in_progress`.
+	States *[]string `json:"states,omitempty"`
+}
+
 // GitHubDeploymentStatusAgenticWorkflowTrigger defines model for GitHubDeploymentStatusAgenticWorkflowTrigger.
 type GitHubDeploymentStatusAgenticWorkflowTrigger struct {
 	// Delivery Defaults to `spawn`. When `continue`, routes into the agent that owns the
 	// deployment (the `github.deployment` event that created it).
 	Delivery *AgenticWorkflowTriggerDelivery                  `json:"delivery,omitempty"`
 	Kind     GitHubDeploymentStatusAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubAgenticWorkflowTriggerSpec                 `json:"spec"`
+
+	// OnBusyThread Applies when resuming an existing thread. Defaults to `queue`.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy           `json:"onBusyThread,omitempty"`
+	Spec         GitHubDeploymentAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -14992,7 +15939,12 @@ type GitHubIssueCommentAgenticWorkflowTrigger struct {
 	// request (`github.pull_request`), keyed by the PR number from the comment's issue.
 	Delivery *AgenticWorkflowTriggerDelivery              `json:"delivery,omitempty"`
 	Kind     GitHubIssueCommentAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubCommentAgenticWorkflowTriggerSpec      `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy        `json:"onBusyThread,omitempty"`
+	Spec         GitHubCommentAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15013,7 +15965,12 @@ type GitHubPullRequestAgenticWorkflowTrigger struct {
 	// request (`github.pull_request`).
 	Delivery *AgenticWorkflowTriggerDelivery             `json:"delivery,omitempty"`
 	Kind     GitHubPullRequestAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubPullRequestAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy            `json:"onBusyThread,omitempty"`
+	Spec         GitHubPullRequestAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15161,7 +16118,12 @@ type GitHubPullRequestReviewAgenticWorkflowTrigger struct {
 	// request (`github.pull_request`).
 	Delivery *AgenticWorkflowTriggerDelivery                   `json:"delivery,omitempty"`
 	Kind     GitHubPullRequestReviewAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubAgenticWorkflowTriggerSpec                  `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy `json:"onBusyThread,omitempty"`
+	Spec         GitHubAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15182,7 +16144,12 @@ type GitHubPullRequestReviewCommentAgenticWorkflowTrigger struct {
 	// request (`github.pull_request`).
 	Delivery *AgenticWorkflowTriggerDelivery                          `json:"delivery,omitempty"`
 	Kind     GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubCommentAgenticWorkflowTriggerSpec                  `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy        `json:"onBusyThread,omitempty"`
+	Spec         GitHubCommentAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15202,7 +16169,12 @@ type GitHubPushAgenticWorkflowTrigger struct {
 	// Delivery Defaults to `spawn`.
 	Delivery *AgenticWorkflowTriggerDelivery      `json:"delivery,omitempty"`
 	Kind     GitHubPushAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubPushAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy     `json:"onBusyThread,omitempty"`
+	Spec         GitHubPushAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15355,7 +16327,12 @@ type GitHubReleaseAgenticWorkflowTrigger struct {
 	// release (keyed by release tag).
 	Delivery *AgenticWorkflowTriggerDelivery         `json:"delivery,omitempty"`
 	Kind     GitHubReleaseAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubAgenticWorkflowTriggerSpec        `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy `json:"onBusyThread,omitempty"`
+	Spec         GitHubAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15578,7 +16555,12 @@ type GitHubWorkflowDispatchAgenticWorkflowTrigger struct {
 	// Delivery Defaults to `spawn`.
 	Delivery *AgenticWorkflowTriggerDelivery                  `json:"delivery,omitempty"`
 	Kind     GitHubWorkflowDispatchAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubWorkflowDispatchAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy                 `json:"onBusyThread,omitempty"`
+	Spec         GitHubWorkflowDispatchAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15601,7 +16583,12 @@ type GitHubWorkflowJobAgenticWorkflowTrigger struct {
 	// Delivery Defaults to `spawn`.
 	Delivery *AgenticWorkflowTriggerDelivery             `json:"delivery,omitempty"`
 	Kind     GitHubWorkflowJobAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubWorkflowJobAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy            `json:"onBusyThread,omitempty"`
+	Spec         GitHubWorkflowJobAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15705,6 +16692,18 @@ type GitHubWorkflowJobAgenticWorkflowTriggerSpec struct {
 	// `completed` events. When omitted, jobs with any conclusion match.
 	Conclusions *[]GitHubWorkflowJobConclusion `json:"conclusions,omitempty"`
 
+	// EnvironmentRegex Optional RE2 regular expression matched against the complete `deployment.environment`
+	// name. Mutually exclusive with `environments` and combined with other filters as AND.
+	// A delivery without a deployment environment cannot match.
+	// Not supported yet; writes reject this field.
+	EnvironmentRegex *string `json:"environmentRegex,omitempty"`
+
+	// Environments Optional exact, case-sensitive names matched against `deployment.environment`.
+	// Any listed name may match. Mutually exclusive with `environmentRegex` and combined
+	// with other filters as AND. A delivery without a deployment environment cannot match.
+	// Not supported yet; writes reject this field.
+	Environments *[]string `json:"environments,omitempty"`
+
 	// Organizations Optional list of GitHub organization logins to filter on (e.g., `my-org`). An
 	// "organization" here is the account the Dash0 GitHub App is installed on — usually a
 	// GitHub organization, but a personal account for personal installations.
@@ -15761,7 +16760,12 @@ type GitHubWorkflowRunAgenticWorkflowTrigger struct {
 	// Delivery Defaults to `spawn`.
 	Delivery *AgenticWorkflowTriggerDelivery             `json:"delivery,omitempty"`
 	Kind     GitHubWorkflowRunAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitHubWorkflowRunAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy            `json:"onBusyThread,omitempty"`
+	Spec         GitHubWorkflowRunAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -15970,6 +16974,11 @@ type GitLabMergeRequestAgenticWorkflowTrigger struct {
 	Delivery *AgenticWorkflowTriggerDelivery              `json:"delivery,omitempty"`
 	Kind     GitLabMergeRequestAgenticWorkflowTriggerKind `json:"kind"`
 
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy `json:"onBusyThread,omitempty"`
+
 	// Spec Scope shared by the GitLab trigger kinds.
 	//
 	// A GitLab webhook is registered by the customer on a group, and each Dash0 GitLab
@@ -15997,7 +17006,12 @@ type GitLabNoteAgenticWorkflowTrigger struct {
 	// that owns it. A note on anything else carries no merge request to route by and spawns.
 	Delivery *AgenticWorkflowTriggerDelivery      `json:"delivery,omitempty"`
 	Kind     GitLabNoteAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     GitLabNoteAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy     `json:"onBusyThread,omitempty"`
+	Spec         GitLabNoteAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -16101,6 +17115,13 @@ type HttpBasicAuthentication struct {
 	Username string `json:"username"`
 }
 
+// HttpBearerAuthentication The check sends `Authorization: Bearer <token>`.
+type HttpBearerAuthentication struct {
+	// Token A secret the check sends. `value` is stored with the check and returned to anyone who may
+	// read the check.
+	Token HttpSecretValue `json:"token"`
+}
+
 // HttpCheckAssertion defines model for HttpCheckAssertion.
 type HttpCheckAssertion struct {
 	union json.RawMessage
@@ -16109,8 +17130,53 @@ type HttpCheckAssertion struct {
 // HttpCheckAssertions defines model for HttpCheckAssertions.
 type HttpCheckAssertions = []HttpCheckAssertion
 
+// HttpClientCertificate A client certificate the check presents in the TLS handshake, to the target and to an OAuth
+// token endpoint. It can be combined with any authentication type.
+type HttpClientCertificate struct {
+	// Certificate PEM-encoded certificate chain, leaf first.
+	Certificate string `json:"certificate"`
+
+	// PrivateKey A secret the check sends. `value` is stored with the check and returned to anyone who may
+	// read the check.
+	PrivateKey HttpSecretValue `json:"privateKey"`
+}
+
 // HttpHeaders defines model for HttpHeaders.
 type HttpHeaders = []NameValuePair
+
+// HttpOAuth2Authentication Before each Check Attempt, the check gets an access token from `tokenUrl` and sends it as
+// `Authorization: Bearer <token>`. `username` and `password` are required for the `password`
+// grant and ignored for `client_credentials`.
+type HttpOAuth2Authentication struct {
+	Audience *string `json:"audience,omitempty"`
+	ClientId *string `json:"clientId,omitempty"`
+
+	// ClientSecret A secret the check sends. `value` is stored with the check and returned to anyone who may
+	// read the check.
+	ClientSecret *HttpSecretValue    `json:"clientSecret,omitempty"`
+	GrantType    HttpOAuth2GrantType `json:"grantType"`
+
+	// Password A secret the check sends. `value` is stored with the check and returned to anyone who may
+	// read the check.
+	Password *HttpSecretValue `json:"password,omitempty"`
+	Resource *string          `json:"resource,omitempty"`
+
+	// Scope Space-separated scopes.
+	Scope *string `json:"scope,omitempty"`
+
+	// TokenAuthentication How the token request carries the client ID and client secret: `basic_header` sends them in
+	// an HTTP Basic Authorization header, `body` sends them as form fields.
+	TokenAuthentication HttpOAuth2TokenAuthentication `json:"tokenAuthentication"`
+	TokenUrl            string                        `json:"tokenUrl"`
+	Username            *string                       `json:"username,omitempty"`
+}
+
+// HttpOAuth2GrantType defines model for HttpOAuth2GrantType.
+type HttpOAuth2GrantType string
+
+// HttpOAuth2TokenAuthentication How the token request carries the client ID and client secret: `basic_header` sends them in
+// an HTTP Basic Authorization header, `body` sends them as form fields.
+type HttpOAuth2TokenAuthentication string
 
 // HttpQueryParameters defines model for HttpQueryParameters.
 type HttpQueryParameters = []NameValuePair
@@ -16135,14 +17201,26 @@ type HttpRequestMethod string
 // HttpRequestSpec defines model for HttpRequestSpec.
 type HttpRequestSpec struct {
 	BasicAuthentication *HttpBasicAuthentication `json:"basicAuthentication,omitempty"`
-	Body                *HttpRequestBody         `json:"body,omitempty"`
-	Headers             *HttpHeaders             `json:"headers,omitempty"`
-	Method              HttpRequestMethod        `json:"method"`
-	QueryParameters     *HttpQueryParameters     `json:"queryParameters,omitempty"`
-	Redirects           HttpRedirects            `json:"redirects"`
-	Tls                 TlsSettings              `json:"tls"`
-	Tracing             TracingSettings          `json:"tracing"`
-	Url                 string                   `json:"url"`
+
+	// BearerAuthentication The check sends `Authorization: Bearer <token>`.
+	BearerAuthentication *HttpBearerAuthentication `json:"bearerAuthentication,omitempty"`
+	Body                 *HttpRequestBody          `json:"body,omitempty"`
+
+	// ClientCertificate A client certificate the check presents in the TLS handshake, to the target and to an OAuth
+	// token endpoint. It can be combined with any authentication type.
+	ClientCertificate *HttpClientCertificate `json:"clientCertificate,omitempty"`
+	Headers           *HttpHeaders           `json:"headers,omitempty"`
+	Method            HttpRequestMethod      `json:"method"`
+
+	// Oauth2Authentication Before each Check Attempt, the check gets an access token from `tokenUrl` and sends it as
+	// `Authorization: Bearer <token>`. `username` and `password` are required for the `password`
+	// grant and ignored for `client_credentials`.
+	Oauth2Authentication *HttpOAuth2Authentication `json:"oauth2Authentication,omitempty"`
+	QueryParameters      *HttpQueryParameters      `json:"queryParameters,omitempty"`
+	Redirects            HttpRedirects             `json:"redirects"`
+	Tls                  TlsSettings               `json:"tls"`
+	Tracing              TracingSettings           `json:"tracing"`
+	Url                  string                    `json:"url"`
 }
 
 // HttpResponseHeaderAssertion defines model for HttpResponseHeaderAssertion.
@@ -16207,6 +17285,12 @@ type HttpResponseTextBodyAssertionSpec struct {
 	Value    string                  `json:"value"`
 }
 
+// HttpSecretValue A secret the check sends. `value` is stored with the check and returned to anyone who may
+// read the check.
+type HttpSecretValue struct {
+	Value string `json:"value"`
+}
+
 // IlertConfig defines model for IlertConfig.
 type IlertConfig struct {
 	Url string `json:"url"`
@@ -16240,6 +17324,41 @@ type InviteMemberRequest struct {
 	// `basic_member`; an organization with custom roles configured may use those instead.
 	// An unknown role is rejected with `400`.
 	Role string `json:"role"`
+}
+
+// InvoiceCostBreakdown How an invoice gets from gross cost to the net amount. Amounts are US dollars as unrounded
+// decimal strings (e.g. `"585.35348315076"`); the invoice rounds them to cents.
+// - `grossAmount` is the sum of `signalTypeCosts[].grossAmount`.
+// - `grossAmount` minus the sum of `appliedTerms[].amount` equals `netAmount`.
+// - `netAmount` is the sum of `signalTypeCosts[].netAmount`.
+type InvoiceCostBreakdown struct {
+	// AppliedTerms Pricing terms that lowered the invoice, in the order they apply: grace periods, then terms
+	// on one signal type, then terms on all signal types. Empty when no term lowered the invoice.
+	AppliedTerms []AppliedPricingTerm `json:"appliedTerms"`
+
+	// GrossAmount Usage times the organization's rates, before any pricing term.
+	GrossAmount string `json:"grossAmount"`
+
+	// NetAmount The amount due after pricing terms, before taxes. It can differ from the invoice total
+	// by taxes, rounding to cents, and discounts that are not pricing terms.
+	NetAmount string `json:"netAmount"`
+
+	// SignalTypeCosts One entry per signal type on the invoice, including those billed at zero because they had
+	// no usage.
+	SignalTypeCosts []InvoiceSignalTypeCost `json:"signalTypeCosts"`
+}
+
+// InvoiceSignalTypeCost The cost of one signal type on an invoice, before and after pricing terms.
+type InvoiceSignalTypeCost struct {
+	// GrossAmount Usage of this signal type times the organization's rates.
+	GrossAmount string `json:"grossAmount"`
+
+	// NetAmount The gross amount minus this signal type's share of every applied term, including terms on
+	// all signal types.
+	NetAmount string `json:"netAmount"`
+
+	// SignalType Enumeration of valid signal types in Dash0.
+	SignalType SignalType `json:"signalType"`
 }
 
 // IpAddressStorageStrategy How end-user IP addresses are stored. Clients must accept values they do not recognize.
@@ -16291,9 +17410,10 @@ type JiraAttachmentAgenticWorkflowTriggerSpec struct {
 	// trigger, mirroring `allTeams` on Linear triggers.
 	AllProjects *bool `json:"allProjects,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -16314,9 +17434,10 @@ type JiraAttachmentAgenticWorkflowTriggerSpec struct {
 	// one Jira integration narrows them to one site with `siteUrls`.
 	ProjectIds *[]string `json:"projectIds,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -16352,9 +17473,10 @@ type JiraAttachmentTriggerVariableName string
 
 // JiraAuthorFilters defines model for JiraAuthorFilters.
 type JiraAuthorFilters struct {
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -16396,9 +17518,10 @@ type JiraBoardAgenticWorkflowTriggerSpec struct {
 	// matches.
 	Actions *[]JiraWebhookAction `json:"actions,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -16411,9 +17534,10 @@ type JiraBoardAgenticWorkflowTriggerSpec struct {
 	// This is in addition to the built-in variables that are always available.
 	AvailableVariables *[]JiraBoardTriggerVariableName `json:"availableVariables,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -16473,9 +17597,10 @@ type JiraCommentAgenticWorkflowTriggerSpec struct {
 	// trigger, mirroring `allTeams` on Linear triggers.
 	AllProjects *bool `json:"allProjects,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -16496,9 +17621,10 @@ type JiraCommentAgenticWorkflowTriggerSpec struct {
 	// one Jira integration narrows them to one site with `siteUrls`.
 	ProjectIds *[]string `json:"projectIds,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -16567,9 +17693,10 @@ type JiraComponentAgenticWorkflowTriggerSpec struct {
 	// trigger, mirroring `allTeams` on Linear triggers.
 	AllProjects *bool `json:"allProjects,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -16590,9 +17717,10 @@ type JiraComponentAgenticWorkflowTriggerSpec struct {
 	// one Jira integration narrows them to one site with `siteUrls`.
 	ProjectIds *[]string `json:"projectIds,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -16647,9 +17775,10 @@ type JiraEventAgenticWorkflowTriggerSpec struct {
 	// matches.
 	Actions *[]JiraWebhookAction `json:"actions,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -16658,9 +17787,10 @@ type JiraEventAgenticWorkflowTriggerSpec struct {
 	// Mutually exclusive with `authorRegex`.
 	Authors *[]string `json:"authors,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -16710,9 +17840,10 @@ type JiraIssueAgenticWorkflowTriggerSpec struct {
 	// trigger, mirroring `allTeams` on Linear triggers.
 	AllProjects *bool `json:"allProjects,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -16733,9 +17864,10 @@ type JiraIssueAgenticWorkflowTriggerSpec struct {
 	// one Jira integration narrows them to one site with `siteUrls`.
 	ProjectIds *[]string `json:"projectIds,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -16789,9 +17921,10 @@ type JiraIssueLinkAgenticWorkflowTriggerSpec struct {
 	// trigger, mirroring `allTeams` on Linear triggers.
 	AllProjects *bool `json:"allProjects,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -16812,9 +17945,10 @@ type JiraIssueLinkAgenticWorkflowTriggerSpec struct {
 	// one Jira integration narrows them to one site with `siteUrls`.
 	ProjectIds *[]string `json:"projectIds,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -16945,9 +18079,10 @@ type JiraProjectTriggerVariableName string
 
 // JiraSenderFilters defines model for JiraSenderFilters.
 type JiraSenderFilters struct {
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -16994,9 +18129,10 @@ type JiraSprintAgenticWorkflowTriggerSpec struct {
 	// trigger, mirroring `allTeams` on Linear triggers.
 	AllProjects *bool `json:"allProjects,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -17017,9 +18153,10 @@ type JiraSprintAgenticWorkflowTriggerSpec struct {
 	// one Jira integration narrows them to one site with `siteUrls`.
 	ProjectIds *[]string `json:"projectIds,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -17090,9 +18227,10 @@ type JiraVersionAgenticWorkflowTriggerSpec struct {
 	// trigger, mirroring `allTeams` on Linear triggers.
 	AllProjects *bool `json:"allProjects,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -17113,9 +18251,10 @@ type JiraVersionAgenticWorkflowTriggerSpec struct {
 	// one Jira integration narrows them to one site with `siteUrls`.
 	ProjectIds *[]string `json:"projectIds,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -17194,9 +18333,10 @@ type JiraWorklogAgenticWorkflowTriggerSpec struct {
 	// trigger, mirroring `allTeams` on Linear triggers.
 	AllProjects *bool `json:"allProjects,omitempty"`
 
-	// AuthorRegex Optional RE2 regular expression that must match the author's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `authors`.
+	// AuthorRegex Optional RE2 regular expression that must match the author's complete display name, the
+	// name a person sees in Jira. An event whose author has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `authors` for that. Mutually exclusive with `authors`.
 	AuthorRegex *string `json:"authorRegex,omitempty"`
 
 	// Authors Optional list of Jira users who must have authored the entity, for example the
@@ -17217,9 +18357,10 @@ type JiraWorklogAgenticWorkflowTriggerSpec struct {
 	// one Jira integration narrows them to one site with `siteUrls`.
 	ProjectIds *[]string `json:"projectIds,omitempty"`
 
-	// SenderRegex Optional RE2 regular expression that must match the actor's complete Atlassian account
-	// ID on Jira Cloud, or complete user key on Jira Data Center. Mutually exclusive with
-	// `senders`.
+	// SenderRegex Optional RE2 regular expression that must match the actor's complete display name, the
+	// name a person sees in Jira. An event whose actor has no known display name never
+	// matches. Account holders can change their own display name, so a regex does not limit
+	// who fires the trigger; use `senders` for that. Mutually exclusive with `senders`.
 	SenderRegex *string `json:"senderRegex,omitempty"`
 
 	// Senders Optional list of Jira users whose action fires the trigger. An entry matches the
@@ -17286,7 +18427,12 @@ type LinearCommentAgenticWorkflowTrigger struct {
 	// issue (`linear.issue`).
 	Delivery *AgenticWorkflowTriggerDelivery         `json:"delivery,omitempty"`
 	Kind     LinearCommentAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     LinearCommentAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy        `json:"onBusyThread,omitempty"`
+	Spec         LinearCommentAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -17897,6 +19043,11 @@ type LinearIssueCommentAgenticWorkflowTrigger struct {
 	Delivery *AgenticWorkflowTriggerDelivery              `json:"delivery,omitempty"`
 	Kind     LinearIssueCommentAgenticWorkflowTriggerKind `json:"kind"`
 
+	// OnBusyThread - `queue`: Run this event in its own turn once the thread is free.
+	// - `batch`: Run compatible waiting events together in one later turn.
+	// Neither policy adds input to or interrupts the running turn.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy `json:"onBusyThread,omitempty"`
+
 	// Spec Fires on comments on Linear issues, whether or not they mention Dash0. Unlike
 	// `linear.comment`, which only fires when the Dash0 agent is @mentioned, this follows
 	// `github.issue_comment`: an action filter, an optional keyword, and a team scope. Its
@@ -18383,28 +19534,15 @@ type LinearTeamScope struct {
 // - `remove`: The entity was removed.
 type LinearWebhookAction string
 
+// ListOrganizationBillingPeriodsResponse defines model for ListOrganizationBillingPeriodsResponse.
+type ListOrganizationBillingPeriodsResponse struct {
+	Data []OrganizationBillingPeriod `json:"data"`
+}
+
 // ListRepositoriesResponse defines model for ListRepositoriesResponse.
 type ListRepositoriesResponse struct {
 	Cursors NextCursors            `json:"cursors"`
 	Items   []RepositoryDefinition `json:"items"`
-}
-
-// ListRepositorySettingsVersionsResponse Every stored version of a repository's auto-approval settings, newest
-// first. Each entry is the full settings document as it was saved, so a
-// reader can show what a version actually said and restore it without a
-// second request.
-//
-// Not paginated: the history is capped server-side at the 50 most recent
-// versions, and older ones are deleted as new ones arrive.
-//
-// A repository that has never been configured has no versions at all and
-// returns an empty list — distinct from the settings endpoint, which
-// answers the documented defaults rather than nothing.
-type ListRepositorySettingsVersionsResponse struct {
-	// Versions The stored versions, newest first. `metadata.labels."dash0.com/version"`
-	// carries the version number, and `metadata.annotations` when it was
-	// saved and by whom.
-	Versions []RepositorySettingsDefinition `json:"versions"`
 }
 
 // LogRecord defines model for LogRecord.
@@ -18778,7 +19916,7 @@ type NotificationChannelMetadata struct {
 
 // NotificationChannelRouting defines model for NotificationChannelRouting.
 type NotificationChannelRouting struct {
-	// Assets **Read-only.** The check rules and synthetic checks that are bound to this channel — a back-reference derived by the server; any value supplied on a write is ignored. To bind a check rule to this channel, set the `dash0.com/notification-channel-ids` annotation on the check rule; to bind a synthetic check, set `spec.notifications.channels` on the synthetic check. A channel bound to a check rule or synthetic check receives every notification for it, regardless of `filters` — unless the binding restricts it to critical, via the `:critical-only` suffix on its entry in the check rule's `dash0.com/notification-channel-ids` annotation, or the synthetic check's `spec.notifications.onlyCriticalChannels`.
+	// Assets **Read-only.** The check rules and synthetic checks that are bound to this channel — a back-reference derived by the server; any value supplied on a write is ignored. To bind a check rule to this channel, set the `dash0.com/notification-channel-ids` annotation on the check rule; to bind a synthetic check, set `spec.notifications.channels` on the synthetic check. A channel bound to a check rule or synthetic check receives every notification for it, regardless of `filters` — unless the binding restricts it to critical, via the `:critical-only` suffix on its entry in the check rule's `dash0.com/notification-channel-ids` annotation, or the synthetic check's `spec.notifications.onlyCriticalChannels`. Populated only when one channel is read; a list of channels leaves it empty.
 	Assets []NotificationChannelRoutingAsset `json:"assets"`
 
 	// Filters Routing conditions: the channel is notified for any failed check matching at least one condition (conditions are OR-ed; the criteria within one condition are AND-ed). Conditions are evaluated organization-wide — they are not scoped to the assets listed above, and they do not restrict notifications delivered through a direct binding.
@@ -19112,6 +20250,27 @@ type OTTLStatement = string
 // OTTLStatements defines model for OTTLStatements.
 type OTTLStatements = []OTTLStatement
 
+// OperationPatternRulesEdgeLimits Limits Dash0 sets on the Operation Pattern Rules an organization's edge collectors hold.
+// An absent field means the collector's default. A collector caps a value above `maximum`
+// at `maximum`, and ignores a value below 1. A changed limit restarts the collector's rule
+// store, which then loads the rules as at startup: growth past a limit is refused.
+type OperationPatternRulesEdgeLimits struct {
+	// MaxParameterizedRules Parameterized rules compiled at once, for the services the collector sees. Default
+	// 5,000. A service whose parameterized rules do not fit keeps only its literal rules.
+	MaxParameterizedRules *int `json:"maxParameterizedRules,omitempty"`
+
+	// MaxRules Rules held for the organization, across all its datasets. Default 50,000. A dataset
+	// whose rules do not fit gets none.
+	MaxRules *int `json:"maxRules,omitempty"`
+}
+
+// OperationPatternRulesMode - `disable`: runs no Operation Pattern Rules for the organization.
+//   - `dry_run`: records the name a rule would set in `dash0.operation.candidate_name` and
+//     leaves `dash0.operation.name` unchanged.
+//   - `enable`: sets `dash0.operation.name` and `dash0.span.name` from the rules and keeps the
+//     name it replaced in `dash0.operation.pattern.original`.
+type OperationPatternRulesMode string
+
 // OpsgenieConfig defines model for OpsgenieConfig.
 type OpsgenieConfig struct {
 	ApiKey   string                 `json:"apiKey"`
@@ -19137,6 +20296,56 @@ type OrderingDirection string
 
 // OrderingKey Any attribute key to order by.
 type OrderingKey = string
+
+// OrganizationBillingPeriod defines model for OrganizationBillingPeriod.
+type OrganizationBillingPeriod struct {
+	// CostBreakdown How the period's invoice gets from gross cost to the net amount. Set only when
+	// `invoiceTotal` is set and the invoice records the amount of its lines. Older invoices
+	// do not record these amounts, so they have no breakdown: their gross cost is unknown,
+	// not zero.
+	CostBreakdown *InvoiceCostBreakdown `json:"costBreakdown,omitempty"`
+
+	// InvoiceId The identifier of the invoice associated with this billing period.
+	InvoiceId *string `json:"invoiceId,omitempty"`
+
+	// InvoiceTotal Total of the period's invoice in US dollars as a decimal string (e.g. `"150.75"`).
+	// Set only for closed periods whose invoice is neither draft nor void.
+	InvoiceTotal *string `json:"invoiceTotal,omitempty"`
+
+	// PeriodEnd End of the billing period (exclusive).
+	PeriodEnd FixedTime `json:"periodEnd"`
+
+	// PeriodStart Start of the billing period (inclusive).
+	PeriodStart FixedTime `json:"periodStart"`
+
+	// SignalTotals The invoice's net amount per signal type, summed over its lines, after discounts
+	// and before taxes. Set exactly when `invoiceTotal` is set. Use
+	// `costBreakdown.signalTypeCosts` instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	SignalTotals *[]OrganizationBillingPeriodSignalTotal `json:"signalTotals,omitempty"`
+
+	// Status Whether the billing period is still running. It does not depend on the invoice: use
+	// `invoiceTotal` to know whether the final amount is known.
+	// - `open`: The period has not ended by the server's clock, and the subscription has not
+	//   ended. Its usage and cost can still grow.
+	// - `closed`: The period has ended, or the subscription has ended because it was canceled
+	//   or its trial ended without a conversion. The last period of an ended subscription keeps
+	//   its original `periodEnd`. The invoice of a closed period can be missing for a short
+	//   time, and some closed periods never get an `invoiceTotal`, for example a trial period
+	//   with a void invoice, or the rest of a period after a cancellation.
+	Status BillingPeriodStatus `json:"status"`
+}
+
+// OrganizationBillingPeriodSignalTotal defines model for OrganizationBillingPeriodSignalTotal.
+type OrganizationBillingPeriodSignalTotal struct {
+	// SignalType Enumeration of valid signal types in Dash0.
+	SignalType SignalType `json:"signalType"`
+
+	// TotalAmount Amount in US dollars as an unrounded decimal string (e.g. `"585.35348315076"`). The
+	// invoice rounds each line to cents, so these totals may differ from `invoiceTotal` by
+	// a few cents even before taxes and discounts.
+	TotalAmount string `json:"totalAmount"`
+}
 
 // PagerDutyConfig defines model for PagerDutyConfig.
 type PagerDutyConfig struct {
@@ -20251,6 +21460,32 @@ type RepositoryDefinition struct {
 // RepositoryDefinitionKind defines model for RepositoryDefinition.Kind.
 type RepositoryDefinitionKind string
 
+// RepositoryGinmiSettings The Ginmi pilot. Valid Ginmi review evidence on a listed author's pull
+// request replaces both the server-side Reviewer and AutoMerge's scoring,
+// unless a hard gate applies: a local AI review signed with the author's
+// FIDO2 SSH key and carried in the head commit's `Ginmi-Evidence` trailer.
+// Darkplane reads it only for GitHub repositories and only while the
+// `darkplane-ginmi-review-evidence` feature flag is on for the
+// organization; Reviewer and Wait for Reviewer are optional. A protected
+// path still needs a person, CI that is not green never approves, and a
+// changed CLAUDE.md or AGENTS.md, more than 5,000 changed lines, 300 or
+// more changed files, an unresolved review thread or a standing request
+// for changes sends the pull request to the scorer. Absent means no author
+// is in the pilot.
+type RepositoryGinmiSettings struct {
+	// Authors Authors whose valid Ginmi review evidence replaces the server-side Reviewer
+	// and scoring. Provider user ids, as in `RepositoryReviewerSettings.authors`.
+	// A listed author with valid evidence counts as covered by `reviewer.authors`.
+	// Without valid evidence, a listed author is handled like any other author.
+	Authors []string `json:"authors"`
+
+	// SuspendedAuthors Listed authors taken out of the pilot until the Ginmi team removes them
+	// from this list. A suspended author gets the behavior of an author the
+	// pilot does not list: Ginmi evidence is not read, and the server-side
+	// Reviewer runs as usual. Provider user ids, as in `authors`.
+	SuspendedAuthors *[]string `json:"suspendedAuthors,omitempty"`
+}
+
 // RepositoryMetadata Identity for a repository. `name` is the human-readable `account/name`
 // slug (e.g. `acme/api`); the server-set id lives in
 // `labels."dash0.com/id"`.
@@ -20391,12 +21626,26 @@ type RepositoryPathRule struct {
 // RepositoryProvider The source-control provider a repository lives on.
 // - `github`: GitHub.
 // - `gitlab`: GitLab.
+// - `bitbucket`: Bitbucket Cloud.
 type RepositoryProvider string
 
 // RepositoryReviewerSettings Repository-level controls for the Darkplane code reviewer. Independent of
 // `botMode`: enabling reviews does not grant permission to approve or merge.
 // An omitted configuration resolves to both controls disabled.
 type RepositoryReviewerSettings struct {
+	// Authors Limits the Reviewer to pull requests opened by these authors, to keep
+	// its cost down. Provider user ids, as in `RepositoryPathRule.authors`.
+	// Absent means every author.
+	//
+	// It applies to automatic triggers, `/review` comments and reviews
+	// AutoMerge requires. Review now in the Dash0 UI or API overrides it:
+	// the pull request is reviewed whoever its author is. An author
+	// Darkplane cannot identify counts as not listed. With
+	// `requireForAutomerge`, a pull request whose author is not listed
+	// does not wait for the Reviewer; one whose author cannot be
+	// identified is not acted on.
+	Authors *[]string `json:"authors,omitempty"`
+
 	// AutomergeAcceptedVerdicts Validated reviewer decisions that permit AutoMerge, each listed once. Incomplete reviews never permit it.
 	AutomergeAcceptedVerdicts *[]RepositoryReviewerSettingsAutomergeAcceptedVerdicts `json:"automergeAcceptedVerdicts,omitempty"`
 
@@ -20482,10 +21731,12 @@ type RepositorySettingsMetadata struct {
 // RepositorySettingsRequest The write-path body for replacing a repository's auto-approval settings.
 // `metadata` is server-managed apart from `labels."dash0.com/version"`, the
 // version the write is based on; everything else a caller puts in it is
-// ignored.
+// ignored. `apiVersion` is optional: an omitted one is read as
+// `dash0.com/v1alpha1`, and any other value is rejected with 400.
 type RepositorySettingsRequest struct {
-	// ApiVersion Optional. When omitted, the body is read as `dash0.com/v1alpha1`. Any
-	// other value is rejected with 400.
+	// ApiVersion The version of the settings document's shape. `dash0.com/v1alpha1` is the
+	// only version, and every read returns it. A later version will change the
+	// shape; a client written against this one can tell it apart by this field.
 	ApiVersion *RepositorySettingsApiVersion `json:"apiVersion,omitempty"`
 	Kind       RepositorySettingsRequestKind `json:"kind"`
 
@@ -20529,6 +21780,20 @@ type RepositorySettingsSpec struct {
 	// normally. When `false` or omitted, revert markers are ignored.
 	// Defaults to `false`.
 	FastTrackReverts *bool `json:"fastTrackReverts,omitempty"`
+
+	// Ginmi The Ginmi pilot. Valid Ginmi review evidence on a listed author's pull
+	// request replaces both the server-side Reviewer and AutoMerge's scoring,
+	// unless a hard gate applies: a local AI review signed with the author's
+	// FIDO2 SSH key and carried in the head commit's `Ginmi-Evidence` trailer.
+	// Darkplane reads it only for GitHub repositories and only while the
+	// `darkplane-ginmi-review-evidence` feature flag is on for the
+	// organization; Reviewer and Wait for Reviewer are optional. A protected
+	// path still needs a person, CI that is not green never approves, and a
+	// changed CLAUDE.md or AGENTS.md, more than 5,000 changed lines, 300 or
+	// more changed files, an unresolved review thread or a standing request
+	// for changes sends the pull request to the scorer. Absent means no author
+	// is in the pilot.
+	Ginmi *RepositoryGinmiSettings `json:"ginmi,omitempty"`
 
 	// IgnoredChecks Check suites automatic triggering does not wait for before it starts
 	// an evaluation, by `RepositoryCheckSuite.key`: a pending or failed
@@ -20586,7 +21851,9 @@ type RepositorySettingsSpec struct {
 	// An omitted configuration resolves to both controls disabled.
 	Reviewer *RepositoryReviewerSettings `json:"reviewer,omitempty"`
 
-	// SoftRiskCriteria The weighted scoring dimensions. At least one is required.
+	// SoftRiskCriteria The weighted scoring dimensions. At least one is required. A write
+	// that changes them is rejected unless their multipliers add up to 1
+	// (100%, rounded to a whole percent).
 	SoftRiskCriteria []SoftRiskCriterion `json:"softRiskCriteria"`
 
 	// SoftThreshold The score a pull request must reach for the bot to act.
@@ -20655,6 +21922,7 @@ type RepositorySpec struct {
 	// Provider The source-control provider a repository lives on.
 	// - `github`: GitHub.
 	// - `gitlab`: GitLab.
+	// - `bitbucket`: Bitbucket Cloud.
 	Provider RepositoryProvider `json:"provider"`
 
 	// Synthetic True for a demo repository. It exists on no provider and its settings
@@ -21205,12 +22473,29 @@ type SettingsPerOrganizationAndDatasetInfo struct {
 	// inference marking.
 	SignalControlOperationCardinalityReduction SignalControlOperationCardinalityReductionSettings `json:"signalControlOperationCardinalityReduction"`
 
+	// SignalControlOperationPatternRules The organization's Operation Pattern Rules modes and edge limits. Edge collectors read
+	// only `edgeMode` and `edgeLimits`; an object without `edgeMode` means disable, and
+	// absent limits mean the collector's defaults. Absent while control-plane-api does not
+	// serve stored modes, or when it failed to read them; edge collectors then keep their
+	// last edge mode and limits. While Dash0 turns Operation Pattern Rules off on every edge
+	// collector, the object is `edgeMode: disable` without limits, whatever is stored.
+	// Deliberately **not** required. The API service decodes CPA's edge response strictly, so it
+	// must be deployed with this field before control-plane-api serves it.
+	SignalControlOperationPatternRules *SignalControlOperationPatternRulesSettings `json:"signalControlOperationPatternRules,omitempty"`
+
 	// SignalToMetricsSettings Signal-to-metrics rules without `spec.output.type`, which every collector version
 	// understands.
-	SignalToMetricsSettings       []SignalToMetricsDefinition       `json:"signalToMetricsSettings"`
-	SourceMapSettings             []SourceMapIntegration            `json:"sourceMapSettings"`
-	TechnicalID                   string                            `json:"technicalID"`
-	TimeSeriesAggregationSettings []TimeSeriesAggregationDefinition `json:"timeSeriesAggregationSettings"`
+	SignalToMetricsSettings []SignalToMetricsDefinition `json:"signalToMetricsSettings"`
+	SourceMapSettings       []SourceMapIntegration      `json:"sourceMapSettings"`
+	TechnicalID             string                      `json:"technicalID"`
+
+	// TelemetryTransformationRulesets The organization's enabled transformation rules, one entry per dataset that has any.
+	// A dataset without an entry has no rules. Absent when the rules could not be read, so
+	// collectors keep the rules they last received; an empty list means the organization has
+	// no rules. Deliberately **not** required: older collectors ignore it, and the API
+	// service decodes CPA's response strictly, so CPA never sends it.
+	TelemetryTransformationRulesets *[]EdgeTelemetryTransformationRuleset `json:"telemetryTransformationRulesets,omitempty"`
+	TimeSeriesAggregationSettings   []TimeSeriesAggregationDefinition     `json:"timeSeriesAggregationSettings"`
 }
 
 // SeverityNumber SEVERITY_NUMBER_UNSPECIFIED = 0;
@@ -21284,6 +22569,33 @@ type SignalControlOperationCardinalityReductionSettings struct {
 	// Enabled Whether SaaS-side operation-name cardinality reduction runs for the organization.
 	Enabled bool `json:"enabled"`
 }
+
+// SignalControlOperationPatternRulesSettings The organization's Operation Pattern Rules modes and edge limits, set centrally by Dash0 and
+// not customer-configurable. SaaS collectors follow `mode`; edge collectors follow `edgeMode`
+// and `edgeLimits`.
+type SignalControlOperationPatternRulesSettings struct {
+	// EdgeLimits Limits on the rules the organization's edge collectors hold. Absent until Dash0 sets
+	// them. Served with `edgeMode`, so absent while control-plane-api does not serve stored
+	// modes, and while it serves `disable` to every edge collector. SaaS collectors ignore them
+	// and the settings feed does not serve them.
+	EdgeLimits *OperationPatternRulesEdgeLimits `json:"edgeLimits,omitempty"`
+
+	// EdgeMode The mode edge collectors apply. Absent until Dash0 sets one, and while control-plane-api
+	// does not serve stored modes. Edge collectors run the patterns only in this mode; absent or
+	// unknown means `disable`. SaaS collectors ignore it.
+	EdgeMode *OperationPatternRulesMode `json:"edgeMode,omitempty"`
+
+	// Mode The mode SaaS collectors apply. Absent until Dash0 sets one, and while control-plane-api
+	// does not serve stored modes. A SaaS collector applies it to an organization not listed in
+	// its `operation_pattern_rules.mode.orgs`, and otherwise falls back to its `mode.default`.
+	// On a span that came from an edge collector and was not matched there, `enable` acts as
+	// `dry_run`: the edge built its metrics from the name it sent, so SaaS does not rename it.
+	// A value the collector does not know counts as `disable`.
+	Mode *OperationPatternRulesMode `json:"mode,omitempty"`
+}
+
+// SignalKind Enumeration of valid signal kinds in Dash0.
+type SignalKind string
 
 // SignalRestriction Whether the list of signal types on an auth token limits what it can reach. Clients must accept
 // values they do not recognize.
@@ -21403,6 +22715,12 @@ type SignalToMetricsOutput struct {
 
 	// Description Will be used as metadata on the generated metric.
 	Description *string `json:"description,omitempty"`
+
+	// GaugeAggregation How the copies of a gauge reported by several collectors merge into one time series.
+	// Only allowed when `type` is `gauge`. Defaults to `last` when absent.
+	// With `sum`, `avg`, `min` or `max`, a collector that stops reporting (for example
+	// after a restart) keeps contributing its latest value for up to 10 minutes.
+	GaugeAggregation *TimeSeriesAggregationGaugeAggregation `json:"gaugeAggregation,omitempty"`
 
 	// Interval Defines at what interval to output a data point for the matched signals.
 	Interval Duration `json:"interval"`
@@ -21685,7 +23003,9 @@ type SlackBotConfig struct {
 	TeamId  string `json:"teamId"`
 }
 
-// SlackBotFailedCheckAgenticWorkflowTrigger defines model for SlackBotFailedCheckAgenticWorkflowTrigger.
+// SlackBotFailedCheckAgenticWorkflowTrigger Retired and no longer dispatched. Retained to read existing definitions and historical runs.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type SlackBotFailedCheckAgenticWorkflowTrigger struct {
 	Kind SlackBotFailedCheckAgenticWorkflowTriggerKind `json:"kind"`
 	Spec SlackBotFailedCheckAgenticWorkflowTriggerSpec `json:"spec"`
@@ -21747,7 +23067,10 @@ type SlackBotMessageAgenticWorkflowTrigger struct {
 	// thread (`slack.thread`).
 	Delivery *AgenticWorkflowTriggerDelivery           `json:"delivery,omitempty"`
 	Kind     SlackBotMessageAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     SlackBotMessageAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread Applies when `delivery` is `continue` and resumes an existing thread. Defaults to `queue`.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy          `json:"onBusyThread,omitempty"`
+	Spec         SlackBotMessageAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -21793,7 +23116,10 @@ type SlackBotReactionAgenticWorkflowTrigger struct {
 	// thread (`slack.thread`).
 	Delivery *AgenticWorkflowTriggerDelivery            `json:"delivery,omitempty"`
 	Kind     SlackBotReactionAgenticWorkflowTriggerKind `json:"kind"`
-	Spec     SlackBotReactionAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// OnBusyThread Applies when `delivery` is `continue` and resumes an existing thread. Defaults to `queue`.
+	OnBusyThread *AgenticWorkflowBusyThreadPolicy           `json:"onBusyThread,omitempty"`
+	Spec         SlackBotReactionAgenticWorkflowTriggerSpec `json:"spec"`
 
 	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
 	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
@@ -21844,8 +23170,7 @@ type SlackConfig struct {
 // - `slack.reaction.emoji`: The emoji name (without colons) that was added as a reaction.
 type SlackReactionTriggerVariableName string
 
-// SlackTriggerVariableName Variables provided by all Slack-based triggers (`slack_bot.message`, `slack_bot.reaction`,
-// `slack_bot.failed_check.new`).
+// SlackTriggerVariableName Variables provided by `slack_bot.message` and `slack_bot.reaction`.
 //
 // - `slack.channel.name`: Name of the Slack channel where the event occurred.
 // - `slack.channel.id`: Slack channel ID.
@@ -22301,7 +23626,19 @@ type SloTimeWindow struct {
 // multiplier-weighted sum of each criterion's value, compared against the
 // repository's soft threshold to decide whether the bot may act.
 type SoftRiskCriterion struct {
-	// Multiplier The criterion's weight in the overall score.
+	// McpTools The organization's MCP server tools the criterion's scorer agent may
+	// call, the same integrations Agent0 uses. Opt-in: a tool not listed
+	// here is not available, whatever its state in the organization's MCP
+	// integration settings, so adding an integration never changes how an
+	// existing criterion scores. Only tools the MCP server marks read-only
+	// are ever offered to the scorer, because the evaluation runs headless
+	// and nobody can approve a write. Not used by replays.
+	McpTools *[]CriterionMcpTool `json:"mcpTools,omitempty"`
+
+	// Multiplier The criterion's weight in the overall score, 0 or more. A
+	// repository's `softRiskCriteria` multipliers must add up to 1 (100%,
+	// rounded to a whole percent) whenever a write changes them; a path
+	// rule's criteria are relative weights, each above 0.
 	Multiplier float32 `json:"multiplier"`
 
 	// Name The criterion's display name.
@@ -22836,6 +24173,9 @@ type SyntheticCheckAttempt struct {
 	// Location The geographic location from which the check was executed.
 	Location SyntheticCheckLocation `json:"location"`
 
+	// Outcome (Internal) Outcome of the attempt. Absent on attempts that do not come from storage.
+	Outcome *SyntheticCheckAttemptOutcome `json:"outcome,omitempty"`
+
 	// PassedCriticalAssertions List of critical assertions that passed
 	PassedCriticalAssertions []HttpCheckAssertion `json:"passedCriticalAssertions"`
 
@@ -22862,6 +24202,12 @@ type SyntheticCheckAttempt struct {
 
 	// SyntheticCheckId ID of the synthetic check
 	SyntheticCheckId string `json:"syntheticCheckId"`
+
+	// SyntheticCheckName (Internal) Name of the synthetic check when the attempt ran. Absent when the attempt did not record it.
+	SyntheticCheckName *string `json:"syntheticCheckName,omitempty"`
+
+	// SyntheticCheckType (Internal) Type of the synthetic check that made the attempt. Absent if the attempt does not come from storage or its stored type is unrecognized.
+	SyntheticCheckType *SyntheticCheckType `json:"syntheticCheckType,omitempty"`
 
 	// SyntheticCheckVersion Version of the synthetic check
 	SyntheticCheckVersion string `json:"syntheticCheckVersion"`
@@ -22903,6 +24249,9 @@ type SyntheticCheckAttemptDetails struct {
 	// Location The geographic location from which the check was executed.
 	Location SyntheticCheckLocation `json:"location"`
 
+	// Outcome (Internal) Outcome of the attempt. Absent on attempts that do not come from storage.
+	Outcome *SyntheticCheckAttemptOutcome `json:"outcome,omitempty"`
+
 	// PassedCriticalAssertions List of critical assertions that passed
 	PassedCriticalAssertions []HttpCheckAssertion `json:"passedCriticalAssertions"`
 
@@ -22933,12 +24282,24 @@ type SyntheticCheckAttemptDetails struct {
 	// SyntheticCheckId ID of the synthetic check
 	SyntheticCheckId string `json:"syntheticCheckId"`
 
+	// SyntheticCheckName (Internal) Name of the synthetic check when the attempt ran. Absent when the attempt did not record it.
+	SyntheticCheckName *string `json:"syntheticCheckName,omitempty"`
+
+	// SyntheticCheckType (Internal) Type of the synthetic check that made the attempt. Absent if the attempt does not come from storage or its stored type is unrecognized.
+	SyntheticCheckType *SyntheticCheckType `json:"syntheticCheckType,omitempty"`
+
 	// SyntheticCheckVersion Version of the synthetic check
 	SyntheticCheckVersion string `json:"syntheticCheckVersion"`
 
 	// TraceId (Internal) Trace ID associated with this attempt
 	TraceId []byte `json:"traceId"`
 }
+
+// SyntheticCheckAttemptOutcome Outcome of a synthetic check attempt.
+// - `healthy`: The attempt passed.
+// - `degraded`: The attempt passed, but a degraded threshold or assertion failed.
+// - `critical`: The attempt failed.
+type SyntheticCheckAttemptOutcome string
 
 // SyntheticCheckDefinition defines model for SyntheticCheckDefinition.
 type SyntheticCheckDefinition struct {
@@ -23175,6 +24536,9 @@ type SyntheticCheckSpec struct {
 	Schedule      SyntheticCheckSchedule      `json:"schedule"`
 }
 
+// SyntheticCheckType defines model for SyntheticCheckType.
+type SyntheticCheckType string
+
 // SyntheticChecksApiListItem defines model for SyntheticChecksApiListItem.
 type SyntheticChecksApiListItem struct {
 	Dataset string  `json:"dataset"`
@@ -23222,7 +24586,7 @@ type SyntheticHttpCheckPluginSpec struct {
 	Request    HttpRequestSpec              `json:"request"`
 }
 
-// SyntheticHttpErrorType `location_unavailable` marks a run that was never dispatched because its location could not run it. It is reported on results only and is rejected in error assertions.
+// SyntheticHttpErrorType `location_unavailable` marks a run that was never dispatched because its location could not run it. It is reported on results only and is rejected in error assertions. `auth` marks a Check Attempt whose OAuth 2.0 token request failed, so the target was never called.
 type SyntheticHttpErrorType string
 
 // SyntheticPrivateLocationHealth defines model for SyntheticPrivateLocationHealth.
@@ -23759,12 +25123,13 @@ type TimeSeriesAggregationAnnotations struct {
 
 // TimeSeriesAggregationAttributeModification defines model for TimeSeriesAggregationAttributeModification.
 type TimeSeriesAggregationAttributeModification struct {
+	// Kind - `keep_attributes`: keeps only the attributes whose keys `keyMatcher` matches.
+	// - `drop_attributes`: removes the attributes whose keys `keyMatcher` matches.
+	// - `keep_entity`: keeps only the resource attributes of the `entities`.
+	// - `drop_entity`: removes the resource attributes of the `entities`.
 	Kind TimeSeriesAggregationAttributeModificationKind `json:"kind"`
 	Spec TimeSeriesAggregationAttributeModificationSpec `json:"spec"`
 }
-
-// TimeSeriesAggregationAttributeModificationKind defines model for TimeSeriesAggregationAttributeModification.Kind.
-type TimeSeriesAggregationAttributeModificationKind string
 
 // TimeSeriesAggregationAttributeModificationContext The attributes a modification applies to:
 // - `resource`: resource attributes.
@@ -23772,11 +25137,31 @@ type TimeSeriesAggregationAttributeModificationKind string
 // - `datapoint`: data point attributes.
 type TimeSeriesAggregationAttributeModificationContext string
 
+// TimeSeriesAggregationAttributeModificationKind - `keep_attributes`: keeps only the attributes whose keys `keyMatcher` matches.
+// - `drop_attributes`: removes the attributes whose keys `keyMatcher` matches.
+// - `keep_entity`: keeps only the resource attributes of the `entities`.
+// - `drop_entity`: removes the resource attributes of the `entities`.
+type TimeSeriesAggregationAttributeModificationKind string
+
 // TimeSeriesAggregationAttributeModificationSpec defines model for TimeSeriesAggregationAttributeModificationSpec.
 type TimeSeriesAggregationAttributeModificationSpec struct {
-	// Context When omitted, the modification applies to all three contexts.
-	Context    *TimeSeriesAggregationAttributeModificationContext `json:"context,omitempty"`
-	KeyMatcher Matcher                                            `json:"keyMatcher"`
+	// Context When omitted, the modification applies to all three contexts, `resource` included.
+	//
+	// When a modification removes a resource attribute, the aggregated series no longer
+	// belongs to one real resource. Dash0 stores it under a synthetic resource that holds the
+	// remaining resource attributes, apart from the resources it came from.
+	Context *TimeSeriesAggregationAttributeModificationContext `json:"context,omitempty"`
+
+	// Entities OpenTelemetry semantic-convention entity types, such as `k8s.deployment`, for the kinds
+	// `keep_entity` and `drop_entity`, which work like `keep_attributes` and `drop_attributes`
+	// in the resource context for every identifying and descriptive key of the entities,
+	// templated ones such as `k8s.deployment.label.<key>` included. Required for entity kinds,
+	// which set neither `context` nor `keyMatcher`. The other kinds must not set `entities`.
+	Entities *[]string `json:"entities,omitempty"`
+
+	// KeyMatcher The attribute keys the modification applies to. Required for `keep_attributes` and
+	// `drop_attributes`. Leave it out for `keep_entity` and `drop_entity`.
+	KeyMatcher Matcher `json:"keyMatcher,omitempty,omitzero"`
 }
 
 // TimeSeriesAggregationDefinition defines model for TimeSeriesAggregationDefinition.
@@ -23795,6 +25180,16 @@ type TimeSeriesAggregationDisplay struct {
 	// the screen when the view is selected.
 	Name string `json:"name"`
 }
+
+// TimeSeriesAggregationGaugeAggregation How gauges from several source time series are merged into one aggregated time series.
+//
+// - `last`: the most recently reported value.
+// - `sum`, `min`, `max`: the sum, minimum, or maximum of the latest value of each source.
+// - `avg`: the unweighted mean of the latest value of each source.
+//
+// With any value other than `last`, a source without a data point in a window still
+// contributes its latest value until it has reported nothing for `sample.staleAfter`.
+type TimeSeriesAggregationGaugeAggregation string
 
 // TimeSeriesAggregationLabels defines model for TimeSeriesAggregationLabels.
 type TimeSeriesAggregationLabels struct {
@@ -23888,13 +25283,21 @@ type TimeSeriesAggregationSpec struct {
 	// they match and remove every other attribute in that context. A `drop_attributes`
 	// modification removes every attribute in its context whose key it matches, even if a
 	// `keep_attributes` modification also matches that key. The order of the modifications
-	// does not matter.
+	// does not matter. `keep_entity` and `drop_entity` count as `keep_attributes` and
+	// `drop_attributes` in the `resource` context.
 	//
-	// Modifications never remove attributes whose keys start with `dash0.`.
+	// Modifications never remove `telemetry.sdk.name` or attributes whose keys start with
+	// `dash0.`, apart from `dash0.connector.id` and `dash0.resource.*`. The API rejects a drop
+	// that reaches resource attributes, with the `resource` context or no context, when its
+	// `is` or `is_one_of` value is one of these keys or its `starts_with` prefix covers one,
+	// such as `telemetry.`.
 	AttributeModifications *[]TimeSeriesAggregationAttributeModification `json:"attributeModifications,omitempty"`
 	Display                *TimeSeriesAggregationDisplay                 `json:"display,omitempty"`
 	Enabled                bool                                          `json:"enabled"`
-	Match                  TimeSeriesAggregationMetricNameMatch          `json:"match"`
+
+	// GaugeAggregation Applies to every gauge the rule matches; other metric types ignore it. Defaults to `last` when absent.
+	GaugeAggregation *TimeSeriesAggregationGaugeAggregation `json:"gaugeAggregation,omitempty"`
+	Match            TimeSeriesAggregationMetricNameMatch   `json:"match"`
 
 	// Priority Precedence when more than one rule matches a metric. Lower values are evaluated first
 	// (higher precedence). Defaults to 2, the middle of the range, so a rule can be ranked
@@ -24604,6 +26007,48 @@ type PutApiAlertingCheckRulesOriginOrIdParams struct {
 type DeleteApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams struct {
 	Disposition      AwsLogGroupPolicyDisposition `form:"disposition" json:"disposition"`
 	ExpectedRevision *int64                       `form:"expectedRevision,omitempty" json:"expectedRevision,omitempty"`
+}
+
+// GetApiBillingForecastParams defines parameters for GetApiBillingForecast.
+type GetApiBillingForecastParams struct {
+	// Window Length of the baseline window. The forecast assumes that the usage rate of this window
+	// continues for the whole billing cycle. `baselineStart` and `baselineEnd` give the time
+	// range that Dash0 measured. Agent0 credits use `agent0Baseline` instead. Code agent
+	// committers use the count of the current billing period.
+	Window ForecastBaselineWindow `form:"window" json:"window"`
+
+	// Agent0Baseline Baseline window for Agent0 credits only. Default: `7d`, also when `window` is set. When
+	// the subscription is shorter than this window, the window starts when the subscription
+	// started.
+	Agent0Baseline *ForecastBaselineWindow `form:"agent0Baseline,omitempty" json:"agent0Baseline,omitempty"`
+
+	// Dataset Limits the forecast to the usage of one dataset. Default: all datasets. A token that
+	// is limited to some datasets gets 403 for a dataset that it cannot access.
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// GetApiBillingUsageParams defines parameters for GetApiBillingUsage.
+type GetApiBillingUsageParams struct {
+	// PeriodStart Start of the billing period (inclusive). For one bill, use the `periodStart` of a
+	// period from `GET /api/billing/periods`.
+	PeriodStart FixedTime `form:"periodStart" json:"periodStart"`
+
+	// PeriodEnd End of the billing period (exclusive). For one bill, use the `periodEnd` of the same
+	// period.
+	PeriodEnd FixedTime `form:"periodEnd" json:"periodEnd"`
+
+	// Dataset Limits the usage to one dataset. Default: all datasets. A token that is limited to
+	// some datasets gets 403 for a dataset that it cannot access. Without `dataset`, such a
+	// token gets the totals of the whole organization, because billing counts the whole
+	// organization.
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// GroupBy The dimensions to break each item group down by. To use more than one dimension,
+	// repeat the parameter, as in `groupBy=principal&groupBy=model_class`. A comma-separated
+	// value gets 400. With this parameter, every item group has a `breakdown` with one row
+	// per combination of the requested values. A token that is limited to some datasets gets
+	// 403, because a breakdown shows usage from every dataset.
+	GroupBy *[]BillingUsageGroupBy `form:"groupBy,omitempty" json:"groupBy,omitempty"`
 }
 
 // GetApiDarkplaneRepositoriesParams defines parameters for GetApiDarkplaneRepositories.
@@ -29389,6 +30834,75 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
 	PutApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiBillingForecast Project the usage and cost of the organization's Dash0 bill for a full billing cycle
+	//
+	// Estimates the usage and cost of the organization for one full billing cycle. Dash0
+	// measures the usage over a recent baseline window, assumes that the same rate continues,
+	// and prices the projected usage at the organization's rates. The amounts are what the
+	// organization would pay for Dash0. They do not include the costs of other services, such
+	// as cloud costs that the organization sends to Dash0 as telemetry.
+	//
+	// Costs are in US dollars, before pricing terms such as discounts and before taxes.
+	// `insufficientData` is true when the organization has less usage history than `window`.
+	// Signal types that Dash0 has not released yet are not in the response.
+	//
+	// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
+	// header does not. Without `dataset`, a token that is limited to some datasets also gets
+	// the totals of the whole organization.
+	//
+	// Organization admins can read billing data. An auth token can read billing data only when
+	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+	// access to billing data.
+	//
+	// Corresponds with GET /api/billing/forecast (the `GetApiBillingForecast` operationId).
+	GetApiBillingForecast(ctx context.Context, params *GetApiBillingForecastParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiBillingPeriods Retrieve the billing periods of the organization's Dash0 bill
+	//
+	// Lists the billing periods of the organization's current subscription. The amounts are
+	// what the organization pays for Dash0. They do not include the costs of other services,
+	// such as cloud costs that the organization sends to Dash0 as telemetry.
+	//
+	// Each period has a `status`. A closed period has its invoice ID. When the invoice is
+	// final, the period also has the invoice total and a cost breakdown: the gross cost, the
+	// pricing terms that lowered it, and the net amount, in total and per signal type. A
+	// billing period does not always start on the first day of a month. To get the usage and
+	// cost of one period, send its `periodStart` and `periodEnd` to `GET /api/billing/usage`.
+	// The totals are always for the whole organization, also for a token that is limited to
+	// some datasets.
+	//
+	// Organization admins can read billing data. An auth token can read billing data only when
+	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+	// access to billing data.
+	//
+	// Corresponds with GET /api/billing/periods (the `GetApiBillingPeriods` operationId).
+	GetApiBillingPeriods(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiBillingUsage Retrieve the usage and cost of the organization's Dash0 bill for a billing period
+	//
+	// Returns the usage and cost of the organization for one billing period, per signal type
+	// and pricing tier. The amounts are what the organization pays for Dash0. They do not
+	// include the costs of other services, such as cloud costs that the organization sends to
+	// Dash0 as telemetry.
+	//
+	// Costs are in US dollars, after pricing terms such as discounts and before taxes. For a
+	// period that is still open, the costs are the costs so far and can still grow.
+	// `totalAmount` is the sum of the returned item groups. Signal types that Dash0 has not
+	// released yet are not in the response. A signal type that is no longer billed, such as
+	// `codeAgentCommitters`, is in the response only when it has usage in the period and the
+	// request does not set `dataset`.
+	//
+	// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
+	// header does not. Without `dataset`, a token that is limited to some datasets also gets
+	// the totals of the whole organization.
+	//
+	// Organization admins can read billing data. An auth token can read billing data only when
+	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+	// access to billing data.
+	//
+	// Corresponds with GET /api/billing/usage (the `GetApiBillingUsage` operationId).
+	GetApiBillingUsage(ctx context.Context, params *GetApiBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiDarkplaneRepositories List the repositories Darkplane observes for the caller's organization
 	//
 	// Needs a token with the `*` or `*:read` permission.
@@ -29400,10 +30914,13 @@ type ClientInterface interface {
 	//
 	// Resets the repository's auto-approval configuration to the documented
 	// defaults (bot `off`, manual trigger, the starting scoring criteria, no
-	// path rules), the settings a repository that was never configured reads
-	// as. The reset is saved as a new settings version, so the version history
-	// keeps every earlier version. A repository already on the defaults is
-	// left unchanged. The repository itself is not removed.
+	// path rules). The `reviewer` settings are kept, because the reviewer
+	// settings endpoint owns them. The reset is saved as a new settings
+	// version, so the version history keeps every earlier version. Because
+	// the defaults are stored, a later change to the documented defaults does
+	// not reach a reset repository, unlike a repository that was never
+	// configured. A repository already on the defaults is left unchanged. The
+	// repository itself is not removed.
 	//
 	// Needs a token with the `*` permission. When the token belongs to a
 	// user, that user must also be an admin of the organization. Any other
@@ -29540,8 +31057,8 @@ type ClientInterface interface {
 	// token that has no user; else none, and the old origin is dropped.
 	//
 	// `spec.permissions` sets the dataset's grants. Without it, the organization's members get
-	// `dataset:read`. A restore with `spec.permissions` replaces the deleted dataset's grants;
-	// without it, they come back as they were.
+	// `dataset:read`. A restore sets permissions like a create too: the deleted dataset's grants
+	// are dropped, so a Terraform-managed restore is read-only in Dash0.
 	//
 	// `apiVersion` is required. A missing or unsupported value returns `400`.
 	//
@@ -29561,8 +31078,8 @@ type ClientInterface interface {
 	// token that has no user; else none, and the old origin is dropped.
 	//
 	// `spec.permissions` sets the dataset's grants. Without it, the organization's members get
-	// `dataset:read`. A restore with `spec.permissions` replaces the deleted dataset's grants;
-	// without it, they come back as they were.
+	// `dataset:read`. A restore sets permissions like a create too: the deleted dataset's grants
+	// are dropped, so a Terraform-managed restore is read-only in Dash0.
 	//
 	// `apiVersion` is required. A missing or unsupported value returns `400`.
 	//
@@ -30921,14 +32438,18 @@ type ClientInterface interface {
 	// Corresponds with GET /api/telemetry-transformation-rules/{originOrId} (the `GetApiTelemetryTransformationRulesOriginOrId` operationId).
 	GetApiTelemetryTransformationRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiTelemetryTransformationRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PutApiTelemetryTransformationRulesOriginOrIdWithBody Update a specific telemetry transformation rule
+	// PutApiTelemetryTransformationRulesOriginOrIdWithBody Create or update a specific telemetry transformation rule
+	//
+	// Updates the rule with this origin or id. When no rule has this origin, creates one at it, unless the caller acts as a person. A rule is never created at an unknown id.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/telemetry-transformation-rules/{originOrId} (the `PutApiTelemetryTransformationRulesOriginOrId` operationId).
 	PutApiTelemetryTransformationRulesOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiTelemetryTransformationRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PutApiTelemetryTransformationRulesOriginOrId Update a specific telemetry transformation rule
+	// PutApiTelemetryTransformationRulesOriginOrId Create or update a specific telemetry transformation rule
+	//
+	// Updates the rule with this origin or id. When no rule has this origin, creates one at it, unless the caller acts as a person. A rule is never created at an unknown id.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -32123,6 +33644,105 @@ func (c *generatedClient) PutApiAwsMetricScrapeConfigsIntegrationId(ctx context.
 	return c.Client.Do(req)
 }
 
+// GetApiBillingForecast Project the usage and cost of the organization's Dash0 bill for a full billing cycle
+//
+// Estimates the usage and cost of the organization for one full billing cycle. Dash0
+// measures the usage over a recent baseline window, assumes that the same rate continues,
+// and prices the projected usage at the organization's rates. The amounts are what the
+// organization would pay for Dash0. They do not include the costs of other services, such
+// as cloud costs that the organization sends to Dash0 as telemetry.
+//
+// Costs are in US dollars, before pricing terms such as discounts and before taxes.
+// `insufficientData` is true when the organization has less usage history than `window`.
+// Signal types that Dash0 has not released yet are not in the response.
+//
+// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
+// header does not. Without `dataset`, a token that is limited to some datasets also gets
+// the totals of the whole organization.
+//
+// Organization admins can read billing data. An auth token can read billing data only when
+// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+// access to billing data.
+//
+// Corresponds with GET /api/billing/forecast (the `GetApiBillingForecast` operationId).
+func (c *generatedClient) GetApiBillingForecast(ctx context.Context, params *GetApiBillingForecastParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiBillingForecastRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiBillingPeriods Retrieve the billing periods of the organization's Dash0 bill
+//
+// Lists the billing periods of the organization's current subscription. The amounts are
+// what the organization pays for Dash0. They do not include the costs of other services,
+// such as cloud costs that the organization sends to Dash0 as telemetry.
+//
+// Each period has a `status`. A closed period has its invoice ID. When the invoice is
+// final, the period also has the invoice total and a cost breakdown: the gross cost, the
+// pricing terms that lowered it, and the net amount, in total and per signal type. A
+// billing period does not always start on the first day of a month. To get the usage and
+// cost of one period, send its `periodStart` and `periodEnd` to `GET /api/billing/usage`.
+// The totals are always for the whole organization, also for a token that is limited to
+// some datasets.
+//
+// Organization admins can read billing data. An auth token can read billing data only when
+// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+// access to billing data.
+//
+// Corresponds with GET /api/billing/periods (the `GetApiBillingPeriods` operationId).
+func (c *generatedClient) GetApiBillingPeriods(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiBillingPeriodsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiBillingUsage Retrieve the usage and cost of the organization's Dash0 bill for a billing period
+//
+// Returns the usage and cost of the organization for one billing period, per signal type
+// and pricing tier. The amounts are what the organization pays for Dash0. They do not
+// include the costs of other services, such as cloud costs that the organization sends to
+// Dash0 as telemetry.
+//
+// Costs are in US dollars, after pricing terms such as discounts and before taxes. For a
+// period that is still open, the costs are the costs so far and can still grow.
+// `totalAmount` is the sum of the returned item groups. Signal types that Dash0 has not
+// released yet are not in the response. A signal type that is no longer billed, such as
+// `codeAgentCommitters`, is in the response only when it has usage in the period and the
+// request does not set `dataset`.
+//
+// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
+// header does not. Without `dataset`, a token that is limited to some datasets also gets
+// the totals of the whole organization.
+//
+// Organization admins can read billing data. An auth token can read billing data only when
+// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+// access to billing data.
+//
+// Corresponds with GET /api/billing/usage (the `GetApiBillingUsage` operationId).
+func (c *generatedClient) GetApiBillingUsage(ctx context.Context, params *GetApiBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiBillingUsageRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiDarkplaneRepositories List the repositories Darkplane observes for the caller's organization
 //
 // Needs a token with the `*` or `*:read` permission.
@@ -32144,10 +33764,13 @@ func (c *generatedClient) GetApiDarkplaneRepositories(ctx context.Context, param
 //
 // Resets the repository's auto-approval configuration to the documented
 // defaults (bot `off`, manual trigger, the starting scoring criteria, no
-// path rules), the settings a repository that was never configured reads
-// as. The reset is saved as a new settings version, so the version history
-// keeps every earlier version. A repository already on the defaults is
-// left unchanged. The repository itself is not removed.
+// path rules). The `reviewer` settings are kept, because the reviewer
+// settings endpoint owns them. The reset is saved as a new settings
+// version, so the version history keeps every earlier version. Because
+// the defaults are stored, a later change to the documented defaults does
+// not reach a reset repository, unlike a repository that was never
+// configured. A repository already on the defaults is left unchanged. The
+// repository itself is not removed.
 //
 // Needs a token with the `*` permission. When the token belongs to a
 // user, that user must also be an admin of the organization. Any other
@@ -32414,8 +34037,8 @@ func (c *generatedClient) GetApiDatasets(ctx context.Context, reqEditors ...Requ
 // token that has no user; else none, and the old origin is dropped.
 //
 // `spec.permissions` sets the dataset's grants. Without it, the organization's members get
-// `dataset:read`. A restore with `spec.permissions` replaces the deleted dataset's grants;
-// without it, they come back as they were.
+// `dataset:read`. A restore sets permissions like a create too: the deleted dataset's grants
+// are dropped, so a Terraform-managed restore is read-only in Dash0.
 //
 // `apiVersion` is required. A missing or unsupported value returns `400`.
 //
@@ -32445,8 +34068,8 @@ func (c *generatedClient) PostApiDatasetsWithBody(ctx context.Context, contentTy
 // token that has no user; else none, and the old origin is dropped.
 //
 // `spec.permissions` sets the dataset's grants. Without it, the organization's members get
-// `dataset:read`. A restore with `spec.permissions` replaces the deleted dataset's grants;
-// without it, they come back as they were.
+// `dataset:read`. A restore sets permissions like a create too: the deleted dataset's grants
+// are dropped, so a Terraform-managed restore is read-only in Dash0.
 //
 // `apiVersion` is required. A missing or unsupported value returns `400`.
 //
@@ -35255,7 +36878,9 @@ func (c *generatedClient) GetApiTelemetryTransformationRulesOriginOrId(ctx conte
 	return c.Client.Do(req)
 }
 
-// PutApiTelemetryTransformationRulesOriginOrIdWithBody Update a specific telemetry transformation rule
+// PutApiTelemetryTransformationRulesOriginOrIdWithBody Create or update a specific telemetry transformation rule
+//
+// Updates the rule with this origin or id. When no rule has this origin, creates one at it, unless the caller acts as a person. A rule is never created at an unknown id.
 //
 // Takes any type of body and a specified content type.
 //
@@ -35272,7 +36897,9 @@ func (c *generatedClient) PutApiTelemetryTransformationRulesOriginOrIdWithBody(c
 	return c.Client.Do(req)
 }
 
-// PutApiTelemetryTransformationRulesOriginOrId Update a specific telemetry transformation rule
+// PutApiTelemetryTransformationRulesOriginOrId Create or update a specific telemetry transformation rule
+//
+// Updates the rule with this origin or id. When no rule has this origin, creates one at it, unless the caller acts as a person. A rule is never created at an unknown id.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -37379,6 +39006,189 @@ func NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody(server string, 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetApiBillingForecastRequest constructs an http.Request for the GetApiBillingForecast method
+func NewGetApiBillingForecastRequest(server string, params *GetApiBillingForecastParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/billing/forecast")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "window", params.Window, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Agent0Baseline != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent0Baseline", *params.Agent0Baseline, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiBillingPeriodsRequest constructs an http.Request for the GetApiBillingPeriods method
+func NewGetApiBillingPeriodsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/billing/periods")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiBillingUsageRequest constructs an http.Request for the GetApiBillingUsage method
+func NewGetApiBillingUsageRequest(server string, params *GetApiBillingUsageParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/billing/usage")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "periodStart", params.PeriodStart, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "periodEnd", params.PeriodEnd, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GroupBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "groupBy", *params.GroupBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -45029,6 +46839,81 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
 	PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error)
 
+	// GetApiBillingForecastWithResponse Project the usage and cost of the organization's Dash0 bill for a full billing cycle
+	//
+	// Estimates the usage and cost of the organization for one full billing cycle. Dash0
+	// measures the usage over a recent baseline window, assumes that the same rate continues,
+	// and prices the projected usage at the organization's rates. The amounts are what the
+	// organization would pay for Dash0. They do not include the costs of other services, such
+	// as cloud costs that the organization sends to Dash0 as telemetry.
+	//
+	// Costs are in US dollars, before pricing terms such as discounts and before taxes.
+	// `insufficientData` is true when the organization has less usage history than `window`.
+	// Signal types that Dash0 has not released yet are not in the response.
+	//
+	// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
+	// header does not. Without `dataset`, a token that is limited to some datasets also gets
+	// the totals of the whole organization.
+	//
+	// Organization admins can read billing data. An auth token can read billing data only when
+	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+	// access to billing data.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/billing/forecast (the `GetApiBillingForecast` operationId).
+	GetApiBillingForecastWithResponse(ctx context.Context, params *GetApiBillingForecastParams, reqEditors ...RequestEditorFn) (*GetApiBillingForecastResponse, error)
+
+	// GetApiBillingPeriodsWithResponse Retrieve the billing periods of the organization's Dash0 bill
+	//
+	// Lists the billing periods of the organization's current subscription. The amounts are
+	// what the organization pays for Dash0. They do not include the costs of other services,
+	// such as cloud costs that the organization sends to Dash0 as telemetry.
+	//
+	// Each period has a `status`. A closed period has its invoice ID. When the invoice is
+	// final, the period also has the invoice total and a cost breakdown: the gross cost, the
+	// pricing terms that lowered it, and the net amount, in total and per signal type. A
+	// billing period does not always start on the first day of a month. To get the usage and
+	// cost of one period, send its `periodStart` and `periodEnd` to `GET /api/billing/usage`.
+	// The totals are always for the whole organization, also for a token that is limited to
+	// some datasets.
+	//
+	// Organization admins can read billing data. An auth token can read billing data only when
+	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+	// access to billing data.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/billing/periods (the `GetApiBillingPeriods` operationId).
+	GetApiBillingPeriodsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiBillingPeriodsResponse, error)
+
+	// GetApiBillingUsageWithResponse Retrieve the usage and cost of the organization's Dash0 bill for a billing period
+	//
+	// Returns the usage and cost of the organization for one billing period, per signal type
+	// and pricing tier. The amounts are what the organization pays for Dash0. They do not
+	// include the costs of other services, such as cloud costs that the organization sends to
+	// Dash0 as telemetry.
+	//
+	// Costs are in US dollars, after pricing terms such as discounts and before taxes. For a
+	// period that is still open, the costs are the costs so far and can still grow.
+	// `totalAmount` is the sum of the returned item groups. Signal types that Dash0 has not
+	// released yet are not in the response. A signal type that is no longer billed, such as
+	// `codeAgentCommitters`, is in the response only when it has usage in the period and the
+	// request does not set `dataset`.
+	//
+	// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
+	// header does not. Without `dataset`, a token that is limited to some datasets also gets
+	// the totals of the whole organization.
+	//
+	// Organization admins can read billing data. An auth token can read billing data only when
+	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+	// access to billing data.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/billing/usage (the `GetApiBillingUsage` operationId).
+	GetApiBillingUsageWithResponse(ctx context.Context, params *GetApiBillingUsageParams, reqEditors ...RequestEditorFn) (*GetApiBillingUsageResponse, error)
+
 	// GetApiDarkplaneRepositoriesWithResponse List the repositories Darkplane observes for the caller's organization
 	//
 	// Needs a token with the `*` or `*:read` permission.
@@ -45042,10 +46927,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Resets the repository's auto-approval configuration to the documented
 	// defaults (bot `off`, manual trigger, the starting scoring criteria, no
-	// path rules), the settings a repository that was never configured reads
-	// as. The reset is saved as a new settings version, so the version history
-	// keeps every earlier version. A repository already on the defaults is
-	// left unchanged. The repository itself is not removed.
+	// path rules). The `reviewer` settings are kept, because the reviewer
+	// settings endpoint owns them. The reset is saved as a new settings
+	// version, so the version history keeps every earlier version. Because
+	// the defaults are stored, a later change to the documented defaults does
+	// not reach a reset repository, unlike a repository that was never
+	// configured. A repository already on the defaults is left unchanged. The
+	// repository itself is not removed.
 	//
 	// Needs a token with the `*` permission. When the token belongs to a
 	// user, that user must also be an admin of the organization. Any other
@@ -45196,8 +47084,8 @@ type ClientWithResponsesInterface interface {
 	// token that has no user; else none, and the old origin is dropped.
 	//
 	// `spec.permissions` sets the dataset's grants. Without it, the organization's members get
-	// `dataset:read`. A restore with `spec.permissions` replaces the deleted dataset's grants;
-	// without it, they come back as they were.
+	// `dataset:read`. A restore sets permissions like a create too: the deleted dataset's grants
+	// are dropped, so a Terraform-managed restore is read-only in Dash0.
 	//
 	// `apiVersion` is required. A missing or unsupported value returns `400`.
 	//
@@ -45217,8 +47105,8 @@ type ClientWithResponsesInterface interface {
 	// token that has no user; else none, and the old origin is dropped.
 	//
 	// `spec.permissions` sets the dataset's grants. Without it, the organization's members get
-	// `dataset:read`. A restore with `spec.permissions` replaces the deleted dataset's grants;
-	// without it, they come back as they were.
+	// `dataset:read`. A restore sets permissions like a create too: the deleted dataset's grants
+	// are dropped, so a Terraform-managed restore is read-only in Dash0.
 	//
 	// `apiVersion` is required. A missing or unsupported value returns `400`.
 	//
@@ -46675,14 +48563,18 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/telemetry-transformation-rules/{originOrId} (the `GetApiTelemetryTransformationRulesOriginOrId` operationId).
 	GetApiTelemetryTransformationRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *GetApiTelemetryTransformationRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*GetApiTelemetryTransformationRulesOriginOrIdResponse, error)
 
-	// PutApiTelemetryTransformationRulesOriginOrIdWithBodyWithResponse Update a specific telemetry transformation rule
+	// PutApiTelemetryTransformationRulesOriginOrIdWithBodyWithResponse Create or update a specific telemetry transformation rule
+	//
+	// Updates the rule with this origin or id. When no rule has this origin, creates one at it, unless the caller acts as a person. A rule is never created at an unknown id.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/telemetry-transformation-rules/{originOrId} (the `PutApiTelemetryTransformationRulesOriginOrId` operationId).
 	PutApiTelemetryTransformationRulesOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiTelemetryTransformationRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiTelemetryTransformationRulesOriginOrIdResponse, error)
 
-	// PutApiTelemetryTransformationRulesOriginOrIdWithResponse Update a specific telemetry transformation rule
+	// PutApiTelemetryTransformationRulesOriginOrIdWithResponse Create or update a specific telemetry transformation rule
+	//
+	// Updates the rule with this origin or id. When no rule has this origin, creates one at it, unless the caller acts as a person. A rule is never created at an unknown id.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -48468,6 +50360,171 @@ func (r PutApiAwsMetricScrapeConfigsIntegrationIdResponse) ContentType() string 
 	return ""
 }
 
+type GetApiBillingForecastResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetDynamicForecastResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiBillingForecastResponse) GetJSON200() *GetDynamicForecastResponse {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiBillingForecastResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiBillingForecastResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiBillingForecastResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiBillingForecastResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiBillingForecastResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiBillingForecastResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiBillingPeriodsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListOrganizationBillingPeriodsResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiBillingPeriodsResponse) GetJSON200() *ListOrganizationBillingPeriodsResponse {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiBillingPeriodsResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiBillingPeriodsResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiBillingPeriodsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiBillingPeriodsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiBillingPeriodsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiBillingPeriodsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiBillingUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetOrganizationBillingUsageResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiBillingUsageResponse) GetJSON200() *GetOrganizationBillingUsageResponse {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiBillingUsageResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiBillingUsageResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiBillingUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiBillingUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiBillingUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiBillingUsageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiDarkplaneRepositoriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -48671,13 +50728,13 @@ type GetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ListRepositorySettingsVersionsResponse
+	JSON200 *DarkplaneListRepositorySettingsVersionsResponse
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsResponse) GetJSON200() *ListRepositorySettingsVersionsResponse {
+func (r GetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsResponse) GetJSON200() *DarkplaneListRepositorySettingsVersionsResponse {
 	return r.JSON200
 }
 
@@ -55289,6 +57346,99 @@ func (c *ClientWithResponses) PutApiAwsMetricScrapeConfigsIntegrationIdWithRespo
 	return ParsePutApiAwsMetricScrapeConfigsIntegrationIdResponse(rsp)
 }
 
+// GetApiBillingForecastWithResponse Project the usage and cost of the organization's Dash0 bill for a full billing cycle
+//
+// Estimates the usage and cost of the organization for one full billing cycle. Dash0
+// measures the usage over a recent baseline window, assumes that the same rate continues,
+// and prices the projected usage at the organization's rates. The amounts are what the
+// organization would pay for Dash0. They do not include the costs of other services, such
+// as cloud costs that the organization sends to Dash0 as telemetry.
+//
+// Costs are in US dollars, before pricing terms such as discounts and before taxes.
+// `insufficientData` is true when the organization has less usage history than `window`.
+// Signal types that Dash0 has not released yet are not in the response.
+//
+// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
+// header does not. Without `dataset`, a token that is limited to some datasets also gets
+// the totals of the whole organization.
+//
+// Organization admins can read billing data. An auth token can read billing data only when
+// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+// access to billing data.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/billing/forecast (the `GetApiBillingForecast` operationId).
+func (c *ClientWithResponses) GetApiBillingForecastWithResponse(ctx context.Context, params *GetApiBillingForecastParams, reqEditors ...RequestEditorFn) (*GetApiBillingForecastResponse, error) {
+	rsp, err := c.GetApiBillingForecast(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiBillingForecastResponse(rsp)
+}
+
+// GetApiBillingPeriodsWithResponse Retrieve the billing periods of the organization's Dash0 bill
+//
+// Lists the billing periods of the organization's current subscription. The amounts are
+// what the organization pays for Dash0. They do not include the costs of other services,
+// such as cloud costs that the organization sends to Dash0 as telemetry.
+//
+// Each period has a `status`. A closed period has its invoice ID. When the invoice is
+// final, the period also has the invoice total and a cost breakdown: the gross cost, the
+// pricing terms that lowered it, and the net amount, in total and per signal type. A
+// billing period does not always start on the first day of a month. To get the usage and
+// cost of one period, send its `periodStart` and `periodEnd` to `GET /api/billing/usage`.
+// The totals are always for the whole organization, also for a token that is limited to
+// some datasets.
+//
+// Organization admins can read billing data. An auth token can read billing data only when
+// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+// access to billing data.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/billing/periods (the `GetApiBillingPeriods` operationId).
+func (c *ClientWithResponses) GetApiBillingPeriodsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiBillingPeriodsResponse, error) {
+	rsp, err := c.GetApiBillingPeriods(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiBillingPeriodsResponse(rsp)
+}
+
+// GetApiBillingUsageWithResponse Retrieve the usage and cost of the organization's Dash0 bill for a billing period
+//
+// Returns the usage and cost of the organization for one billing period, per signal type
+// and pricing tier. The amounts are what the organization pays for Dash0. They do not
+// include the costs of other services, such as cloud costs that the organization sends to
+// Dash0 as telemetry.
+//
+// Costs are in US dollars, after pricing terms such as discounts and before taxes. For a
+// period that is still open, the costs are the costs so far and can still grow.
+// `totalAmount` is the sum of the returned item groups. Signal types that Dash0 has not
+// released yet are not in the response. A signal type that is no longer billed, such as
+// `codeAgentCommitters`, is in the response only when it has usage in the period and the
+// request does not set `dataset`.
+//
+// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
+// header does not. Without `dataset`, a token that is limited to some datasets also gets
+// the totals of the whole organization.
+//
+// Organization admins can read billing data. An auth token can read billing data only when
+// it has the `*` action or the `billing:read` action. The `*:read` action does not give
+// access to billing data.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/billing/usage (the `GetApiBillingUsage` operationId).
+func (c *ClientWithResponses) GetApiBillingUsageWithResponse(ctx context.Context, params *GetApiBillingUsageParams, reqEditors ...RequestEditorFn) (*GetApiBillingUsageResponse, error) {
+	rsp, err := c.GetApiBillingUsage(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiBillingUsageResponse(rsp)
+}
+
 // GetApiDarkplaneRepositoriesWithResponse List the repositories Darkplane observes for the caller's organization
 //
 // Needs a token with the `*` or `*:read` permission.
@@ -55308,10 +57458,13 @@ func (c *ClientWithResponses) GetApiDarkplaneRepositoriesWithResponse(ctx contex
 //
 // Resets the repository's auto-approval configuration to the documented
 // defaults (bot `off`, manual trigger, the starting scoring criteria, no
-// path rules), the settings a repository that was never configured reads
-// as. The reset is saved as a new settings version, so the version history
-// keeps every earlier version. A repository already on the defaults is
-// left unchanged. The repository itself is not removed.
+// path rules). The `reviewer` settings are kept, because the reviewer
+// settings endpoint owns them. The reset is saved as a new settings
+// version, so the version history keeps every earlier version. Because
+// the defaults are stored, a later change to the documented defaults does
+// not reach a reset repository, unlike a repository that was never
+// configured. A repository already on the defaults is left unchanged. The
+// repository itself is not removed.
 //
 // Needs a token with the `*` permission. When the token belongs to a
 // user, that user must also be an admin of the organization. Any other
@@ -55540,8 +57693,8 @@ func (c *ClientWithResponses) GetApiDatasetsWithResponse(ctx context.Context, re
 // token that has no user; else none, and the old origin is dropped.
 //
 // `spec.permissions` sets the dataset's grants. Without it, the organization's members get
-// `dataset:read`. A restore with `spec.permissions` replaces the deleted dataset's grants;
-// without it, they come back as they were.
+// `dataset:read`. A restore sets permissions like a create too: the deleted dataset's grants
+// are dropped, so a Terraform-managed restore is read-only in Dash0.
 //
 // `apiVersion` is required. A missing or unsupported value returns `400`.
 //
@@ -55567,8 +57720,8 @@ func (c *ClientWithResponses) PostApiDatasetsWithBodyWithResponse(ctx context.Co
 // token that has no user; else none, and the old origin is dropped.
 //
 // `spec.permissions` sets the dataset's grants. Without it, the organization's members get
-// `dataset:read`. A restore with `spec.permissions` replaces the deleted dataset's grants;
-// without it, they come back as they were.
+// `dataset:read`. A restore sets permissions like a create too: the deleted dataset's grants
+// are dropped, so a Terraform-managed restore is read-only in Dash0.
 //
 // `apiVersion` is required. A missing or unsupported value returns `400`.
 //
@@ -57895,7 +60048,9 @@ func (c *ClientWithResponses) GetApiTelemetryTransformationRulesOriginOrIdWithRe
 	return ParseGetApiTelemetryTransformationRulesOriginOrIdResponse(rsp)
 }
 
-// PutApiTelemetryTransformationRulesOriginOrIdWithBodyWithResponse Update a specific telemetry transformation rule
+// PutApiTelemetryTransformationRulesOriginOrIdWithBodyWithResponse Create or update a specific telemetry transformation rule
+//
+// Updates the rule with this origin or id. When no rule has this origin, creates one at it, unless the caller acts as a person. A rule is never created at an unknown id.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -57908,7 +60063,9 @@ func (c *ClientWithResponses) PutApiTelemetryTransformationRulesOriginOrIdWithBo
 	return ParsePutApiTelemetryTransformationRulesOriginOrIdResponse(rsp)
 }
 
-// PutApiTelemetryTransformationRulesOriginOrIdWithResponse Update a specific telemetry transformation rule
+// PutApiTelemetryTransformationRulesOriginOrIdWithResponse Create or update a specific telemetry transformation rule
+//
+// Updates the rule with this origin or id. When no rule has this origin, creates one at it, unless the caller acts as a person. A rule is never created at an unknown id.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -59453,6 +61610,126 @@ func ParsePutApiAwsMetricScrapeConfigsIntegrationIdResponse(rsp *http.Response) 
 	return response, nil
 }
 
+// ParseGetApiBillingForecastResponse parses an HTTP response from a GetApiBillingForecastWithResponse call
+func ParseGetApiBillingForecastResponse(rsp *http.Response) (*GetApiBillingForecastResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiBillingForecastResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetDynamicForecastResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiBillingPeriodsResponse parses an HTTP response from a GetApiBillingPeriodsWithResponse call
+func ParseGetApiBillingPeriodsResponse(rsp *http.Response) (*GetApiBillingPeriodsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiBillingPeriodsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListOrganizationBillingPeriodsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiBillingUsageResponse parses an HTTP response from a GetApiBillingUsageWithResponse call
+func ParseGetApiBillingUsageResponse(rsp *http.Response) (*GetApiBillingUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiBillingUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetOrganizationBillingUsageResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiDarkplaneRepositoriesResponse parses an HTTP response from a GetApiDarkplaneRepositoriesWithResponse call
 func ParseGetApiDarkplaneRepositoriesResponse(rsp *http.Response) (*GetApiDarkplaneRepositoriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -59610,7 +61887,7 @@ func ParseGetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsResponse(rsp *h
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ListRepositorySettingsVersionsResponse
+		var dest DarkplaneListRepositorySettingsVersionsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

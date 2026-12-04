@@ -159,10 +159,18 @@ var constRenames = map[string]string{
 	"ReviewAgentStats":                      "EvalToolIdReviewAgentStats",
 	"SloStatus":                             "EvalToolIdSloStatus",
 	"IssueId":                               "FailedCheckSilencedTriggerVariableNameIssueId",
-	"Background":                            "AgenticWorkflowSystemVisibilityBackground",
-	"Managed":                               "AgenticWorkflowSystemVisibilityManaged",
 	"Dash0AwsLogGroupInstrumentationPolicy": "AwsLogGroupPolicyKindDash0AwsLogGroupInstrumentationPolicy",
 	"Dash0TelemetryTransformationRule":      "TelemetryTransformationRuleDefinitionKindDash0TelemetryTransformationRule",
+	// TimeSeriesAggregationGaugeAggregation shares "max" with Agent0ReasoningEffort,
+	// so oapi-codegen prefixes these. Keep the released bare names.
+	"Agent0ReasoningEffortHigh":   "High",
+	"Agent0ReasoningEffortLow":    "Low",
+	"Agent0ReasoningEffortMax":    "Max",
+	"Agent0ReasoningEffortMedium": "Medium",
+	"Agent0ReasoningEffortXhigh":  "Xhigh",
+	// Pinned before release so a future enum sharing these values cannot rename them.
+	"DropEntity": "TimeSeriesAggregationAttributeModificationKindDropEntity",
+	"KeepEntity": "TimeSeriesAggregationAttributeModificationKindKeepEntity",
 }
 
 // typedConstRenames maps an enum type to the renames of its constants. Unlike
@@ -181,6 +189,67 @@ var typedConstRenames = map[string]map[string]string{
 	"AwsLogGroupPolicyDisposition": {
 		"Keep":   "AwsLogGroupPolicyDispositionKeep",
 		"Remove": "AwsLogGroupPolicyDispositionRemove",
+	},
+	// New enums share these values, which prefixed the released bare names.
+	// Keep the released names.
+	"Agent0SandboxProfileType": {
+		"Agent0SandboxProfileTypeCatalog": "Catalog",
+		"Agent0SandboxProfileTypeCustom":  "Custom",
+		"Agent0SandboxProfileTypeDefault": "Default",
+	},
+	"AgenticWorkflowConcurrencyPolicy": {
+		"AgenticWorkflowConcurrencyPolicyParallel":  "Parallel",
+		"AgenticWorkflowConcurrencyPolicyQueue":     "Queue",
+		"AgenticWorkflowConcurrencyPolicySkip":      "Skip",
+		"AgenticWorkflowConcurrencyPolicySupersede": "Supersede",
+	},
+	"DatasetAction": {
+		"DatasetActionDatasetCreateAgent0Automation":            "DatasetCreateAgent0Automation",
+		"DatasetActionDatasetCreateCheckRule":                   "DatasetCreateCheckRule",
+		"DatasetActionDatasetCreateRecordingRuleGroup":          "DatasetCreateRecordingRuleGroup",
+		"DatasetActionDatasetCreateSLO":                         "DatasetCreateSLO",
+		"DatasetActionDatasetCreateSyntheticCheck":              "DatasetCreateSyntheticCheck",
+		"DatasetActionDatasetDelete":                            "DatasetDelete",
+		"DatasetActionDatasetManagePlatformVariablesAndSecrets": "DatasetManagePlatformVariablesAndSecrets",
+		"DatasetActionDatasetManageSandboxEnvironments":         "DatasetManageSandboxEnvironments",
+		"DatasetActionDatasetRead":                              "DatasetRead",
+		"DatasetActionDatasetWrite":                             "DatasetWrite",
+	},
+	"SyntheticHttpCheckPluginKind": {
+		"SyntheticHttpCheckPluginKindHttp": "Http",
+	},
+	// Pinned before release so a future enum sharing these values cannot rename them.
+	"AppliedPricingTermType": {
+		"GracePeriod": "AppliedPricingTermTypeGracePeriod",
+		"Percentage":  "AppliedPricingTermTypePercentage",
+	},
+	"AuthTokenAction": {
+		"BillingRead":           "AuthTokenActionBillingRead",
+		"CollectorFleetConnect": "AuthTokenActionCollectorFleetConnect",
+	},
+	"ForecastBaselineWindow": {
+		"N1h":  "ForecastBaselineWindowN1h",
+		"N24h": "ForecastBaselineWindowN24h",
+		"N30m": "ForecastBaselineWindowN30m",
+		"N7d":  "ForecastBaselineWindowN7d",
+	},
+	"ForecastCycleSource": {
+		"Default30d":   "ForecastCycleSourceDefault30d",
+		"PostTrial":    "ForecastCycleSourcePostTrial",
+		"Subscription": "ForecastCycleSourceSubscription",
+	},
+	"HttpOAuth2GrantType": {
+		"ClientCredentials": "HttpOAuth2GrantTypeClientCredentials",
+		"Password":          "HttpOAuth2GrantTypePassword",
+	},
+	"HttpOAuth2TokenAuthentication": {
+		"BasicHeader": "HttpOAuth2TokenAuthenticationBasicHeader",
+		"Body":        "HttpOAuth2TokenAuthenticationBody",
+	},
+	"SyntheticCheckAttemptOutcome": {
+		"Critical": "SyntheticCheckAttemptOutcomeCritical",
+		"Degraded": "SyntheticCheckAttemptOutcomeDegraded",
+		"Healthy":  "SyntheticCheckAttemptOutcomeHealthy",
 	},
 }
 
