@@ -88,6 +88,17 @@ type MockClient struct {
 	DeleteDarkplaneRepositorySettingsFunc       func(ctx context.Context, repositoryID string) error
 	ListDarkplaneRepositorySettingsVersionsFunc func(ctx context.Context, repositoryID string) ([]dash0.RepositorySettingsDefinition, error)
 
+	ListDarkplaneSamplesFunc               func(ctx context.Context, repositoryID string) ([]dash0.SampleDefinition, error)
+	GetDarkplaneSampleFunc                 func(ctx context.Context, originOrID string) (*dash0.SampleDefinition, error)
+	CreateDarkplaneSampleFunc              func(ctx context.Context, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error)
+	UpsertDarkplaneSampleFunc              func(ctx context.Context, originOrID string, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error)
+	DeleteDarkplaneSampleFunc              func(ctx context.Context, originOrID string) error
+	ListDarkplaneExperimentsFunc           func(ctx context.Context, repositoryID string, executionMode dash0.ExperimentExecutionMode) ([]dash0.ExperimentDefinition, error)
+	GetDarkplaneExperimentFunc             func(ctx context.Context, experimentID string) (*dash0.GetExperimentResponse, error)
+	GetDarkplaneExperimentResultFunc       func(ctx context.Context, experimentID, resultID string) (*dash0.GetExperimentResultResponse, error)
+	GetDarkplaneExperimentAvailabilityFunc func(ctx context.Context, repositoryID, sampleOriginOrID string) (*dash0.ExperimentAvailabilityResponse, error)
+	CreateDarkplaneExperimentFunc          func(ctx context.Context, repositoryID string, request *dash0.CreateExperimentRequest) (*dash0.CreateExperimentResponse, error)
+
 	// AWS log-group instrumentation policies
 	GetAwsLogGroupInstrumentationPolicyFunc    func(ctx context.Context, integrationID string) (*dash0.AwsLogGroupInstrumentationPolicy, error)
 	UpdateAwsLogGroupInstrumentationPolicyFunc func(ctx context.Context, integrationID string, policy *dash0.AwsLogGroupInstrumentationPolicy) (*dash0.AwsLogGroupInstrumentationPolicy, error)
@@ -509,6 +520,78 @@ func (m *MockClient) DeleteDarkplaneRepositorySettings(ctx context.Context, repo
 func (m *MockClient) ListDarkplaneRepositorySettingsVersions(ctx context.Context, repositoryID string) ([]dash0.RepositorySettingsDefinition, error) {
 	if m.ListDarkplaneRepositorySettingsVersionsFunc != nil {
 		return m.ListDarkplaneRepositorySettingsVersionsFunc(ctx, repositoryID)
+	}
+	return nil, nil
+}
+
+// Darkplane AutoMerge samples and experiments (tests)
+
+func (m *MockClient) ListDarkplaneSamples(ctx context.Context, repositoryID string) ([]dash0.SampleDefinition, error) {
+	if m.ListDarkplaneSamplesFunc != nil {
+		return m.ListDarkplaneSamplesFunc(ctx, repositoryID)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) GetDarkplaneSample(ctx context.Context, originOrID string) (*dash0.SampleDefinition, error) {
+	if m.GetDarkplaneSampleFunc != nil {
+		return m.GetDarkplaneSampleFunc(ctx, originOrID)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) CreateDarkplaneSample(ctx context.Context, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error) {
+	if m.CreateDarkplaneSampleFunc != nil {
+		return m.CreateDarkplaneSampleFunc(ctx, sample)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) UpsertDarkplaneSample(ctx context.Context, originOrID string, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error) {
+	if m.UpsertDarkplaneSampleFunc != nil {
+		return m.UpsertDarkplaneSampleFunc(ctx, originOrID, sample)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) DeleteDarkplaneSample(ctx context.Context, originOrID string) error {
+	if m.DeleteDarkplaneSampleFunc != nil {
+		return m.DeleteDarkplaneSampleFunc(ctx, originOrID)
+	}
+	return nil
+}
+
+func (m *MockClient) ListDarkplaneExperiments(ctx context.Context, repositoryID string, executionMode dash0.ExperimentExecutionMode) ([]dash0.ExperimentDefinition, error) {
+	if m.ListDarkplaneExperimentsFunc != nil {
+		return m.ListDarkplaneExperimentsFunc(ctx, repositoryID, executionMode)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) GetDarkplaneExperiment(ctx context.Context, experimentID string) (*dash0.GetExperimentResponse, error) {
+	if m.GetDarkplaneExperimentFunc != nil {
+		return m.GetDarkplaneExperimentFunc(ctx, experimentID)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) GetDarkplaneExperimentResult(ctx context.Context, experimentID, resultID string) (*dash0.GetExperimentResultResponse, error) {
+	if m.GetDarkplaneExperimentResultFunc != nil {
+		return m.GetDarkplaneExperimentResultFunc(ctx, experimentID, resultID)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) GetDarkplaneExperimentAvailability(ctx context.Context, repositoryID, sampleOriginOrID string) (*dash0.ExperimentAvailabilityResponse, error) {
+	if m.GetDarkplaneExperimentAvailabilityFunc != nil {
+		return m.GetDarkplaneExperimentAvailabilityFunc(ctx, repositoryID, sampleOriginOrID)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) CreateDarkplaneExperiment(ctx context.Context, repositoryID string, request *dash0.CreateExperimentRequest) (*dash0.CreateExperimentResponse, error) {
+	if m.CreateDarkplaneExperimentFunc != nil {
+		return m.CreateDarkplaneExperimentFunc(ctx, repositoryID, request)
 	}
 	return nil, nil
 }

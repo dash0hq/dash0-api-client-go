@@ -159,8 +159,6 @@ var constRenames = map[string]string{
 	"ReviewAgentStats":                      "EvalToolIdReviewAgentStats",
 	"SloStatus":                             "EvalToolIdSloStatus",
 	"IssueId":                               "FailedCheckSilencedTriggerVariableNameIssueId",
-	"Background":                            "AgenticWorkflowSystemVisibilityBackground",
-	"Managed":                               "AgenticWorkflowSystemVisibilityManaged",
 	"Dash0AwsLogGroupInstrumentationPolicy": "AwsLogGroupPolicyKindDash0AwsLogGroupInstrumentationPolicy",
 	"Dash0TelemetryTransformationRule":      "TelemetryTransformationRuleDefinitionKindDash0TelemetryTransformationRule",
 }
@@ -181,6 +179,145 @@ var typedConstRenames = map[string]map[string]string{
 	"AwsLogGroupPolicyDisposition": {
 		"Keep":   "AwsLogGroupPolicyDispositionKeep",
 		"Remove": "AwsLogGroupPolicyDispositionRemove",
+	}, // DatasetGrantAction shares the dataset:read, dataset:write, and dataset:delete values,
+	// which prefixed every DatasetAction constant. Keep the released bare names.
+	"DatasetAction": {
+		"DatasetActionDatasetCreateAgent0Automation":            "DatasetCreateAgent0Automation",
+		"DatasetActionDatasetCreateCheckRule":                   "DatasetCreateCheckRule",
+		"DatasetActionDatasetCreateRecordingRuleGroup":          "DatasetCreateRecordingRuleGroup",
+		"DatasetActionDatasetCreateSLO":                         "DatasetCreateSLO",
+		"DatasetActionDatasetCreateSyntheticCheck":              "DatasetCreateSyntheticCheck",
+		"DatasetActionDatasetDelete":                            "DatasetDelete",
+		"DatasetActionDatasetManagePlatformVariablesAndSecrets": "DatasetManagePlatformVariablesAndSecrets",
+		"DatasetActionDatasetManageSandboxEnvironments":         "DatasetManageSandboxEnvironments",
+		"DatasetActionDatasetRead":                              "DatasetRead",
+		"DatasetActionDatasetWrite":                             "DatasetWrite",
+	},
+	// New enums in the dev spec share these values, which prefixed the released bare
+	// names. Keep the released names.
+	"Agent0ReasoningEffort": {
+		"Agent0ReasoningEffortHigh":   "High",
+		"Agent0ReasoningEffortLow":    "Low",
+		"Agent0ReasoningEffortMax":    "Max",
+		"Agent0ReasoningEffortMedium": "Medium",
+		"Agent0ReasoningEffortXhigh":  "Xhigh",
+	},
+	"Agent0SandboxProfileType": {
+		"Agent0SandboxProfileTypeCatalog": "Catalog",
+		"Agent0SandboxProfileTypeCustom":  "Custom",
+		"Agent0SandboxProfileTypeDefault": "Default",
+	},
+	"AgenticWorkflowConcurrencyPolicy": {
+		"AgenticWorkflowConcurrencyPolicyParallel":  "Parallel",
+		"AgenticWorkflowConcurrencyPolicyQueue":     "Queue",
+		"AgenticWorkflowConcurrencyPolicySkip":      "Skip",
+		"AgenticWorkflowConcurrencyPolicySupersede": "Supersede",
+	},
+	"SyntheticHttpCheckPluginKind": {
+		"SyntheticHttpCheckPluginKindHttp": "Http",
+	},
+	// New in the dev spec, outside AutoMerge. Pinned before release so a future enum
+	// sharing these values cannot rename them.
+	"AppliedPricingTermType": {
+		"GracePeriod": "AppliedPricingTermTypeGracePeriod",
+		"Percentage":  "AppliedPricingTermTypePercentage",
+	},
+	"AuthTokenAction": {
+		"BillingRead":           "AuthTokenActionBillingRead",
+		"CollectorFleetConnect": "AuthTokenActionCollectorFleetConnect",
+	},
+	"ForecastBaselineWindow": {
+		"N1h":  "ForecastBaselineWindowN1h",
+		"N24h": "ForecastBaselineWindowN24h",
+		"N30m": "ForecastBaselineWindowN30m",
+		"N7d":  "ForecastBaselineWindowN7d",
+	},
+	"ForecastCycleSource": {
+		"Default30d":   "ForecastCycleSourceDefault30d",
+		"PostTrial":    "ForecastCycleSourcePostTrial",
+		"Subscription": "ForecastCycleSourceSubscription",
+	},
+	"HttpOAuth2GrantType": {
+		"ClientCredentials": "HttpOAuth2GrantTypeClientCredentials",
+		"Password":          "HttpOAuth2GrantTypePassword",
+	},
+	"HttpOAuth2TokenAuthentication": {
+		"BasicHeader": "HttpOAuth2TokenAuthenticationBasicHeader",
+		"Body":        "HttpOAuth2TokenAuthenticationBody",
+	},
+	"SyntheticCheckAttemptOutcome": {
+		"Critical": "SyntheticCheckAttemptOutcomeCritical",
+		"Degraded": "SyntheticCheckAttemptOutcomeDegraded",
+		"Healthy":  "SyntheticCheckAttemptOutcomeHealthy",
+	},
+	"TimeSeriesAggregationAttributeModificationKind": {
+		"DropEntity": "TimeSeriesAggregationAttributeModificationKindDropEntity",
+		"KeepEntity": "TimeSeriesAggregationAttributeModificationKindKeepEntity",
+	},
+	// FixedSampleSelectorType shares "fixed", which prefixed the released bare name.
+	// Keep the released name.
+	"SyntheticCheckRetriesFixedKind": {
+		"SyntheticCheckRetriesFixedKindFixed": "Fixed",
+	},
+	// AutoMerge samples and tests. Pinned before release so a future enum sharing
+	// these values cannot rename them.
+	"AgreementOutcome": {
+		"Agree":                 "AgreementOutcomeAgree",
+		"AgreeHold":             "AgreementOutcomeAgreeHold",
+		"DarkplaneOverApproved": "AgreementOutcomeDarkplaneOverApproved",
+		"DarkplaneOverCautious": "AgreementOutcomeDarkplaneOverCautious",
+	},
+	"EvaluationOutcome": {
+		"Approved": "EvaluationOutcomeApproved",
+		"Rejected": "EvaluationOutcomeRejected",
+	},
+	"ExperimentCreateStatus": {
+		"Accepted": "ExperimentCreateStatusAccepted",
+	},
+	"ExperimentCriterionValueSource": {
+		"CandidatePromptRerun":  "ExperimentCriterionValueSourceCandidatePromptRerun",
+		"CurrentRunReused":      "ExperimentCriterionValueSourceCurrentRunReused",
+		"ProductionValueReused": "ExperimentCriterionValueSourceProductionValueReused",
+	},
+	"ExperimentEvidenceCutoffReason": {
+		"FinalHeadCommit":       "ExperimentEvidenceCutoffReasonFinalHeadCommit",
+		"LinkedApproval":        "ExperimentEvidenceCutoffReasonLinkedApproval",
+		"SourceEvaluationStart": "ExperimentEvidenceCutoffReasonSourceEvaluationStart",
+	},
+	"ExperimentKind": {
+		"DarkplaneExperiment": "ExperimentKindDarkplaneExperiment",
+	},
+	"ExperimentResultKind": {
+		"DarkplaneExperimentResult": "ExperimentResultKindDarkplaneExperimentResult",
+	},
+	"FeedbackDefinitionKind": {
+		"DarkplaneFeedback": "FeedbackDefinitionKindDarkplaneFeedback",
+	},
+	"FeedbackOrigin": {
+		"Direct":   "FeedbackOriginDirect",
+		"Reaction": "FeedbackOriginReaction",
+		"Relayed":  "FeedbackOriginRelayed",
+	},
+	"MovingSampleSelectorType": {
+		"Moving": "MovingSampleSelectorTypeMoving",
+	},
+	"PrWorkType": {
+		"BugFix":           "PrWorkTypeBugFix",
+		"Chore":            "PrWorkTypeChore",
+		"DependencyUpdate": "PrWorkTypeDependencyUpdate",
+		"Documentation":    "PrWorkTypeDocumentation",
+		"Feature":          "PrWorkTypeFeature",
+		"InternalTooling":  "PrWorkTypeInternalTooling",
+		"Performance":      "PrWorkTypePerformance",
+		"Refactor":         "PrWorkTypeRefactor",
+		"TestOnly":         "PrWorkTypeTestOnly",
+	},
+	"SampleKind": {
+		"DarkplaneSample": "SampleKindDarkplaneSample",
+	},
+	"SampleMergedWithinDays": {
+		"N30": "SampleMergedWithinDaysN30",
+		"N90": "SampleMergedWithinDaysN90",
 	},
 }
 

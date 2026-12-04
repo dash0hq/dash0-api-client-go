@@ -155,16 +155,8 @@ func (c *client) ListDarkplaneRepositorySettingsVersions(ctx context.Context, re
 // toRepositorySettingsRequest keeps only what the PUT reads: the apiVersion, the spec and the
 // dash0.com/version label. The apiVersion is forwarded so the server rejects a document written for
 // a version it does not accept, rather than reading it as the default.
-// The spec types protectedPaths and softRiskCriteria as non-nullable arrays, so nil is sent as [].
 func toRepositorySettingsRequest(settings *RepositorySettingsDefinition) RepositorySettingsRequest {
-	spec := settings.Spec
-	if spec.ProtectedPaths == nil {
-		spec.ProtectedPaths = []string{}
-	}
-	if spec.SoftRiskCriteria == nil {
-		spec.SoftRiskCriteria = []SoftRiskCriterion{}
-	}
-	request := RepositorySettingsRequest{Kind: RepositorySettingsRequestKindDarkplaneRepositorySettings, Spec: spec}
+	request := RepositorySettingsRequest{Kind: RepositorySettingsRequestKindDarkplaneRepositorySettings, Spec: withEmptyRepositorySettingsLists(settings.Spec)}
 	if settings.ApiVersion != "" {
 		apiVersion := settings.ApiVersion
 		request.ApiVersion = &apiVersion
@@ -173,6 +165,18 @@ func toRepositorySettingsRequest(settings *RepositorySettingsDefinition) Reposit
 		request.Metadata = &RepositorySettingsRequestMetadata{Labels: &ResourceLabels{Dash0Comversion: &version}}
 	}
 	return request
+}
+
+// withEmptyRepositorySettingsLists returns spec with nil protectedPaths and softRiskCriteria as empty slices.
+// The spec types both as non-nullable arrays, so nil must be sent as [], not null.
+func withEmptyRepositorySettingsLists(spec RepositorySettingsSpec) RepositorySettingsSpec {
+	if spec.ProtectedPaths == nil {
+		spec.ProtectedPaths = []string{}
+	}
+	if spec.SoftRiskCriteria == nil {
+		spec.SoftRiskCriteria = []SoftRiskCriterion{}
+	}
+	return spec
 }
 
 // GetDarkplaneRepositorySlug returns the account/name slug of a repository, such as "acme/api".
