@@ -280,6 +280,11 @@ package dash0
 //
 // ListRepositorySettingsVersionsResponse is now [DarkplaneListRepositorySettingsVersionsResponse].
 // The old name stays as a deprecated alias.
+//
+// [DatasetSpec].Permissions changed from *[]DatasetPermission to *[][DatasetGrant], whose Actions is a [DatasetGrantAction] slice.
+// Write a grant as a level with [DatasetGrantActionDatasetRead], [DatasetGrantActionDatasetWrite], and [DatasetGrantActionDatasetDelete], or convert a [DatasetAction] with DatasetGrantAction(action).
+// [DatasetSpec].PermittedActions is gone, and [StripDatasetServerFields] no longer clears it.
+// There is no alias, because a struct field type cannot be aliased.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //

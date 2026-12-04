@@ -142,7 +142,6 @@ func StripDatasetServerFields(dataset *DatasetDefinition) {
 		dataset.Metadata.Labels.Dash0Comversion = nil
 		dataset.Metadata.Labels.Dash0Comsource = nil
 	}
-	dataset.Spec.PermittedActions = nil
 }
 
 // GetDatasetID extracts the slug from a dataset definition.
@@ -218,23 +217,23 @@ func (*DatasetDefinition) UpsertKeys() (byOrigin, byID bool) { return false, tru
 // The actions the server stores when a dataset grant names a permission level.
 // Keep these in sync with the server's dataset permission bundles.
 var (
-	datasetViewLevelActions = []DatasetAction{DatasetRead}
-	datasetEditLevelActions = []DatasetAction{
-		DatasetRead,
-		DatasetCreateSyntheticCheck,
-		DatasetCreateCheckRule,
-		DatasetCreateRecordingRuleGroup,
-		DatasetCreateSLO,
-		DatasetManagePlatformVariablesAndSecrets,
+	datasetViewLevelActions = []DatasetGrantAction{DatasetGrantActionDatasetRead}
+	datasetEditLevelActions = []DatasetGrantAction{
+		DatasetGrantActionDatasetRead,
+		DatasetGrantAction(DatasetCreateSyntheticCheck),
+		DatasetGrantAction(DatasetCreateCheckRule),
+		DatasetGrantAction(DatasetCreateRecordingRuleGroup),
+		DatasetGrantAction(DatasetCreateSLO),
+		DatasetGrantAction(DatasetManagePlatformVariablesAndSecrets),
 	}
 	datasetMaintainLevelActions = append(slices.Clone(datasetEditLevelActions),
-		DatasetManageSandboxEnvironments,
-		DatasetWrite,
-		DatasetDelete,
+		DatasetGrantAction(DatasetManageSandboxEnvironments),
+		DatasetGrantActionDatasetWrite,
+		DatasetGrantActionDatasetDelete,
 	)
 	// The server drops dataset:write from the maintain bundle on datasets whose origin does not accept write grants.
-	datasetMaintainLevelActionsWithoutWrite = slices.DeleteFunc(slices.Clone(datasetMaintainLevelActions), func(action DatasetAction) bool {
-		return action == DatasetWrite
+	datasetMaintainLevelActionsWithoutWrite = slices.DeleteFunc(slices.Clone(datasetMaintainLevelActions), func(action DatasetGrantAction) bool {
+		return action == DatasetGrantActionDatasetWrite
 	})
 )
 
@@ -259,24 +258,24 @@ func AlignDatasetPermissionLevels(desired, actual *DatasetDefinition) {
 	}
 }
 
-func sameDatasetPrincipal(a, b DatasetPermission) bool {
+func sameDatasetPrincipal(a, b DatasetGrant) bool {
 	eq := func(x, y *string) bool { return (x == nil) == (y == nil) && (x == nil || *x == *y) }
 	return eq(a.Role, b.Role) && eq(a.TeamId, b.TeamId) && eq(a.UserId, b.UserId)
 }
 
-func datasetLevelMatchesBundle(level, stored []DatasetAction) bool {
+func datasetLevelMatchesBundle(level, stored []DatasetGrantAction) bool {
 	switch {
-	case sameDatasetActions(level, DatasetRead):
+	case sameDatasetActions(level, DatasetGrantActionDatasetRead):
 		return sameDatasetActions(stored, datasetViewLevelActions...)
-	case sameDatasetActions(level, DatasetRead, DatasetWrite):
+	case sameDatasetActions(level, DatasetGrantActionDatasetRead, DatasetGrantActionDatasetWrite):
 		return sameDatasetActions(stored, datasetEditLevelActions...)
-	case sameDatasetActions(level, DatasetRead, DatasetWrite, DatasetDelete):
+	case sameDatasetActions(level, DatasetGrantActionDatasetRead, DatasetGrantActionDatasetWrite, DatasetGrantActionDatasetDelete):
 		return sameDatasetActions(stored, datasetMaintainLevelActions...) || sameDatasetActions(stored, datasetMaintainLevelActionsWithoutWrite...)
 	default:
 		return false
 	}
 }
 
-func sameDatasetActions(a []DatasetAction, b ...DatasetAction) bool {
+func sameDatasetActions(a []DatasetGrantAction, b ...DatasetGrantAction) bool {
 	return slices.Equal(slices.Compact(slices.Sorted(slices.Values(a))), slices.Compact(slices.Sorted(slices.Values(b))))
 }

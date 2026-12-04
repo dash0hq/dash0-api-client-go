@@ -16,3 +16,6 @@ AgenticWorkflowSystemVisibilityManaged
 # <NEXT_RELEASE>: the spec gave GitHub deployment triggers their own spec type.
 GitHubDeploymentAgenticWorkflowTrigger.Spec
 GitHubDeploymentStatusAgenticWorkflowTrigger.Spec
+# <NEXT_RELEASE>: dataset grants take the new DatasetGrant type, and permittedActions left the dataset spec.
+DatasetSpec.Permissions
+DatasetSpec.PermittedActions
