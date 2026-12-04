@@ -3229,22 +3229,267 @@ func ExampleGetDarkplaneRepositorySettingsVersion() {
 }
 
 func ExampleAlignDatasetPermissionLevels() {
-	desired := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetPermission{
-		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetAction{dash0.DatasetRead, dash0.DatasetWrite}},
+	desired := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetGrant{
+		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetGrantAction{dash0.DatasetGrantActionDatasetRead, dash0.DatasetGrantActionDatasetWrite}},
 	}}}
 	// GET returns the edit bundle the server stored for [dataset:read, dataset:write].
-	actual := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetPermission{
-		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetAction{
-			dash0.DatasetRead,
-			dash0.DatasetCreateSyntheticCheck,
-			dash0.DatasetCreateCheckRule,
-			dash0.DatasetCreateRecordingRuleGroup,
-			dash0.DatasetCreateSLO,
-			dash0.DatasetManagePlatformVariablesAndSecrets,
+	actual := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetGrant{
+		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetGrantAction{
+			dash0.DatasetGrantActionDatasetRead,
+			dash0.DatasetGrantAction(dash0.DatasetCreateSyntheticCheck),
+			dash0.DatasetGrantAction(dash0.DatasetCreateCheckRule),
+			dash0.DatasetGrantAction(dash0.DatasetCreateRecordingRuleGroup),
+			dash0.DatasetGrantAction(dash0.DatasetCreateSLO),
+			dash0.DatasetGrantAction(dash0.DatasetManagePlatformVariablesAndSecrets),
 		}},
 	}}}
 
 	dash0.AlignDatasetPermissionLevels(desired, actual)
 	fmt.Println((*actual.Spec.Permissions)[0].Actions)
 	// Output: [dataset:read dataset:write]
+}
+
+// Darkplane AutoMerge samples and experiments (tests)
+
+const darkplaneSampleExampleBody = `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneSample","metadata":{"name":"Release candidates","labels":{"dash0.com/id":"sample-123","dash0.com/origin":"release-candidates"},"annotations":{"dash0.com/created-by":"member-1"}},"spec":{"repositoryId":"repo-123","creatorId":"member-1","name":"Release candidates","selector":{"type":"fixed","pullRequestNumbers":[42,7]},"pullRequestCount":2,"lastUsedAt":null}}`
+
+const darkplaneExperimentExampleBody = `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneExperiment","metadata":{"name":"Threshold trial","labels":{"dash0.com/id":"experiment-123"},"annotations":{}},"spec":{"repositoryId":"repo-123","creatorId":"member-1","executionMode":"replay","status":"completed","progress":{"total":2,"pending":0,"running":0,"completed":2,"failed":0,"skipped":0,"cancelled":0},"requestedPrCount":2,"changedDecisions":1,"comparedToBaseline":false,"draftConfiguration":false,"sampleId":"sample-123","sampleName":"Release candidates","settingsVersion":"3","baselineSettingsVersion":null,"runError":null,"startedAt":null,"finishedAt":null}}`
+
+const darkplaneSettingsSpecExampleBody = `{"botMode":"auto_approve","triggerMode":"auto","waitForChecks":true,"softThreshold":75,"softRiskCriteria":[],"protectedPaths":[],"fastTrackReverts":false}`
+
+func serveDarkplaneSample(status int) http.HandlerFunc {
+	return func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(status)
+		_, _ = w.Write([]byte(darkplaneSampleExampleBody))
+	}
+}
+
+func ExampleClient_ListDarkplaneSamples() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"samples":[` + darkplaneSampleExampleBody + `],"maxPullRequests":50}`))
+	})
+	defer done()
+
+	samples, err := client.ListDarkplaneSamples(context.Background(), "repo-123")
+	if err != nil {
+		log.Fatal(err)
+	}
+	for i := range samples {
+		fmt.Println(dash0.GetDarkplaneSampleOrigin(&samples[i]), samples[i].Spec.PullRequestCount)
+	}
+	// Output: release-candidates 2
+}
+
+func ExampleClient_GetDarkplaneSample() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"sample":` + darkplaneSampleExampleBody + `}`))
+	})
+	defer done()
+
+	// Pass the sample's dash0.com/origin, or its dash0.com/id.
+	sample, err := client.GetDarkplaneSample(context.Background(), "release-candidates")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(dash0.GetDarkplaneSampleID(sample))
+	// Output: sample-123
+}
+
+func ExampleClient_CreateDarkplaneSample() {
+	client, done := newDarkplaneExampleClient(serveDarkplaneSample(http.StatusCreated))
+	defer done()
+
+	var selector dash0.SampleSelector
+	_ = selector.FromFixedSampleSelector(dash0.FixedSampleSelector{Type: dash0.FixedSampleSelectorTypeFixed, PullRequestNumbers: []int{42, 7}})
+	sample := &dash0.SampleDefinition{
+		Metadata: dash0.SampleMetadata{Labels: dash0.ResourceLabels{Dash0Comorigin: dash0.Ptr("release-candidates")}},
+		Spec:     dash0.SampleSpec{RepositoryId: "repo-123", Name: "Release candidates", Selector: selector},
+	}
+	created, err := client.CreateDarkplaneSample(context.Background(), sample)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(dash0.GetDarkplaneSampleID(created))
+	// Output: sample-123
+}
+
+func ExampleClient_UpsertDarkplaneSample() {
+	client, done := newDarkplaneExampleClient(serveDarkplaneSample(http.StatusOK))
+	defer done()
+
+	// A sample read from the API, or parsed from a manifest, can be written back as is.
+	var sample dash0.SampleDefinition
+	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
+	dash0.StripDarkplaneSampleServerFields(&sample)
+	sample.Spec.Name = "Release candidates (weekly)"
+
+	saved, err := client.UpsertDarkplaneSample(context.Background(), dash0.GetDarkplaneSampleOrigin(&sample), &sample)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(dash0.GetDarkplaneSampleID(saved))
+	// Output: sample-123
+}
+
+func ExampleClient_DeleteDarkplaneSample() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	})
+	defer done()
+
+	if err := client.DeleteDarkplaneSample(context.Background(), "release-candidates"); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("deleted")
+	// Output: deleted
+}
+
+func ExampleClient_ListDarkplaneExperiments() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"items":[` + darkplaneExperimentExampleBody + `],"cursors":{}}`))
+	})
+	defer done()
+
+	experiments, err := client.ListDarkplaneExperiments(context.Background(), "repo-123", dash0.ExperimentExecutionModeReplay)
+	if err != nil {
+		log.Fatal(err)
+	}
+	for i := range experiments {
+		fmt.Println(dash0.GetDarkplaneExperimentID(&experiments[i]), experiments[i].Spec.Status)
+	}
+	// Output: experiment-123 completed
+}
+
+func ExampleClient_GetDarkplaneExperiment() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"experiment":` + darkplaneExperimentExampleBody + `,"currentSettings":` + darkplaneSettingsSpecExampleBody + `,"candidateSettings":` + darkplaneSettingsSpecExampleBody + `,"results":[]}`))
+	})
+	defer done()
+
+	experiment, err := client.GetDarkplaneExperiment(context.Background(), "experiment-123")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(experiment.Experiment.Spec.Status, experiment.Experiment.Spec.Progress.Completed, "of", experiment.Experiment.Spec.Progress.Total)
+	// Output: completed 2 of 2
+}
+
+func ExampleClient_GetDarkplaneExperimentResult() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"result":{"kind":"DarkplaneExperimentResult","metadata":{"name":"#42","labels":{"dash0.com/id":"result-1"},"annotations":{}},"spec":{"pullRequestNumber":42,"pullRequestTitle":"Fix login","pullRequestState":"merged","status":"completed","criterionSources":[],"feedback":{}}},"feedback":{"entries":[],"negative":0,"positive":1}}`))
+	})
+	defer done()
+
+	result, err := client.GetDarkplaneExperimentResult(context.Background(), "experiment-123", "result-1")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result.Result.Spec.PullRequestNumber, result.Result.Spec.Status)
+	// Output: 42 completed
+}
+
+func ExampleClient_GetDarkplaneExperimentAvailability() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"currentSettings":` + darkplaneSettingsSpecExampleBody + `,"currentSettingsFingerprint":"3f6c2a9b8d1e4f7a0b5c6d2e9f1a8b3c4d7e0f2a5b9c6d1e8f3a4b7c0d2e5f9a","currentSettingsUpdatedAt":null,"billingActive":true,"replayablePullRequests":2,"availablePullRequests":{"prompt":0,"deterministic":0}}`))
+	})
+	defer done()
+
+	availability, err := client.GetDarkplaneExperimentAvailability(context.Background(), "repo-123", "release-candidates")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(availability.CurrentSettingsFingerprint, *availability.ReplayablePullRequests)
+	// Output: 3f6c2a9b8d1e4f7a0b5c6d2e9f1a8b3c4d7e0f2a5b9c6d1e8f3a4b7c0d2e5f9a 2
+}
+
+func ExampleClient_CreateDarkplaneExperiment() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusAccepted)
+		_, _ = w.Write([]byte(`{"status":"accepted","experiment":` + darkplaneExperimentExampleBody + `}`))
+	})
+	defer done()
+
+	// Take the fingerprint from GetDarkplaneExperimentAvailability, so the run fails with 409 if the settings change in between.
+	request := &dash0.CreateExperimentRequest{}
+	_ = request.Spec.FromExperimentReplayCreateSpec(dash0.ExperimentReplayCreateSpec{
+		Mode:                       dash0.ExperimentReplayModeReplay,
+		Name:                       "Threshold trial",
+		CurrentSettingsFingerprint: "3f6c2a9b8d1e4f7a0b5c6d2e9f1a8b3c4d7e0f2a5b9c6d1e8f3a4b7c0d2e5f9a",
+		SampleId:                   "release-candidates",
+		Configuration:              dash0.ExperimentReplayConfiguration{Source: dash0.ExperimentReplayConfigurationSourceCurrent},
+	})
+	created, err := client.CreateDarkplaneExperiment(context.Background(), "repo-123", request)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(created.Status, dash0.GetDarkplaneExperimentID(&created.Experiment))
+	// Output: accepted experiment-123
+}
+
+func ExampleStripDarkplaneSampleServerFields() {
+	var sample dash0.SampleDefinition
+	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
+	dash0.StripDarkplaneSampleServerFields(&sample)
+	fmt.Printf("id=%q origin=%q creator=%q\n", dash0.GetDarkplaneSampleID(&sample), dash0.GetDarkplaneSampleOrigin(&sample), sample.Spec.CreatorId)
+	// Output: id="" origin="release-candidates" creator=""
+}
+
+func ExampleGetDarkplaneSampleID() {
+	var sample dash0.SampleDefinition
+	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
+	fmt.Println(dash0.GetDarkplaneSampleID(&sample))
+	// Output: sample-123
+}
+
+func ExampleGetDarkplaneSampleOrigin() {
+	var sample dash0.SampleDefinition
+	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
+	fmt.Println(dash0.GetDarkplaneSampleOrigin(&sample))
+	// Output: release-candidates
+}
+
+func ExampleGetDarkplaneSampleName() {
+	var sample dash0.SampleDefinition
+	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
+	fmt.Println(dash0.GetDarkplaneSampleName(&sample))
+	// Output: Release candidates
+}
+
+func ExampleSetDarkplaneSampleID() {
+	var sample dash0.SampleDefinition
+	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
+	dash0.SetDarkplaneSampleID(&sample, "sample-456")
+	fmt.Println(dash0.GetDarkplaneSampleID(&sample))
+	// Output: sample-456
+}
+
+func ExampleSetDarkplaneSampleIDIfAbsent() {
+	var sample dash0.SampleDefinition
+	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
+	dash0.SetDarkplaneSampleIDIfAbsent(&sample, "sample-456")
+	fmt.Println(dash0.GetDarkplaneSampleID(&sample))
+	// Output: sample-123
+}
+
+func ExampleClearDarkplaneSampleID() {
+	var sample dash0.SampleDefinition
+	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
+	dash0.ClearDarkplaneSampleID(&sample)
+	fmt.Printf("id=%q origin=%q\n", dash0.GetDarkplaneSampleID(&sample), dash0.GetDarkplaneSampleOrigin(&sample))
+	// Output: id="" origin="release-candidates"
+}
+
+func ExampleGetDarkplaneExperimentID() {
+	var experiment dash0.ExperimentDefinition
+	_ = json.Unmarshal([]byte(darkplaneExperimentExampleBody), &experiment)
+	fmt.Println(dash0.GetDarkplaneExperimentID(&experiment))
+	// Output: experiment-123
 }

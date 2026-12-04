@@ -148,3 +148,62 @@ spec:
 	require.NoError(t, err)
 	assert.JSONEq(t, want, string(got))
 }
+
+func TestUnmarshal_DarkplaneSampleRoundTrip(t *testing.T) {
+	const input = `apiVersion: dash0.com/v1alpha1
+kind: DarkplaneSample
+metadata:
+  name: Risky dependency updates
+  labels:
+    dash0.com/id: 5f0c8a2e-1b3d-4e6f-8a9b-0c1d2e3f4a5b
+    dash0.com/origin: risky-dependency-updates
+  annotations:
+    dash0.com/created-at: "2026-11-01T09:00:00Z"
+    dash0.com/updated-at: "2026-11-02T09:00:00.123456789Z"
+    dash0.com/created-by: member-1
+spec:
+  repositoryId: 0b7f1c2e-4a5d-4e8f-9c61-2d3a4b5c6d7e
+  creatorId: member-1
+  name: Risky dependency updates
+  pullRequestCount: 25
+  lastUsedAt: "2026-11-20T12:00:00Z"
+  selector:
+    type: moving
+    limit: 25
+    filters:
+      workTypes: [dependency_update]
+      evaluationOutcomes: [approved]
+      agreementOutcomes: [darkplane_over_approved]
+      feedbackSentiments: [negative]
+      mergedWithinDays: 90
+      detectedRevert: false
+`
+	const want = `{
+  "apiVersion":"dash0.com/v1alpha1",
+  "kind":"DarkplaneSample",
+  "metadata":{
+    "name":"Risky dependency updates",
+    "labels":{"dash0.com/id":"5f0c8a2e-1b3d-4e6f-8a9b-0c1d2e3f4a5b","dash0.com/origin":"risky-dependency-updates"},
+    "annotations":{"dash0.com/created-at":"2026-11-01T09:00:00Z","dash0.com/updated-at":"2026-11-02T09:00:00.123456789Z","dash0.com/created-by":"member-1"}
+  },
+  "spec":{
+    "repositoryId":"0b7f1c2e-4a5d-4e8f-9c61-2d3a4b5c6d7e","creatorId":"member-1","name":"Risky dependency updates","pullRequestCount":25,"lastUsedAt":"2026-11-20T12:00:00Z",
+    "selector":{"type":"moving","limit":25,"filters":{"workTypes":["dependency_update"],"evaluationOutcomes":["approved"],"agreementOutcomes":["darkplane_over_approved"],"feedbackSentiments":["negative"],"mergedWithinDays":90,"detectedRevert":false}}
+  }
+}`
+	kind, err := DetectKind([]byte(input))
+	require.NoError(t, err)
+	assert.Equal(t, string(dash0.SampleKindDarkplaneSample), kind)
+	var sample dash0.SampleDefinition
+	require.NoError(t, Unmarshal([]byte(input), &sample))
+	got, err := json.Marshal(sample)
+	require.NoError(t, err)
+	assert.JSONEq(t, want, string(got))
+	encoded, err := sigsyaml.Marshal(sample)
+	require.NoError(t, err)
+	var roundTrip dash0.SampleDefinition
+	require.NoError(t, Unmarshal(encoded, &roundTrip))
+	got, err = json.Marshal(roundTrip)
+	require.NoError(t, err)
+	assert.JSONEq(t, want, string(got))
+}

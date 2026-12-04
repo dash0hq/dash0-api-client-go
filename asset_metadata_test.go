@@ -48,6 +48,7 @@ func TestAssetMetadata(t *testing.T) {
 		{&AwsMetricScrapeConfigDefinition{}, "test-origin", false, true},
 		{&AwsLogGroupInstrumentationPolicy{}, "test-origin", false, true},
 		{&TelemetryTransformationRuleDefinition{}, "test-origin", true, true},
+		{&SampleDefinition{}, "test-origin", true, true},
 	}
 	for _, nilAsset := range []AssetMetadata{
 		(*DashboardDefinition)(nil),
@@ -59,6 +60,7 @@ func TestAssetMetadata(t *testing.T) {
 		(*PersesDashboard)(nil),
 		(*TelemetryTransformationRuleDefinition)(nil),
 		(*AwsLogGroupInstrumentationPolicy)(nil),
+		(*SampleDefinition)(nil),
 	} {
 		assertEqual(t, fmt.Sprintf("%T origin", nilAsset), nilAsset.GetOrigin(), "")
 	}

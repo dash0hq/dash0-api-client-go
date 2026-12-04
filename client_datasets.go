@@ -142,7 +142,6 @@ func StripDatasetServerFields(dataset *DatasetDefinition) {
 		dataset.Metadata.Labels.Dash0Comversion = nil
 		dataset.Metadata.Labels.Dash0Comsource = nil
 	}
-	dataset.Spec.PermittedActions = nil
 }
 
 // GetDatasetID extracts the slug from a dataset definition.
@@ -250,7 +249,7 @@ func AlignDatasetPermissionLevels(desired, actual *DatasetDefinition) {
 	for i, got := range *actual.Spec.Permissions {
 		for _, want := range *desired.Spec.Permissions {
 			if sameDatasetPrincipal(want, got) {
-				if datasetLevelMatchesBundle(want.Actions, got.Actions) {
+				if datasetLevelMatchesBundle(datasetActions(want.Actions), datasetActions(got.Actions)) {
 					(*actual.Spec.Permissions)[i].Actions = slices.Clone(want.Actions)
 				}
 				break
@@ -259,9 +258,18 @@ func AlignDatasetPermissionLevels(desired, actual *DatasetDefinition) {
 	}
 }
 
-func sameDatasetPrincipal(a, b DatasetPermission) bool {
+func sameDatasetPrincipal(a, b DatasetGrant) bool {
 	eq := func(x, y *string) bool { return (x == nil) == (y == nil) && (x == nil || *x == *y) }
 	return eq(a.Role, b.Role) && eq(a.TeamId, b.TeamId) && eq(a.UserId, b.UserId)
+}
+
+// datasetActions converts grant actions for comparison with the stored bundles, whose actions go beyond the [DatasetGrantAction] values.
+func datasetActions(actions []DatasetGrantAction) []DatasetAction {
+	converted := make([]DatasetAction, len(actions))
+	for i, action := range actions {
+		converted[i] = DatasetAction(action)
+	}
+	return converted
 }
 
 func datasetLevelMatchesBundle(level, stored []DatasetAction) bool {

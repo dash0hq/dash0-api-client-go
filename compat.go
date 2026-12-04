@@ -267,6 +267,39 @@ package dash0
 // When the origin is set and dash0.com/id differs from it, metadata.dash0Extensions.id stays nil, because the API rejects a create whose origin and dash0Extensions.id differ.
 // Code that relied on these functions to remove the origin must now delete the label itself.
 // [StripCheckRuleServerFields] still removes dash0.com/origin, because a check rule's labels are Prometheus alert labels, not its origin.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// [Client] gained the AutoMerge sample and experiment (test) methods [Client.ListDarkplaneSamples], [Client.GetDarkplaneSample],
+// [Client.CreateDarkplaneSample], [Client.UpsertDarkplaneSample], [Client.DeleteDarkplaneSample], [Client.ListDarkplaneExperiments],
+// [Client.GetDarkplaneExperiment], [Client.GetDarkplaneExperimentResult], [Client.GetDarkplaneExperimentAvailability], and [Client.CreateDarkplaneExperiment].
+// Custom [Client] implementations and wrappers must add all 10 methods.
+// dash0test.MockClient implements them through matching *Func fields, such as ListDarkplaneSamplesFunc.
+//
+// [DatasetSpec].Permissions changed from *[]DatasetPermission to *[][DatasetGrant], whose Actions is a [DatasetGrantAction] slice.
+// Write a permission level with [DatasetGrantActionDatasetRead], [DatasetGrantActionDatasetWrite], and [DatasetGrantActionDatasetDelete], or convert a [DatasetAction] with DatasetGrantAction(action).
+// [DatasetSpec].PermittedActions is gone, so [StripDatasetServerFields] no longer clears it.
+// There is no alias, because a struct field type cannot be aliased.
+//
+// The spec dropped the dash0.com/system-version and dash0.com/system-visibility agentic workflow annotations.
+// [AgenticWorkflowAnnotations] lost Dash0ComsystemVersion and Dash0ComsystemVisibility, and AgenticWorkflowSystemVisibility with its constants is gone.
+// There is no alias, because the fields it typed are gone too.
+//
+// [GitHubDeploymentAgenticWorkflowTrigger].Spec and [GitHubDeploymentStatusAgenticWorkflowTrigger].Spec changed to [GitHubDeploymentAgenticWorkflowTriggerSpec], which has every field of [GitHubAgenticWorkflowTriggerSpec].
+// Change the type name in composite literals and variable declarations.
+//
+// ListRepositorySettingsVersionsResponse is now [DarkplaneListRepositorySettingsVersionsResponse]; the old name stays as a deprecated alias.
+//
+// [TimeSeriesAggregationAttributeModificationSpec].KeyMatcher changed from [Matcher] to *[Matcher], because the spec made keyMatcher optional: the keep_entity and drop_entity kinds leave it out.
+// Take the address of the matcher when you set it, and check for nil when you read it.
+//
+// New enums share values with released ones, so tools/postprocess keeps the released bare names of [DatasetAction], [Agent0ReasoningEffort],
+// [Agent0SandboxProfileType], [AgenticWorkflowConcurrencyPolicy], [SyntheticHttpCheckPluginKind] (Http), and [SyntheticCheckRetriesFixedKind] (Fixed).
+
+// ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
+//
+// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneListRepositorySettingsVersionsResponse] instead.
+type ListRepositorySettingsVersionsResponse = DarkplaneListRepositorySettingsVersionsResponse
 
 // DashboardDefinitionKind is a deprecated alias for [DashboardKind].
 //

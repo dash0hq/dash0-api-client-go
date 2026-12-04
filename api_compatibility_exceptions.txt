@@ -7,3 +7,17 @@
 # Note: interface method additions (": added") are filtered out automatically
 # and do not need to be listed here.
 
+# <NEXT_RELEASE>: the dev spec dropped the agentic workflow system annotations.
+AgenticWorkflowAnnotations.Dash0ComsystemVersion
+AgenticWorkflowAnnotations.Dash0ComsystemVisibility
+AgenticWorkflowSystemVisibility
+AgenticWorkflowSystemVisibilityBackground
+AgenticWorkflowSystemVisibilityManaged
+# <NEXT_RELEASE>: the dev spec retyped dataset grants and removed permittedActions.
+DatasetSpec.Permissions
+DatasetSpec.PermittedActions
+# <NEXT_RELEASE>: the dev spec gave GitHub deployment triggers their own spec type.
+GitHubDeploymentAgenticWorkflowTrigger.Spec
+GitHubDeploymentStatusAgenticWorkflowTrigger.Spec
+# <NEXT_RELEASE>: the dev spec made keyMatcher optional, for the entity kinds.
+TimeSeriesAggregationAttributeModificationSpec.KeyMatcher
