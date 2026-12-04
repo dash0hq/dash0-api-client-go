@@ -3229,18 +3229,18 @@ func ExampleGetDarkplaneRepositorySettingsVersion() {
 }
 
 func ExampleAlignDatasetPermissionLevels() {
-	desired := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetPermission{
-		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetAction{dash0.DatasetRead, dash0.DatasetWrite}},
+	desired := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetGrant{
+		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetGrantAction{dash0.DatasetGrantActionDatasetRead, dash0.DatasetGrantActionDatasetWrite}},
 	}}}
 	// GET returns the edit bundle the server stored for [dataset:read, dataset:write].
-	actual := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetPermission{
-		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetAction{
-			dash0.DatasetRead,
-			dash0.DatasetCreateSyntheticCheck,
-			dash0.DatasetCreateCheckRule,
-			dash0.DatasetCreateRecordingRuleGroup,
-			dash0.DatasetCreateSLO,
-			dash0.DatasetManagePlatformVariablesAndSecrets,
+	actual := &dash0.DatasetDefinition{Spec: dash0.DatasetSpec{Permissions: &[]dash0.DatasetGrant{
+		{Role: dash0.Ptr("basic_member"), Actions: []dash0.DatasetGrantAction{
+			dash0.DatasetGrantActionDatasetRead,
+			dash0.DatasetGrantAction(dash0.DatasetCreateSyntheticCheck),
+			dash0.DatasetGrantAction(dash0.DatasetCreateCheckRule),
+			dash0.DatasetGrantAction(dash0.DatasetCreateRecordingRuleGroup),
+			dash0.DatasetGrantAction(dash0.DatasetCreateSLO),
+			dash0.DatasetGrantAction(dash0.DatasetManagePlatformVariablesAndSecrets),
 		}},
 	}}}
 

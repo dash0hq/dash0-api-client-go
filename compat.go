@@ -267,6 +267,29 @@ package dash0
 // When the origin is set and dash0.com/id differs from it, metadata.dash0Extensions.id stays nil, because the API rejects a create whose origin and dash0Extensions.id differ.
 // Code that relied on these functions to remove the origin must now delete the label itself.
 // [StripCheckRuleServerFields] still removes dash0.com/origin, because a check rule's labels are Prometheus alert labels, not its origin.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// The spec no longer has the dash0.com/system-version and dash0.com/system-visibility agentic workflow annotations.
+// [AgenticWorkflowAnnotations] lost Dash0ComsystemVersion and Dash0ComsystemVisibility, and AgenticWorkflowSystemVisibility with its Background and Managed constants is gone.
+// There is no alias, because the fields they typed are gone too.
+//
+// [GitHubDeploymentAgenticWorkflowTrigger].Spec and [GitHubDeploymentStatusAgenticWorkflowTrigger].Spec changed from [GitHubAgenticWorkflowTriggerSpec] to [GitHubDeploymentAgenticWorkflowTriggerSpec].
+// The new type has every field of the old one, so change the type name in composite literals and variable declarations.
+// There is no alias, because a struct field type cannot be aliased.
+//
+// ListRepositorySettingsVersionsResponse is now [DarkplaneListRepositorySettingsVersionsResponse].
+// The old name stays as a deprecated alias.
+//
+// [DatasetSpec].Permissions changed from *[]DatasetPermission to *[][DatasetGrant], whose Actions is a [DatasetGrantAction] slice.
+// Write a grant as a level with [DatasetGrantActionDatasetRead], [DatasetGrantActionDatasetWrite], and [DatasetGrantActionDatasetDelete], or convert a [DatasetAction] with DatasetGrantAction(action).
+// [DatasetSpec].PermittedActions is gone, and [StripDatasetServerFields] no longer clears it.
+// There is no alias, because a struct field type cannot be aliased.
+
+// ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
+//
+// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneListRepositorySettingsVersionsResponse] instead.
+type ListRepositorySettingsVersionsResponse = DarkplaneListRepositorySettingsVersionsResponse
 
 // DashboardDefinitionKind is a deprecated alias for [DashboardKind].
 //
