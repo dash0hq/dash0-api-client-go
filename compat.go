@@ -268,7 +268,7 @@ package dash0
 // Code that relied on these functions to remove the origin must now delete the label itself.
 // [StripCheckRuleServerFields] still removes dash0.com/origin, because a check rule's labels are Prometheus alert labels, not its origin.
 //
-// # Migration guide (<NEXT_RELEASE>)
+// # Migration guide (v1.39.0)
 //
 // The spec no longer has the dash0.com/system-version and dash0.com/system-visibility agentic workflow annotations.
 // [AgenticWorkflowAnnotations] lost Dash0ComsystemVersion and Dash0ComsystemVisibility, and AgenticWorkflowSystemVisibility with its Background and Managed constants is gone.
@@ -288,7 +288,7 @@ package dash0
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //
-// Deprecated: since <NEXT_RELEASE>. Use [DarkplaneListRepositorySettingsVersionsResponse] instead.
+// Deprecated: since v1.39.0. Use [DarkplaneListRepositorySettingsVersionsResponse] instead.
 type ListRepositorySettingsVersionsResponse = DarkplaneListRepositorySettingsVersionsResponse
 
 // DashboardDefinitionKind is a deprecated alias for [DashboardKind].

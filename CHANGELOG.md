@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.39.0
+
+
+### Features
+- regenerate for time series aggregation entity kinds and gaugeAggregation (#93)
+
 ## v1.38.0
 
 
