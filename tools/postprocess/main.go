@@ -286,60 +286,60 @@ var typedConstRenames = map[string]map[string]string{
 		"Approved": "EvaluationOutcomeApproved",
 		"Rejected": "EvaluationOutcomeRejected",
 	},
-	"ExperimentApiVersion": {
-		"Dash0Comv1alpha1": "ExperimentApiVersionDash0Comv1alpha1",
+	"AutoMergeTestApiVersion": {
+		"Dash0Comv1alpha1": "AutoMergeTestApiVersionDash0Comv1alpha1",
 	},
-	"ExperimentCreateStatus": {
-		"Accepted": "ExperimentCreateStatusAccepted",
+	"AutoMergeTestCreateStatus": {
+		"Accepted": "AutoMergeTestCreateStatusAccepted",
 	},
-	"ExperimentCriterionValueSource": {
-		"CandidatePromptRerun":  "ExperimentCriterionValueSourceCandidatePromptRerun",
-		"CurrentRunReused":      "ExperimentCriterionValueSourceCurrentRunReused",
-		"ProductionValueReused": "ExperimentCriterionValueSourceProductionValueReused",
+	"AutoMergeTestCriterionValueSource": {
+		"CandidatePromptRerun":  "AutoMergeTestCriterionValueSourceCandidatePromptRerun",
+		"CurrentRunReused":      "AutoMergeTestCriterionValueSourceCurrentRunReused",
+		"ProductionValueReused": "AutoMergeTestCriterionValueSourceProductionValueReused",
 	},
-	"ExperimentEvidenceCutoffReason": {
-		"FinalHeadCommit":       "ExperimentEvidenceCutoffReasonFinalHeadCommit",
-		"LinkedApproval":        "ExperimentEvidenceCutoffReasonLinkedApproval",
-		"SourceEvaluationStart": "ExperimentEvidenceCutoffReasonSourceEvaluationStart",
+	"AutoMergeTestEvidenceCutoffReason": {
+		"FinalHeadCommit":       "AutoMergeTestEvidenceCutoffReasonFinalHeadCommit",
+		"LinkedApproval":        "AutoMergeTestEvidenceCutoffReasonLinkedApproval",
+		"SourceEvaluationStart": "AutoMergeTestEvidenceCutoffReasonSourceEvaluationStart",
 	},
-	"ExperimentExecutionMode": {
-		"Deterministic": "ExperimentExecutionModeDeterministic",
-		"Prompt":        "ExperimentExecutionModePrompt",
-		"Replay":        "ExperimentExecutionModeReplay",
+	"AutoMergeTestExecutionMode": {
+		"Deterministic": "AutoMergeTestExecutionModeDeterministic",
+		"Prompt":        "AutoMergeTestExecutionModePrompt",
+		"Replay":        "AutoMergeTestExecutionModeReplay",
 	},
-	"ExperimentKind": {
-		"DarkplaneExperiment": "ExperimentKindDarkplaneExperiment",
+	"AutoMergeTestKind": {
+		"DarkplaneExperiment": "AutoMergeTestKindDarkplaneExperiment",
 	},
-	"ExperimentReplayBaselineSource": {
-		"Current": "ExperimentReplayBaselineSourceCurrent",
-		"Version": "ExperimentReplayBaselineSourceVersion",
+	"AutoMergeTestReplayBaselineSource": {
+		"Current": "AutoMergeTestReplayBaselineSourceCurrent",
+		"Version": "AutoMergeTestReplayBaselineSourceVersion",
 	},
-	"ExperimentReplayConfigurationSource": {
-		"Current": "ExperimentReplayConfigurationSourceCurrent",
-		"Draft":   "ExperimentReplayConfigurationSourceDraft",
-		"Version": "ExperimentReplayConfigurationSourceVersion",
+	"AutoMergeTestReplayConfigurationSource": {
+		"Current": "AutoMergeTestReplayConfigurationSourceCurrent",
+		"Draft":   "AutoMergeTestReplayConfigurationSourceDraft",
+		"Version": "AutoMergeTestReplayConfigurationSourceVersion",
 	},
-	"ExperimentReplayMode": {
-		"Replay": "ExperimentReplayModeReplay",
+	"AutoMergeTestReplayMode": {
+		"Replay": "AutoMergeTestReplayModeReplay",
 	},
-	"ExperimentResultKind": {
-		"DarkplaneExperimentResult": "ExperimentResultKindDarkplaneExperimentResult",
+	"AutoMergeTestResultKind": {
+		"DarkplaneExperimentResult": "AutoMergeTestResultKindDarkplaneExperimentResult",
 	},
-	"ExperimentResultStatus": {
-		"Cancelled": "ExperimentResultStatusCancelled",
-		"Completed": "ExperimentResultStatusCompleted",
-		"Failed":    "ExperimentResultStatusFailed",
-		"Pending":   "ExperimentResultStatusPending",
-		"Running":   "ExperimentResultStatusRunning",
-		"Skipped":   "ExperimentResultStatusSkipped",
+	"AutoMergeTestResultStatus": {
+		"Cancelled": "AutoMergeTestResultStatusCancelled",
+		"Completed": "AutoMergeTestResultStatusCompleted",
+		"Failed":    "AutoMergeTestResultStatusFailed",
+		"Pending":   "AutoMergeTestResultStatusPending",
+		"Running":   "AutoMergeTestResultStatusRunning",
+		"Skipped":   "AutoMergeTestResultStatusSkipped",
 	},
-	"ExperimentStatus": {
-		"Cancelled":             "ExperimentStatusCancelled",
-		"Completed":             "ExperimentStatusCompleted",
-		"CompletedWithFailures": "ExperimentStatusCompletedWithFailures",
-		"Failed":                "ExperimentStatusFailed",
-		"Pending":               "ExperimentStatusPending",
-		"Running":               "ExperimentStatusRunning",
+	"AutoMergeTestStatus": {
+		"Cancelled":             "AutoMergeTestStatusCancelled",
+		"Completed":             "AutoMergeTestStatusCompleted",
+		"CompletedWithFailures": "AutoMergeTestStatusCompletedWithFailures",
+		"Failed":                "AutoMergeTestStatusFailed",
+		"Pending":               "AutoMergeTestStatusPending",
+		"Running":               "AutoMergeTestStatusRunning",
 	},
 	"FeedbackDefinitionKind": {
 		"DarkplaneFeedback": "FeedbackDefinitionKindDarkplaneFeedback",

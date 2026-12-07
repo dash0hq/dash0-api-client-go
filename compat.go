@@ -285,6 +285,19 @@ package dash0
 // Write a grant as a level with [DatasetGrantActionDatasetRead], [DatasetGrantActionDatasetWrite], and [DatasetGrantActionDatasetDelete], or convert a [DatasetAction] with DatasetGrantAction(action).
 // [DatasetSpec].PermittedActions is gone, and [StripDatasetServerFields] no longer clears it.
 // There is no alias, because a struct field type cannot be aliased.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// The spec renamed the AutoMerge experiments to tests: the endpoints moved from /api/darkplane/.../experiments to /api/darkplane/.../tests,
+// and every Experiment* schema is now an AutoMergeTest* schema, such as [AutoMergeTest], [AutoMergeTestStatus], and [CreateAutoMergeTestRequest].
+// The generated Experiment* types and constants and the generated experiments methods are gone without aliases; rename Experiment to AutoMergeTest in your code.
+// The document kind is still DarkplaneExperiment ([AutoMergeTestKindDarkplaneExperiment]), and responses still carry the test under the experiment property.
+//
+// [Client] gained the AutoMerge sample and test methods [Client.ListDarkplaneSamples], [Client.GetDarkplaneSample],
+// [Client.CreateDarkplaneSample], [Client.UpsertDarkplaneSample], [Client.DeleteDarkplaneSample], [Client.ListAutoMergeTests],
+// [Client.GetAutoMergeTest], [Client.GetAutoMergeTestResult], [Client.GetAutoMergeTestAvailability], and [Client.CreateAutoMergeTest].
+// Custom [Client] implementations and wrappers must add all 10 methods.
+// dash0test.MockClient implements them through matching *Func fields, such as ListDarkplaneSamplesFunc.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //
