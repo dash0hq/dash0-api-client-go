@@ -159,8 +159,6 @@ var constRenames = map[string]string{
 	"ReviewAgentStats":                      "EvalToolIdReviewAgentStats",
 	"SloStatus":                             "EvalToolIdSloStatus",
 	"IssueId":                               "FailedCheckSilencedTriggerVariableNameIssueId",
-	"Background":                            "AgenticWorkflowSystemVisibilityBackground",
-	"Managed":                               "AgenticWorkflowSystemVisibilityManaged",
 	"Dash0AwsLogGroupInstrumentationPolicy": "AwsLogGroupPolicyKindDash0AwsLogGroupInstrumentationPolicy",
 	"Dash0TelemetryTransformationRule":      "TelemetryTransformationRuleDefinitionKindDash0TelemetryTransformationRule",
 }
@@ -181,6 +179,269 @@ var typedConstRenames = map[string]map[string]string{
 	"AwsLogGroupPolicyDisposition": {
 		"Keep":   "AwsLogGroupPolicyDispositionKeep",
 		"Remove": "AwsLogGroupPolicyDispositionRemove",
+	},
+	// New enums share these values, which prefixed the released bare names.
+	// Keep the released names.
+	"Agent0SandboxProfileType": {
+		"Agent0SandboxProfileTypeCatalog": "Catalog",
+		"Agent0SandboxProfileTypeCustom":  "Custom",
+		"Agent0SandboxProfileTypeDefault": "Default",
+	},
+	"AgenticWorkflowConcurrencyPolicy": {
+		"AgenticWorkflowConcurrencyPolicyParallel":  "Parallel",
+		"AgenticWorkflowConcurrencyPolicyQueue":     "Queue",
+		"AgenticWorkflowConcurrencyPolicySkip":      "Skip",
+		"AgenticWorkflowConcurrencyPolicySupersede": "Supersede",
+	},
+	"DatasetAction": {
+		"DatasetActionDatasetCreateAgent0Automation":            "DatasetCreateAgent0Automation",
+		"DatasetActionDatasetCreateCheckRule":                   "DatasetCreateCheckRule",
+		"DatasetActionDatasetCreateRecordingRuleGroup":          "DatasetCreateRecordingRuleGroup",
+		"DatasetActionDatasetCreateSLO":                         "DatasetCreateSLO",
+		"DatasetActionDatasetCreateSyntheticCheck":              "DatasetCreateSyntheticCheck",
+		"DatasetActionDatasetDelete":                            "DatasetDelete",
+		"DatasetActionDatasetManagePlatformVariablesAndSecrets": "DatasetManagePlatformVariablesAndSecrets",
+		"DatasetActionDatasetManageSandboxEnvironments":         "DatasetManageSandboxEnvironments",
+		"DatasetActionDatasetRead":                              "DatasetRead",
+		"DatasetActionDatasetWrite":                             "DatasetWrite",
+	},
+	"SyntheticHttpCheckPluginKind": {
+		"SyntheticHttpCheckPluginKindHttp": "Http",
+	},
+	"AuthTokenAction": {
+		"AuthTokenActionAsterisk":         "Asterisk",
+		"AuthTokenActionAsteriskRead":     "AsteriskRead",
+		"AuthTokenActionEdgeSettingsRead": "EdgeSettingsRead",
+		"AuthTokenActionIngest":           "Ingest",
+		"AuthTokenActionIngestDebuginfo":  "IngestDebuginfo",
+		"AuthTokenActionIngestLogs":       "IngestLogs",
+		"AuthTokenActionIngestMetrics":    "IngestMetrics",
+		"AuthTokenActionIngestProfiles":   "IngestProfiles",
+		"AuthTokenActionIngestSpans":      "IngestSpans",
+		// New since v1.38.0, pinned before release.
+		"BillingRead":           "AuthTokenActionBillingRead",
+		"CollectorFleetConnect": "AuthTokenActionCollectorFleetConnect",
+	},
+	"SyntheticCheckRetriesFixedKind": {
+		"SyntheticCheckRetriesFixedKindFixed": "Fixed",
+	},
+	// Every enum constant new since v1.38.0, pinned before release so a spec
+	// collision, or one going away, cannot rename it. oapi-codegen names a
+	// constant either bare or with its type prefix, so each pin maps the bare
+	// name to the name it has now.
+	"Agent0ModelClassPreference": {
+		"Auto": "Agent0ModelClassPreferenceAuto",
+	},
+	"AgenticWorkflowAgentType": {
+		"Adhoc":      "AgenticWorkflowAgentTypeAdhoc",
+		"Background": "AgenticWorkflowAgentTypeBackground",
+		"Custom":     "AgenticWorkflowAgentTypeCustom",
+		"Managed":    "AgenticWorkflowAgentTypeManaged",
+	},
+	"AgenticWorkflowBusyThreadPolicy": {
+		"Batch": "AgenticWorkflowBusyThreadPolicyBatch",
+		"Queue": "AgenticWorkflowBusyThreadPolicyQueue",
+	},
+	"AgreementOutcome": {
+		"Agree":                 "AgreementOutcomeAgree",
+		"AgreeHold":             "AgreementOutcomeAgreeHold",
+		"DarkplaneOverApproved": "AgreementOutcomeDarkplaneOverApproved",
+		"DarkplaneOverCautious": "AgreementOutcomeDarkplaneOverCautious",
+	},
+	"AppliedPricingTermType": {
+		"GracePeriod": "AppliedPricingTermTypeGracePeriod",
+		"Percentage":  "AppliedPricingTermTypePercentage",
+	},
+	"BillingDimension": {
+		"ExtendedRetention": "BillingDimensionExtendedRetention",
+		"Index":             "BillingDimensionIndex",
+		"Ingest":            "BillingDimensionIngest",
+	},
+	"BillingForecastGroupBy": {
+		"Dataset": "BillingForecastGroupByDataset",
+	},
+	"BillingPeriodStatus": {
+		"Closed": "BillingPeriodStatusClosed",
+		"Open":   "BillingPeriodStatusOpen",
+	},
+	"BillingUsageGroupBy": {
+		"Dataset":       "BillingUsageGroupByDataset",
+		"ModelClass":    "BillingUsageGroupByModelClass",
+		"Principal":     "BillingUsageGroupByPrincipal",
+		"PrincipalKind": "BillingUsageGroupByPrincipalKind",
+	},
+	"DatasetGrantAction": {
+		"DatasetDelete": "DatasetGrantActionDatasetDelete",
+		"DatasetRead":   "DatasetGrantActionDatasetRead",
+		"DatasetWrite":  "DatasetGrantActionDatasetWrite",
+	},
+	"EvaluationOutcome": {
+		"Approved": "EvaluationOutcomeApproved",
+		"Rejected": "EvaluationOutcomeRejected",
+	},
+	"ExperimentApiVersion": {
+		"Dash0Comv1alpha1": "ExperimentApiVersionDash0Comv1alpha1",
+	},
+	"ExperimentCreateStatus": {
+		"Accepted": "ExperimentCreateStatusAccepted",
+	},
+	"ExperimentCriterionValueSource": {
+		"CandidatePromptRerun":  "ExperimentCriterionValueSourceCandidatePromptRerun",
+		"CurrentRunReused":      "ExperimentCriterionValueSourceCurrentRunReused",
+		"ProductionValueReused": "ExperimentCriterionValueSourceProductionValueReused",
+	},
+	"ExperimentEvidenceCutoffReason": {
+		"FinalHeadCommit":       "ExperimentEvidenceCutoffReasonFinalHeadCommit",
+		"LinkedApproval":        "ExperimentEvidenceCutoffReasonLinkedApproval",
+		"SourceEvaluationStart": "ExperimentEvidenceCutoffReasonSourceEvaluationStart",
+	},
+	"ExperimentExecutionMode": {
+		"Deterministic": "ExperimentExecutionModeDeterministic",
+		"Prompt":        "ExperimentExecutionModePrompt",
+		"Replay":        "ExperimentExecutionModeReplay",
+	},
+	"ExperimentKind": {
+		"DarkplaneExperiment": "ExperimentKindDarkplaneExperiment",
+	},
+	"ExperimentReplayBaselineSource": {
+		"Current": "ExperimentReplayBaselineSourceCurrent",
+		"Version": "ExperimentReplayBaselineSourceVersion",
+	},
+	"ExperimentReplayConfigurationSource": {
+		"Current": "ExperimentReplayConfigurationSourceCurrent",
+		"Draft":   "ExperimentReplayConfigurationSourceDraft",
+		"Version": "ExperimentReplayConfigurationSourceVersion",
+	},
+	"ExperimentReplayMode": {
+		"Replay": "ExperimentReplayModeReplay",
+	},
+	"ExperimentResultKind": {
+		"DarkplaneExperimentResult": "ExperimentResultKindDarkplaneExperimentResult",
+	},
+	"ExperimentResultStatus": {
+		"Cancelled": "ExperimentResultStatusCancelled",
+		"Completed": "ExperimentResultStatusCompleted",
+		"Failed":    "ExperimentResultStatusFailed",
+		"Pending":   "ExperimentResultStatusPending",
+		"Running":   "ExperimentResultStatusRunning",
+		"Skipped":   "ExperimentResultStatusSkipped",
+	},
+	"ExperimentStatus": {
+		"Cancelled":             "ExperimentStatusCancelled",
+		"Completed":             "ExperimentStatusCompleted",
+		"CompletedWithFailures": "ExperimentStatusCompletedWithFailures",
+		"Failed":                "ExperimentStatusFailed",
+		"Pending":               "ExperimentStatusPending",
+		"Running":               "ExperimentStatusRunning",
+	},
+	"FeedbackDefinitionKind": {
+		"DarkplaneFeedback": "FeedbackDefinitionKindDarkplaneFeedback",
+	},
+	"FeedbackOrigin": {
+		"Direct":   "FeedbackOriginDirect",
+		"Reaction": "FeedbackOriginReaction",
+		"Relayed":  "FeedbackOriginRelayed",
+	},
+	"FeedbackSentiment": {
+		"Negative": "FeedbackSentimentNegative",
+		"Positive": "FeedbackSentimentPositive",
+	},
+	"FeedbackSourceKind": {
+		"Slack": "FeedbackSourceKindSlack",
+	},
+	"FixedSampleSelectorType": {
+		"Fixed": "FixedSampleSelectorTypeFixed",
+	},
+	"ForecastBaselineWindow": {
+		"N1h":  "ForecastBaselineWindowN1h",
+		"N24h": "ForecastBaselineWindowN24h",
+		"N30m": "ForecastBaselineWindowN30m",
+		"N7d":  "ForecastBaselineWindowN7d",
+	},
+	"ForecastCycleSource": {
+		"Default30d":   "ForecastCycleSourceDefault30d",
+		"PostTrial":    "ForecastCycleSourcePostTrial",
+		"Subscription": "ForecastCycleSourceSubscription",
+	},
+	"HttpOAuth2GrantType": {
+		"ClientCredentials": "HttpOAuth2GrantTypeClientCredentials",
+		"Password":          "HttpOAuth2GrantTypePassword",
+	},
+	"HttpOAuth2TokenAuthentication": {
+		"BasicHeader": "HttpOAuth2TokenAuthenticationBasicHeader",
+		"Body":        "HttpOAuth2TokenAuthenticationBody",
+	},
+	"MovingSampleSelectorType": {
+		"Moving": "MovingSampleSelectorTypeMoving",
+	},
+	"OperationPatternRulesMode": {
+		"Disable": "OperationPatternRulesModeDisable",
+		"DryRun":  "OperationPatternRulesModeDryRun",
+		"Enable":  "OperationPatternRulesModeEnable",
+	},
+	"PrWorkType": {
+		"BugFix":           "PrWorkTypeBugFix",
+		"Chore":            "PrWorkTypeChore",
+		"DependencyUpdate": "PrWorkTypeDependencyUpdate",
+		"Documentation":    "PrWorkTypeDocumentation",
+		"Feature":          "PrWorkTypeFeature",
+		"InternalTooling":  "PrWorkTypeInternalTooling",
+		"Performance":      "PrWorkTypePerformance",
+		"Refactor":         "PrWorkTypeRefactor",
+		"TestOnly":         "PrWorkTypeTestOnly",
+	},
+	"PullRequestState": {
+		"Closed": "PullRequestStateClosed",
+		"Merged": "PullRequestStateMerged",
+		"Open":   "PullRequestStateOpen",
+	},
+	"RepositoryProvider": {
+		"Bitbucket": "RepositoryProviderBitbucket",
+	},
+	"SampleApiVersion": {
+		"Dash0Comv1alpha1": "SampleApiVersionDash0Comv1alpha1",
+	},
+	"SampleKind": {
+		"DarkplaneSample": "SampleKindDarkplaneSample",
+	},
+	"SampleMergedWithinDays": {
+		"N30": "SampleMergedWithinDaysN30",
+		"N90": "SampleMergedWithinDaysN90",
+	},
+	"SignalKind": {
+		"Agent0Credit":         "SignalKindAgent0Credit",
+		"ConvertedSpanEvent":   "SignalKindConvertedSpanEvent",
+		"ExponentialHistogram": "SignalKindExponentialHistogram",
+		"Gauge":                "SignalKindGauge",
+		"Histogram":            "SignalKindHistogram",
+		"LogRecord":            "SignalKindLogRecord",
+		"ProfileSample":        "SignalKindProfileSample",
+		"SessionReplay":        "SignalKindSessionReplay",
+		"Span":                 "SignalKindSpan",
+		"SpanEvent":            "SignalKindSpanEvent",
+		"Storage120days":       "SignalKindStorage120days",
+		"Storage210days":       "SignalKindStorage210days",
+		"Storage390days":       "SignalKindStorage390days",
+		"Storage60days":        "SignalKindStorage60days",
+		"Storage90days":        "SignalKindStorage90days",
+		"Sum":                  "SignalKindSum",
+		"Summary":              "SignalKindSummary",
+		"SyntheticHttpCheck":   "SignalKindSyntheticHttpCheck",
+		"UniqueCommitter":      "SignalKindUniqueCommitter",
+		"WebEventLog":          "SignalKindWebEventLog",
+		"WebEventSpan":         "SignalKindWebEventSpan",
+	},
+	"SyntheticCheckAttemptOutcome": {
+		"Critical": "SyntheticCheckAttemptOutcomeCritical",
+		"Degraded": "SyntheticCheckAttemptOutcomeDegraded",
+		"Healthy":  "SyntheticCheckAttemptOutcomeHealthy",
+	},
+	"SyntheticCheckType": {
+		"Browser": "SyntheticCheckTypeBrowser",
+		"Http":    "SyntheticCheckTypeHttp",
+	},
+	"SyntheticHttpErrorType": {
+		"Auth": "SyntheticHttpErrorTypeAuth",
 	},
 }
 

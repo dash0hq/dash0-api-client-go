@@ -7,3 +7,15 @@
 # Note: interface method additions (": added") are filtered out automatically
 # and do not need to be listed here.
 
+# <NEXT_RELEASE>: the spec removed the dash0.com/system-version and dash0.com/system-visibility agentic workflow annotations.
+AgenticWorkflowAnnotations.Dash0ComsystemVersion
+AgenticWorkflowAnnotations.Dash0ComsystemVisibility
+AgenticWorkflowSystemVisibility
+AgenticWorkflowSystemVisibilityBackground
+AgenticWorkflowSystemVisibilityManaged
+# <NEXT_RELEASE>: the spec gave GitHub deployment triggers their own spec type.
+GitHubDeploymentAgenticWorkflowTrigger.Spec
+GitHubDeploymentStatusAgenticWorkflowTrigger.Spec
+# <NEXT_RELEASE>: dataset grants take the new DatasetGrant type, and permittedActions left the dataset spec.
+DatasetSpec.Permissions
+DatasetSpec.PermittedActions
