@@ -161,6 +161,13 @@ var constRenames = map[string]string{
 	"IssueId":                               "FailedCheckSilencedTriggerVariableNameIssueId",
 	"Dash0AwsLogGroupInstrumentationPolicy": "AwsLogGroupPolicyKindDash0AwsLogGroupInstrumentationPolicy",
 	"Dash0TelemetryTransformationRule":      "TelemetryTransformationRuleDefinitionKindDash0TelemetryTransformationRule",
+	// TimeSeriesAggregationGaugeAggregation shares "max" with Agent0ReasoningEffort,
+	// so oapi-codegen prefixes these. Keep the released bare names.
+	"Agent0ReasoningEffortHigh":   "High",
+	"Agent0ReasoningEffortLow":    "Low",
+	"Agent0ReasoningEffortMax":    "Max",
+	"Agent0ReasoningEffortMedium": "Medium",
+	"Agent0ReasoningEffortXhigh":  "Xhigh",
 }
 
 // typedConstRenames maps an enum type to the renames of its constants. Unlike
@@ -442,6 +449,17 @@ var typedConstRenames = map[string]map[string]string{
 	},
 	"SyntheticHttpErrorType": {
 		"Auth": "SyntheticHttpErrorTypeAuth",
+	},
+	"TimeSeriesAggregationAttributeModificationKind": {
+		"DropEntity": "TimeSeriesAggregationAttributeModificationKindDropEntity",
+		"KeepEntity": "TimeSeriesAggregationAttributeModificationKindKeepEntity",
+	},
+	"TimeSeriesAggregationGaugeAggregation": {
+		"Avg":  "TimeSeriesAggregationGaugeAggregationAvg",
+		"Last": "TimeSeriesAggregationGaugeAggregationLast",
+		"Max":  "TimeSeriesAggregationGaugeAggregationMax",
+		"Min":  "TimeSeriesAggregationGaugeAggregationMin",
+		"Sum":  "TimeSeriesAggregationGaugeAggregationSum",
 	},
 }
 
