@@ -81,6 +81,18 @@ type Client interface {
 	DeleteDarkplaneRepositorySettings(ctx context.Context, repositoryID string) error
 	ListDarkplaneRepositorySettingsVersions(ctx context.Context, repositoryID string) ([]RepositorySettingsDefinition, error)
 
+	// Darkplane AutoMerge samples and tests
+	ListAutoMergeSamples(ctx context.Context, repositoryID string) ([]SampleEntry, error)
+	GetAutoMergeSample(ctx context.Context, originOrID string) (*SampleEntry, error)
+	CreateAutoMergeSample(ctx context.Context, sample *SampleDefinition) (*SampleDefinition, error)
+	UpsertAutoMergeSample(ctx context.Context, originOrID string, sample *SampleDefinition) (*SampleDefinition, error)
+	DeleteAutoMergeSample(ctx context.Context, originOrID string) error
+	ListAutoMergeTests(ctx context.Context, repositoryID string, executionMode AutoMergeTestExecutionMode) ([]AutoMergeTest, error)
+	GetAutoMergeTest(ctx context.Context, testID string) (*GetAutoMergeTestResponse, error)
+	GetAutoMergeTestResult(ctx context.Context, testID, resultID string) (*GetAutoMergeTestResultResponse, error)
+	GetAutoMergeTestAvailability(ctx context.Context, repositoryID, sampleOriginOrID string) (*AutoMergeTestAvailability, error)
+	CreateAutoMergeTest(ctx context.Context, repositoryID string, request *CreateAutoMergeTestRequest) (*CreateAutoMergeTestResponse, error)
+
 	// AWS log-group instrumentation policies
 	GetAwsLogGroupInstrumentationPolicy(ctx context.Context, integrationID string) (*AwsLogGroupInstrumentationPolicy, error)
 	UpdateAwsLogGroupInstrumentationPolicy(ctx context.Context, integrationID string, policy *AwsLogGroupInstrumentationPolicy) (*AwsLogGroupInstrumentationPolicy, error)

@@ -285,6 +285,26 @@ package dash0
 // Write a grant as a level with [DatasetGrantActionDatasetRead], [DatasetGrantActionDatasetWrite], and [DatasetGrantActionDatasetDelete], or convert a [DatasetAction] with DatasetGrantAction(action).
 // [DatasetSpec].PermittedActions is gone, and [StripDatasetServerFields] no longer clears it.
 // There is no alias, because a struct field type cannot be aliased.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// The spec renamed the AutoMerge experiments to tests: the endpoints moved from /api/darkplane/.../experiments to /api/darkplane/.../tests,
+// and every Experiment* schema is now an AutoMergeTest* schema, such as [AutoMergeTest], [AutoMergeTestStatus], and [CreateAutoMergeTestRequest].
+// The generated Experiment* types and constants and the generated experiments methods are gone without aliases; rename Experiment to AutoMergeTest in your code.
+// The document kinds are now AutoMergeTest ([AutoMergeTestKindAutoMergeTest]) and AutoMergeTestResult ([AutoMergeTestResultKindAutoMergeTestResult]),
+// and [GetAutoMergeTestResponse] and [CreateAutoMergeTestResponse] carry the test under the test property (Go field Test).
+//
+// The sample types follow the reshaped AutoMergeSample document, also without aliases. metadata.name is the sample's name and the
+// dash0.com/display-name annotation its readable name. [SampleSpec] holds only repository.id ([SampleRepository]) and selector.
+// A moving selector takes mergedWithin as a duration such as "90d" and filters as [FilterCriteria], which replace MovingSampleFilters,
+// PrWorkType, AgreementOutcome, and SampleMergedWithinDays. The kind constant is [SampleKindAutoMergeSample].
+// A sample's pull-request count and last use moved to [SampleEntry], which [Client.ListAutoMergeSamples] and [Client.GetAutoMergeSample] return.
+//
+// [Client] gained the AutoMerge sample and test methods [Client.ListAutoMergeSamples], [Client.GetAutoMergeSample],
+// [Client.CreateAutoMergeSample], [Client.UpsertAutoMergeSample], [Client.DeleteAutoMergeSample], [Client.ListAutoMergeTests],
+// [Client.GetAutoMergeTest], [Client.GetAutoMergeTestResult], [Client.GetAutoMergeTestAvailability], and [Client.CreateAutoMergeTest].
+// Custom [Client] implementations and wrappers must add all 10 methods.
+// dash0test.MockClient implements them through matching *Func fields, such as ListAutoMergeSamplesFunc.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //
