@@ -149,11 +149,11 @@ spec:
 	assert.JSONEq(t, want, string(got))
 }
 
-func TestUnmarshal_DarkplaneSampleRoundTrip(t *testing.T) {
+func TestUnmarshal_AutoMergeSampleRoundTrip(t *testing.T) {
 	const input = `apiVersion: dash0.com/v1alpha1
-kind: DarkplaneSample
+kind: AutoMergeSample
 metadata:
-  name: Risky dependency updates
+  name: risky-dependency-updates
   labels:
     dash0.com/id: 5f0c8a2e-1b3d-4e6f-8a9b-0c1d2e3f4a5b
     dash0.com/origin: risky-dependency-updates
@@ -161,39 +161,49 @@ metadata:
     dash0.com/created-at: "2026-11-01T09:00:00Z"
     dash0.com/updated-at: "2026-11-02T09:00:00.123456789Z"
     dash0.com/created-by: member-1
+    dash0.com/display-name: Risky dependency updates
 spec:
-  repositoryId: 0b7f1c2e-4a5d-4e8f-9c61-2d3a4b5c6d7e
-  creatorId: member-1
-  name: Risky dependency updates
-  pullRequestCount: 25
-  lastUsedAt: "2026-11-20T12:00:00Z"
+  repository:
+    id: 0b7f1c2e-4a5d-4e8f-9c61-2d3a4b5c6d7e
   selector:
     type: moving
     limit: 25
+    mergedWithin: 90d
     filters:
-      workTypes: [dependency_update]
-      evaluationOutcomes: [approved]
-      agreementOutcomes: [darkplane_over_approved]
-      feedbackSentiments: [negative]
-      mergedWithinDays: 90
-      detectedRevert: false
+      - key: work_type
+        operator: is_one_of
+        values: [dependency_update]
+      - key: evaluation_outcome
+        operator: is
+        value: approved
+      - key: agreement_outcome
+        operator: is
+        value: darkplane_over_approved
+      - key: feedback_sentiment
+        operator: is_one_of
+        values: [negative]
 `
 	const want = `{
   "apiVersion":"dash0.com/v1alpha1",
-  "kind":"DarkplaneSample",
+  "kind":"AutoMergeSample",
   "metadata":{
-    "name":"Risky dependency updates",
+    "name":"risky-dependency-updates",
     "labels":{"dash0.com/id":"5f0c8a2e-1b3d-4e6f-8a9b-0c1d2e3f4a5b","dash0.com/origin":"risky-dependency-updates"},
-    "annotations":{"dash0.com/created-at":"2026-11-01T09:00:00Z","dash0.com/updated-at":"2026-11-02T09:00:00.123456789Z","dash0.com/created-by":"member-1"}
+    "annotations":{"dash0.com/created-at":"2026-11-01T09:00:00Z","dash0.com/updated-at":"2026-11-02T09:00:00.123456789Z","dash0.com/created-by":"member-1","dash0.com/display-name":"Risky dependency updates"}
   },
   "spec":{
-    "repositoryId":"0b7f1c2e-4a5d-4e8f-9c61-2d3a4b5c6d7e","creatorId":"member-1","name":"Risky dependency updates","pullRequestCount":25,"lastUsedAt":"2026-11-20T12:00:00Z",
-    "selector":{"type":"moving","limit":25,"filters":{"workTypes":["dependency_update"],"evaluationOutcomes":["approved"],"agreementOutcomes":["darkplane_over_approved"],"feedbackSentiments":["negative"],"mergedWithinDays":90,"detectedRevert":false}}
+    "repository":{"id":"0b7f1c2e-4a5d-4e8f-9c61-2d3a4b5c6d7e"},
+    "selector":{"type":"moving","limit":25,"mergedWithin":"90d","filters":[
+      {"key":"work_type","operator":"is_one_of","values":["dependency_update"]},
+      {"key":"evaluation_outcome","operator":"is","value":"approved"},
+      {"key":"agreement_outcome","operator":"is","value":"darkplane_over_approved"},
+      {"key":"feedback_sentiment","operator":"is_one_of","values":["negative"]}
+    ]}
   }
 }`
 	kind, err := DetectKind([]byte(input))
 	require.NoError(t, err)
-	assert.Equal(t, string(dash0.SampleKindDarkplaneSample), kind)
+	assert.Equal(t, string(dash0.SampleKindAutoMergeSample), kind)
 	var sample dash0.SampleDefinition
 	require.NoError(t, Unmarshal([]byte(input), &sample))
 	got, err := json.Marshal(sample)

@@ -17,12 +17,14 @@ const (
 	testAutoMergeTestID = "9a8b7c6d-5e4f-4a3b-9c2d-1e0f9a8b7c6d"
 )
 
-const sampleJSON = `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneSample","metadata":{"name":"Release candidates","labels":{"dash0.com/id":"` + testSampleID + `","dash0.com/origin":"release-candidates"},"annotations":{"dash0.com/created-at":"2026-11-01T09:00:00Z","dash0.com/updated-at":"2026-11-02T09:00:00Z","dash0.com/created-by":"member-1"}},"spec":{"repositoryId":"` + testRepositoryID + `","creatorId":"member-1","name":"Release candidates","selector":{"type":"fixed","pullRequestNumbers":[42,7]},"pullRequestCount":2,"lastUsedAt":"2026-11-20T12:00:00Z"}}`
+const sampleJSON = `{"apiVersion":"dash0.com/v1alpha1","kind":"AutoMergeSample","metadata":{"name":"release-candidates","labels":{"dash0.com/id":"` + testSampleID + `","dash0.com/origin":"release-candidates"},"annotations":{"dash0.com/created-at":"2026-11-01T09:00:00Z","dash0.com/updated-at":"2026-11-02T09:00:00Z","dash0.com/created-by":"member-1","dash0.com/display-name":"Release candidates"}},"spec":{"repository":{"id":"` + testRepositoryID + `"},"selector":{"type":"fixed","pullRequestNumbers":[42,7]}}}`
+
+const sampleEntryJSON = `{"sample":` + sampleJSON + `,"pullRequestCount":2,"lastUsedAt":"2026-11-20T12:00:00Z"}`
 
 const settingsSpecJSON = `{"botMode":"auto_approve","triggerMode":"auto","waitForChecks":true,"softThreshold":75,"softRiskCriteria":[],"protectedPaths":[],"fastTrackReverts":false}`
 
 func autoMergeTestJSON(id string) string {
-	return `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneExperiment","metadata":{"name":"Threshold trial","labels":{"dash0.com/id":"` + id + `"},"annotations":{}},"spec":{"repositoryId":"` + testRepositoryID + `","creatorId":"member-1","executionMode":"replay","status":"running","progress":{"total":2,"pending":1,"running":1,"completed":0,"failed":0,"skipped":0,"cancelled":0},"requestedPrCount":2,"changedDecisions":0,"comparedToBaseline":false,"draftConfiguration":true,"sampleId":"` + testSampleID + `","sampleName":"Release candidates","settingsVersion":null,"baselineSettingsVersion":null,"runError":null,"startedAt":"2026-12-01T10:00:00Z","finishedAt":null}}`
+	return `{"apiVersion":"dash0.com/v1alpha1","kind":"AutoMergeTest","metadata":{"name":"Threshold trial","labels":{"dash0.com/id":"` + id + `"},"annotations":{}},"spec":{"repositoryId":"` + testRepositoryID + `","creatorId":"member-1","executionMode":"replay","status":"running","progress":{"total":2,"pending":1,"running":1,"completed":0,"failed":0,"skipped":0,"cancelled":0},"requestedPrCount":2,"changedDecisions":0,"comparedToBaseline":false,"draftConfiguration":true,"sampleId":"` + testSampleID + `","sampleName":"Release candidates","settingsVersion":null,"baselineSettingsVersion":null,"runError":null,"startedAt":"2026-12-01T10:00:00Z","finishedAt":null}}`
 }
 
 func unmarshalSample(t *testing.T) *SampleDefinition {
@@ -53,46 +55,52 @@ func replayRequest(t *testing.T, settings *RepositorySettingsSpec) *CreateAutoMe
 	return request
 }
 
-func TestListDarkplaneSamples(t *testing.T) {
+func TestListAutoMergeSamples(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			t.Errorf("method = %s, want GET", r.Method)
 		}
 		assertEqual(t, "path", r.URL.Path, "/api/darkplane/repositories/"+testRepositoryID+"/samples")
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = io.WriteString(w, `{"samples":[`+sampleJSON+`],"maxPullRequests":50}`)
+		_, _ = io.WriteString(w, `{"samples":[`+sampleEntryJSON+`],"maxPullRequests":50}`)
 	}))
 	t.Cleanup(server.Close)
 
-	got, err := newTestClient(t, server.URL).ListDarkplaneSamples(context.Background(), testRepositoryID)
+	got, err := newTestClient(t, server.URL).ListAutoMergeSamples(context.Background(), testRepositoryID)
 	if err != nil {
-		t.Fatalf("ListDarkplaneSamples failed: %v", err)
+		t.Fatalf("ListAutoMergeSamples failed: %v", err)
 	}
 	if len(got) != 1 {
 		t.Fatalf("samples = %d, want 1", len(got))
 	}
-	assertEqual(t, "id", GetDarkplaneSampleID(&got[0]), testSampleID)
-	assertEqual(t, "origin", GetDarkplaneSampleOrigin(&got[0]), "release-candidates")
-	selector, err := got[0].Spec.Selector.AsFixedSampleSelector()
+	assertEqual(t, "id", GetAutoMergeSampleID(&got[0].Sample), testSampleID)
+	assertEqual(t, "origin", GetAutoMergeSampleOrigin(&got[0].Sample), "release-candidates")
+	assertEqual(t, "repository", got[0].Sample.Spec.Repository.Id, testRepositoryID)
+	assertEqual(t, "pull request count", fmt.Sprint(got[0].PullRequestCount), "2")
+	if got[0].LastUsedAt == nil {
+		t.Error("lastUsedAt = nil, want the last use")
+	}
+	selector, err := got[0].Sample.Spec.Selector.AsFixedSampleSelector()
 	if err != nil || len(selector.PullRequestNumbers) != 2 || selector.PullRequestNumbers[0] != 42 {
 		t.Errorf("selector = %+v, %v, want fixed [42 7]", selector, err)
 	}
 }
 
-func TestGetDarkplaneSample(t *testing.T) {
+func TestGetAutoMergeSample(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assertEqual(t, "path", r.URL.Path, "/api/darkplane/samples/release-candidates")
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = io.WriteString(w, `{"sample":`+sampleJSON+`}`)
+		_, _ = io.WriteString(w, sampleEntryJSON)
 	}))
 	t.Cleanup(server.Close)
 
-	got, err := newTestClient(t, server.URL).GetDarkplaneSample(context.Background(), "release-candidates")
+	got, err := newTestClient(t, server.URL).GetAutoMergeSample(context.Background(), "release-candidates")
 	if err != nil {
-		t.Fatalf("GetDarkplaneSample failed: %v", err)
+		t.Fatalf("GetAutoMergeSample failed: %v", err)
 	}
-	assertEqual(t, "id", GetDarkplaneSampleID(got), testSampleID)
-	assertEqual(t, "name", GetDarkplaneSampleName(got), "Release candidates")
+	assertEqual(t, "id", GetAutoMergeSampleID(&got.Sample), testSampleID)
+	assertEqual(t, "name", GetAutoMergeSampleName(&got.Sample), "Release candidates")
+	assertEqual(t, "pull request count", fmt.Sprint(got.PullRequestCount), "2")
 }
 
 // sampleWriteBody captures a sample write and checks it carries only what the API reads.
@@ -108,9 +116,10 @@ func sampleWriteBody(t *testing.T, r *http.Request) map[string]any {
 
 func checkSampleWrite(t *testing.T, body map[string]any, wantRepository bool) {
 	t.Helper()
-	want := `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneSample","metadata":{"labels":{"dash0.com/origin":"release-candidates"}},"spec":{"name":"Release candidates","selector":{"type":"fixed","pullRequestNumbers":[42,7]}}}`
+	const metadata = `"metadata":{"name":"release-candidates","labels":{"dash0.com/origin":"release-candidates"},"annotations":{"dash0.com/display-name":"Release candidates"}}`
+	want := `{"apiVersion":"dash0.com/v1alpha1","kind":"AutoMergeSample",` + metadata + `,"spec":{"selector":{"type":"fixed","pullRequestNumbers":[42,7]}}}`
 	if wantRepository {
-		want = `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneSample","metadata":{"labels":{"dash0.com/origin":"release-candidates"}},"spec":{"repositoryId":"` + testRepositoryID + `","name":"Release candidates","selector":{"type":"fixed","pullRequestNumbers":[42,7]}}}`
+		want = `{"apiVersion":"dash0.com/v1alpha1","kind":"AutoMergeSample",` + metadata + `,"spec":{"repository":{"id":"` + testRepositoryID + `"},"selector":{"type":"fixed","pullRequestNumbers":[42,7]}}}`
 	}
 	got, _ := json.Marshal(body)
 	var wantMap map[string]any
@@ -119,7 +128,7 @@ func checkSampleWrite(t *testing.T, body map[string]any, wantRepository bool) {
 	assertEqual(t, "request body", string(got), string(wantJSON))
 }
 
-func TestCreateDarkplaneSample(t *testing.T) {
+func TestCreateAutoMergeSample(t *testing.T) {
 	var body map[string]any
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -133,15 +142,15 @@ func TestCreateDarkplaneSample(t *testing.T) {
 	}))
 	t.Cleanup(server.Close)
 
-	got, err := newTestClient(t, server.URL).CreateDarkplaneSample(context.Background(), unmarshalSample(t))
+	got, err := newTestClient(t, server.URL).CreateAutoMergeSample(context.Background(), unmarshalSample(t))
 	if err != nil {
-		t.Fatalf("CreateDarkplaneSample failed: %v", err)
+		t.Fatalf("CreateAutoMergeSample failed: %v", err)
 	}
-	assertEqual(t, "id", GetDarkplaneSampleID(got), testSampleID)
+	assertEqual(t, "id", GetAutoMergeSampleID(got), testSampleID)
 	checkSampleWrite(t, body, false)
 }
 
-func TestUpsertDarkplaneSample(t *testing.T) {
+func TestUpsertAutoMergeSample(t *testing.T) {
 	for _, status := range []int{http.StatusOK, http.StatusCreated} {
 		t.Run(http.StatusText(status), func(t *testing.T) {
 			var body map[string]any
@@ -157,17 +166,17 @@ func TestUpsertDarkplaneSample(t *testing.T) {
 			}))
 			t.Cleanup(server.Close)
 
-			got, err := newTestClient(t, server.URL).UpsertDarkplaneSample(context.Background(), "release-candidates", unmarshalSample(t))
+			got, err := newTestClient(t, server.URL).UpsertAutoMergeSample(context.Background(), "release-candidates", unmarshalSample(t))
 			if err != nil {
-				t.Fatalf("UpsertDarkplaneSample failed: %v", err)
+				t.Fatalf("UpsertAutoMergeSample failed: %v", err)
 			}
-			assertEqual(t, "id", GetDarkplaneSampleID(got), testSampleID)
+			assertEqual(t, "id", GetAutoMergeSampleID(got), testSampleID)
 			checkSampleWrite(t, body, true)
 		})
 	}
 }
 
-func TestDeleteDarkplaneSample(t *testing.T) {
+func TestDeleteAutoMergeSample(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodDelete {
 			t.Errorf("method = %s, want DELETE", r.Method)
@@ -177,8 +186,8 @@ func TestDeleteDarkplaneSample(t *testing.T) {
 	}))
 	t.Cleanup(server.Close)
 
-	if err := newTestClient(t, server.URL).DeleteDarkplaneSample(context.Background(), testSampleID); err != nil {
-		t.Fatalf("DeleteDarkplaneSample failed: %v", err)
+	if err := newTestClient(t, server.URL).DeleteAutoMergeSample(context.Background(), testSampleID); err != nil {
+		t.Fatalf("DeleteAutoMergeSample failed: %v", err)
 	}
 }
 
@@ -271,7 +280,7 @@ func TestGetAutoMergeTest(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assertEqual(t, "path", r.URL.Path, "/api/darkplane/tests/"+testAutoMergeTestID)
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = io.WriteString(w, `{"experiment":`+autoMergeTestJSON(testAutoMergeTestID)+`,"currentSettings":`+settingsSpecJSON+`,"candidateSettings":`+settingsSpecJSON+`,"results":[{"id":"result-1","pullRequestNumber":42,"pullRequestTitle":"Fix","pullRequestState":"merged","status":"completed","feedback":{}}]}`)
+		_, _ = io.WriteString(w, `{"test":`+autoMergeTestJSON(testAutoMergeTestID)+`,"currentSettings":`+settingsSpecJSON+`,"candidateSettings":`+settingsSpecJSON+`,"results":[{"id":"result-1","pullRequestNumber":42,"pullRequestTitle":"Fix","pullRequestState":"merged","status":"completed","feedback":{}}]}`)
 	}))
 	t.Cleanup(server.Close)
 
@@ -279,7 +288,7 @@ func TestGetAutoMergeTest(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetAutoMergeTest failed: %v", err)
 	}
-	assertEqual(t, "id", GetAutoMergeTestID(&got.Experiment), testAutoMergeTestID)
+	assertEqual(t, "id", GetAutoMergeTestID(&got.Test), testAutoMergeTestID)
 	if len(got.Results) != 1 || got.Results[0].PullRequestNumber != 42 {
 		t.Errorf("results = %+v, want one result for #42", got.Results)
 	}
@@ -289,7 +298,7 @@ func TestGetAutoMergeTestResult(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assertEqual(t, "path", r.URL.Path, "/api/darkplane/tests/"+testAutoMergeTestID+"/results/result-1")
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = io.WriteString(w, `{"result":{"kind":"DarkplaneExperimentResult","metadata":{"name":"#42","labels":{"dash0.com/id":"result-1"},"annotations":{}},"spec":{"pullRequestNumber":42,"pullRequestTitle":"Fix","pullRequestState":"merged","status":"completed","criterionSources":[],"feedback":{}}},"feedback":{"entries":[],"negative":0,"positive":1}}`)
+		_, _ = io.WriteString(w, `{"result":{"kind":"AutoMergeTestResult","metadata":{"name":"#42","labels":{"dash0.com/id":"result-1"},"annotations":{}},"spec":{"pullRequestNumber":42,"pullRequestTitle":"Fix","pullRequestState":"merged","status":"completed","criterionSources":[],"feedback":{}}},"feedback":{"entries":[],"negative":0,"positive":1}}`)
 	}))
 	t.Cleanup(server.Close)
 
@@ -344,7 +353,7 @@ func TestCreateAutoMergeTest(t *testing.T) {
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusAccepted)
-		_, _ = io.WriteString(w, `{"status":"accepted","experiment":`+autoMergeTestJSON(testAutoMergeTestID)+`}`)
+		_, _ = io.WriteString(w, `{"status":"accepted","test":`+autoMergeTestJSON(testAutoMergeTestID)+`}`)
 	}))
 	t.Cleanup(server.Close)
 
@@ -355,8 +364,8 @@ func TestCreateAutoMergeTest(t *testing.T) {
 		t.Fatalf("CreateAutoMergeTest failed: %v", err)
 	}
 	assertEqual(t, "status", string(got.Status), "accepted")
-	assertEqual(t, "id", GetAutoMergeTestID(&got.Experiment), testAutoMergeTestID)
-	assertEqual(t, "kind", fmt.Sprint(body["kind"]), "DarkplaneExperiment")
+	assertEqual(t, "id", GetAutoMergeTestID(&got.Test), testAutoMergeTestID)
+	assertEqual(t, "kind", fmt.Sprint(body["kind"]), "AutoMergeTest")
 	settings, _ := body["spec"].(map[string]any)["configuration"].(map[string]any)["settings"].(map[string]any)
 	for _, field := range []string{"protectedPaths", "softRiskCriteria"} {
 		if list, ok := settings[field].([]any); !ok || len(list) != 0 {
@@ -386,15 +395,15 @@ func TestCreateAutoMergeTest_IsNotReplayed(t *testing.T) {
 	}
 }
 
-func TestDarkplaneTesting_RequireIDs(t *testing.T) {
+func TestAutoMergeTesting_RequireIDs(t *testing.T) {
 	c := newTestClient(t, "http://127.0.0.1:1")
 	ctx := context.Background()
 	calls := map[string]func() error{
-		"list samples":  func() error { _, err := c.ListDarkplaneSamples(ctx, ""); return err },
-		"get sample":    func() error { _, err := c.GetDarkplaneSample(ctx, ""); return err },
-		"create sample": func() error { _, err := c.CreateDarkplaneSample(ctx, &SampleDefinition{}); return err },
-		"upsert sample": func() error { _, err := c.UpsertDarkplaneSample(ctx, "", &SampleDefinition{}); return err },
-		"delete sample": func() error { return c.DeleteDarkplaneSample(ctx, "") },
+		"list samples":  func() error { _, err := c.ListAutoMergeSamples(ctx, ""); return err },
+		"get sample":    func() error { _, err := c.GetAutoMergeSample(ctx, ""); return err },
+		"create sample": func() error { _, err := c.CreateAutoMergeSample(ctx, &SampleDefinition{}); return err },
+		"upsert sample": func() error { _, err := c.UpsertAutoMergeSample(ctx, "", &SampleDefinition{}); return err },
+		"delete sample": func() error { return c.DeleteAutoMergeSample(ctx, "") },
 		"list tests":    func() error { _, err := c.ListAutoMergeTests(ctx, "", ""); return err },
 		"get test":      func() error { _, err := c.GetAutoMergeTest(ctx, ""); return err },
 		"get result":    func() error { _, err := c.GetAutoMergeTestResult(ctx, testAutoMergeTestID, ""); return err },
@@ -412,26 +421,26 @@ func TestDarkplaneTesting_RequireIDs(t *testing.T) {
 	}
 }
 
-func TestDarkplaneTesting_ReturnAPIErrors(t *testing.T) {
+func TestAutoMergeTesting_ReturnAPIErrors(t *testing.T) {
 	calls := map[string]func(Client) error{
 		"list samples": func(c Client) error {
-			_, err := c.ListDarkplaneSamples(context.Background(), testRepositoryID)
+			_, err := c.ListAutoMergeSamples(context.Background(), testRepositoryID)
 			return err
 		},
 		"get sample": func(c Client) error {
-			_, err := c.GetDarkplaneSample(context.Background(), "release-candidates")
+			_, err := c.GetAutoMergeSample(context.Background(), "release-candidates")
 			return err
 		},
 		"create sample": func(c Client) error {
-			_, err := c.CreateDarkplaneSample(context.Background(), unmarshalSample(t))
+			_, err := c.CreateAutoMergeSample(context.Background(), unmarshalSample(t))
 			return err
 		},
 		"upsert sample": func(c Client) error {
-			_, err := c.UpsertDarkplaneSample(context.Background(), "release-candidates", unmarshalSample(t))
+			_, err := c.UpsertAutoMergeSample(context.Background(), "release-candidates", unmarshalSample(t))
 			return err
 		},
 		"delete sample": func(c Client) error {
-			return c.DeleteDarkplaneSample(context.Background(), "release-candidates")
+			return c.DeleteAutoMergeSample(context.Background(), "release-candidates")
 		},
 		"list tests": func(c Client) error {
 			_, err := c.ListAutoMergeTests(context.Background(), testRepositoryID, "")
@@ -481,45 +490,44 @@ func TestDarkplaneTesting_ReturnAPIErrors(t *testing.T) {
 	}
 }
 
-func TestStripDarkplaneSampleServerFields(t *testing.T) {
+func TestStripAutoMergeSampleServerFields(t *testing.T) {
 	sample := unmarshalSample(t)
-	StripDarkplaneSampleServerFields(sample)
+	StripAutoMergeSampleServerFields(sample)
 
 	got, err := json.Marshal(sample)
 	if err != nil {
 		t.Fatalf("marshal: %v", err)
 	}
-	const want = `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneSample","metadata":{"annotations":{},"labels":{"dash0.com/origin":"release-candidates"},"name":"Release candidates"},"spec":{"creatorId":"","lastUsedAt":null,"name":"Release candidates","pullRequestCount":0,"repositoryId":"` + testRepositoryID + `","selector":{"type":"fixed","pullRequestNumbers":[42,7]}}}`
+	const want = `{"apiVersion":"dash0.com/v1alpha1","kind":"AutoMergeSample","metadata":{"annotations":{"dash0.com/display-name":"Release candidates"},"labels":{"dash0.com/origin":"release-candidates"},"name":"release-candidates"},"spec":{"repository":{"id":"` + testRepositoryID + `"},"selector":{"type":"fixed","pullRequestNumbers":[42,7]}}}`
 	assertEqual(t, "stripped sample", string(got), want)
 
-	StripDarkplaneSampleServerFields(nil)
+	StripAutoMergeSampleServerFields(nil)
 }
 
-func TestDarkplaneSampleIDHelpers(t *testing.T) {
+func TestAutoMergeSampleIDHelpers(t *testing.T) {
 	sample := unmarshalSample(t)
-	SetDarkplaneSampleIDIfAbsent(sample, "other")
-	assertEqual(t, "id kept", GetDarkplaneSampleID(sample), testSampleID)
-	SetDarkplaneSampleID(sample, "other")
-	assertEqual(t, "id overwritten", GetDarkplaneSampleID(sample), "other")
-	ClearDarkplaneSampleID(sample)
-	assertEqual(t, "id cleared", GetDarkplaneSampleID(sample), "")
-	assertEqual(t, "origin kept", GetDarkplaneSampleOrigin(sample), "release-candidates")
-	SetDarkplaneSampleIDIfAbsent(sample, "new")
-	assertEqual(t, "id set when absent", GetDarkplaneSampleID(sample), "new")
+	SetAutoMergeSampleIDIfAbsent(sample, "other")
+	assertEqual(t, "id kept", GetAutoMergeSampleID(sample), testSampleID)
+	SetAutoMergeSampleID(sample, "other")
+	assertEqual(t, "id overwritten", GetAutoMergeSampleID(sample), "other")
+	ClearAutoMergeSampleID(sample)
+	assertEqual(t, "id cleared", GetAutoMergeSampleID(sample), "")
+	assertEqual(t, "origin kept", GetAutoMergeSampleOrigin(sample), "release-candidates")
+	SetAutoMergeSampleIDIfAbsent(sample, "new")
+	assertEqual(t, "id set when absent", GetAutoMergeSampleID(sample), "new")
 
-	sample.Spec.Name = ""
-	sample.Metadata.Name = "From metadata"
-	assertEqual(t, "name fallback", GetDarkplaneSampleName(sample), "From metadata")
+	sample.Metadata.Annotations.Dash0ComdisplayName = nil
+	assertEqual(t, "name fallback", GetAutoMergeSampleName(sample), "release-candidates")
 }
 
-func TestDarkplaneTestingAccessors_AcceptNil(t *testing.T) {
-	assertEqual(t, "sample id", GetDarkplaneSampleID(nil), "")
-	assertEqual(t, "sample origin", GetDarkplaneSampleOrigin(nil), "")
-	assertEqual(t, "sample name", GetDarkplaneSampleName(nil), "")
+func TestAutoMergeTestingAccessors_AcceptNil(t *testing.T) {
+	assertEqual(t, "sample id", GetAutoMergeSampleID(nil), "")
+	assertEqual(t, "sample origin", GetAutoMergeSampleOrigin(nil), "")
+	assertEqual(t, "sample name", GetAutoMergeSampleName(nil), "")
 	assertEqual(t, "test id", GetAutoMergeTestID(nil), "")
-	assertEqual(t, "zero sample id", GetDarkplaneSampleID(&SampleDefinition{}), "")
+	assertEqual(t, "zero sample id", GetAutoMergeSampleID(&SampleDefinition{}), "")
 	assertEqual(t, "zero test id", GetAutoMergeTestID(&AutoMergeTest{}), "")
-	SetDarkplaneSampleID(nil, "x")
-	SetDarkplaneSampleIDIfAbsent(nil, "x")
-	ClearDarkplaneSampleID(nil)
+	SetAutoMergeSampleID(nil, "x")
+	SetAutoMergeSampleIDIfAbsent(nil, "x")
+	ClearAutoMergeSampleID(nil)
 }

@@ -122,3 +122,23 @@ ParseGetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse
 ParsePostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse
 PostApiDarkplaneRepositoriesRepositoryIdExperimentsJSONRequestBody
 PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse
+
+# <NEXT_RELEASE>: the spec reshaped the AutoMergeSample document (dash0 #31831, DAR-1038) and renamed its kind (dash0 #31877).
+AgreementOutcome*
+CreateSampleRequest.Metadata
+CreateSampleSpec.Name
+ListSamplesResponse.Samples
+MovingSampleFilters
+MovingSampleSelector.Filters
+PrWorkType*
+PutSampleRequest.Metadata
+PutSampleSpec.*
+SampleKindDarkplaneSample
+SampleMergedWithinDays*
+SampleMetadata.Annotations
+SampleSpec.*
+SampleWriteMetadata.Annotations
+SampleWriteMetadata.Name
+
+# <NEXT_RELEASE>: the spec dropped spec.agent.description from automations (dash0 #31777).
+AgenticWorkflowAgent.Description

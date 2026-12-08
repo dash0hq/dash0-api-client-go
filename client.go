@@ -82,11 +82,11 @@ type Client interface {
 	ListDarkplaneRepositorySettingsVersions(ctx context.Context, repositoryID string) ([]RepositorySettingsDefinition, error)
 
 	// Darkplane AutoMerge samples and tests
-	ListDarkplaneSamples(ctx context.Context, repositoryID string) ([]SampleDefinition, error)
-	GetDarkplaneSample(ctx context.Context, originOrID string) (*SampleDefinition, error)
-	CreateDarkplaneSample(ctx context.Context, sample *SampleDefinition) (*SampleDefinition, error)
-	UpsertDarkplaneSample(ctx context.Context, originOrID string, sample *SampleDefinition) (*SampleDefinition, error)
-	DeleteDarkplaneSample(ctx context.Context, originOrID string) error
+	ListAutoMergeSamples(ctx context.Context, repositoryID string) ([]SampleEntry, error)
+	GetAutoMergeSample(ctx context.Context, originOrID string) (*SampleEntry, error)
+	CreateAutoMergeSample(ctx context.Context, sample *SampleDefinition) (*SampleDefinition, error)
+	UpsertAutoMergeSample(ctx context.Context, originOrID string, sample *SampleDefinition) (*SampleDefinition, error)
+	DeleteAutoMergeSample(ctx context.Context, originOrID string) error
 	ListAutoMergeTests(ctx context.Context, repositoryID string, executionMode AutoMergeTestExecutionMode) ([]AutoMergeTest, error)
 	GetAutoMergeTest(ctx context.Context, testID string) (*GetAutoMergeTestResponse, error)
 	GetAutoMergeTestResult(ctx context.Context, testID, resultID string) (*GetAutoMergeTestResultResponse, error)

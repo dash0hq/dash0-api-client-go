@@ -106,6 +106,24 @@ func (e Agent0ModelMaker) Valid() bool {
 	}
 }
 
+// Defines values for Agent0ModelSelectionOrigin.
+const (
+	ParentPick    Agent0ModelSelectionOrigin = "parent_pick"
+	PromptRequest Agent0ModelSelectionOrigin = "prompt_request"
+)
+
+// Valid indicates whether the value is a known member of the Agent0ModelSelectionOrigin enum.
+func (e Agent0ModelSelectionOrigin) Valid() bool {
+	switch e {
+	case ParentPick:
+		return true
+	case PromptRequest:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Agent0ModelSpecReasoningSummary.
 const (
 	Agent0ModelSpecReasoningSummaryAuto Agent0ModelSpecReasoningSummary = "auto"
@@ -286,6 +304,30 @@ func (e AgenticWorkflowDefinitionKind) Valid() bool {
 	}
 }
 
+// Defines values for AgenticWorkflowNotificationEvent.
+const (
+	AgenticWorkflowNotificationEventBudgetWarning    AgenticWorkflowNotificationEvent = "budgetWarning"
+	AgenticWorkflowNotificationEventConnectorWarning AgenticWorkflowNotificationEvent = "connectorWarning"
+	AgenticWorkflowNotificationEventFailure          AgenticWorkflowNotificationEvent = "failure"
+	AgenticWorkflowNotificationEventSuccess          AgenticWorkflowNotificationEvent = "success"
+)
+
+// Valid indicates whether the value is a known member of the AgenticWorkflowNotificationEvent enum.
+func (e AgenticWorkflowNotificationEvent) Valid() bool {
+	switch e {
+	case AgenticWorkflowNotificationEventBudgetWarning:
+		return true
+	case AgenticWorkflowNotificationEventConnectorWarning:
+		return true
+	case AgenticWorkflowNotificationEventFailure:
+		return true
+	case AgenticWorkflowNotificationEventSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgenticWorkflowTriggerDelivery.
 const (
 	AgenticWorkflowTriggerDeliveryContinue AgenticWorkflowTriggerDelivery = "continue"
@@ -442,30 +484,6 @@ func (e AgenticWorkflowTriggerKind) Valid() bool {
 	case AgenticWorkflowTriggerKindSlackBotReaction:
 		return true
 	case AgenticWorkflowTriggerKindWebhook:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AgreementOutcome.
-const (
-	AgreementOutcomeAgree                 AgreementOutcome = "agree"
-	AgreementOutcomeAgreeHold             AgreementOutcome = "agree_hold"
-	AgreementOutcomeDarkplaneOverApproved AgreementOutcome = "darkplane_over_approved"
-	AgreementOutcomeDarkplaneOverCautious AgreementOutcome = "darkplane_over_cautious"
-)
-
-// Valid indicates whether the value is a known member of the AgreementOutcome enum.
-func (e AgreementOutcome) Valid() bool {
-	switch e {
-	case AgreementOutcomeAgree:
-		return true
-	case AgreementOutcomeAgreeHold:
-		return true
-	case AgreementOutcomeDarkplaneOverApproved:
-		return true
-	case AgreementOutcomeDarkplaneOverCautious:
 		return true
 	default:
 		return false
@@ -750,13 +768,13 @@ func (e AutoMergeTestExecutionMode) Valid() bool {
 
 // Defines values for AutoMergeTestKind.
 const (
-	AutoMergeTestKindDarkplaneExperiment AutoMergeTestKind = "DarkplaneExperiment"
+	AutoMergeTestKindAutoMergeTest AutoMergeTestKind = "AutoMergeTest"
 )
 
 // Valid indicates whether the value is a known member of the AutoMergeTestKind enum.
 func (e AutoMergeTestKind) Valid() bool {
 	switch e {
-	case AutoMergeTestKindDarkplaneExperiment:
+	case AutoMergeTestKindAutoMergeTest:
 		return true
 	default:
 		return false
@@ -819,13 +837,13 @@ func (e AutoMergeTestReplayMode) Valid() bool {
 
 // Defines values for AutoMergeTestResultKind.
 const (
-	AutoMergeTestResultKindDarkplaneExperimentResult AutoMergeTestResultKind = "DarkplaneExperimentResult"
+	AutoMergeTestResultKindAutoMergeTestResult AutoMergeTestResultKind = "AutoMergeTestResult"
 )
 
 // Valid indicates whether the value is a known member of the AutoMergeTestResultKind enum.
 func (e AutoMergeTestResultKind) Valid() bool {
 	switch e {
-	case AutoMergeTestResultKindDarkplaneExperimentResult:
+	case AutoMergeTestResultKindAutoMergeTestResult:
 		return true
 	default:
 		return false
@@ -1850,6 +1868,7 @@ func (e FailedCheckAgenticWorkflowTriggerKind) Valid() bool {
 const (
 	FailedCheckSilencedTriggerVariableNameIssueId     FailedCheckSilencedTriggerVariableName = "issue.id"
 	IssueSilenced                                     FailedCheckSilencedTriggerVariableName = "issue.silenced"
+	IssueStart                                        FailedCheckSilencedTriggerVariableName = "issue.start"
 	FailedCheckSilencedTriggerVariableNameIssueStatus FailedCheckSilencedTriggerVariableName = "issue.status"
 )
 
@@ -1859,6 +1878,8 @@ func (e FailedCheckSilencedTriggerVariableName) Valid() bool {
 	case FailedCheckSilencedTriggerVariableNameIssueId:
 		return true
 	case IssueSilenced:
+		return true
+	case IssueStart:
 		return true
 	case FailedCheckSilencedTriggerVariableNameIssueStatus:
 		return true
@@ -9523,45 +9544,6 @@ func (e PinnedRetentionClass) Valid() bool {
 	}
 }
 
-// Defines values for PrWorkType.
-const (
-	PrWorkTypeBugFix           PrWorkType = "bug_fix"
-	PrWorkTypeChore            PrWorkType = "chore"
-	PrWorkTypeDependencyUpdate PrWorkType = "dependency_update"
-	PrWorkTypeDocumentation    PrWorkType = "documentation"
-	PrWorkTypeFeature          PrWorkType = "feature"
-	PrWorkTypeInternalTooling  PrWorkType = "internal_tooling"
-	PrWorkTypePerformance      PrWorkType = "performance"
-	PrWorkTypeRefactor         PrWorkType = "refactor"
-	PrWorkTypeTestOnly         PrWorkType = "test_only"
-)
-
-// Valid indicates whether the value is a known member of the PrWorkType enum.
-func (e PrWorkType) Valid() bool {
-	switch e {
-	case PrWorkTypeBugFix:
-		return true
-	case PrWorkTypeChore:
-		return true
-	case PrWorkTypeDependencyUpdate:
-		return true
-	case PrWorkTypeDocumentation:
-		return true
-	case PrWorkTypeFeature:
-		return true
-	case PrWorkTypeInternalTooling:
-		return true
-	case PrWorkTypePerformance:
-		return true
-	case PrWorkTypeRefactor:
-		return true
-	case PrWorkTypeTestOnly:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ProfileFrameType.
 const (
 	ProfileFrameTypeBeam    ProfileFrameType = "beam"
@@ -9993,31 +9975,13 @@ func (e SampleApiVersion) Valid() bool {
 
 // Defines values for SampleKind.
 const (
-	SampleKindDarkplaneSample SampleKind = "DarkplaneSample"
+	SampleKindAutoMergeSample SampleKind = "AutoMergeSample"
 )
 
 // Valid indicates whether the value is a known member of the SampleKind enum.
 func (e SampleKind) Valid() bool {
 	switch e {
-	case SampleKindDarkplaneSample:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SampleMergedWithinDays.
-const (
-	SampleMergedWithinDaysN30 SampleMergedWithinDays = 30
-	SampleMergedWithinDaysN90 SampleMergedWithinDays = 90
-)
-
-// Valid indicates whether the value is a known member of the SampleMergedWithinDays enum.
-func (e SampleMergedWithinDays) Valid() bool {
-	switch e {
-	case SampleMergedWithinDaysN30:
-		return true
-	case SampleMergedWithinDaysN90:
+	case SampleKindAutoMergeSample:
 		return true
 	default:
 		return false
@@ -12553,11 +12517,29 @@ type Agent0ModelSelection struct {
 	// selections that predate model IDs. `class:auto` selects the `auto` preference.
 	Model string `json:"model"`
 
+	// Origin Why this pick won ahead of the thread's own default cascade. Set only on a sub thread's
+	// stored selection, and only when `spawnThread` named a model: absent on every other kind
+	// of thread, and on a sub thread whose model came from its own `sub_threads` setting or
+	// Agent0 Chat's cascade instead.
+	//
+	// Read-only everywhere this schema is reused for a write, such as
+	// `Agent0SurfaceModelSelectionDefault` (a per-surface settings default) and
+	// `defaultModelSelection`: the server sets it only on a spawned thread's own first pin,
+	// never from a request body, and ignores it if one is sent.
+	Origin *Agent0ModelSelectionOrigin `json:"origin,omitempty"`
+
 	// ReasoningEffort Omitted means no override at this level; falls through to the next level in the
 	// user > organization > deployment precedence chain. An effort the model does not offer
 	// is dropped rather than rejected.
 	ReasoningEffort *Agent0ReasoningEffort `json:"reasoningEffort,omitempty"`
 }
+
+// Agent0ModelSelectionOrigin - `prompt_request`: the person who started the spawning thread asked for a tier (a named
+//
+//		one, or a relative "lower"/"higher") for the threads it spawns, in that message.
+//	  - `parent_pick`: the spawning thread's own explicit model pick was carried to the new
+//	    thread instead, because nothing in the message named one.
+type Agent0ModelSelectionOrigin string
 
 // Agent0ModelSpec What a caller asks a model to be: either a model class or one specific model, a reasoning
 // effort, and per-invocation knobs. Where the call actually runs is never part of a
@@ -12725,14 +12707,13 @@ type Agent0SandboxResources struct {
 type AgenticWorkflowAction string
 
 // AgenticWorkflowAgent The identity of the agent behind this automation. When a `custom` agent is present, a person
-// can call this automation from an Agent0 chat as `@<name>`. Absent, the automation is a
-// `custom` automation without a handle. Clients may only send `type: custom`; a write that
+// can call this automation from an Agent0 chat as `@<name>`. The agent has no description of
+// its own: Agent0 reads `spec.display.description` to decide when to use it, so a `custom`
+// agent requires a non-empty `spec.display.description` of at most 1024 characters. Absent,
+// the automation is a `custom` automation without a handle. Clients may only send `type: custom`; a write that
 // sets another type, `managedAgentRef` or `version`, or sets the agent on a platform-owned
 // automation, is rejected with 400.
 type AgenticWorkflowAgent struct {
-	// Description When Agent0 should use this agent: the tasks it handles and the situations it fits.
-	Description string `json:"description"`
-
 	// ManagedAgentRef The key of the Dash0-owned managed agent definition this automation was created from.
 	// Set by Dash0; absent for `custom` agents.
 	ManagedAgentRef *string `json:"managedAgentRef,omitempty"`
@@ -12896,6 +12877,10 @@ type AgenticWorkflowGuardrails struct {
 	// leave a message on Slack or GitHub.
 	RequiredToolCalls *[]string `json:"requiredToolCalls,omitempty"`
 
+	// SkipRepeats Optionally skip a run, before it starts and without spending credits, when an earlier run of
+	// this automation already handled the same subject. Leave unset to never skip.
+	SkipRepeats *AgenticWorkflowSkipRepeats `json:"skipRepeats,omitempty"`
+
 	// Timeout Optional timeout after which the Agent0 automation will be aborted. Defaults to ten minutes.
 	Timeout *Duration `json:"timeout,omitempty"`
 
@@ -12962,9 +12947,32 @@ type AgenticWorkflowMetadata struct {
 	Name        string                      `json:"name"`
 }
 
+// AgenticWorkflowNotificationDestination One notification channel and the run events it is notified about.
+type AgenticWorkflowNotificationDestination struct {
+	// ChannelRef The channel's UUID or its origin. Identifiers are resolved at dispatch time, as for the
+	// per-outcome lists.
+	ChannelRef string `json:"channelRef"`
+
+	// Events The run events this channel is notified about.
+	Events []AgenticWorkflowNotificationEvent `json:"events"`
+
+	// IncludeRunOutput When `true`, notifications to this channel for a successful run carry Agent0's final
+	// answer. When omitted or `false`, they carry the run status only.
+	IncludeRunOutput *bool `json:"includeRunOutput,omitempty"`
+}
+
+// AgenticWorkflowNotificationEvent - `success`: The run completed successfully.
+// - `failure`: The run failed.
+// - `budgetWarning`: The automation's rolling credit budget crossed its warning threshold.
+// - `connectorWarning`: A connector refused or failed during the run.
+type AgenticWorkflowNotificationEvent string
+
 // AgenticWorkflowNotifications Notification channels to notify when an automation run completes, grouped by outcome.
-// Each list is optional; omit one to skip notifying on that outcome.
+// Use destinations to select which events each channel receives. The per-outcome channel lists remain supported for existing callers.
 type AgenticWorkflowNotifications struct {
+	// Destinations Notification destinations. When supplied on a write, replaces the legacy channel lists. Use an empty list to clear customer destinations.
+	Destinations *[]AgenticWorkflowNotificationDestination `json:"destinations,omitempty"`
+
 	// IncludeRunOutput When `true`, the notification for a successful run carries Agent0's final answer, and
 	// notification channels that support it show the answer with the notification. Absent or
 	// `false` keeps the notification as a status message with a link to the run.
@@ -13058,11 +13066,36 @@ type AgenticWorkflowSandbox struct {
 	SetupScript *string `json:"setupScript,omitempty"`
 }
 
+// AgenticWorkflowSkipRepeats Skips a run whose trigger variable `key` has the same value as an earlier run of this automation that
+// is still in progress, or that succeeded within one of the windows below. The skipped run ends with the
+// `skipped` status, costs no credits, and sends no notification. Runs that failed or were cancelled never
+// cause a skip, and manual runs and retries are never skipped. A skipped run whose trigger concludes a
+// check run concludes it as successful, which notifies `notifications.onSuccessChannels`.
+type AgenticWorkflowSkipRepeats struct {
+	// AfterPullRequest Skip while an earlier run for the same subject that opened a GitHub pull request started within this
+	// window, such as `7d`, and that pull request is still open or was merged. A pull request closed without
+	// merging, or whose state cannot be read, does not cause a skip. Leave unset to not skip after a pull
+	// request.
+	AfterPullRequest *Duration `json:"afterPullRequest,omitempty"`
+
+	// AfterRun Skip while an earlier run for the same subject that succeeded started within this window, such as
+	// `24h`, unless that run opened a pull request that skips under `afterPullRequest`. Leave unset to not
+	// skip after such a run.
+	AfterRun *Duration `json:"afterRun,omitempty"`
+
+	// Key The trigger variable that names the subject, such as `issue.identifier` for the failing group of a
+	// check rule in a `failed_check.new` trigger. Unlike `issue.id`, it stays the same when the group resolves
+	// and fails again. A run whose trigger does not set this variable is never skipped.
+	Key string `json:"key"`
+}
+
 // AgenticWorkflowSpec defines model for AgenticWorkflowSpec.
 type AgenticWorkflowSpec struct {
 	// Agent The identity of the agent behind this automation. When a `custom` agent is present, a person
-	// can call this automation from an Agent0 chat as `@<name>`. Absent, the automation is a
-	// `custom` automation without a handle. Clients may only send `type: custom`; a write that
+	// can call this automation from an Agent0 chat as `@<name>`. The agent has no description of
+	// its own: Agent0 reads `spec.display.description` to decide when to use it, so a `custom`
+	// agent requires a non-empty `spec.display.description` of at most 1024 characters. Absent,
+	// the automation is a `custom` automation without a handle. Clients may only send `type: custom`; a write that
 	// sets another type, `managedAgentRef` or `version`, or sets the agent on a platform-owned
 	// automation, is rejected with 400.
 	Agent *AgenticWorkflowAgent `json:"agent,omitempty"`
@@ -13218,13 +13251,6 @@ type AgenticWorkflowTriggerKind string
 // continue) is used instead. The automation-level standing prompt is injected only once,
 // on spawn, and is not re-sent on continue.
 type AgenticWorkflowTriggerTask = string
-
-// AgreementOutcome Relationship between Darkplane's decision and the recorded human outcome.
-// - `agree`: Darkplane approved and the recorded outcome agreed.
-// - `darkplane_over_approved`: Darkplane approved when the recorded outcome indicates it should not have.
-// - `darkplane_over_cautious`: Darkplane held a pull request that the recorded outcome indicates could have merged.
-// - `agree_hold`: Darkplane held and the recorded outcome agreed.
-type AgreementOutcome string
 
 // AllQuietConfig defines model for AllQuietConfig.
 type AllQuietConfig struct {
@@ -14551,11 +14577,11 @@ type CreateAutoMergeTestRequest struct {
 
 // CreateAutoMergeTestResponse defines model for CreateAutoMergeTestResponse.
 type CreateAutoMergeTestResponse struct {
-	// Experiment An AutoMerge test. It is a run, not configuration.
-	Experiment AutoMergeTest `json:"experiment"`
-
 	// Status The test was saved and its run started in the background.
 	Status AutoMergeTestCreateStatus `json:"status"`
+
+	// Test An AutoMerge test. It is a run, not configuration.
+	Test AutoMergeTest `json:"test"`
 }
 
 // CreateSampleRequest defines model for CreateSampleRequest.
@@ -14564,14 +14590,15 @@ type CreateSampleRequest struct {
 	ApiVersion *SampleApiVersion `json:"apiVersion,omitempty"`
 	Kind       SampleKind        `json:"kind"`
 
-	// Metadata The metadata a write may carry. Everything but the origin label is ignored.
-	Metadata *SampleWriteMetadata `json:"metadata,omitempty"`
-	Spec     CreateSampleSpec     `json:"spec"`
+	// Metadata The metadata a write may carry.
+	Metadata SampleWriteMetadata `json:"metadata"`
+
+	// Spec The sample's repository is the one in the path.
+	Spec CreateSampleSpec `json:"spec"`
 }
 
-// CreateSampleSpec defines model for CreateSampleSpec.
+// CreateSampleSpec The sample's repository is the one in the path.
 type CreateSampleSpec struct {
-	Name     string         `json:"name"`
 	Selector SampleSelector `json:"selector"`
 }
 
@@ -15479,6 +15506,7 @@ type FailedCheckAgenticWorkflowTriggerSpec_AvailableVariables_Item struct {
 // - `issue.silenced`: `true` when a silence covered the failed check when it fired, `false` otherwise.
 // - `issue.status`: `degraded` or `critical`, the highest status the failed check reached by the time it fired. Absent when the dispatching producer predates the field.
 // - `issue.id`: The ID of the failed check that fired. Absent when the dispatching producer predates the field.
+// - `issue.start`: When the failed check that fired started, as an RFC 3339 timestamp in UTC. Absent when the dispatching producer predates the field.
 type FailedCheckSilencedTriggerVariableName string
 
 // FailedCheckTriggerVariableName Variables provided by every failed-check trigger.
@@ -15973,11 +16001,11 @@ type GetAutoMergeTestResponse struct {
 	// CurrentSettings The reviewer and auto-approval configuration for a repository. A repository that
 	// has never been configured uses the documented defaults (bot `off`, manual
 	// trigger, reviewer disabled, the starting scoring criteria).
-	CurrentSettings RepositorySettingsSpec `json:"currentSettings"`
+	CurrentSettings RepositorySettingsSpec       `json:"currentSettings"`
+	Results         []AutoMergeTestResultSummary `json:"results"`
 
-	// Experiment An AutoMerge test. It is a run, not configuration.
-	Experiment AutoMergeTest                `json:"experiment"`
-	Results    []AutoMergeTestResultSummary `json:"results"`
+	// Test An AutoMerge test. It is a run, not configuration.
+	Test AutoMergeTest `json:"test"`
 }
 
 // GetAutoMergeTestResultResponse defines model for GetAutoMergeTestResultResponse.
@@ -16119,10 +16147,8 @@ type GetOrganizationBillingUsageResponse struct {
 	TotalAmount string `json:"totalAmount"`
 }
 
-// GetSampleResponse defines model for GetSampleResponse.
-type GetSampleResponse struct {
-	Sample SampleDefinition `json:"sample"`
-}
+// GetSampleResponse A sample with the state its use gives it, which is not part of the definition.
+type GetSampleResponse = SampleEntry
 
 // GetSamplingRulesResponse defines model for GetSamplingRulesResponse.
 type GetSamplingRulesResponse struct {
@@ -20862,8 +20888,8 @@ type ListRepositoriesResponse struct {
 // ListSamplesResponse defines model for ListSamplesResponse.
 type ListSamplesResponse struct {
 	// MaxPullRequests The most pull requests a sample may select, which is also the most one test run replays.
-	MaxPullRequests int                `json:"maxPullRequests"`
-	Samples         []SampleDefinition `json:"samples"`
+	MaxPullRequests int           `json:"maxPullRequests"`
+	Samples         []SampleEntry `json:"samples"`
 }
 
 // LogRecord defines model for LogRecord.
@@ -21148,29 +21174,29 @@ type MetricSamples = []MetricSample
 // normalized to `13M`. Responses always return `13M`.
 type MetricsRetentionClass string
 
-// MovingSampleFilters defines model for MovingSampleFilters.
-type MovingSampleFilters struct {
-	AgreementOutcomes  *[]AgreementOutcome  `json:"agreementOutcomes,omitempty"`
-	DetectedRevert     *bool                `json:"detectedRevert,omitempty"`
-	EvaluationOutcomes *[]EvaluationOutcome `json:"evaluationOutcomes,omitempty"`
-
-	// FeedbackSentiments Matches pull requests whose latest evaluation has feedback with any of these sentiments.
-	FeedbackSentiments *[]FeedbackSentiment `json:"feedbackSentiments,omitempty"`
-
-	// MergedWithinDays Rolling merge-time window for a moving sample.
-	// - `30`: Include pull requests merged in the last 30 days.
-	// - `90`: Include pull requests merged in the last 90 days.
-	MergedWithinDays *SampleMergedWithinDays `json:"mergedWithinDays,omitempty"`
-	WorkTypes        *[]PrWorkType           `json:"workTypes,omitempty"`
-}
-
 // MovingSampleSelector defines model for MovingSampleSelector.
 type MovingSampleSelector struct {
-	Filters MovingSampleFilters `json:"filters"`
+	// Filters Every filter must match; absent or empty matches every pull request. Each key
+	// may appear once. The keys, their operators and their values:
+	//
+	// | Key | Operators | Values |
+	// | --- | --- | --- |
+	// | `work_type` | `is`, `is_one_of` | `feature`, `bug_fix`, `performance`, `refactor`, `dependency_update`, `internal_tooling`, `documentation`, `test_only`, `chore` |
+	// | `evaluation_outcome` | `is`, `is_one_of` | `approved`, `rejected`: the decision of the pull request's latest AutoMerge evaluation |
+	// | `agreement_outcome` | `is`, `is_one_of` | `agree`, `darkplane_over_approved`, `darkplane_over_cautious`, `agree_hold`: how that decision compares with what happened to the pull request |
+	// | `feedback_sentiment` | `is`, `is_one_of` | `positive`, `negative`: feedback people gave on the latest evaluation |
+	// | `detected_revert` | `is` | `"true"`: only pull requests that revert another; `"false"`: only ones that do not |
+	//
+	// `is` takes one string in `value`, and `is_one_of` a list of distinct strings in
+	// `values`. Any other key, operator or value is rejected.
+	Filters *FilterCriteria `json:"filters,omitempty"`
 
 	// Limit At most `maxPullRequests` from the list response.
-	Limit int                      `json:"limit"`
-	Type  MovingSampleSelectorType `json:"type"`
+	Limit int `json:"limit"`
+
+	// MergedWithin Absent for no merge-time window.
+	MergedWithin *SampleMergedWithin      `json:"mergedWithin,omitempty"`
+	Type         MovingSampleSelectorType `json:"type"`
 }
 
 // MovingSampleSelectorType defines model for MovingSampleSelector.Type.
@@ -21727,19 +21753,6 @@ type PathRuleUnauthorizedFallback string
 
 // PinnedRetentionClass The retention of profiling data: always 30 days, not customer-selectable.
 type PinnedRetentionClass string
-
-// PrWorkType The fixed taxonomy of pull-request work types. A closed union (never free
-// text) so classifications stay filterable and aggregatable.
-// - `feature`: Adds or changes user-facing behavior.
-// - `bug_fix`: Fixes incorrect behavior.
-// - `performance`: Improves performance without changing behavior.
-// - `refactor`: Restructures code without changing behavior.
-// - `dependency_update`: Bumps or changes dependencies.
-// - `internal_tooling`: Changes build, CI, or developer tooling.
-// - `documentation`: Documentation-only changes.
-// - `test_only`: Test-only changes.
-// - `chore`: Routine maintenance that fits no other category.
-type PrWorkType string
 
 // ProfileFrameAddressMatch Constrains the instruction address of one prefix frame. Set exactly one
 // of `value` and `isNull`.
@@ -22783,29 +22796,18 @@ type PutSampleRequest struct {
 	ApiVersion *SampleApiVersion `json:"apiVersion,omitempty"`
 	Kind       SampleKind        `json:"kind"`
 
-	// Metadata The metadata a write may carry. Everything but the origin label is ignored.
-	Metadata *SampleWriteMetadata `json:"metadata,omitempty"`
+	// Metadata The metadata a write may carry.
+	Metadata SampleWriteMetadata `json:"metadata"`
 
-	// Spec The whole sample. `selector` is required, so a write cannot replace a sample
-	// with an empty one. `creatorId`, `pullRequestCount` and `lastUsedAt` are
-	// server-set; they are accepted so a document read from the API can be written
-	// back, and their values are ignored.
+	// Spec The whole sample. `selector` is required, so a write cannot replace a sample with an empty one.
 	Spec PutSampleSpec `json:"spec"`
 }
 
-// PutSampleSpec The whole sample. `selector` is required, so a write cannot replace a sample
-// with an empty one. `creatorId`, `pullRequestCount` and `lastUsedAt` are
-// server-set; they are accepted so a document read from the API can be written
-// back, and their values are ignored.
+// PutSampleSpec The whole sample. `selector` is required, so a write cannot replace a sample with an empty one.
 type PutSampleSpec struct {
-	CreatorId        *string `json:"creatorId,omitempty"`
-	LastUsedAt       *string `json:"lastUsedAt,omitempty"`
-	Name             string  `json:"name"`
-	PullRequestCount *int    `json:"pullRequestCount,omitempty"`
-
-	// RepositoryId The repository the sample selects from. A sample cannot move to another repository.
-	RepositoryId string         `json:"repositoryId"`
-	Selector     SampleSelector `json:"selector"`
+	// Repository The repository the sample selects from. A sample cannot move to another repository.
+	Repository SampleRepository `json:"repository"`
+	Selector   SampleSelector   `json:"selector"`
 }
 
 // QueryError Structured error information for query errors. Present alongside the error string when the error is related to the user's query (syntax, semantic, or execution errors). Not present for system-level errors (unauthorized access, unexpected failures).
@@ -23496,12 +23498,31 @@ type ResultRows = []ResultRow
 // - `390d`: 390 days total.
 type RetentionClass string
 
+// SampleAnnotations defines model for SampleAnnotations.
+type SampleAnnotations struct {
+	// Dash0ComcreatedAt When the resource was first recorded (server-set, read-only).
+	Dash0ComcreatedAt *time.Time `json:"dash0.com/created-at,omitempty"`
+
+	// Dash0ComcreatedBy The member id of the user who saved this resource (server-set,
+	// read-only). Empty for a version written by a machine token, by
+	// desired-state configuration, or before this field was recorded —
+	// readers must render those as an unattributed change rather than as
+	// a user they cannot resolve.
+	Dash0ComcreatedBy *string `json:"dash0.com/created-by,omitempty"`
+
+	// Dash0ComdisplayName The human-readable name shown instead of `metadata.name`. Absent when the sample has none.
+	Dash0ComdisplayName *string `json:"dash0.com/display-name,omitempty"`
+
+	// Dash0ComupdatedAt When the resource was last updated (server-set, read-only).
+	Dash0ComupdatedAt *time.Time `json:"dash0.com/updated-at,omitempty"`
+}
+
 // SampleApiVersion The version of the sample document's shape. `dash0.com/v1alpha1` is the only
 // version, and every read returns it. A later version will change the shape; a
 // client written against this one can tell it apart by this field.
 type SampleApiVersion string
 
-// SampleDefinition defines model for SampleDefinition.
+// SampleDefinition The sample as written. A read can be written back unchanged with `PUT`.
 type SampleDefinition struct {
 	// ApiVersion The version of the sample document's shape. `dash0.com/v1alpha1` is the only
 	// version, and every read returns it. A later version will change the shape; a
@@ -23512,22 +23533,39 @@ type SampleDefinition struct {
 	Spec       SampleSpec       `json:"spec"`
 }
 
+// SampleEntry A sample with the state its use gives it, which is not part of the definition.
+type SampleEntry struct {
+	// LastUsedAt When a test last started on the sample; null when none has.
+	LastUsedAt *time.Time `json:"lastUsedAt"`
+
+	// PullRequestCount The pull requests the sample selects now: a fixed sample's listed numbers, or
+	// how many pull requests a moving sample matches, up to its limit.
+	PullRequestCount int `json:"pullRequestCount"`
+
+	// Sample The sample as written. A read can be written back unchanged with `PUT`.
+	Sample SampleDefinition `json:"sample"`
+}
+
 // SampleKind defines model for SampleKind.
 type SampleKind string
 
-// SampleMergedWithinDays Rolling merge-time window for a moving sample.
-// - `30`: Include pull requests merged in the last 30 days.
-// - `90`: Include pull requests merged in the last 90 days.
-type SampleMergedWithinDays int
+// SampleMergedWithin A rolling merge-time window: a whole number of days from `1d` to `365d`, such as
+// `30d` or `90d`. Only pull requests merged within the window match.
+type SampleMergedWithin = string
 
 // SampleMetadata defines model for SampleMetadata.
 type SampleMetadata struct {
-	// Annotations Timestamp annotations shared by every Darkplane CRD resource.
-	Annotations ResourceAnnotations `json:"annotations"`
+	Annotations SampleAnnotations `json:"annotations"`
 
 	// Labels Identity labels shared by every Darkplane CRD resource.
 	Labels ResourceLabels `json:"labels"`
 	Name   string         `json:"name"`
+}
+
+// SampleRepository defines model for SampleRepository.
+type SampleRepository struct {
+	// Id The `dash0.com/id` of the repository the sample selects from.
+	Id string `json:"id"`
 }
 
 // SampleSelector defines model for SampleSelector.
@@ -23537,12 +23575,18 @@ type SampleSelector struct {
 
 // SampleSpec defines model for SampleSpec.
 type SampleSpec struct {
-	CreatorId        string         `json:"creatorId"`
-	LastUsedAt       *time.Time     `json:"lastUsedAt"`
-	Name             string         `json:"name"`
-	PullRequestCount int            `json:"pullRequestCount"`
-	RepositoryId     string         `json:"repositoryId"`
-	Selector         SampleSelector `json:"selector"`
+	Repository SampleRepository `json:"repository"`
+	Selector   SampleSelector   `json:"selector"`
+}
+
+// SampleWriteAnnotations Annotations a write may carry. Only `dash0.com/display-name` is read; the server
+// sets the others, so values sent for them are ignored.
+type SampleWriteAnnotations struct {
+	// Dash0ComdisplayName The human-readable name shown instead of `metadata.name`, at most 120
+	// characters. A blank value is the same as none. A write that replaces the
+	// sample without it removes the stored one.
+	Dash0ComdisplayName  *string           `json:"dash0.com/display-name,omitempty"`
+	AdditionalProperties map[string]string `json:"-"`
 }
 
 // SampleWriteLabels Labels a write may carry. Only `dash0.com/origin` is read: it is stored when the
@@ -23558,16 +23602,22 @@ type SampleWriteLabels struct {
 	AdditionalProperties map[string]string `json:"-"`
 }
 
-// SampleWriteMetadata The metadata a write may carry. Everything but the origin label is ignored.
+// SampleWriteMetadata The metadata a write may carry.
 type SampleWriteMetadata struct {
-	// Annotations Timestamp annotations shared by every Darkplane CRD resource.
-	Annotations *ResourceAnnotations `json:"annotations,omitempty"`
+	// Annotations Annotations a write may carry. Only `dash0.com/display-name` is read; the server
+	// sets the others, so values sent for them are ignored.
+	Annotations *SampleWriteAnnotations `json:"annotations,omitempty"`
 
 	// Labels Labels a write may carry. Only `dash0.com/origin` is read: it is stored when the
 	// sample is created and kept unchanged afterwards. The server sets every other
 	// label, so values sent for them are ignored.
 	Labels *SampleWriteLabels `json:"labels,omitempty"`
-	Name   *string            `json:"name,omitempty"`
+
+	// Name The sample's name: an RFC 1123 subdomain name of lowercase letters, digits,
+	// `-` and `.`, starting and ending with a letter or digit. Stored as sent and
+	// replaced by every write. Not unique and not an identifier: a sample is
+	// addressed by its `dash0.com/origin` or `dash0.com/id`.
+	Name string `json:"name"`
 }
 
 // Sampling defines model for Sampling.
@@ -28499,6 +28549,74 @@ func (a PrometheusAlertRule_Annotations) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// Getter for additional properties for SampleWriteAnnotations. Returns the specified
+// element and whether it was found
+func (a SampleWriteAnnotations) Get(fieldName string) (value string, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for SampleWriteAnnotations
+func (a *SampleWriteAnnotations) Set(fieldName string, value string) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]string)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for SampleWriteAnnotations to handle AdditionalProperties
+func (a *SampleWriteAnnotations) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["dash0.com/display-name"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComdisplayName)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/display-name': %w", err)
+		}
+		delete(object, "dash0.com/display-name")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]string)
+		for fieldName, fieldBuf := range object {
+			var fieldVal string
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for SampleWriteAnnotations to handle AdditionalProperties
+func (a SampleWriteAnnotations) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Dash0ComdisplayName != nil {
+		object["dash0.com/display-name"], err = json.Marshal(a.Dash0ComdisplayName)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/display-name': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
 // Getter for additional properties for SampleWriteLabels. Returns the specified
 // element and whether it was found
 func (a SampleWriteLabels) Get(fieldName string) (value string, found bool) {
@@ -32717,9 +32835,7 @@ type ClientInterface interface {
 
 	// GetApiDarkplaneRepositoriesRepositoryIdTests List a repository's AutoMerge tests
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests (the `GetApiDarkplaneRepositoriesRepositoryIdTests` operationId).
 	GetApiDarkplaneRepositoriesRepositoryIdTests(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -32754,9 +32870,7 @@ type ClientInterface interface {
 
 	// GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability Get the current scoring settings and the pull requests an AutoMerge test can cover
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests/availability (the `GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability` operationId).
 	GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -32817,18 +32931,14 @@ type ClientInterface interface {
 
 	// GetApiDarkplaneTestsTestId Get an AutoMerge test and its per-pull-request results
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Corresponds with GET /api/darkplane/tests/{testId} (the `GetApiDarkplaneTestsTestId` operationId).
 	GetApiDarkplaneTestsTestId(ctx context.Context, testId AutoMergeTestId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiDarkplaneTestsTestIdResultsResultId Get one pull request's full result in an AutoMerge test
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Corresponds with GET /api/darkplane/tests/{testId}/results/{resultId} (the `GetApiDarkplaneTestsTestIdResultsResultId` operationId).
 	GetApiDarkplaneTestsTestIdResultsResultId(ctx context.Context, testId AutoMergeTestId, resultId AutoMergeTestResultId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -35794,9 +35904,7 @@ func (c *generatedClient) GetApiDarkplaneRepositoriesRepositoryIdSettingsVersion
 
 // GetApiDarkplaneRepositoriesRepositoryIdTests List a repository's AutoMerge tests
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Needs a token with the `*` or `*:read` permission.
 //
 // Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests (the `GetApiDarkplaneRepositoriesRepositoryIdTests` operationId).
 func (c *generatedClient) GetApiDarkplaneRepositoriesRepositoryIdTests(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -35861,9 +35969,7 @@ func (c *generatedClient) PostApiDarkplaneRepositoriesRepositoryIdTests(ctx cont
 
 // GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability Get the current scoring settings and the pull requests an AutoMerge test can cover
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Needs a token with the `*` or `*:read` permission.
 //
 // Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests/availability (the `GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability` operationId).
 func (c *generatedClient) GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -35974,9 +36080,7 @@ func (c *generatedClient) PutApiDarkplaneSamplesOriginOrId(ctx context.Context, 
 
 // GetApiDarkplaneTestsTestId Get an AutoMerge test and its per-pull-request results
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Needs a token with the `*` or `*:read` permission.
 //
 // Corresponds with GET /api/darkplane/tests/{testId} (the `GetApiDarkplaneTestsTestId` operationId).
 func (c *generatedClient) GetApiDarkplaneTestsTestId(ctx context.Context, testId AutoMergeTestId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -35993,9 +36097,7 @@ func (c *generatedClient) GetApiDarkplaneTestsTestId(ctx context.Context, testId
 
 // GetApiDarkplaneTestsTestIdResultsResultId Get one pull request's full result in an AutoMerge test
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Needs a token with the `*` or `*:read` permission.
 //
 // Corresponds with GET /api/darkplane/tests/{testId}/results/{resultId} (the `GetApiDarkplaneTestsTestIdResultsResultId` operationId).
 func (c *generatedClient) GetApiDarkplaneTestsTestIdResultsResultId(ctx context.Context, testId AutoMergeTestId, resultId AutoMergeTestResultId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49638,9 +49740,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiDarkplaneRepositoriesRepositoryIdTestsWithResponse List a repository's AutoMerge tests
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -49677,9 +49777,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityWithResponse Get the current scoring settings and the pull requests an AutoMerge test can cover
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -49746,9 +49844,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiDarkplaneTestsTestIdWithResponse Get an AutoMerge test and its per-pull-request results
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -49757,9 +49853,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiDarkplaneTestsTestIdResultsResultIdWithResponse Get one pull request's full result in an AutoMerge test
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -60851,9 +60945,7 @@ func (c *ClientWithResponses) GetApiDarkplaneRepositoriesRepositoryIdSettingsVer
 
 // GetApiDarkplaneRepositoriesRepositoryIdTestsWithResponse List a repository's AutoMerge tests
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Needs a token with the `*` or `*:read` permission.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -60908,9 +61000,7 @@ func (c *ClientWithResponses) PostApiDarkplaneRepositoriesRepositoryIdTestsWithR
 
 // GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityWithResponse Get the current scoring settings and the pull requests an AutoMerge test can cover
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Needs a token with the `*` or `*:read` permission.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -61007,9 +61097,7 @@ func (c *ClientWithResponses) PutApiDarkplaneSamplesOriginOrIdWithResponse(ctx c
 
 // GetApiDarkplaneTestsTestIdWithResponse Get an AutoMerge test and its per-pull-request results
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Needs a token with the `*` or `*:read` permission.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -61024,9 +61112,7 @@ func (c *ClientWithResponses) GetApiDarkplaneTestsTestIdWithResponse(ctx context
 
 // GetApiDarkplaneTestsTestIdResultsResultIdWithResponse Get one pull request's full result in an AutoMerge test
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Needs a token with the `*` or `*:read` permission.
 //
 // Returns a wrapper object for the known response body format(s).
 //

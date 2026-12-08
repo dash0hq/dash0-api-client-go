@@ -249,12 +249,6 @@ var typedConstRenames = map[string]map[string]string{
 		"Batch": "AgenticWorkflowBusyThreadPolicyBatch",
 		"Queue": "AgenticWorkflowBusyThreadPolicyQueue",
 	},
-	"AgreementOutcome": {
-		"Agree":                 "AgreementOutcomeAgree",
-		"AgreeHold":             "AgreementOutcomeAgreeHold",
-		"DarkplaneOverApproved": "AgreementOutcomeDarkplaneOverApproved",
-		"DarkplaneOverCautious": "AgreementOutcomeDarkplaneOverCautious",
-	},
 	"AppliedPricingTermType": {
 		"GracePeriod": "AppliedPricingTermTypeGracePeriod",
 		"Percentage":  "AppliedPricingTermTypePercentage",
@@ -308,7 +302,7 @@ var typedConstRenames = map[string]map[string]string{
 		"Replay":        "AutoMergeTestExecutionModeReplay",
 	},
 	"AutoMergeTestKind": {
-		"DarkplaneExperiment": "AutoMergeTestKindDarkplaneExperiment",
+		"AutoMergeTest": "AutoMergeTestKindAutoMergeTest",
 	},
 	"AutoMergeTestReplayBaselineSource": {
 		"Current": "AutoMergeTestReplayBaselineSourceCurrent",
@@ -323,7 +317,7 @@ var typedConstRenames = map[string]map[string]string{
 		"Replay": "AutoMergeTestReplayModeReplay",
 	},
 	"AutoMergeTestResultKind": {
-		"DarkplaneExperimentResult": "AutoMergeTestResultKindDarkplaneExperimentResult",
+		"AutoMergeTestResult": "AutoMergeTestResultKindAutoMergeTestResult",
 	},
 	"AutoMergeTestResultStatus": {
 		"Cancelled": "AutoMergeTestResultStatusCancelled",
@@ -386,17 +380,6 @@ var typedConstRenames = map[string]map[string]string{
 		"DryRun":  "OperationPatternRulesModeDryRun",
 		"Enable":  "OperationPatternRulesModeEnable",
 	},
-	"PrWorkType": {
-		"BugFix":           "PrWorkTypeBugFix",
-		"Chore":            "PrWorkTypeChore",
-		"DependencyUpdate": "PrWorkTypeDependencyUpdate",
-		"Documentation":    "PrWorkTypeDocumentation",
-		"Feature":          "PrWorkTypeFeature",
-		"InternalTooling":  "PrWorkTypeInternalTooling",
-		"Performance":      "PrWorkTypePerformance",
-		"Refactor":         "PrWorkTypeRefactor",
-		"TestOnly":         "PrWorkTypeTestOnly",
-	},
 	"PullRequestState": {
 		"Closed": "PullRequestStateClosed",
 		"Merged": "PullRequestStateMerged",
@@ -409,11 +392,7 @@ var typedConstRenames = map[string]map[string]string{
 		"Dash0Comv1alpha1": "SampleApiVersionDash0Comv1alpha1",
 	},
 	"SampleKind": {
-		"DarkplaneSample": "SampleKindDarkplaneSample",
-	},
-	"SampleMergedWithinDays": {
-		"N30": "SampleMergedWithinDaysN30",
-		"N90": "SampleMergedWithinDaysN90",
+		"AutoMergeSample": "SampleKindAutoMergeSample",
 	},
 	"SignalKind": {
 		"Agent0Credit":         "SignalKindAgent0Credit",

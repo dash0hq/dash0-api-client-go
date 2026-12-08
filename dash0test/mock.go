@@ -88,11 +88,11 @@ type MockClient struct {
 	DeleteDarkplaneRepositorySettingsFunc       func(ctx context.Context, repositoryID string) error
 	ListDarkplaneRepositorySettingsVersionsFunc func(ctx context.Context, repositoryID string) ([]dash0.RepositorySettingsDefinition, error)
 
-	ListDarkplaneSamplesFunc         func(ctx context.Context, repositoryID string) ([]dash0.SampleDefinition, error)
-	GetDarkplaneSampleFunc           func(ctx context.Context, originOrID string) (*dash0.SampleDefinition, error)
-	CreateDarkplaneSampleFunc        func(ctx context.Context, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error)
-	UpsertDarkplaneSampleFunc        func(ctx context.Context, originOrID string, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error)
-	DeleteDarkplaneSampleFunc        func(ctx context.Context, originOrID string) error
+	ListAutoMergeSamplesFunc         func(ctx context.Context, repositoryID string) ([]dash0.SampleEntry, error)
+	GetAutoMergeSampleFunc           func(ctx context.Context, originOrID string) (*dash0.SampleEntry, error)
+	CreateAutoMergeSampleFunc        func(ctx context.Context, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error)
+	UpsertAutoMergeSampleFunc        func(ctx context.Context, originOrID string, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error)
+	DeleteAutoMergeSampleFunc        func(ctx context.Context, originOrID string) error
 	ListAutoMergeTestsFunc           func(ctx context.Context, repositoryID string, executionMode dash0.AutoMergeTestExecutionMode) ([]dash0.AutoMergeTest, error)
 	GetAutoMergeTestFunc             func(ctx context.Context, testID string) (*dash0.GetAutoMergeTestResponse, error)
 	GetAutoMergeTestResultFunc       func(ctx context.Context, testID, resultID string) (*dash0.GetAutoMergeTestResultResponse, error)
@@ -526,37 +526,37 @@ func (m *MockClient) ListDarkplaneRepositorySettingsVersions(ctx context.Context
 
 // Darkplane AutoMerge samples and tests
 
-func (m *MockClient) ListDarkplaneSamples(ctx context.Context, repositoryID string) ([]dash0.SampleDefinition, error) {
-	if m.ListDarkplaneSamplesFunc != nil {
-		return m.ListDarkplaneSamplesFunc(ctx, repositoryID)
+func (m *MockClient) ListAutoMergeSamples(ctx context.Context, repositoryID string) ([]dash0.SampleEntry, error) {
+	if m.ListAutoMergeSamplesFunc != nil {
+		return m.ListAutoMergeSamplesFunc(ctx, repositoryID)
 	}
 	return nil, nil
 }
 
-func (m *MockClient) GetDarkplaneSample(ctx context.Context, originOrID string) (*dash0.SampleDefinition, error) {
-	if m.GetDarkplaneSampleFunc != nil {
-		return m.GetDarkplaneSampleFunc(ctx, originOrID)
+func (m *MockClient) GetAutoMergeSample(ctx context.Context, originOrID string) (*dash0.SampleEntry, error) {
+	if m.GetAutoMergeSampleFunc != nil {
+		return m.GetAutoMergeSampleFunc(ctx, originOrID)
 	}
 	return nil, nil
 }
 
-func (m *MockClient) CreateDarkplaneSample(ctx context.Context, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error) {
-	if m.CreateDarkplaneSampleFunc != nil {
-		return m.CreateDarkplaneSampleFunc(ctx, sample)
+func (m *MockClient) CreateAutoMergeSample(ctx context.Context, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error) {
+	if m.CreateAutoMergeSampleFunc != nil {
+		return m.CreateAutoMergeSampleFunc(ctx, sample)
 	}
 	return nil, nil
 }
 
-func (m *MockClient) UpsertDarkplaneSample(ctx context.Context, originOrID string, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error) {
-	if m.UpsertDarkplaneSampleFunc != nil {
-		return m.UpsertDarkplaneSampleFunc(ctx, originOrID, sample)
+func (m *MockClient) UpsertAutoMergeSample(ctx context.Context, originOrID string, sample *dash0.SampleDefinition) (*dash0.SampleDefinition, error) {
+	if m.UpsertAutoMergeSampleFunc != nil {
+		return m.UpsertAutoMergeSampleFunc(ctx, originOrID, sample)
 	}
 	return nil, nil
 }
 
-func (m *MockClient) DeleteDarkplaneSample(ctx context.Context, originOrID string) error {
-	if m.DeleteDarkplaneSampleFunc != nil {
-		return m.DeleteDarkplaneSampleFunc(ctx, originOrID)
+func (m *MockClient) DeleteAutoMergeSample(ctx context.Context, originOrID string) error {
+	if m.DeleteAutoMergeSampleFunc != nil {
+		return m.DeleteAutoMergeSampleFunc(ctx, originOrID)
 	}
 	return nil
 }

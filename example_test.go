@@ -3249,98 +3249,104 @@ func ExampleAlignDatasetPermissionLevels() {
 	// Output: [dataset:read dataset:write]
 }
 
-// Darkplane AutoMerge samples and tests
+// AutoMerge samples and tests
 
-const darkplaneSampleExampleBody = `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneSample","metadata":{"name":"Release candidates","labels":{"dash0.com/id":"sample-123","dash0.com/origin":"release-candidates"},"annotations":{"dash0.com/created-by":"member-1"}},"spec":{"repositoryId":"repo-123","creatorId":"member-1","name":"Release candidates","selector":{"type":"fixed","pullRequestNumbers":[42,7]},"pullRequestCount":2,"lastUsedAt":null}}`
+const autoMergeSampleExampleBody = `{"apiVersion":"dash0.com/v1alpha1","kind":"AutoMergeSample","metadata":{"name":"release-candidates","labels":{"dash0.com/id":"sample-123","dash0.com/origin":"release-candidates"},"annotations":{"dash0.com/created-by":"member-1","dash0.com/display-name":"Release candidates"}},"spec":{"repository":{"id":"repo-123"},"selector":{"type":"fixed","pullRequestNumbers":[42,7]}}}`
 
-const autoMergeTestExampleBody = `{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneExperiment","metadata":{"name":"Threshold trial","labels":{"dash0.com/id":"test-123"},"annotations":{}},"spec":{"repositoryId":"repo-123","creatorId":"member-1","executionMode":"replay","status":"completed","progress":{"total":2,"pending":0,"running":0,"completed":2,"failed":0,"skipped":0,"cancelled":0},"requestedPrCount":2,"changedDecisions":1,"comparedToBaseline":false,"draftConfiguration":false,"sampleId":"sample-123","sampleName":"Release candidates","settingsVersion":"3","baselineSettingsVersion":null,"runError":null,"startedAt":null,"finishedAt":null}}`
+const autoMergeSampleEntryExampleBody = `{"sample":` + autoMergeSampleExampleBody + `,"pullRequestCount":2,"lastUsedAt":null}`
+
+const autoMergeTestExampleBody = `{"apiVersion":"dash0.com/v1alpha1","kind":"AutoMergeTest","metadata":{"name":"Threshold trial","labels":{"dash0.com/id":"test-123"},"annotations":{}},"spec":{"repositoryId":"repo-123","creatorId":"member-1","executionMode":"replay","status":"completed","progress":{"total":2,"pending":0,"running":0,"completed":2,"failed":0,"skipped":0,"cancelled":0},"requestedPrCount":2,"changedDecisions":1,"comparedToBaseline":false,"draftConfiguration":false,"sampleId":"sample-123","sampleName":"Release candidates","settingsVersion":"3","baselineSettingsVersion":null,"runError":null,"startedAt":null,"finishedAt":null}}`
 
 const darkplaneSettingsSpecExampleBody = `{"botMode":"auto_approve","triggerMode":"auto","waitForChecks":true,"softThreshold":75,"softRiskCriteria":[],"protectedPaths":[],"fastTrackReverts":false}`
 
-func serveDarkplaneSample(status int) http.HandlerFunc {
+func serveAutoMergeSample(status int) http.HandlerFunc {
 	return func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(status)
-		_, _ = w.Write([]byte(darkplaneSampleExampleBody))
+		_, _ = w.Write([]byte(autoMergeSampleExampleBody))
 	}
 }
 
-func ExampleClient_ListDarkplaneSamples() {
+func ExampleClient_ListAutoMergeSamples() {
 	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"samples":[` + darkplaneSampleExampleBody + `],"maxPullRequests":50}`))
+		_, _ = w.Write([]byte(`{"samples":[` + autoMergeSampleEntryExampleBody + `],"maxPullRequests":50}`))
 	})
 	defer done()
 
-	samples, err := client.ListDarkplaneSamples(context.Background(), "repo-123")
+	samples, err := client.ListAutoMergeSamples(context.Background(), "repo-123")
 	if err != nil {
 		log.Fatal(err)
 	}
 	for i := range samples {
-		fmt.Println(dash0.GetDarkplaneSampleOrigin(&samples[i]), samples[i].Spec.PullRequestCount)
+		fmt.Println(dash0.GetAutoMergeSampleOrigin(&samples[i].Sample), samples[i].PullRequestCount)
 	}
 	// Output: release-candidates 2
 }
 
-func ExampleClient_GetDarkplaneSample() {
+func ExampleClient_GetAutoMergeSample() {
 	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"sample":` + darkplaneSampleExampleBody + `}`))
+		_, _ = w.Write([]byte(autoMergeSampleEntryExampleBody))
 	})
 	defer done()
 
 	// Pass the sample's dash0.com/origin, or its dash0.com/id.
-	sample, err := client.GetDarkplaneSample(context.Background(), "release-candidates")
+	sample, err := client.GetAutoMergeSample(context.Background(), "release-candidates")
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(dash0.GetDarkplaneSampleID(sample))
-	// Output: sample-123
+	fmt.Println(dash0.GetAutoMergeSampleID(&sample.Sample), sample.PullRequestCount)
+	// Output: sample-123 2
 }
 
-func ExampleClient_CreateDarkplaneSample() {
-	client, done := newDarkplaneExampleClient(serveDarkplaneSample(http.StatusCreated))
+func ExampleClient_CreateAutoMergeSample() {
+	client, done := newDarkplaneExampleClient(serveAutoMergeSample(http.StatusCreated))
 	defer done()
 
 	var selector dash0.SampleSelector
 	_ = selector.FromFixedSampleSelector(dash0.FixedSampleSelector{Type: dash0.FixedSampleSelectorTypeFixed, PullRequestNumbers: []int{42, 7}})
 	sample := &dash0.SampleDefinition{
-		Metadata: dash0.SampleMetadata{Labels: dash0.ResourceLabels{Dash0Comorigin: dash0.Ptr("release-candidates")}},
-		Spec:     dash0.SampleSpec{RepositoryId: "repo-123", Name: "Release candidates", Selector: selector},
+		Metadata: dash0.SampleMetadata{
+			Name:        "release-candidates",
+			Labels:      dash0.ResourceLabels{Dash0Comorigin: dash0.Ptr("release-candidates")},
+			Annotations: dash0.SampleAnnotations{Dash0ComdisplayName: dash0.Ptr("Release candidates")},
+		},
+		Spec: dash0.SampleSpec{Repository: dash0.SampleRepository{Id: "repo-123"}, Selector: selector},
 	}
-	created, err := client.CreateDarkplaneSample(context.Background(), sample)
+	created, err := client.CreateAutoMergeSample(context.Background(), sample)
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(dash0.GetDarkplaneSampleID(created))
+	fmt.Println(dash0.GetAutoMergeSampleID(created))
 	// Output: sample-123
 }
 
-func ExampleClient_UpsertDarkplaneSample() {
-	client, done := newDarkplaneExampleClient(serveDarkplaneSample(http.StatusOK))
+func ExampleClient_UpsertAutoMergeSample() {
+	client, done := newDarkplaneExampleClient(serveAutoMergeSample(http.StatusOK))
 	defer done()
 
 	// A sample read from the API, or parsed from a manifest, can be written back as is.
 	var sample dash0.SampleDefinition
-	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
-	dash0.StripDarkplaneSampleServerFields(&sample)
-	sample.Spec.Name = "Release candidates (weekly)"
+	_ = json.Unmarshal([]byte(autoMergeSampleExampleBody), &sample)
+	dash0.StripAutoMergeSampleServerFields(&sample)
+	sample.Metadata.Annotations.Dash0ComdisplayName = dash0.Ptr("Release candidates (weekly)")
 
-	saved, err := client.UpsertDarkplaneSample(context.Background(), dash0.GetDarkplaneSampleOrigin(&sample), &sample)
+	saved, err := client.UpsertAutoMergeSample(context.Background(), dash0.GetAutoMergeSampleOrigin(&sample), &sample)
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(dash0.GetDarkplaneSampleID(saved))
+	fmt.Println(dash0.GetAutoMergeSampleID(saved))
 	// Output: sample-123
 }
 
-func ExampleClient_DeleteDarkplaneSample() {
+func ExampleClient_DeleteAutoMergeSample() {
 	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	})
 	defer done()
 
-	if err := client.DeleteDarkplaneSample(context.Background(), "release-candidates"); err != nil {
+	if err := client.DeleteAutoMergeSample(context.Background(), "release-candidates"); err != nil {
 		log.Fatal(err)
 	}
 	fmt.Println("deleted")
@@ -3367,7 +3373,7 @@ func ExampleClient_ListAutoMergeTests() {
 func ExampleClient_GetAutoMergeTest() {
 	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"experiment":` + autoMergeTestExampleBody + `,"currentSettings":` + darkplaneSettingsSpecExampleBody + `,"candidateSettings":` + darkplaneSettingsSpecExampleBody + `,"results":[]}`))
+		_, _ = w.Write([]byte(`{"test":` + autoMergeTestExampleBody + `,"currentSettings":` + darkplaneSettingsSpecExampleBody + `,"candidateSettings":` + darkplaneSettingsSpecExampleBody + `,"results":[]}`))
 	})
 	defer done()
 
@@ -3375,14 +3381,14 @@ func ExampleClient_GetAutoMergeTest() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(test.Experiment.Spec.Status, test.Experiment.Spec.Progress.Completed, "of", test.Experiment.Spec.Progress.Total)
+	fmt.Println(test.Test.Spec.Status, test.Test.Spec.Progress.Completed, "of", test.Test.Spec.Progress.Total)
 	// Output: completed 2 of 2
 }
 
 func ExampleClient_GetAutoMergeTestResult() {
 	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"result":{"kind":"DarkplaneExperimentResult","metadata":{"name":"#42","labels":{"dash0.com/id":"result-1"},"annotations":{}},"spec":{"pullRequestNumber":42,"pullRequestTitle":"Fix login","pullRequestState":"merged","status":"completed","criterionSources":[],"feedback":{}}},"feedback":{"entries":[],"negative":0,"positive":1}}`))
+		_, _ = w.Write([]byte(`{"result":{"kind":"AutoMergeTestResult","metadata":{"name":"#42","labels":{"dash0.com/id":"result-1"},"annotations":{}},"spec":{"pullRequestNumber":42,"pullRequestTitle":"Fix login","pullRequestState":"merged","status":"completed","criterionSources":[],"feedback":{}}},"feedback":{"entries":[],"negative":0,"positive":1}}`))
 	})
 	defer done()
 
@@ -3413,7 +3419,7 @@ func ExampleClient_CreateAutoMergeTest() {
 	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusAccepted)
-		_, _ = w.Write([]byte(`{"status":"accepted","experiment":` + autoMergeTestExampleBody + `}`))
+		_, _ = w.Write([]byte(`{"status":"accepted","test":` + autoMergeTestExampleBody + `}`))
 	})
 	defer done()
 
@@ -3430,60 +3436,60 @@ func ExampleClient_CreateAutoMergeTest() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(created.Status, dash0.GetAutoMergeTestID(&created.Experiment))
+	fmt.Println(created.Status, dash0.GetAutoMergeTestID(&created.Test))
 	// Output: accepted test-123
 }
 
-func ExampleStripDarkplaneSampleServerFields() {
+func ExampleStripAutoMergeSampleServerFields() {
 	var sample dash0.SampleDefinition
-	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
-	dash0.StripDarkplaneSampleServerFields(&sample)
-	fmt.Printf("id=%q origin=%q creator=%q\n", dash0.GetDarkplaneSampleID(&sample), dash0.GetDarkplaneSampleOrigin(&sample), sample.Spec.CreatorId)
-	// Output: id="" origin="release-candidates" creator=""
+	_ = json.Unmarshal([]byte(autoMergeSampleExampleBody), &sample)
+	dash0.StripAutoMergeSampleServerFields(&sample)
+	fmt.Printf("id=%q origin=%q creator=%v name=%q\n", dash0.GetAutoMergeSampleID(&sample), dash0.GetAutoMergeSampleOrigin(&sample), sample.Metadata.Annotations.Dash0ComcreatedBy, dash0.GetAutoMergeSampleName(&sample))
+	// Output: id="" origin="release-candidates" creator=<nil> name="Release candidates"
 }
 
-func ExampleGetDarkplaneSampleID() {
+func ExampleGetAutoMergeSampleID() {
 	var sample dash0.SampleDefinition
-	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
-	fmt.Println(dash0.GetDarkplaneSampleID(&sample))
+	_ = json.Unmarshal([]byte(autoMergeSampleExampleBody), &sample)
+	fmt.Println(dash0.GetAutoMergeSampleID(&sample))
 	// Output: sample-123
 }
 
-func ExampleGetDarkplaneSampleOrigin() {
+func ExampleGetAutoMergeSampleOrigin() {
 	var sample dash0.SampleDefinition
-	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
-	fmt.Println(dash0.GetDarkplaneSampleOrigin(&sample))
+	_ = json.Unmarshal([]byte(autoMergeSampleExampleBody), &sample)
+	fmt.Println(dash0.GetAutoMergeSampleOrigin(&sample))
 	// Output: release-candidates
 }
 
-func ExampleGetDarkplaneSampleName() {
+func ExampleGetAutoMergeSampleName() {
 	var sample dash0.SampleDefinition
-	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
-	fmt.Println(dash0.GetDarkplaneSampleName(&sample))
+	_ = json.Unmarshal([]byte(autoMergeSampleExampleBody), &sample)
+	fmt.Println(dash0.GetAutoMergeSampleName(&sample))
 	// Output: Release candidates
 }
 
-func ExampleSetDarkplaneSampleID() {
+func ExampleSetAutoMergeSampleID() {
 	var sample dash0.SampleDefinition
-	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
-	dash0.SetDarkplaneSampleID(&sample, "sample-456")
-	fmt.Println(dash0.GetDarkplaneSampleID(&sample))
+	_ = json.Unmarshal([]byte(autoMergeSampleExampleBody), &sample)
+	dash0.SetAutoMergeSampleID(&sample, "sample-456")
+	fmt.Println(dash0.GetAutoMergeSampleID(&sample))
 	// Output: sample-456
 }
 
-func ExampleSetDarkplaneSampleIDIfAbsent() {
+func ExampleSetAutoMergeSampleIDIfAbsent() {
 	var sample dash0.SampleDefinition
-	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
-	dash0.SetDarkplaneSampleIDIfAbsent(&sample, "sample-456")
-	fmt.Println(dash0.GetDarkplaneSampleID(&sample))
+	_ = json.Unmarshal([]byte(autoMergeSampleExampleBody), &sample)
+	dash0.SetAutoMergeSampleIDIfAbsent(&sample, "sample-456")
+	fmt.Println(dash0.GetAutoMergeSampleID(&sample))
 	// Output: sample-123
 }
 
-func ExampleClearDarkplaneSampleID() {
+func ExampleClearAutoMergeSampleID() {
 	var sample dash0.SampleDefinition
-	_ = json.Unmarshal([]byte(darkplaneSampleExampleBody), &sample)
-	dash0.ClearDarkplaneSampleID(&sample)
-	fmt.Printf("id=%q origin=%q\n", dash0.GetDarkplaneSampleID(&sample), dash0.GetDarkplaneSampleOrigin(&sample))
+	_ = json.Unmarshal([]byte(autoMergeSampleExampleBody), &sample)
+	dash0.ClearAutoMergeSampleID(&sample)
+	fmt.Printf("id=%q origin=%q\n", dash0.GetAutoMergeSampleID(&sample), dash0.GetAutoMergeSampleOrigin(&sample))
 	// Output: id="" origin="release-candidates"
 }
 
