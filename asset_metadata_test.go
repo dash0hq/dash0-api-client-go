@@ -48,6 +48,7 @@ func TestAssetMetadata(t *testing.T) {
 		{&AwsMetricScrapeConfigDefinition{}, "test-origin", false, true},
 		{&AwsLogGroupInstrumentationPolicy{}, "test-origin", false, true},
 		{&TelemetryTransformationRuleDefinition{}, "test-origin", true, true},
+		{&SamplingDefinition{}, "test-origin", true, true},
 	}
 	for _, nilAsset := range []AssetMetadata{
 		(*DashboardDefinition)(nil),
@@ -59,9 +60,11 @@ func TestAssetMetadata(t *testing.T) {
 		(*PersesDashboard)(nil),
 		(*TelemetryTransformationRuleDefinition)(nil),
 		(*AwsLogGroupInstrumentationPolicy)(nil),
+		(*SamplingDefinition)(nil),
 	} {
 		assertEqual(t, fmt.Sprintf("%T origin", nilAsset), nilAsset.GetOrigin(), "")
 	}
+	assertEqual(t, "*dash0.SamplingDefinition without labels origin", (&SamplingDefinition{}).GetOrigin(), "")
 	for _, tt := range tests {
 		if err := json.Unmarshal([]byte(assetMetadataDocument), tt.asset); err != nil {
 			t.Errorf("%T: unmarshal: %v", tt.asset, err)
