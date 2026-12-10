@@ -213,3 +213,18 @@ func SetSamplingRuleIDIfAbsent(rule *SamplingDefinition, id string) {
 		rule.Metadata.Labels.Dash0Comid = &id
 	}
 }
+
+// GetSamplingRuleOrigin extracts the dash0.com/origin label from a sampling rule.
+func GetSamplingRuleOrigin(rule *SamplingDefinition) string {
+	if rule == nil || rule.Metadata.Labels == nil || rule.Metadata.Labels.Dash0Comorigin == nil {
+		return ""
+	}
+	return *rule.Metadata.Labels.Dash0Comorigin
+}
+
+var _ AssetMetadata = (*SamplingDefinition)(nil)
+
+func (rule *SamplingDefinition) GetOrigin() string            { return GetSamplingRuleOrigin(rule) }
+func (rule *SamplingDefinition) GetID() string                { return GetSamplingRuleID(rule) }
+func (rule *SamplingDefinition) GetName() string              { return GetSamplingRuleName(rule) }
+func (*SamplingDefinition) UpsertKeys() (byOrigin, byID bool) { return true, true }

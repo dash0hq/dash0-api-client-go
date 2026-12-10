@@ -714,6 +714,16 @@ func ExampleGetSamplingRuleID() {
 	// Output: sr-123
 }
 
+func ExampleGetSamplingRuleOrigin() {
+	rule := &dash0.SamplingDefinition{
+		Metadata: dash0.SamplingMetadata{
+			Labels: &dash0.SamplingLabels{Dash0Comorigin: dash0.Ptr("terraform-sampling")},
+		},
+	}
+	fmt.Println(dash0.GetSamplingRuleOrigin(rule))
+	// Output: terraform-sampling
+}
+
 func ExampleGetSamplingRuleDataset() {
 	rule := &dash0.SamplingDefinition{
 		Metadata: dash0.SamplingMetadata{
