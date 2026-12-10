@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.40.0
+
+
+### Features
+- implement AssetMetadata on SamplingDefinition (#105)
+
 ## v1.39.0
 
 
