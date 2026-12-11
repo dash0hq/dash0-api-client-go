@@ -6610,6 +6610,27 @@ func (e JiraVersionAgenticWorkflowTriggerKind) Valid() bool {
 	}
 }
 
+// Defines values for JiraVersionStatus.
+const (
+	JiraVersionStatusArchived   JiraVersionStatus = "archived"
+	JiraVersionStatusReleased   JiraVersionStatus = "released"
+	JiraVersionStatusUnreleased JiraVersionStatus = "unreleased"
+)
+
+// Valid indicates whether the value is a known member of the JiraVersionStatus enum.
+func (e JiraVersionStatus) Valid() bool {
+	switch e {
+	case JiraVersionStatusArchived:
+		return true
+	case JiraVersionStatusReleased:
+		return true
+	case JiraVersionStatusUnreleased:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for JiraVersionTriggerVariableName.
 const (
 	JiraVersionTriggerVariableNameJiraAction             JiraVersionTriggerVariableName = "jira.action"
@@ -19777,6 +19798,11 @@ type JiraVersionAgenticWorkflowTriggerSpec struct {
 	// This is in addition to the built-in variables that are always available.
 	AvailableVariables *[]JiraVersionTriggerVariableName `json:"availableVariables,omitempty"`
 
+	// NameRegex Optional RE2 regular expression the whole version name must match, such as
+	// `2\.4\..*` for every 2.4 release. It runs over the name, never the ID. When omitted
+	// or empty, every name matches. Set for `jira.version` only.
+	NameRegex *string `json:"nameRegex,omitempty"`
+
 	// ProjectIds List of Jira project IDs to scope the trigger to. When non-empty, the trigger fires
 	// only for events in a project whose ID is in this list. Mutually exclusive with
 	// `allProjects`; a request that sets both, or that leaves both `projectIds` and
@@ -19800,7 +19826,19 @@ type JiraVersionAgenticWorkflowTriggerSpec struct {
 	// `https://example.atlassian.net` or `https://jira.example.com`. Omit to match every
 	// Jira site the organization has connected.
 	SiteUrls *[]string `json:"siteUrls,omitempty"`
+
+	// Statuses Optional list of version statuses to filter on. The version's status after the event
+	// must be one of them. When omitted or empty, every status matches.
+	Statuses *[]JiraVersionStatus `json:"statuses,omitempty"`
 }
+
+// JiraVersionStatus The status of a Jira version. An archived version is `archived` whether or not it was
+// released.
+//
+// - `unreleased`: The version is neither released nor archived.
+// - `released`: The version is released and not archived.
+// - `archived`: The version is archived.
+type JiraVersionStatus string
 
 // JiraVersionTriggerVariableName Variables provided by the `jira.version` trigger. Fields Jira omits from the event are empty.
 //

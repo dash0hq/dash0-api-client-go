@@ -187,8 +187,6 @@ var typedConstRenames = map[string]map[string]string{
 		"Keep":   "AwsLogGroupPolicyDispositionKeep",
 		"Remove": "AwsLogGroupPolicyDispositionRemove",
 	},
-	// New enums share these values, which prefixed the released bare names.
-	// Keep the released names.
 	// Enum constants new since v1.40.0 with bare names. Pinned to prefixed
 	// names before their first release.
 	"Agent0ModelSelectionOrigin": {
@@ -198,16 +196,18 @@ var typedConstRenames = map[string]map[string]string{
 	"FailedCheckSilencedTriggerVariableName": {
 		"IssueStart": "FailedCheckSilencedTriggerVariableNameIssueStart",
 	},
-	"RepositoryListOrder": {
-		"Status": "RepositoryListOrderStatus",
-	},
-	"OrderingDirection": {
-		"OrderingDirectionAscending":  "Ascending",
-		"OrderingDirectionDescending": "Descending",
-	},
 	"PullRequestListDirection": {
 		"Ascending":  "PullRequestListDirectionAscending",
 		"Descending": "PullRequestListDirectionDescending",
+	},
+	"RepositoryListOrder": {
+		"Status": "RepositoryListOrderStatus",
+	},
+	// New enums share these values, which prefixed the released bare names.
+	// Keep the released names.
+	"OrderingDirection": {
+		"OrderingDirectionAscending":  "Ascending",
+		"OrderingDirectionDescending": "Descending",
 	},
 	"Agent0SandboxProfileType": {
 		"Agent0SandboxProfileTypeCatalog": "Catalog",
