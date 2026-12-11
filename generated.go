@@ -106,6 +106,24 @@ func (e Agent0ModelMaker) Valid() bool {
 	}
 }
 
+// Defines values for Agent0ModelSelectionOrigin.
+const (
+	Agent0ModelSelectionOriginParentPick    Agent0ModelSelectionOrigin = "parent_pick"
+	Agent0ModelSelectionOriginPromptRequest Agent0ModelSelectionOrigin = "prompt_request"
+)
+
+// Valid indicates whether the value is a known member of the Agent0ModelSelectionOrigin enum.
+func (e Agent0ModelSelectionOrigin) Valid() bool {
+	switch e {
+	case Agent0ModelSelectionOriginParentPick:
+		return true
+	case Agent0ModelSelectionOriginPromptRequest:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Agent0ModelSpecReasoningSummary.
 const (
 	Agent0ModelSpecReasoningSummaryAuto Agent0ModelSpecReasoningSummary = "auto"
@@ -286,6 +304,30 @@ func (e AgenticWorkflowDefinitionKind) Valid() bool {
 	}
 }
 
+// Defines values for AgenticWorkflowNotificationEvent.
+const (
+	AgenticWorkflowNotificationEventBudgetWarning    AgenticWorkflowNotificationEvent = "budgetWarning"
+	AgenticWorkflowNotificationEventConnectorWarning AgenticWorkflowNotificationEvent = "connectorWarning"
+	AgenticWorkflowNotificationEventFailure          AgenticWorkflowNotificationEvent = "failure"
+	AgenticWorkflowNotificationEventSuccess          AgenticWorkflowNotificationEvent = "success"
+)
+
+// Valid indicates whether the value is a known member of the AgenticWorkflowNotificationEvent enum.
+func (e AgenticWorkflowNotificationEvent) Valid() bool {
+	switch e {
+	case AgenticWorkflowNotificationEventBudgetWarning:
+		return true
+	case AgenticWorkflowNotificationEventConnectorWarning:
+		return true
+	case AgenticWorkflowNotificationEventFailure:
+		return true
+	case AgenticWorkflowNotificationEventSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgenticWorkflowTriggerDelivery.
 const (
 	AgenticWorkflowTriggerDeliveryContinue AgenticWorkflowTriggerDelivery = "continue"
@@ -442,30 +484,6 @@ func (e AgenticWorkflowTriggerKind) Valid() bool {
 	case AgenticWorkflowTriggerKindSlackBotReaction:
 		return true
 	case AgenticWorkflowTriggerKindWebhook:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AgreementOutcome.
-const (
-	AgreementOutcomeAgree                 AgreementOutcome = "agree"
-	AgreementOutcomeAgreeHold             AgreementOutcome = "agree_hold"
-	AgreementOutcomeDarkplaneOverApproved AgreementOutcome = "darkplane_over_approved"
-	AgreementOutcomeDarkplaneOverCautious AgreementOutcome = "darkplane_over_cautious"
-)
-
-// Valid indicates whether the value is a known member of the AgreementOutcome enum.
-func (e AgreementOutcome) Valid() bool {
-	switch e {
-	case AgreementOutcomeAgree:
-		return true
-	case AgreementOutcomeAgreeHold:
-		return true
-	case AgreementOutcomeDarkplaneOverApproved:
-		return true
-	case AgreementOutcomeDarkplaneOverCautious:
 		return true
 	default:
 		return false
@@ -655,6 +673,243 @@ func (e AuthTokenResponseDefinitionKind) Valid() bool {
 	}
 }
 
+// Defines values for AutoMergeTestApiVersion.
+const (
+	AutoMergeTestApiVersionDash0Comv1alpha1 AutoMergeTestApiVersion = "dash0.com/v1alpha1"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestApiVersion enum.
+func (e AutoMergeTestApiVersion) Valid() bool {
+	switch e {
+	case AutoMergeTestApiVersionDash0Comv1alpha1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestCreateStatus.
+const (
+	AutoMergeTestCreateStatusAccepted AutoMergeTestCreateStatus = "accepted"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestCreateStatus enum.
+func (e AutoMergeTestCreateStatus) Valid() bool {
+	switch e {
+	case AutoMergeTestCreateStatusAccepted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestCriterionValueSource.
+const (
+	AutoMergeTestCriterionValueSourceCandidatePromptRerun  AutoMergeTestCriterionValueSource = "candidate_prompt_rerun"
+	AutoMergeTestCriterionValueSourceCurrentRunReused      AutoMergeTestCriterionValueSource = "current_run_reused"
+	AutoMergeTestCriterionValueSourceProductionValueReused AutoMergeTestCriterionValueSource = "production_value_reused"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestCriterionValueSource enum.
+func (e AutoMergeTestCriterionValueSource) Valid() bool {
+	switch e {
+	case AutoMergeTestCriterionValueSourceCandidatePromptRerun:
+		return true
+	case AutoMergeTestCriterionValueSourceCurrentRunReused:
+		return true
+	case AutoMergeTestCriterionValueSourceProductionValueReused:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestEvidenceCutoffReason.
+const (
+	AutoMergeTestEvidenceCutoffReasonFinalHeadCommit       AutoMergeTestEvidenceCutoffReason = "final_head_commit"
+	AutoMergeTestEvidenceCutoffReasonLinkedApproval        AutoMergeTestEvidenceCutoffReason = "linked_approval"
+	AutoMergeTestEvidenceCutoffReasonSourceEvaluationStart AutoMergeTestEvidenceCutoffReason = "source_evaluation_start"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestEvidenceCutoffReason enum.
+func (e AutoMergeTestEvidenceCutoffReason) Valid() bool {
+	switch e {
+	case AutoMergeTestEvidenceCutoffReasonFinalHeadCommit:
+		return true
+	case AutoMergeTestEvidenceCutoffReasonLinkedApproval:
+		return true
+	case AutoMergeTestEvidenceCutoffReasonSourceEvaluationStart:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestExecutionMode.
+const (
+	AutoMergeTestExecutionModeDeterministic AutoMergeTestExecutionMode = "deterministic"
+	AutoMergeTestExecutionModePrompt        AutoMergeTestExecutionMode = "prompt"
+	AutoMergeTestExecutionModeReplay        AutoMergeTestExecutionMode = "replay"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestExecutionMode enum.
+func (e AutoMergeTestExecutionMode) Valid() bool {
+	switch e {
+	case AutoMergeTestExecutionModeDeterministic:
+		return true
+	case AutoMergeTestExecutionModePrompt:
+		return true
+	case AutoMergeTestExecutionModeReplay:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestKind.
+const (
+	AutoMergeTestKindAutoMergeTest AutoMergeTestKind = "AutoMergeTest"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestKind enum.
+func (e AutoMergeTestKind) Valid() bool {
+	switch e {
+	case AutoMergeTestKindAutoMergeTest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestReplayBaselineSource.
+const (
+	AutoMergeTestReplayBaselineSourceCurrent AutoMergeTestReplayBaselineSource = "current"
+	AutoMergeTestReplayBaselineSourceVersion AutoMergeTestReplayBaselineSource = "version"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestReplayBaselineSource enum.
+func (e AutoMergeTestReplayBaselineSource) Valid() bool {
+	switch e {
+	case AutoMergeTestReplayBaselineSourceCurrent:
+		return true
+	case AutoMergeTestReplayBaselineSourceVersion:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestReplayConfigurationSource.
+const (
+	AutoMergeTestReplayConfigurationSourceCurrent AutoMergeTestReplayConfigurationSource = "current"
+	AutoMergeTestReplayConfigurationSourceDraft   AutoMergeTestReplayConfigurationSource = "draft"
+	AutoMergeTestReplayConfigurationSourceVersion AutoMergeTestReplayConfigurationSource = "version"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestReplayConfigurationSource enum.
+func (e AutoMergeTestReplayConfigurationSource) Valid() bool {
+	switch e {
+	case AutoMergeTestReplayConfigurationSourceCurrent:
+		return true
+	case AutoMergeTestReplayConfigurationSourceDraft:
+		return true
+	case AutoMergeTestReplayConfigurationSourceVersion:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestReplayMode.
+const (
+	AutoMergeTestReplayModeReplay AutoMergeTestReplayMode = "replay"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestReplayMode enum.
+func (e AutoMergeTestReplayMode) Valid() bool {
+	switch e {
+	case AutoMergeTestReplayModeReplay:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestResultKind.
+const (
+	AutoMergeTestResultKindAutoMergeTestResult AutoMergeTestResultKind = "AutoMergeTestResult"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestResultKind enum.
+func (e AutoMergeTestResultKind) Valid() bool {
+	switch e {
+	case AutoMergeTestResultKindAutoMergeTestResult:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestResultStatus.
+const (
+	AutoMergeTestResultStatusCancelled AutoMergeTestResultStatus = "cancelled"
+	AutoMergeTestResultStatusCompleted AutoMergeTestResultStatus = "completed"
+	AutoMergeTestResultStatusFailed    AutoMergeTestResultStatus = "failed"
+	AutoMergeTestResultStatusPending   AutoMergeTestResultStatus = "pending"
+	AutoMergeTestResultStatusRunning   AutoMergeTestResultStatus = "running"
+	AutoMergeTestResultStatusSkipped   AutoMergeTestResultStatus = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestResultStatus enum.
+func (e AutoMergeTestResultStatus) Valid() bool {
+	switch e {
+	case AutoMergeTestResultStatusCancelled:
+		return true
+	case AutoMergeTestResultStatusCompleted:
+		return true
+	case AutoMergeTestResultStatusFailed:
+		return true
+	case AutoMergeTestResultStatusPending:
+		return true
+	case AutoMergeTestResultStatusRunning:
+		return true
+	case AutoMergeTestResultStatusSkipped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeTestStatus.
+const (
+	AutoMergeTestStatusCancelled             AutoMergeTestStatus = "cancelled"
+	AutoMergeTestStatusCompleted             AutoMergeTestStatus = "completed"
+	AutoMergeTestStatusCompletedWithFailures AutoMergeTestStatus = "completed_with_failures"
+	AutoMergeTestStatusFailed                AutoMergeTestStatus = "failed"
+	AutoMergeTestStatusPending               AutoMergeTestStatus = "pending"
+	AutoMergeTestStatusRunning               AutoMergeTestStatus = "running"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeTestStatus enum.
+func (e AutoMergeTestStatus) Valid() bool {
+	switch e {
+	case AutoMergeTestStatusCancelled:
+		return true
+	case AutoMergeTestStatusCompleted:
+		return true
+	case AutoMergeTestStatusCompletedWithFailures:
+		return true
+	case AutoMergeTestStatusFailed:
+		return true
+	case AutoMergeTestStatusPending:
+		return true
+	case AutoMergeTestStatusRunning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AwsLogGroupPolicyApiVersion.
 const (
 	AwsLogGroupPolicyApiVersionDash0Comv1alpha1 AwsLogGroupPolicyApiVersion = "dash0.com/v1alpha1"
@@ -783,6 +1038,7 @@ func (e AxisScale) Valid() bool {
 
 // Defines values for BillingDimension.
 const (
+	BillingDimensionAiCredits         BillingDimension = "aiCredits"
 	BillingDimensionExtendedRetention BillingDimension = "extendedRetention"
 	BillingDimensionIndex             BillingDimension = "index"
 	BillingDimensionIngest            BillingDimension = "ingest"
@@ -791,6 +1047,8 @@ const (
 // Valid indicates whether the value is a known member of the BillingDimension enum.
 func (e BillingDimension) Valid() bool {
 	switch e {
+	case BillingDimensionAiCredits:
+		return true
 	case BillingDimensionExtendedRetention:
 		return true
 	case BillingDimensionIndex:
@@ -1465,243 +1723,6 @@ func (e EvaluationOutcome) Valid() bool {
 	}
 }
 
-// Defines values for ExperimentApiVersion.
-const (
-	ExperimentApiVersionDash0Comv1alpha1 ExperimentApiVersion = "dash0.com/v1alpha1"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentApiVersion enum.
-func (e ExperimentApiVersion) Valid() bool {
-	switch e {
-	case ExperimentApiVersionDash0Comv1alpha1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentCreateStatus.
-const (
-	ExperimentCreateStatusAccepted ExperimentCreateStatus = "accepted"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentCreateStatus enum.
-func (e ExperimentCreateStatus) Valid() bool {
-	switch e {
-	case ExperimentCreateStatusAccepted:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentCriterionValueSource.
-const (
-	ExperimentCriterionValueSourceCandidatePromptRerun  ExperimentCriterionValueSource = "candidate_prompt_rerun"
-	ExperimentCriterionValueSourceCurrentRunReused      ExperimentCriterionValueSource = "current_run_reused"
-	ExperimentCriterionValueSourceProductionValueReused ExperimentCriterionValueSource = "production_value_reused"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentCriterionValueSource enum.
-func (e ExperimentCriterionValueSource) Valid() bool {
-	switch e {
-	case ExperimentCriterionValueSourceCandidatePromptRerun:
-		return true
-	case ExperimentCriterionValueSourceCurrentRunReused:
-		return true
-	case ExperimentCriterionValueSourceProductionValueReused:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentEvidenceCutoffReason.
-const (
-	ExperimentEvidenceCutoffReasonFinalHeadCommit       ExperimentEvidenceCutoffReason = "final_head_commit"
-	ExperimentEvidenceCutoffReasonLinkedApproval        ExperimentEvidenceCutoffReason = "linked_approval"
-	ExperimentEvidenceCutoffReasonSourceEvaluationStart ExperimentEvidenceCutoffReason = "source_evaluation_start"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentEvidenceCutoffReason enum.
-func (e ExperimentEvidenceCutoffReason) Valid() bool {
-	switch e {
-	case ExperimentEvidenceCutoffReasonFinalHeadCommit:
-		return true
-	case ExperimentEvidenceCutoffReasonLinkedApproval:
-		return true
-	case ExperimentEvidenceCutoffReasonSourceEvaluationStart:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentExecutionMode.
-const (
-	ExperimentExecutionModeDeterministic ExperimentExecutionMode = "deterministic"
-	ExperimentExecutionModePrompt        ExperimentExecutionMode = "prompt"
-	ExperimentExecutionModeReplay        ExperimentExecutionMode = "replay"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentExecutionMode enum.
-func (e ExperimentExecutionMode) Valid() bool {
-	switch e {
-	case ExperimentExecutionModeDeterministic:
-		return true
-	case ExperimentExecutionModePrompt:
-		return true
-	case ExperimentExecutionModeReplay:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentKind.
-const (
-	ExperimentKindDarkplaneExperiment ExperimentKind = "DarkplaneExperiment"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentKind enum.
-func (e ExperimentKind) Valid() bool {
-	switch e {
-	case ExperimentKindDarkplaneExperiment:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentReplayBaselineSource.
-const (
-	ExperimentReplayBaselineSourceCurrent ExperimentReplayBaselineSource = "current"
-	ExperimentReplayBaselineSourceVersion ExperimentReplayBaselineSource = "version"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentReplayBaselineSource enum.
-func (e ExperimentReplayBaselineSource) Valid() bool {
-	switch e {
-	case ExperimentReplayBaselineSourceCurrent:
-		return true
-	case ExperimentReplayBaselineSourceVersion:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentReplayConfigurationSource.
-const (
-	ExperimentReplayConfigurationSourceCurrent ExperimentReplayConfigurationSource = "current"
-	ExperimentReplayConfigurationSourceDraft   ExperimentReplayConfigurationSource = "draft"
-	ExperimentReplayConfigurationSourceVersion ExperimentReplayConfigurationSource = "version"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentReplayConfigurationSource enum.
-func (e ExperimentReplayConfigurationSource) Valid() bool {
-	switch e {
-	case ExperimentReplayConfigurationSourceCurrent:
-		return true
-	case ExperimentReplayConfigurationSourceDraft:
-		return true
-	case ExperimentReplayConfigurationSourceVersion:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentReplayMode.
-const (
-	ExperimentReplayModeReplay ExperimentReplayMode = "replay"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentReplayMode enum.
-func (e ExperimentReplayMode) Valid() bool {
-	switch e {
-	case ExperimentReplayModeReplay:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentResultKind.
-const (
-	ExperimentResultKindDarkplaneExperimentResult ExperimentResultKind = "DarkplaneExperimentResult"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentResultKind enum.
-func (e ExperimentResultKind) Valid() bool {
-	switch e {
-	case ExperimentResultKindDarkplaneExperimentResult:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentResultStatus.
-const (
-	ExperimentResultStatusCancelled ExperimentResultStatus = "cancelled"
-	ExperimentResultStatusCompleted ExperimentResultStatus = "completed"
-	ExperimentResultStatusFailed    ExperimentResultStatus = "failed"
-	ExperimentResultStatusPending   ExperimentResultStatus = "pending"
-	ExperimentResultStatusRunning   ExperimentResultStatus = "running"
-	ExperimentResultStatusSkipped   ExperimentResultStatus = "skipped"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentResultStatus enum.
-func (e ExperimentResultStatus) Valid() bool {
-	switch e {
-	case ExperimentResultStatusCancelled:
-		return true
-	case ExperimentResultStatusCompleted:
-		return true
-	case ExperimentResultStatusFailed:
-		return true
-	case ExperimentResultStatusPending:
-		return true
-	case ExperimentResultStatusRunning:
-		return true
-	case ExperimentResultStatusSkipped:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ExperimentStatus.
-const (
-	ExperimentStatusCancelled             ExperimentStatus = "cancelled"
-	ExperimentStatusCompleted             ExperimentStatus = "completed"
-	ExperimentStatusCompletedWithFailures ExperimentStatus = "completed_with_failures"
-	ExperimentStatusFailed                ExperimentStatus = "failed"
-	ExperimentStatusPending               ExperimentStatus = "pending"
-	ExperimentStatusRunning               ExperimentStatus = "running"
-)
-
-// Valid indicates whether the value is a known member of the ExperimentStatus enum.
-func (e ExperimentStatus) Valid() bool {
-	switch e {
-	case ExperimentStatusCancelled:
-		return true
-	case ExperimentStatusCompleted:
-		return true
-	case ExperimentStatusCompletedWithFailures:
-		return true
-	case ExperimentStatusFailed:
-		return true
-	case ExperimentStatusPending:
-		return true
-	case ExperimentStatusRunning:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for FailedCheckAgenticWorkflowTriggerKind.
 const (
 	FailedCheckAgenticWorkflowTriggerKindDarkplanePullRequestEvaluation FailedCheckAgenticWorkflowTriggerKind = "darkplane.pull_request.evaluation"
@@ -1850,6 +1871,7 @@ func (e FailedCheckAgenticWorkflowTriggerKind) Valid() bool {
 const (
 	FailedCheckSilencedTriggerVariableNameIssueId     FailedCheckSilencedTriggerVariableName = "issue.id"
 	IssueSilenced                                     FailedCheckSilencedTriggerVariableName = "issue.silenced"
+	FailedCheckSilencedTriggerVariableNameIssueStart  FailedCheckSilencedTriggerVariableName = "issue.start"
 	FailedCheckSilencedTriggerVariableNameIssueStatus FailedCheckSilencedTriggerVariableName = "issue.status"
 )
 
@@ -1859,6 +1881,8 @@ func (e FailedCheckSilencedTriggerVariableName) Valid() bool {
 	case FailedCheckSilencedTriggerVariableNameIssueId:
 		return true
 	case IssueSilenced:
+		return true
+	case FailedCheckSilencedTriggerVariableNameIssueStart:
 		return true
 	case FailedCheckSilencedTriggerVariableNameIssueStatus:
 		return true
@@ -3734,6 +3758,7 @@ func (e GitHubReleaseAgenticWorkflowTriggerKind) Valid() bool {
 const (
 	GithubAccount                  GitHubTriggerVariableName = "github.account"
 	GithubAction                   GitHubTriggerVariableName = "github.action"
+	GithubAuthorLogin              GitHubTriggerVariableName = "github.author.login"
 	GithubCheckRunConclusion       GitHubTriggerVariableName = "github.check_run.conclusion"
 	GithubCheckRunHeadBranch       GitHubTriggerVariableName = "github.check_run.head_branch"
 	GithubCheckRunId               GitHubTriggerVariableName = "github.check_run.id"
@@ -3757,6 +3782,7 @@ const (
 	GithubPushTag                  GitHubTriggerVariableName = "github.push.tag"
 	GithubReleaseTag               GitHubTriggerVariableName = "github.release.tag"
 	GithubRepository               GitHubTriggerVariableName = "github.repository"
+	GithubSenderLogin              GitHubTriggerVariableName = "github.sender.login"
 	GithubWorkflowDispatchInputs   GitHubTriggerVariableName = "github.workflow_dispatch.inputs"
 	GithubWorkflowDispatchRef      GitHubTriggerVariableName = "github.workflow_dispatch.ref"
 	GithubWorkflowDispatchWorkflow GitHubTriggerVariableName = "github.workflow_dispatch.workflow"
@@ -3779,6 +3805,8 @@ func (e GitHubTriggerVariableName) Valid() bool {
 	case GithubAccount:
 		return true
 	case GithubAction:
+		return true
+	case GithubAuthorLogin:
 		return true
 	case GithubCheckRunConclusion:
 		return true
@@ -3825,6 +3853,8 @@ func (e GitHubTriggerVariableName) Valid() bool {
 	case GithubReleaseTag:
 		return true
 	case GithubRepository:
+		return true
+	case GithubSenderLogin:
 		return true
 	case GithubWorkflowDispatchInputs:
 		return true
@@ -6574,6 +6604,27 @@ func (e JiraVersionAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraVersionAgenticWorkflowTriggerKindSlackBotReaction:
 		return true
 	case JiraVersionAgenticWorkflowTriggerKindWebhook:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for JiraVersionStatus.
+const (
+	JiraVersionStatusArchived   JiraVersionStatus = "archived"
+	JiraVersionStatusReleased   JiraVersionStatus = "released"
+	JiraVersionStatusUnreleased JiraVersionStatus = "unreleased"
+)
+
+// Valid indicates whether the value is a known member of the JiraVersionStatus enum.
+func (e JiraVersionStatus) Valid() bool {
+	switch e {
+	case JiraVersionStatusArchived:
+		return true
+	case JiraVersionStatusReleased:
+		return true
+	case JiraVersionStatusUnreleased:
 		return true
 	default:
 		return false
@@ -9523,45 +9574,6 @@ func (e PinnedRetentionClass) Valid() bool {
 	}
 }
 
-// Defines values for PrWorkType.
-const (
-	PrWorkTypeBugFix           PrWorkType = "bug_fix"
-	PrWorkTypeChore            PrWorkType = "chore"
-	PrWorkTypeDependencyUpdate PrWorkType = "dependency_update"
-	PrWorkTypeDocumentation    PrWorkType = "documentation"
-	PrWorkTypeFeature          PrWorkType = "feature"
-	PrWorkTypeInternalTooling  PrWorkType = "internal_tooling"
-	PrWorkTypePerformance      PrWorkType = "performance"
-	PrWorkTypeRefactor         PrWorkType = "refactor"
-	PrWorkTypeTestOnly         PrWorkType = "test_only"
-)
-
-// Valid indicates whether the value is a known member of the PrWorkType enum.
-func (e PrWorkType) Valid() bool {
-	switch e {
-	case PrWorkTypeBugFix:
-		return true
-	case PrWorkTypeChore:
-		return true
-	case PrWorkTypeDependencyUpdate:
-		return true
-	case PrWorkTypeDocumentation:
-		return true
-	case PrWorkTypeFeature:
-		return true
-	case PrWorkTypeInternalTooling:
-		return true
-	case PrWorkTypePerformance:
-		return true
-	case PrWorkTypeRefactor:
-		return true
-	case PrWorkTypeTestOnly:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ProfileFrameType.
 const (
 	ProfileFrameTypeBeam    ProfileFrameType = "beam"
@@ -9769,6 +9781,24 @@ func (e PrometheusRuleKind) Valid() bool {
 	}
 }
 
+// Defines values for PullRequestListDirection.
+const (
+	PullRequestListDirectionAscending  PullRequestListDirection = "ascending"
+	PullRequestListDirectionDescending PullRequestListDirection = "descending"
+)
+
+// Valid indicates whether the value is a known member of the PullRequestListDirection enum.
+func (e PullRequestListDirection) Valid() bool {
+	switch e {
+	case PullRequestListDirectionAscending:
+		return true
+	case PullRequestListDirectionDescending:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PullRequestState.
 const (
 	PullRequestStateClosed PullRequestState = "closed"
@@ -9805,6 +9835,21 @@ func (e RepositoryDefinitionKind) Valid() bool {
 	}
 }
 
+// Defines values for RepositoryListOrder.
+const (
+	RepositoryListOrderStatus RepositoryListOrder = "status"
+)
+
+// Valid indicates whether the value is a known member of the RepositoryListOrder enum.
+func (e RepositoryListOrder) Valid() bool {
+	switch e {
+	case RepositoryListOrderStatus:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RepositoryProvider.
 const (
 	RepositoryProviderBitbucket RepositoryProvider = "bitbucket"
@@ -9820,6 +9865,24 @@ func (e RepositoryProvider) Valid() bool {
 	case RepositoryProviderGithub:
 		return true
 	case RepositoryProviderGitlab:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RepositoryReviewerMode.
+const (
+	RepositoryReviewerModeDeep     RepositoryReviewerMode = "deep"
+	RepositoryReviewerModeStandard RepositoryReviewerMode = "standard"
+)
+
+// Valid indicates whether the value is a known member of the RepositoryReviewerMode enum.
+func (e RepositoryReviewerMode) Valid() bool {
+	switch e {
+	case RepositoryReviewerModeDeep:
+		return true
+	case RepositoryReviewerModeStandard:
 		return true
 	default:
 		return false
@@ -9993,31 +10056,13 @@ func (e SampleApiVersion) Valid() bool {
 
 // Defines values for SampleKind.
 const (
-	SampleKindDarkplaneSample SampleKind = "DarkplaneSample"
+	SampleKindAutoMergeSample SampleKind = "AutoMergeSample"
 )
 
 // Valid indicates whether the value is a known member of the SampleKind enum.
 func (e SampleKind) Valid() bool {
 	switch e {
-	case SampleKindDarkplaneSample:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SampleMergedWithinDays.
-const (
-	SampleMergedWithinDaysN30 SampleMergedWithinDays = 30
-	SampleMergedWithinDaysN90 SampleMergedWithinDays = 90
-)
-
-// Valid indicates whether the value is a known member of the SampleMergedWithinDays enum.
-func (e SampleMergedWithinDays) Valid() bool {
-	switch e {
-	case SampleMergedWithinDaysN30:
-		return true
-	case SampleMergedWithinDaysN90:
+	case SampleKindAutoMergeSample:
 		return true
 	default:
 		return false
@@ -10594,6 +10639,45 @@ func (e SkillSourceProvider) Valid() bool {
 	case SkillSourceProviderGithub:
 		return true
 	case SkillSourceProviderGitlab:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SkuFamily.
+const (
+	SkuFamilyAgent0Credits       SkuFamily = "agent0Credits"
+	SkuFamilyCodeAgentCommitters SkuFamily = "codeAgentCommitters"
+	SkuFamilyLogs                SkuFamily = "logs"
+	SkuFamilyMetricDataPoints    SkuFamily = "metricDataPoints"
+	SkuFamilyProfiles            SkuFamily = "profiles"
+	SkuFamilySessionReplays      SkuFamily = "sessionReplays"
+	SkuFamilySpans               SkuFamily = "spans"
+	SkuFamilySyntheticApiChecks  SkuFamily = "syntheticApiChecks"
+	SkuFamilyWebEvents           SkuFamily = "webEvents"
+)
+
+// Valid indicates whether the value is a known member of the SkuFamily enum.
+func (e SkuFamily) Valid() bool {
+	switch e {
+	case SkuFamilyAgent0Credits:
+		return true
+	case SkuFamilyCodeAgentCommitters:
+		return true
+	case SkuFamilyLogs:
+		return true
+	case SkuFamilyMetricDataPoints:
+		return true
+	case SkuFamilyProfiles:
+		return true
+	case SkuFamilySessionReplays:
+		return true
+	case SkuFamilySpans:
+		return true
+	case SkuFamilySyntheticApiChecks:
+		return true
+	case SkuFamilyWebEvents:
 		return true
 	default:
 		return false
@@ -12004,6 +12088,27 @@ func (e TopologyNodeKind) Valid() bool {
 	}
 }
 
+// Defines values for TracesSamplingFloorMode.
+const (
+	TracesSamplingFloorModeDisable TracesSamplingFloorMode = "disable"
+	TracesSamplingFloorModeDryRun  TracesSamplingFloorMode = "dry_run"
+	TracesSamplingFloorModeEnable  TracesSamplingFloorMode = "enable"
+)
+
+// Valid indicates whether the value is a known member of the TracesSamplingFloorMode enum.
+func (e TracesSamplingFloorMode) Valid() bool {
+	switch e {
+	case TracesSamplingFloorModeDisable:
+		return true
+	case TracesSamplingFloorModeDryRun:
+		return true
+	case TracesSamplingFloorModeEnable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TriggerMode.
 const (
 	TriggerModeAuto   TriggerMode = "auto"
@@ -12553,11 +12658,29 @@ type Agent0ModelSelection struct {
 	// selections that predate model IDs. `class:auto` selects the `auto` preference.
 	Model string `json:"model"`
 
+	// Origin Why this pick won ahead of the thread's own default cascade. Set only on a sub thread's
+	// stored selection, and only when `spawnThread` named a model: absent on every other kind
+	// of thread, and on a sub thread whose model came from its own `sub_threads` setting or
+	// Agent0 Chat's cascade instead.
+	//
+	// Read-only everywhere this schema is reused for a write, such as
+	// `Agent0SurfaceModelSelectionDefault` (a per-surface settings default) and
+	// `defaultModelSelection`: the server sets it only on a spawned thread's own first pin,
+	// never from a request body, and ignores it if one is sent.
+	Origin *Agent0ModelSelectionOrigin `json:"origin,omitempty"`
+
 	// ReasoningEffort Omitted means no override at this level; falls through to the next level in the
 	// user > organization > deployment precedence chain. An effort the model does not offer
 	// is dropped rather than rejected.
 	ReasoningEffort *Agent0ReasoningEffort `json:"reasoningEffort,omitempty"`
 }
+
+// Agent0ModelSelectionOrigin - `prompt_request`: the person who started the spawning thread asked for a tier (a named
+//
+//		one, or a relative "lower"/"higher") for the threads it spawns, in that message.
+//	  - `parent_pick`: the spawning thread's own explicit model pick was carried to the new
+//	    thread instead, because nothing in the message named one.
+type Agent0ModelSelectionOrigin string
 
 // Agent0ModelSpec What a caller asks a model to be: either a model class or one specific model, a reasoning
 // effort, and per-invocation knobs. Where the call actually runs is never part of a
@@ -12725,14 +12848,13 @@ type Agent0SandboxResources struct {
 type AgenticWorkflowAction string
 
 // AgenticWorkflowAgent The identity of the agent behind this automation. When a `custom` agent is present, a person
-// can call this automation from an Agent0 chat as `@<name>`. Absent, the automation is a
-// `custom` automation without a handle. Clients may only send `type: custom`; a write that
+// can call this automation from an Agent0 chat as `@<name>`. The agent has no description of
+// its own: Agent0 reads `spec.display.description` to decide when to use it, so a `custom`
+// agent requires a non-empty `spec.display.description` of at most 1024 characters. Absent,
+// the automation is a `custom` automation without a handle. Clients may only send `type: custom`; a write that
 // sets another type, `managedAgentRef` or `version`, or sets the agent on a platform-owned
 // automation, is rejected with 400.
 type AgenticWorkflowAgent struct {
-	// Description When Agent0 should use this agent: the tasks it handles and the situations it fits.
-	Description string `json:"description"`
-
 	// ManagedAgentRef The key of the Dash0-owned managed agent definition this automation was created from.
 	// Set by Dash0; absent for `custom` agents.
 	ManagedAgentRef *string `json:"managedAgentRef,omitempty"`
@@ -12896,6 +13018,10 @@ type AgenticWorkflowGuardrails struct {
 	// leave a message on Slack or GitHub.
 	RequiredToolCalls *[]string `json:"requiredToolCalls,omitempty"`
 
+	// SkipRepeats Optionally skip a run, before it starts and without spending credits, when an earlier run of
+	// this automation already handled the same subject. Leave unset to never skip.
+	SkipRepeats *AgenticWorkflowSkipRepeats `json:"skipRepeats,omitempty"`
+
 	// Timeout Optional timeout after which the Agent0 automation will be aborted. Defaults to ten minutes.
 	Timeout *Duration `json:"timeout,omitempty"`
 
@@ -12962,9 +13088,32 @@ type AgenticWorkflowMetadata struct {
 	Name        string                      `json:"name"`
 }
 
+// AgenticWorkflowNotificationDestination One notification channel and the run events it is notified about.
+type AgenticWorkflowNotificationDestination struct {
+	// ChannelRef The channel's UUID or its origin. Identifiers are resolved at dispatch time, as for the
+	// per-outcome lists.
+	ChannelRef string `json:"channelRef"`
+
+	// Events The run events this channel is notified about.
+	Events []AgenticWorkflowNotificationEvent `json:"events"`
+
+	// IncludeRunOutput When `true`, notifications to this channel for a successful run carry Agent0's final
+	// answer. When omitted or `false`, they carry the run status only.
+	IncludeRunOutput *bool `json:"includeRunOutput,omitempty"`
+}
+
+// AgenticWorkflowNotificationEvent - `success`: The run completed successfully.
+// - `failure`: The run failed.
+// - `budgetWarning`: The automation's rolling credit budget crossed its warning threshold.
+// - `connectorWarning`: A connector refused or failed during the run.
+type AgenticWorkflowNotificationEvent string
+
 // AgenticWorkflowNotifications Notification channels to notify when an automation run completes, grouped by outcome.
-// Both lists are optional; omit one to skip notifying on that outcome.
+// Use destinations to select which events each channel receives. The per-outcome channel lists remain supported for existing callers.
 type AgenticWorkflowNotifications struct {
+	// Destinations Notification destinations. When supplied on a write, replaces the legacy channel lists. Use an empty list to clear customer destinations.
+	Destinations *[]AgenticWorkflowNotificationDestination `json:"destinations,omitempty"`
+
 	// IncludeRunOutput When `true`, the notification for a successful run carries Agent0's final answer, and
 	// notification channels that support it show the answer with the notification. Absent or
 	// `false` keeps the notification as a status message with a link to the run.
@@ -13058,11 +13207,36 @@ type AgenticWorkflowSandbox struct {
 	SetupScript *string `json:"setupScript,omitempty"`
 }
 
+// AgenticWorkflowSkipRepeats Skips a run whose trigger variable `key` has the same value as an earlier run of this automation that
+// is still in progress, or that succeeded within one of the windows below. The skipped run ends with the
+// `skipped` status, costs no credits, and sends no notification. Runs that failed or were cancelled never
+// cause a skip, and manual runs and retries are never skipped. A skipped run whose trigger concludes a
+// check run concludes it as successful, which notifies `notifications.onSuccessChannels`.
+type AgenticWorkflowSkipRepeats struct {
+	// AfterPullRequest Skip while an earlier run for the same subject that opened a GitHub pull request started within this
+	// window, such as `7d`, and that pull request is still open or was merged. A pull request closed without
+	// merging, or whose state cannot be read, does not cause a skip. Leave unset to not skip after a pull
+	// request.
+	AfterPullRequest *Duration `json:"afterPullRequest,omitempty"`
+
+	// AfterRun Skip while an earlier run for the same subject that succeeded started within this window, such as
+	// `24h`, unless that run opened a pull request that skips under `afterPullRequest`. Leave unset to not
+	// skip after such a run.
+	AfterRun *Duration `json:"afterRun,omitempty"`
+
+	// Key The trigger variable that names the subject, such as `issue.identifier` for the failing group of a
+	// check rule in a `failed_check.new` trigger. Unlike `issue.id`, it stays the same when the group resolves
+	// and fails again. A run whose trigger does not set this variable is never skipped.
+	Key string `json:"key"`
+}
+
 // AgenticWorkflowSpec defines model for AgenticWorkflowSpec.
 type AgenticWorkflowSpec struct {
 	// Agent The identity of the agent behind this automation. When a `custom` agent is present, a person
-	// can call this automation from an Agent0 chat as `@<name>`. Absent, the automation is a
-	// `custom` automation without a handle. Clients may only send `type: custom`; a write that
+	// can call this automation from an Agent0 chat as `@<name>`. The agent has no description of
+	// its own: Agent0 reads `spec.display.description` to decide when to use it, so a `custom`
+	// agent requires a non-empty `spec.display.description` of at most 1024 characters. Absent,
+	// the automation is a `custom` automation without a handle. Clients may only send `type: custom`; a write that
 	// sets another type, `managedAgentRef` or `version`, or sets the agent on a platform-owned
 	// automation, is rejected with 400.
 	Agent *AgenticWorkflowAgent `json:"agent,omitempty"`
@@ -13184,7 +13358,7 @@ type AgenticWorkflowTriggerDelivery string
 // - `github.check_suite`: Triggered when a GitHub check suite (the group of check runs GitHub associates with one commit) is requested, rerequested, or completed.
 // - `gitlab.merge_request`: Triggered when a GitLab merge request event occurs.
 // - `gitlab.note`: Triggered when a comment is created on a GitLab merge request, issue, commit, or snippet.
-// - `darkplane.pull_request.evaluation`: Triggered after a successful terminal, non-experiment Darkplane AutoMerge evaluation run.
+// - `darkplane.pull_request.evaluation`: Triggered after a successful terminal Darkplane AutoMerge evaluation run that is not part of a test.
 // - `linear.comment`: Triggered when the Dash0 agent is @mentioned or delegated in a Linear comment whose text contains the configured keyword. A mention in an issue description does not fire it. The same comment also fires `linear.issue_comment` automations when it is on an issue.
 // - `linear.issue_comment`: Triggered when a comment is created, updated, or removed on a Linear issue, in the configured teams.
 // - `linear.issue`: Triggered when a Linear issue is created, updated or removed in the selected teams. `actions` narrows which; omitted, every action matches.
@@ -13218,13 +13392,6 @@ type AgenticWorkflowTriggerKind string
 // continue) is used instead. The automation-level standing prompt is injected only once,
 // on spawn, and is not re-sent on continue.
 type AgenticWorkflowTriggerTask = string
-
-// AgreementOutcome Relationship between Darkplane's decision and the recorded human outcome.
-// - `agree`: Darkplane approved and the recorded outcome agreed.
-// - `darkplane_over_approved`: Darkplane approved when the recorded outcome indicates it should not have.
-// - `darkplane_over_cautious`: Darkplane held a pull request that the recorded outcome indicates could have merged.
-// - `agree_hold`: Darkplane held and the recorded outcome agreed.
-type AgreementOutcome string
 
 // AllQuietConfig defines model for AllQuietConfig.
 type AllQuietConfig struct {
@@ -13546,6 +13713,481 @@ type AuthTokenSpec struct {
 // AuthTokenUpdateRequest defines model for AuthTokenUpdateRequest.
 type AuthTokenUpdateRequest = AuthTokenDefinition
 
+// AutoMergeTest An AutoMerge test. It is a run, not configuration.
+type AutoMergeTest struct {
+	// ApiVersion The version of the test document's shape. `dash0.com/v1alpha1` is the
+	// only version, and every read returns it. A later version will change the shape;
+	// a client written against this one can tell it apart by this field.
+	ApiVersion AutoMergeTestApiVersion `json:"apiVersion"`
+
+	// Kind Identifies an AutoMerge test.
+	Kind     AutoMergeTestKind     `json:"kind"`
+	Metadata AutoMergeTestMetadata `json:"metadata"`
+	Spec     AutoMergeTestSpec     `json:"spec"`
+}
+
+// AutoMergeTestApiVersion The version of the test document's shape. `dash0.com/v1alpha1` is the
+// only version, and every read returns it. A later version will change the shape;
+// a client written against this one can tell it apart by this field.
+type AutoMergeTestApiVersion string
+
+// AutoMergeTestAvailability defines model for AutoMergeTestAvailability.
+type AutoMergeTestAvailability struct {
+	// AvailablePullRequests Recent scored pull requests available to `deterministic` and `prompt` runs, which come from an older request shape.
+	AvailablePullRequests struct {
+		Deterministic int `json:"deterministic"`
+		Prompt        int `json:"prompt"`
+	} `json:"availablePullRequests"`
+
+	// BillingActive Whether replays are billed in AI credits in this region.
+	BillingActive bool `json:"billingActive"`
+
+	// CreditsPerPullRequest AI credits billed per completed pull request for the caller's organization, as a decimal
+	// string. Absent means one credit per pull request.
+	CreditsPerPullRequest *string `json:"creditsPerPullRequest,omitempty"`
+
+	// CurrentSettings The reviewer and auto-approval configuration for a repository. A repository that
+	// has never been configured uses the documented defaults (bot `off`, manual
+	// trigger, reviewer disabled, the starting scoring criteria).
+	CurrentSettings            RepositorySettingsSpec `json:"currentSettings"`
+	CurrentSettingsFingerprint string                 `json:"currentSettingsFingerprint"`
+	CurrentSettingsUpdatedAt   *time.Time             `json:"currentSettingsUpdatedAt"`
+
+	// ReplayablePullRequests Pull requests in the selected sample that a replay can cover: those with a
+	// prior scored evaluation, and closed ones without one, which a replay scores at
+	// their final head while the provider still reports them closed. Null without
+	// sampleId. This is the maximum credit cost when billing is active, for either
+	// one configuration or a comparison. A moving sample's pull requests can change
+	// before the run is created.
+	ReplayablePullRequests *int `json:"replayablePullRequests"`
+}
+
+// AutoMergeTestCommitCoverage How much of a pull request's commit history was recorded. File changes are recorded
+// commit by commit, so a failure partway leaves a non-empty changed-file list that
+// describes less than the pull request changed.
+type AutoMergeTestCommitCoverage struct {
+	// Expected Commits there were to record, taken from the provider's commit list at merge. Merge commits are not counted, because their file changes are never recorded.
+	Expected int `json:"expected"`
+
+	// Ingested Distinct commits file changes were recorded for. Not bounded by the evidence cutoff — this measures recording, not what the cutoff withheld.
+	Ingested int `json:"ingested"`
+}
+
+// AutoMergeTestCreateSpec The run to create. A replay of a saved sample sets `mode` to `replay`.
+type AutoMergeTestCreateSpec struct {
+	union json.RawMessage
+}
+
+// AutoMergeTestCreateStatus The test was saved and its run started in the background.
+type AutoMergeTestCreateStatus string
+
+// AutoMergeTestCriterionSource defines model for AutoMergeTestCriterionSource.
+type AutoMergeTestCriterionSource struct {
+	Index int    `json:"index"`
+	Name  string `json:"name"`
+
+	// Source `production_value_reused` replays a stored production value. `current_run_reused`
+	// reuses a fresh current-prompt value. `candidate_prompt_rerun` is a fresh candidate-prompt value.
+	Source AutoMergeTestCriterionValueSource `json:"source"`
+}
+
+// AutoMergeTestCriterionValueSource `production_value_reused` replays a stored production value. `current_run_reused`
+// reuses a fresh current-prompt value. `candidate_prompt_rerun` is a fresh candidate-prompt value.
+type AutoMergeTestCriterionValueSource string
+
+// AutoMergeTestEvidenceCutoffReason Which timestamp a replay's evidence cutoff was taken from.
+// - `linked_approval`: The provider submission time of the approval the source evaluation itself wrote. Only older results carry it.
+// - `source_evaluation_start`: When the source evaluation started. Every replay of an evaluated pull request uses it, so an approved pull request gets no wider an evidence window than a held or rejected one.
+// - `final_head_commit`: When the final head commit of a closed pull request that was never evaluated was committed, kept between its opening and closing. A replay uses it only for such a pull request, for example one merged before the repository was connected.
+type AutoMergeTestEvidenceCutoffReason string
+
+// AutoMergeTestExecutionMode How a test calculates its results.
+// - `deterministic`: Recomputes scores and decisions from stored criterion values without model calls. Used for threshold-only and weight-only changes.
+// - `prompt`: Runs scoring agents against the pull request for prompt, tool, or criterion-structure changes, comparing current settings against candidate settings.
+// - `replay`: Runs scoring agents per pull request over a saved sample, with evidence filtered to each pull request's cutoff. A replay scores one frozen configuration, or — when it names a baseline — the configuration and its baseline side by side on the same evidence, which reports a comparison.
+//
+// `deterministic` and `prompt` runs come from an older request shape.
+type AutoMergeTestExecutionMode string
+
+// AutoMergeTestKind Identifies an AutoMerge test.
+type AutoMergeTestKind string
+
+// AutoMergeTestMetadata defines model for AutoMergeTestMetadata.
+type AutoMergeTestMetadata struct {
+	// Annotations Timestamp annotations shared by every Darkplane CRD resource.
+	Annotations ResourceAnnotations `json:"annotations"`
+
+	// Labels Identity labels shared by every Darkplane CRD resource.
+	Labels ResourceLabels `json:"labels"`
+	Name   string         `json:"name"`
+}
+
+// AutoMergeTestOmittedEvidence What the cutoff withheld from the model, counted rather than silently dropped.
+// `included` is the denominator: without it a count of omissions cannot be read as
+// heavy filtering or as a rounding error.
+type AutoMergeTestOmittedEvidence struct {
+	// AfterCutoff Reviews and comments recorded after the cutoff. The cutoff is applied identically whoever posted them, people and bots alike.
+	AfterCutoff int `json:"afterCutoff"`
+
+	// Commits Null when the expected commit count of the pull request was never recorded, so no coverage can be reported.
+	Commits *AutoMergeTestCommitCoverage `json:"commits"`
+
+	// Deleted Comments recorded as deleted. Their text as of the cutoff is not known, so they are withheld.
+	Deleted int `json:"deleted"`
+
+	// EditedAfterCutoff Comments edited after the cutoff. Their text as of the cutoff cannot be recovered, so they are withheld entirely. Reviews are never counted here — the provider records no edit time for one, so an edited review cannot be detected.
+	EditedAfterCutoff int `json:"editedAfterCutoff"`
+
+	// Included Reviews and comments that survived the cutoff and reached the model. The counts below are omissions from the same population.
+	Included int `json:"included"`
+
+	// OwnOutput AutoMerge's own evaluation reports and approval reviews, which never count as evidence for their own replay.
+	OwnOutput int `json:"ownOutput"`
+
+	// ResolutionUnknown Comments marked resolved with no recorded resolution time. Shown, but reported as unresolved rather than guessed — so this is a caveat on `included`, not an omission.
+	ResolutionUnknown int `json:"resolutionUnknown"`
+}
+
+// AutoMergeTestPrCount How many pull requests the run was asked to cover. On a replay the sample decides,
+// and this is the sample's own size. A fixed sample can name a pull request that was
+// never recorded; it gets no result row, so `progress.total` can be smaller. On a
+// `deterministic` or `prompt` run, it is the number of recent scored pull requests
+// the run selected. A run covers at most 100 pull requests.
+type AutoMergeTestPrCount = int
+
+// AutoMergeTestProgress defines model for AutoMergeTestProgress.
+type AutoMergeTestProgress struct {
+	Cancelled int `json:"cancelled"`
+	Completed int `json:"completed"`
+	Failed    int `json:"failed"`
+	Pending   int `json:"pending"`
+	Running   int `json:"running"`
+	Skipped   int `json:"skipped"`
+	Total     int `json:"total"`
+}
+
+// AutoMergeTestReplayBaseline defines model for AutoMergeTestReplayBaseline.
+type AutoMergeTestReplayBaseline struct {
+	// Source Which saved configuration a replay comparison holds the configuration under test against. Same meaning as the configuration's `source`; a baseline is never a draft.
+	Source AutoMergeTestReplayBaselineSource `json:"source"`
+
+	// Version The settings version number, as reported in the history's `dash0.com/version` label. Required with `source` `version`, and refused otherwise.
+	Version *int `json:"version,omitempty"`
+}
+
+// AutoMergeTestReplayBaselineSource Which saved configuration a replay comparison holds the configuration under test against. Same meaning as the configuration's `source`; a baseline is never a draft.
+type AutoMergeTestReplayBaselineSource string
+
+// AutoMergeTestReplayConfiguration defines model for AutoMergeTestReplayConfiguration.
+type AutoMergeTestReplayConfiguration struct {
+	// Settings The unsaved settings to score. Required with `source` `draft`, and refused otherwise.
+	Settings *RepositorySettingsSpec `json:"settings,omitempty"`
+
+	// Source Which configuration a replay scores against. Every source is frozen onto the run when it is created, so a later edit cannot change it.
+	// - `current`: The repository's effective settings when the run is created.
+	// - `version`: One saved version from the repository's settings history, named by `version`. Only the 50 most recent versions can be chosen.
+	// - `draft`: Unsaved settings carried in `settings`, so a change can be tried before it is saved.
+	Source AutoMergeTestReplayConfigurationSource `json:"source"`
+
+	// Version The settings version number, as reported in the history's `dash0.com/version` label. Required with `source` `version`, and refused otherwise.
+	Version *int `json:"version,omitempty"`
+}
+
+// AutoMergeTestReplayConfigurationSource Which configuration a replay scores against. Every source is frozen onto the run when it is created, so a later edit cannot change it.
+// - `current`: The repository's effective settings when the run is created.
+// - `version`: One saved version from the repository's settings history, named by `version`. Only the 50 most recent versions can be chosen.
+// - `draft`: Unsaved settings carried in `settings`, so a change can be tried before it is saved.
+type AutoMergeTestReplayConfigurationSource string
+
+// AutoMergeTestReplayCreateSpec Creates a replay of a saved sample against one frozen configuration. The sample
+// decides which pull requests run, and a moving sample is resolved once, when the
+// run is created.
+type AutoMergeTestReplayCreateSpec struct {
+	// Baseline Optional. A second configuration scored on the same pull requests and evidence, which turns the replay into a comparison — its scores are the reference column. It must score differently from `configuration`; two configurations that differ only in fields replay does not score are refused as unchanged.
+	Baseline *AutoMergeTestReplayBaseline `json:"baseline,omitempty"`
+
+	// Configuration The configuration under test. Its scores are the candidate column of a comparison.
+	Configuration AutoMergeTestReplayConfiguration `json:"configuration"`
+
+	// CurrentSettingsFingerprint The `currentSettingsFingerprint` from the availability response. When the
+	// repository's settings changed since, the request gets a `409`.
+	CurrentSettingsFingerprint string `json:"currentSettingsFingerprint"`
+
+	// Mode Marks the request as a replay. The run reports the same value in its
+	// `executionMode`, which also covers `deterministic` and `prompt`, the modes of
+	// runs created with an older request shape.
+	Mode AutoMergeTestReplayMode `json:"mode"`
+	Name string                  `json:"name"`
+
+	// SampleId A saved sample belonging to the same repository, by its `dash0.com/origin` or its `dash0.com/id`. A sample in another repository is refused as not found, so the caller learns nothing about samples it cannot see.
+	SampleId string `json:"sampleId"`
+}
+
+// AutoMergeTestReplayMode Marks the request as a replay. The run reports the same value in its
+// `executionMode`, which also covers `deterministic` and `prompt`, the modes of
+// runs created with an older request shape.
+type AutoMergeTestReplayMode string
+
+// AutoMergeTestReplayResult One pull request's replay outcome. This is a scoring decision under the frozen
+// configuration with evidence filtered to `evidenceCutoffAt` — not a reconstruction
+// of the pull request's state at that moment, and not a claim that production would
+// have merged it: hard gates, path authority and provider readiness are not replayed.
+type AutoMergeTestReplayResult struct {
+	EvidenceCutoffAt time.Time `json:"evidenceCutoffAt"`
+
+	// EvidenceCutoffReason Which timestamp a replay's evidence cutoff was taken from.
+	// - `linked_approval`: The provider submission time of the approval the source evaluation itself wrote. Only older results carry it.
+	// - `source_evaluation_start`: When the source evaluation started. Every replay of an evaluated pull request uses it, so an approved pull request gets no wider an evidence window than a held or rejected one.
+	// - `final_head_commit`: When the final head commit of a closed pull request that was never evaluated was committed, kept between its opening and closing. A replay uses it only for such a pull request, for example one merged before the repository was connected.
+	EvidenceCutoffReason AutoMergeTestEvidenceCutoffReason `json:"evidenceCutoffReason"`
+
+	// OmittedEvidence What the cutoff withheld from the model, counted rather than silently dropped.
+	// `included` is the denominator: without it a count of omissions cannot be read as
+	// heavy filtering or as a rounding error.
+	OmittedEvidence AutoMergeTestOmittedEvidence `json:"omittedEvidence"`
+
+	// Outcome What the soft score alone decided. It is not what production did, and not what production would do today — the gates named above sit after this point and are not replayed.
+	Outcome   EvaluationOutcome `json:"outcome"`
+	Score     float32           `json:"score"`
+	Threshold float32           `json:"threshold"`
+}
+
+// AutoMergeTestResult defines model for AutoMergeTestResult.
+type AutoMergeTestResult struct {
+	// Kind Identifies one pull-request result within a test.
+	Kind     AutoMergeTestResultKind       `json:"kind"`
+	Metadata AutoMergeTestResultMetadata   `json:"metadata"`
+	Spec     AutoMergeTestResultDetailSpec `json:"spec"`
+}
+
+// AutoMergeTestResultDetailSpec defines model for AutoMergeTestResultDetailSpec.
+type AutoMergeTestResultDetailSpec struct {
+	Candidate            *AutoMergeTestScoreSummary `json:"candidate"`
+	CandidateScoreResult *AutoMergeTestScoreResult  `json:"candidateScoreResult"`
+
+	// CommitSha The commit the source evaluation scored, and the commit a replay checks out; for a closed pull request with no prior scored evaluation, its final head. Null only on a replay row skipped before a commit could be pinned. A `deterministic` or `prompt` result always has one.
+	CommitSha         *string                        `json:"commitSha"`
+	CriterionSources  []AutoMergeTestCriterionSource `json:"criterionSources"`
+	DecisionChanged   *bool                          `json:"decisionChanged"`
+	ErrorReason       *string                        `json:"errorReason"`
+	Feedback          FeedbackCounts                 `json:"feedback"`
+	PullRequestNumber int                            `json:"pullRequestNumber"`
+
+	// PullRequestState The lifecycle state of a pull request.
+	// - `open`: Open and not yet merged or closed.
+	// - `closed`: Closed without merging.
+	// - `merged`: Merged.
+	PullRequestState     PullRequestState           `json:"pullRequestState"`
+	PullRequestTitle     string                     `json:"pullRequestTitle"`
+	Reference            *AutoMergeTestScoreSummary `json:"reference"`
+	ReferenceScoreResult *AutoMergeTestScoreResult  `json:"referenceScoreResult"`
+
+	// Replay Present only on a completed `replay` result, and always describes the configuration under test. On a single-configuration replay `reference`, `candidate`, `scoreDelta` and `decisionChanged` are null; on a replay comparison they carry the baseline (reference) against the configuration (candidate), scored on the same evidence. The per-criterion detail is not in this summary at all — fetch the single result, whose `candidateScoreResult` (and, on a comparison, `referenceScoreResult`) holds it.
+	Replay     *AutoMergeTestReplayResult `json:"replay"`
+	ScoreDelta *float32                   `json:"scoreDelta"`
+	SkipReason *string                    `json:"skipReason"`
+
+	// SourceEvaluationId Null when the sampled pull request had no prior scored evaluation, or when the source evaluation was deleted after this result was written.
+	SourceEvaluationId *string `json:"sourceEvaluationId"`
+
+	// SourceEvaluationStartedAt When the production evaluation being replayed began. Null on every row without a source evaluation, including a replay pinned to a closed pull request's final head.
+	SourceEvaluationStartedAt *time.Time `json:"sourceEvaluationStartedAt"`
+
+	// Status The lifecycle state of one pull-request result in a test.
+	// - `pending`: Queued and not yet processed.
+	// - `running`: The pull request is currently being processed.
+	// - `completed`: Both current and candidate results were calculated successfully.
+	// - `failed`: Processing ended with an evaluation error.
+	// - `skipped`: Intentionally not evaluated because the required pull request or source commit was unavailable or had changed.
+	// - `cancelled`: The test stopped before this result completed.
+	Status AutoMergeTestResultStatus `json:"status"`
+}
+
+// AutoMergeTestResultKind Identifies one pull-request result within a test.
+type AutoMergeTestResultKind string
+
+// AutoMergeTestResultMetadata defines model for AutoMergeTestResultMetadata.
+type AutoMergeTestResultMetadata struct {
+	// Annotations Timestamp annotations shared by every Darkplane CRD resource.
+	Annotations ResourceAnnotations `json:"annotations"`
+
+	// Labels Identity labels shared by every Darkplane CRD resource.
+	Labels ResourceLabels `json:"labels"`
+	Name   string         `json:"name"`
+}
+
+// AutoMergeTestResultSpec defines model for AutoMergeTestResultSpec.
+type AutoMergeTestResultSpec struct {
+	Candidate *AutoMergeTestScoreSummary `json:"candidate"`
+
+	// CommitSha The commit the source evaluation scored, and the commit a replay checks out; for a closed pull request with no prior scored evaluation, its final head. Null only on a replay row skipped before a commit could be pinned. A `deterministic` or `prompt` result always has one.
+	CommitSha         *string        `json:"commitSha"`
+	DecisionChanged   *bool          `json:"decisionChanged"`
+	ErrorReason       *string        `json:"errorReason"`
+	Feedback          FeedbackCounts `json:"feedback"`
+	PullRequestNumber int            `json:"pullRequestNumber"`
+
+	// PullRequestState The lifecycle state of a pull request.
+	// - `open`: Open and not yet merged or closed.
+	// - `closed`: Closed without merging.
+	// - `merged`: Merged.
+	PullRequestState PullRequestState           `json:"pullRequestState"`
+	PullRequestTitle string                     `json:"pullRequestTitle"`
+	Reference        *AutoMergeTestScoreSummary `json:"reference"`
+
+	// Replay Present only on a completed `replay` result, and always describes the configuration under test. On a single-configuration replay `reference`, `candidate`, `scoreDelta` and `decisionChanged` are null; on a replay comparison they carry the baseline (reference) against the configuration (candidate), scored on the same evidence. The per-criterion detail is not in this summary at all — fetch the single result, whose `candidateScoreResult` (and, on a comparison, `referenceScoreResult`) holds it.
+	Replay     *AutoMergeTestReplayResult `json:"replay"`
+	ScoreDelta *float32                   `json:"scoreDelta"`
+	SkipReason *string                    `json:"skipReason"`
+
+	// SourceEvaluationStartedAt When the production evaluation being replayed began. Null on every row without a source evaluation, including a replay pinned to a closed pull request's final head.
+	SourceEvaluationStartedAt *time.Time `json:"sourceEvaluationStartedAt"`
+
+	// Status The lifecycle state of one pull-request result in a test.
+	// - `pending`: Queued and not yet processed.
+	// - `running`: The pull request is currently being processed.
+	// - `completed`: Both current and candidate results were calculated successfully.
+	// - `failed`: Processing ended with an evaluation error.
+	// - `skipped`: Intentionally not evaluated because the required pull request or source commit was unavailable or had changed.
+	// - `cancelled`: The test stopped before this result completed.
+	Status AutoMergeTestResultStatus `json:"status"`
+}
+
+// AutoMergeTestResultStatus The lifecycle state of one pull-request result in a test.
+// - `pending`: Queued and not yet processed.
+// - `running`: The pull request is currently being processed.
+// - `completed`: Both current and candidate results were calculated successfully.
+// - `failed`: Processing ended with an evaluation error.
+// - `skipped`: Intentionally not evaluated because the required pull request or source commit was unavailable or had changed.
+// - `cancelled`: The test stopped before this result completed.
+type AutoMergeTestResultStatus string
+
+// AutoMergeTestResultSummary defines model for AutoMergeTestResultSummary.
+type AutoMergeTestResultSummary struct {
+	Candidate *AutoMergeTestScoreSummary `json:"candidate"`
+
+	// CommitSha The commit the source evaluation scored, and the commit a replay checks out; for a closed pull request with no prior scored evaluation, its final head. Null only on a replay row skipped before a commit could be pinned. A `deterministic` or `prompt` result always has one.
+	CommitSha         *string        `json:"commitSha"`
+	DecisionChanged   *bool          `json:"decisionChanged"`
+	ErrorReason       *string        `json:"errorReason"`
+	Feedback          FeedbackCounts `json:"feedback"`
+	Id                string         `json:"id"`
+	PullRequestNumber int            `json:"pullRequestNumber"`
+
+	// PullRequestState The lifecycle state of a pull request.
+	// - `open`: Open and not yet merged or closed.
+	// - `closed`: Closed without merging.
+	// - `merged`: Merged.
+	PullRequestState PullRequestState           `json:"pullRequestState"`
+	PullRequestTitle string                     `json:"pullRequestTitle"`
+	Reference        *AutoMergeTestScoreSummary `json:"reference"`
+
+	// Replay Present only on a completed `replay` result, and always describes the configuration under test. On a single-configuration replay `reference`, `candidate`, `scoreDelta` and `decisionChanged` are null; on a replay comparison they carry the baseline (reference) against the configuration (candidate), scored on the same evidence. The per-criterion detail is not in this summary at all — fetch the single result, whose `candidateScoreResult` (and, on a comparison, `referenceScoreResult`) holds it.
+	Replay     *AutoMergeTestReplayResult `json:"replay"`
+	ScoreDelta *float32                   `json:"scoreDelta"`
+	SkipReason *string                    `json:"skipReason"`
+
+	// SourceEvaluationStartedAt When the production evaluation being replayed began. Null on every row without a source evaluation, including a replay pinned to a closed pull request's final head.
+	SourceEvaluationStartedAt *time.Time `json:"sourceEvaluationStartedAt"`
+
+	// Status The lifecycle state of one pull-request result in a test.
+	// - `pending`: Queued and not yet processed.
+	// - `running`: The pull request is currently being processed.
+	// - `completed`: Both current and candidate results were calculated successfully.
+	// - `failed`: Processing ended with an evaluation error.
+	// - `skipped`: Intentionally not evaluated because the required pull request or source commit was unavailable or had changed.
+	// - `cancelled`: The test stopped before this result completed.
+	Status AutoMergeTestResultStatus `json:"status"`
+}
+
+// AutoMergeTestScoreResult A threshold decision with criterion detail; it does not replay hard gates or provider approval actions.
+type AutoMergeTestScoreResult struct {
+	Criteria []CriterionScore `json:"criteria"`
+
+	// Outcome The decision a completed evaluation reached.
+	// - `approved`: The score met the repository's soft threshold and no hard gate tripped.
+	// - `rejected`: The score fell below the threshold, or a hard gate (e.g. a protected path) tripped.
+	Outcome   EvaluationOutcome `json:"outcome"`
+	Score     float32           `json:"score"`
+	Threshold float32           `json:"threshold"`
+}
+
+// AutoMergeTestScoreSummary A threshold decision only; it does not replay hard gates or provider approval actions.
+type AutoMergeTestScoreSummary struct {
+	// Outcome The decision a completed evaluation reached.
+	// - `approved`: The score met the repository's soft threshold and no hard gate tripped.
+	// - `rejected`: The score fell below the threshold, or a hard gate (e.g. a protected path) tripped.
+	Outcome   EvaluationOutcome `json:"outcome"`
+	Score     float32           `json:"score"`
+	Threshold float32           `json:"threshold"`
+}
+
+// AutoMergeTestSpec defines model for AutoMergeTestSpec.
+type AutoMergeTestSpec struct {
+	// BaselineSettingsVersion The settings version a replay comparison's baseline was read at. Null when the run has no baseline, or none was recorded.
+	BaselineSettingsVersion *string `json:"baselineSettingsVersion"`
+
+	// ChangedDecisions On a `replay`, how many results the configuration decided differently from its
+	// baseline; always `0` for a single-configuration replay, which has nothing to
+	// compare against. On a `deterministic` or `prompt` run, how many results reached
+	// a different decision under the candidate settings.
+	ChangedDecisions int `json:"changedDecisions"`
+
+	// ComparedToBaseline True for a replay that scores a baseline beside its configuration, and so reports reference and candidate scores per pull request. Always false for `deterministic` and `prompt` runs, which report both columns by construction, and for a single-configuration replay.
+	ComparedToBaseline bool   `json:"comparedToBaseline"`
+	CreatorId          string `json:"creatorId"`
+
+	// DraftConfiguration True for a replay whose configuration under test was unsaved settings (`source` `draft`). Such a run has no `settingsVersion` and cannot be asked for again.
+	DraftConfiguration bool `json:"draftConfiguration"`
+
+	// ExecutionMode How a test calculates its results.
+	// - `deterministic`: Recomputes scores and decisions from stored criterion values without model calls. Used for threshold-only and weight-only changes.
+	// - `prompt`: Runs scoring agents against the pull request for prompt, tool, or criterion-structure changes, comparing current settings against candidate settings.
+	// - `replay`: Runs scoring agents per pull request over a saved sample, with evidence filtered to each pull request's cutoff. A replay scores one frozen configuration, or — when it names a baseline — the configuration and its baseline side by side on the same evidence, which reports a comparison.
+	//
+	// `deterministic` and `prompt` runs come from an older request shape.
+	ExecutionMode AutoMergeTestExecutionMode `json:"executionMode"`
+	FinishedAt    *time.Time                 `json:"finishedAt"`
+	Progress      AutoMergeTestProgress      `json:"progress"`
+	RepositoryId  string                     `json:"repositoryId"`
+
+	// RequestedPrCount How many pull requests the run was asked to cover. On a replay the sample decides,
+	// and this is the sample's own size. A fixed sample can name a pull request that was
+	// never recorded; it gets no result row, so `progress.total` can be smaller. On a
+	// `deterministic` or `prompt` run, it is the number of recent scored pull requests
+	// the run selected. A run covers at most 100 pull requests.
+	RequestedPrCount AutoMergeTestPrCount `json:"requestedPrCount"`
+	RunError         *string              `json:"runError"`
+
+	// SampleId Null for a `deterministic` or `prompt` run, and for a replay whose sample was deleted afterwards.
+	SampleId *string `json:"sampleId"`
+
+	// SampleName The sample's name when the run was created, kept so a run stays readable after the sample is deleted.
+	SampleName *string `json:"sampleName"`
+
+	// SettingsVersion The settings version the frozen configuration — the one under test, on a replay comparison — was read at, when one was recorded.
+	SettingsVersion *string    `json:"settingsVersion"`
+	StartedAt       *time.Time `json:"startedAt"`
+
+	// Status The lifecycle state of a test run.
+	// - `pending`: Saved and waiting for its run to start.
+	// - `running`: Pull-request results are being processed.
+	// - `completed`: Finished without failed pull-request results; some results may have been skipped.
+	// - `completed_with_failures`: Finished, but at least one pull-request result failed.
+	// - `failed`: A run-level error prevented the test from completing normally.
+	// - `cancelled`: Stopped before completion. Only older runs carry this state; an interrupted run now resumes or fails.
+	Status AutoMergeTestStatus `json:"status"`
+}
+
+// AutoMergeTestStatus The lifecycle state of a test run.
+// - `pending`: Saved and waiting for its run to start.
+// - `running`: Pull-request results are being processed.
+// - `completed`: Finished without failed pull-request results; some results may have been skipped.
+// - `completed_with_failures`: Finished, but at least one pull-request result failed.
+// - `failed`: A run-level error prevented the test from completing normally.
+// - `cancelled`: Stopped before completion. Only older runs carry this state; an interrupted run now resumes or fails.
+type AutoMergeTestStatus string
+
 // AwsLogGroupInstrumentationPolicy defines model for AwsLogGroupInstrumentationPolicy.
 type AwsLogGroupInstrumentationPolicy struct {
 	ApiVersion AwsLogGroupPolicyApiVersion `json:"apiVersion"`
@@ -13737,13 +14379,15 @@ type AwsMetricScrapeConfigSpec struct {
 // AxisScale defines model for AxisScale.
 type AxisScale string
 
-// BillingDimension The part of the telemetry pipeline a signal type bills. Absent on signal types that are not
-// telemetry, such as `agent0Credits` and `codeAgentCommitters`. New values may be added.
+// BillingDimension What a signal type bills. New values may be added, so a client must accept a value that it
+// does not know.
 //   - `ingest`: SignalControl Edge and Managed signal types, which bill the signals they receive.
 //   - `index`: `logs`, `spans`, `metricDataPoints`, `webEvents`, `syntheticApiChecks`, `profiles`
 //     and `sessionReplays`.
 //   - `extendedRetention`: The extended retention signal types, which bill retention beyond the
 //     included 30 days.
+//   - `aiCredits`: `agent0Credits`, which bills AI credits, and `codeAgentCommitters`, which is
+//     retired and billed per committer.
 type BillingDimension string
 
 // BillingForecastGroupBy A dimension to break the billing forecast down by.
@@ -13842,13 +14486,9 @@ type BillingUsageItem struct {
 
 // BillingUsageItemGroup defines model for BillingUsageItemGroup.
 type BillingUsageItemGroup struct {
-	// BillingDimension The part of the telemetry pipeline a signal type bills. Absent on signal types that are not
-	// telemetry, such as `agent0Credits` and `codeAgentCommitters`. New values may be added.
-	// - `ingest`: SignalControl Edge and Managed signal types, which bill the signals they receive.
-	// - `index`: `logs`, `spans`, `metricDataPoints`, `webEvents`, `syntheticApiChecks`, `profiles`
-	//   and `sessionReplays`.
-	// - `extendedRetention`: The extended retention signal types, which bill retention beyond the
-	//   included 30 days.
+	// BillingDimension What this signal type bills. Always set in current responses. It is optional in the
+	// schema only so that a future signal type can be added without one, so a client must
+	// handle an absent value as well as a value it does not know.
 	BillingDimension *BillingDimension `json:"billingDimension,omitempty"`
 
 	// Breakdown Present only when the request sets `groupBy`, and then on every signal type, as an
@@ -13870,6 +14510,21 @@ type BillingUsageItemGroup struct {
 	// ExtensionDays Days of retention beyond the included 30 days, for example 30 for `storage60days`.
 	// Present only on a group whose `signalKind` is an extended retention kind.
 	ExtensionDays *int `json:"extensionDays,omitempty"`
+
+	// Family The family of SKUs that bill one kind of usage, so the SKUs of a family add up to its cost.
+	// Each value is the signal type that names the family. Every signal type has a family, also
+	// a retired one such as `codeAgentCommitters`. New values may be added.
+	// - `logs`: `logs`, `signalControlEdgeLogs`, `signalControlManagedLogs` and
+	//   `extendedRetentionLogs`.
+	// - `metricDataPoints`: `metricDataPoints`, `signalControlEdgeMetrics` and
+	//   `signalControlManagedMetrics`.
+	// - `spans`: `spans`, `signalControlEdgeTraces`, `signalControlManagedTraces` and
+	//   `extendedRetentionSpans`.
+	// - `webEvents`: `webEvents`, `signalControlManagedWebEvents` and `extendedRetentionWebEvents`.
+	// - `profiles`: `profiles`, `signalControlEdgeProfiles` and `signalControlManagedProfiles`.
+	// - `syntheticApiChecks`, `sessionReplays`, `agent0Credits` and `codeAgentCommitters`: only
+	//   the signal type of the same name.
+	Family *SkuFamily `json:"family,omitempty"`
 
 	// Items The pricing tiers of this signal type, and the `unbilled` item when some usage was
 	// not billed. The tiers are graduated: the units of a billing period fill the tiers in
@@ -14062,25 +14717,25 @@ type CheckThresholds struct {
 // rather than rejecting the response.
 type CrdSource string
 
-// CreateExperimentRequest The body that creates an experiment, which the product calls a test.
-type CreateExperimentRequest struct {
+// CreateAutoMergeTestRequest The body that creates an AutoMerge test.
+type CreateAutoMergeTestRequest struct {
 	// ApiVersion Defaults to `dash0.com/v1alpha1`. Any other value is rejected.
-	ApiVersion *ExperimentApiVersion `json:"apiVersion,omitempty"`
+	ApiVersion *AutoMergeTestApiVersion `json:"apiVersion,omitempty"`
 
-	// Kind Identifies an experiment.
-	Kind ExperimentKind `json:"kind"`
+	// Kind Identifies an AutoMerge test.
+	Kind AutoMergeTestKind `json:"kind"`
 
 	// Spec The run to create. A replay of a saved sample sets `mode` to `replay`.
-	Spec ExperimentCreateSpec `json:"spec"`
+	Spec AutoMergeTestCreateSpec `json:"spec"`
 }
 
-// CreateExperimentResponse defines model for CreateExperimentResponse.
-type CreateExperimentResponse struct {
-	// Experiment An experiment, which the product calls a test. It is a run, not configuration.
-	Experiment ExperimentDefinition `json:"experiment"`
+// CreateAutoMergeTestResponse defines model for CreateAutoMergeTestResponse.
+type CreateAutoMergeTestResponse struct {
+	// Status The test was saved and its run started in the background.
+	Status AutoMergeTestCreateStatus `json:"status"`
 
-	// Status The experiment was saved and its run started in the background.
-	Status ExperimentCreateStatus `json:"status"`
+	// Test An AutoMerge test. It is a run, not configuration.
+	Test AutoMergeTest `json:"test"`
 }
 
 // CreateSampleRequest defines model for CreateSampleRequest.
@@ -14089,14 +14744,15 @@ type CreateSampleRequest struct {
 	ApiVersion *SampleApiVersion `json:"apiVersion,omitempty"`
 	Kind       SampleKind        `json:"kind"`
 
-	// Metadata The metadata a write may carry. Everything but the origin label is ignored.
-	Metadata *SampleWriteMetadata `json:"metadata,omitempty"`
-	Spec     CreateSampleSpec     `json:"spec"`
+	// Metadata The metadata a write may carry.
+	Metadata SampleWriteMetadata `json:"metadata"`
+
+	// Spec The sample's repository is the one in the path.
+	Spec CreateSampleSpec `json:"spec"`
 }
 
-// CreateSampleSpec defines model for CreateSampleSpec.
+// CreateSampleSpec The sample's repository is the one in the path.
 type CreateSampleSpec struct {
-	Name     string         `json:"name"`
 	Selector SampleSelector `json:"selector"`
 }
 
@@ -14549,6 +15205,11 @@ type DatasetProcessing struct {
 	// SpanEventsToLogs Convert span events to log records correlated with the parent span via `traceId` and
 	// `spanId`. Converted log records carry the `dash0.span_event.converted` attribute.
 	SpanEventsToLogs *bool `json:"spanEventsToLogs,omitempty"`
+
+	// TracesSamplingFloor The share of traces kept that no tail sampling rule applies to, from 0 (none) to 1
+	// (all). Absent means 0. Dash0 applies at most the region's maximum floor; a higher
+	// value is kept as set and applied as that maximum.
+	TracesSamplingFloor *float64 `json:"tracesSamplingFloor,omitempty"`
 }
 
 // DatasetProfilingSettings defines model for DatasetProfilingSettings.
@@ -14576,11 +15237,28 @@ type DatasetRestriction string
 
 // DatasetRetention How long each signal is kept.
 type DatasetRetention struct {
-	Logs      *RetentionClass        `json:"logs,omitempty"`
-	Metrics   *MetricsRetentionClass `json:"metrics,omitempty"`
-	Profiles  *PinnedRetentionClass  `json:"profiles,omitempty"`
-	Traces    *RetentionClass        `json:"traces,omitempty"`
-	WebEvents *RetentionClass        `json:"webEvents,omitempty"`
+	Logs           *RetentionClass        `json:"logs,omitempty"`
+	Metrics        *MetricsRetentionClass `json:"metrics,omitempty"`
+	Profiles       *PinnedRetentionClass  `json:"profiles,omitempty"`
+	SessionReplays *RetentionClass        `json:"sessionReplays,omitempty"`
+	Traces         *RetentionClass        `json:"traces,omitempty"`
+	WebEvents      *RetentionClass        `json:"webEvents,omitempty"`
+}
+
+// DatasetSessionReplaysSettings defines model for DatasetSessionReplaysSettings.
+type DatasetSessionReplaysSettings struct {
+	// Retention The retention class selected for a signal, per dataset. The value is the
+	// total retention in days, not an increase on top of a baseline.
+	// Customer-selectable signals (logs, spans, web events) expose the full
+	// set.
+	//
+	// - `30d`: 30 days total (the included baseline).
+	// - `60d`: 60 days total.
+	// - `90d`: 90 days total.
+	// - `120d`: 120 days total.
+	// - `210d`: 210 days total.
+	// - `390d`: 390 days total.
+	Retention RetentionClass `json:"retention"`
 }
 
 // DatasetSettings defines model for DatasetSettings.
@@ -14613,6 +15291,10 @@ type DatasetSettings struct {
 	// - latest: We will always upgrade to the latest and greatest
 	// - vX.X.X: A SEMVER version. We will automatically upgrade up to that version (inclusive)
 	SemanticConventionUpgrades SemanticConventionUpgrades `json:"semanticConventionUpgrades"`
+
+	// SessionReplays How long session replay recordings are kept. Absent on a write keeps the stored value,
+	// or `30d` for a new dataset. Always present on a read.
+	SessionReplays *DatasetSessionReplaysSettings `json:"sessionReplays,omitempty"`
 
 	// Slug The slug of a dataset, such as `default`. Where a request may omit it, "Selecting a dataset" in the API introduction describes how the dataset is chosen.
 	Slug Dataset `json:"slug"`
@@ -14711,6 +15393,11 @@ type DatasetTracingSettings struct {
 	// - `210d`: 210 days total.
 	// - `390d`: 390 days total.
 	Retention RetentionClass `json:"retention"`
+
+	// SamplingFloor The share of traces kept that no tail sampling rule applies to. 0 keeps none of them,
+	// 1 keeps all of them. Absent means 0. Collectors and decision makers apply at most the
+	// organization's `signalControlTracesSamplingFloor.max`.
+	SamplingFloor *float64 `json:"samplingFloor,omitempty"`
 }
 
 // DatasetUpdateRequest A Dash0 dataset. See [Datasets](https://www.dash0.com/docs/dash0/miscellaneous/glossary/datasets).
@@ -14764,13 +15451,9 @@ type DynamicForecastItem struct {
 	// so far in the subscription's current billing period instead.
 	BaselineUsage string `json:"baselineUsage"`
 
-	// BillingDimension The part of the telemetry pipeline a signal type bills. Absent on signal types that are not
-	// telemetry, such as `agent0Credits` and `codeAgentCommitters`. New values may be added.
-	// - `ingest`: SignalControl Edge and Managed signal types, which bill the signals they receive.
-	// - `index`: `logs`, `spans`, `metricDataPoints`, `webEvents`, `syntheticApiChecks`, `profiles`
-	//   and `sessionReplays`.
-	// - `extendedRetention`: The extended retention signal types, which bill retention beyond the
-	//   included 30 days.
+	// BillingDimension What this signal type bills. Always set in current responses. It is optional in the
+	// schema only so that a future signal type can be added without one, so a client must
+	// handle an absent value as well as a value it does not know.
 	BillingDimension *BillingDimension `json:"billingDimension,omitempty"`
 
 	// Breakdown Present only when the request sets `groupBy`, and then on every item, as an empty array
@@ -14779,13 +15462,30 @@ type DynamicForecastItem struct {
 	// is priced on the usage of the whole organization, so tier prices are reached as on the
 	// invoice, and its projected usage and cost are then split by each dataset's share of
 	// the baseline. The first row takes the rounding remainder. Thus the rows sum to
-	// `baselineUsage`, `projectedUsage` and `projectedCost`. With `dataset`, only the row of
-	// that dataset is returned.
+	// `projectedUsage` and `projectedCost`. A dataset with zero or negative baseline usage,
+	// such as from a usage correction, gets no row, so the rows sum to `baselineUsage` only
+	// when no dataset has a negative baseline. With `dataset`, only the row of that dataset
+	// is returned.
 	Breakdown *[]DynamicForecastBreakdownRow `json:"breakdown,omitempty"`
 
 	// ExtensionDays Days of retention beyond the included 30 days, for example 30 for `storage60days`.
 	// Present only on an item whose `signalKind` is an extended retention kind.
 	ExtensionDays *int `json:"extensionDays,omitempty"`
+
+	// Family The family of SKUs that bill one kind of usage, so the SKUs of a family add up to its cost.
+	// Each value is the signal type that names the family. Every signal type has a family, also
+	// a retired one such as `codeAgentCommitters`. New values may be added.
+	// - `logs`: `logs`, `signalControlEdgeLogs`, `signalControlManagedLogs` and
+	//   `extendedRetentionLogs`.
+	// - `metricDataPoints`: `metricDataPoints`, `signalControlEdgeMetrics` and
+	//   `signalControlManagedMetrics`.
+	// - `spans`: `spans`, `signalControlEdgeTraces`, `signalControlManagedTraces` and
+	//   `extendedRetentionSpans`.
+	// - `webEvents`: `webEvents`, `signalControlManagedWebEvents` and `extendedRetentionWebEvents`.
+	// - `profiles`: `profiles`, `signalControlEdgeProfiles` and `signalControlManagedProfiles`.
+	// - `syntheticApiChecks`, `sessionReplays`, `agent0Credits` and `codeAgentCommitters`: only
+	//   the signal type of the same name.
+	Family *SkuFamily `json:"family,omitempty"`
 
 	// ProjectedCost Cost of the projected usage at the organization's rates, in US dollars as a decimal
 	// string.
@@ -14942,483 +15642,6 @@ type ExecuteSqlResponse struct {
 	Warnings   D0QLWarnings `json:"warnings"`
 }
 
-// ExperimentApiVersion The version of the experiment document's shape. `dash0.com/v1alpha1` is the
-// only version, and every read returns it. A later version will change the shape;
-// a client written against this one can tell it apart by this field. The product
-// calls an experiment a "test"; the API keeps the name "experiment".
-type ExperimentApiVersion string
-
-// ExperimentAvailabilityResponse defines model for ExperimentAvailabilityResponse.
-type ExperimentAvailabilityResponse struct {
-	// AvailablePullRequests Recent scored pull requests available to `deterministic` and `prompt` runs, which come from an older request shape.
-	AvailablePullRequests struct {
-		Deterministic int `json:"deterministic"`
-		Prompt        int `json:"prompt"`
-	} `json:"availablePullRequests"`
-
-	// BillingActive Whether replays are billed in AI credits in this region.
-	BillingActive bool `json:"billingActive"`
-
-	// CreditsPerPullRequest AI credits billed per completed pull request for the caller's organization, as a decimal
-	// string. Absent means one credit per pull request.
-	CreditsPerPullRequest *string `json:"creditsPerPullRequest,omitempty"`
-
-	// CurrentSettings The reviewer and auto-approval configuration for a repository. A repository that
-	// has never been configured uses the documented defaults (bot `off`, manual
-	// trigger, reviewer disabled, the starting scoring criteria).
-	CurrentSettings            RepositorySettingsSpec `json:"currentSettings"`
-	CurrentSettingsFingerprint string                 `json:"currentSettingsFingerprint"`
-	CurrentSettingsUpdatedAt   *time.Time             `json:"currentSettingsUpdatedAt"`
-
-	// ReplayablePullRequests Pull requests in the selected sample that a replay can cover: those with a
-	// prior scored evaluation, and closed ones without one, which a replay scores at
-	// their final head while the provider still reports them closed. Null without
-	// sampleId. This is the maximum credit cost when billing is active, for either
-	// one configuration or a comparison. A moving sample's pull requests can change
-	// before the run is created.
-	ReplayablePullRequests *int `json:"replayablePullRequests"`
-}
-
-// ExperimentCommitCoverage How much of a pull request's commit history was recorded. File changes are recorded
-// commit by commit, so a failure partway leaves a non-empty changed-file list that
-// describes less than the pull request changed.
-type ExperimentCommitCoverage struct {
-	// Expected Commits there were to record, taken from the provider's commit list at merge. Merge commits are not counted, because their file changes are never recorded.
-	Expected int `json:"expected"`
-
-	// Ingested Distinct commits file changes were recorded for. Not bounded by the evidence cutoff — this measures recording, not what the cutoff withheld.
-	Ingested int `json:"ingested"`
-}
-
-// ExperimentCreateSpec The run to create. A replay of a saved sample sets `mode` to `replay`.
-type ExperimentCreateSpec struct {
-	union json.RawMessage
-}
-
-// ExperimentCreateStatus The experiment was saved and its run started in the background.
-type ExperimentCreateStatus string
-
-// ExperimentCriterionSource defines model for ExperimentCriterionSource.
-type ExperimentCriterionSource struct {
-	Index int    `json:"index"`
-	Name  string `json:"name"`
-
-	// Source `production_value_reused` replays a stored production value. `current_run_reused`
-	// reuses a fresh current-prompt value. `candidate_prompt_rerun` is a fresh candidate-prompt value.
-	Source ExperimentCriterionValueSource `json:"source"`
-}
-
-// ExperimentCriterionValueSource `production_value_reused` replays a stored production value. `current_run_reused`
-// reuses a fresh current-prompt value. `candidate_prompt_rerun` is a fresh candidate-prompt value.
-type ExperimentCriterionValueSource string
-
-// ExperimentDefinition An experiment, which the product calls a test. It is a run, not configuration.
-type ExperimentDefinition struct {
-	// ApiVersion The version of the experiment document's shape. `dash0.com/v1alpha1` is the
-	// only version, and every read returns it. A later version will change the shape;
-	// a client written against this one can tell it apart by this field. The product
-	// calls an experiment a "test"; the API keeps the name "experiment".
-	ApiVersion ExperimentApiVersion `json:"apiVersion"`
-
-	// Kind Identifies an experiment.
-	Kind     ExperimentKind     `json:"kind"`
-	Metadata ExperimentMetadata `json:"metadata"`
-	Spec     ExperimentSpec     `json:"spec"`
-}
-
-// ExperimentEvidenceCutoffReason Which timestamp a replay's evidence cutoff was taken from.
-// - `linked_approval`: The provider submission time of the approval the source evaluation itself wrote. Only older results carry it.
-// - `source_evaluation_start`: When the source evaluation started. Every replay of an evaluated pull request uses it, so an approved pull request gets no wider an evidence window than a held or rejected one.
-// - `final_head_commit`: When the final head commit of a closed pull request that was never evaluated was committed, kept between its opening and closing. A replay uses it only for such a pull request, for example one merged before the repository was connected.
-type ExperimentEvidenceCutoffReason string
-
-// ExperimentExecutionMode How an experiment calculates its results.
-// - `deterministic`: Recomputes scores and decisions from stored criterion values without model calls. Used for threshold-only and weight-only changes.
-// - `prompt`: Runs scoring agents against the pull request for prompt, tool, or criterion-structure changes, comparing current settings against candidate settings.
-// - `replay`: Runs scoring agents per pull request over a saved sample, with evidence filtered to each pull request's cutoff. A replay scores one frozen configuration, or — when it names a baseline — the configuration and its baseline side by side on the same evidence, which reports a comparison.
-//
-// `deterministic` and `prompt` runs come from an older request shape.
-type ExperimentExecutionMode string
-
-// ExperimentKind Identifies an experiment.
-type ExperimentKind string
-
-// ExperimentMetadata defines model for ExperimentMetadata.
-type ExperimentMetadata struct {
-	// Annotations Timestamp annotations shared by every Darkplane CRD resource.
-	Annotations ResourceAnnotations `json:"annotations"`
-
-	// Labels Identity labels shared by every Darkplane CRD resource.
-	Labels ResourceLabels `json:"labels"`
-	Name   string         `json:"name"`
-}
-
-// ExperimentOmittedEvidence What the cutoff withheld from the model, counted rather than silently dropped.
-// `included` is the denominator: without it a count of omissions cannot be read as
-// heavy filtering or as a rounding error.
-type ExperimentOmittedEvidence struct {
-	// AfterCutoff Reviews and comments recorded after the cutoff. The cutoff is applied identically whoever posted them, people and bots alike.
-	AfterCutoff int `json:"afterCutoff"`
-
-	// Commits Null when the expected commit count of the pull request was never recorded, so no coverage can be reported.
-	Commits *ExperimentCommitCoverage `json:"commits"`
-
-	// Deleted Comments recorded as deleted. Their text as of the cutoff is not known, so they are withheld.
-	Deleted int `json:"deleted"`
-
-	// EditedAfterCutoff Comments edited after the cutoff. Their text as of the cutoff cannot be recovered, so they are withheld entirely. Reviews are never counted here — the provider records no edit time for one, so an edited review cannot be detected.
-	EditedAfterCutoff int `json:"editedAfterCutoff"`
-
-	// Included Reviews and comments that survived the cutoff and reached the model. The counts below are omissions from the same population.
-	Included int `json:"included"`
-
-	// OwnOutput AutoMerge's own evaluation reports and approval reviews, which never count as evidence for their own replay.
-	OwnOutput int `json:"ownOutput"`
-
-	// ResolutionUnknown Comments marked resolved with no recorded resolution time. Shown, but reported as unresolved rather than guessed — so this is a caveat on `included`, not an omission.
-	ResolutionUnknown int `json:"resolutionUnknown"`
-}
-
-// ExperimentPrCount How many pull requests the run was asked to cover. On a replay the sample decides,
-// and this is the sample's own size. A fixed sample can name a pull request that was
-// never recorded; it gets no result row, so `progress.total` can be smaller. On a
-// `deterministic` or `prompt` run, it is the number of recent scored pull requests
-// the run selected. A run covers at most 100 pull requests.
-type ExperimentPrCount = int
-
-// ExperimentProgress defines model for ExperimentProgress.
-type ExperimentProgress struct {
-	Cancelled int `json:"cancelled"`
-	Completed int `json:"completed"`
-	Failed    int `json:"failed"`
-	Pending   int `json:"pending"`
-	Running   int `json:"running"`
-	Skipped   int `json:"skipped"`
-	Total     int `json:"total"`
-}
-
-// ExperimentReplayBaseline defines model for ExperimentReplayBaseline.
-type ExperimentReplayBaseline struct {
-	// Source Which saved configuration a replay comparison holds the configuration under test against. Same meaning as in `ExperimentReplayConfigurationSource`; a baseline is never a draft.
-	Source ExperimentReplayBaselineSource `json:"source"`
-
-	// Version The settings version number, as reported in the history's `dash0.com/version` label. Required with `source` `version`, and refused otherwise.
-	Version *int `json:"version,omitempty"`
-}
-
-// ExperimentReplayBaselineSource Which saved configuration a replay comparison holds the configuration under test against. Same meaning as in `ExperimentReplayConfigurationSource`; a baseline is never a draft.
-type ExperimentReplayBaselineSource string
-
-// ExperimentReplayConfiguration defines model for ExperimentReplayConfiguration.
-type ExperimentReplayConfiguration struct {
-	// Settings The unsaved settings to score. Required with `source` `draft`, and refused otherwise.
-	Settings *RepositorySettingsSpec `json:"settings,omitempty"`
-
-	// Source Which configuration a replay scores against. Every source is frozen onto the run when it is created, so a later edit cannot change it.
-	// - `current`: The repository's effective settings when the run is created.
-	// - `version`: One saved version from the repository's settings history, named by `version`. Only the 50 most recent versions can be chosen.
-	// - `draft`: Unsaved settings carried in `settings`, so a change can be tried before it is saved.
-	Source ExperimentReplayConfigurationSource `json:"source"`
-
-	// Version The settings version number, as reported in the history's `dash0.com/version` label. Required with `source` `version`, and refused otherwise.
-	Version *int `json:"version,omitempty"`
-}
-
-// ExperimentReplayConfigurationSource Which configuration a replay scores against. Every source is frozen onto the run when it is created, so a later edit cannot change it.
-// - `current`: The repository's effective settings when the run is created.
-// - `version`: One saved version from the repository's settings history, named by `version`. Only the 50 most recent versions can be chosen.
-// - `draft`: Unsaved settings carried in `settings`, so a change can be tried before it is saved.
-type ExperimentReplayConfigurationSource string
-
-// ExperimentReplayCreateSpec Creates a replay of a saved sample against one frozen configuration. The sample
-// decides which pull requests run, and a moving sample is resolved once, when the
-// run is created.
-type ExperimentReplayCreateSpec struct {
-	// Baseline Optional. A second configuration scored on the same pull requests and evidence, which turns the replay into a comparison — its scores are the reference column. It must score differently from `configuration`; two configurations that differ only in fields replay does not score are refused as unchanged.
-	Baseline *ExperimentReplayBaseline `json:"baseline,omitempty"`
-
-	// Configuration The configuration under test. Its scores are the candidate column of a comparison.
-	Configuration ExperimentReplayConfiguration `json:"configuration"`
-
-	// CurrentSettingsFingerprint The `currentSettingsFingerprint` from the availability response. When the
-	// repository's settings changed since, the request gets a `409`.
-	CurrentSettingsFingerprint string `json:"currentSettingsFingerprint"`
-
-	// Mode Marks the request as a replay. The run reports the same value in its
-	// `executionMode`, which also covers `deterministic` and `prompt`, the modes of
-	// runs created with an older request shape.
-	Mode ExperimentReplayMode `json:"mode"`
-	Name string               `json:"name"`
-
-	// SampleId A saved sample belonging to the same repository, by its `dash0.com/origin` or its `dash0.com/id`. A sample in another repository is refused as not found, so the caller learns nothing about samples it cannot see.
-	SampleId string `json:"sampleId"`
-}
-
-// ExperimentReplayMode Marks the request as a replay. The run reports the same value in its
-// `executionMode`, which also covers `deterministic` and `prompt`, the modes of
-// runs created with an older request shape.
-type ExperimentReplayMode string
-
-// ExperimentReplayResult One pull request's replay outcome. This is a scoring decision under the frozen
-// configuration with evidence filtered to `evidenceCutoffAt` — not a reconstruction
-// of the pull request's state at that moment, and not a claim that production would
-// have merged it: hard gates, path authority and provider readiness are not replayed.
-type ExperimentReplayResult struct {
-	EvidenceCutoffAt time.Time `json:"evidenceCutoffAt"`
-
-	// EvidenceCutoffReason Which timestamp a replay's evidence cutoff was taken from.
-	// - `linked_approval`: The provider submission time of the approval the source evaluation itself wrote. Only older results carry it.
-	// - `source_evaluation_start`: When the source evaluation started. Every replay of an evaluated pull request uses it, so an approved pull request gets no wider an evidence window than a held or rejected one.
-	// - `final_head_commit`: When the final head commit of a closed pull request that was never evaluated was committed, kept between its opening and closing. A replay uses it only for such a pull request, for example one merged before the repository was connected.
-	EvidenceCutoffReason ExperimentEvidenceCutoffReason `json:"evidenceCutoffReason"`
-
-	// OmittedEvidence What the cutoff withheld from the model, counted rather than silently dropped.
-	// `included` is the denominator: without it a count of omissions cannot be read as
-	// heavy filtering or as a rounding error.
-	OmittedEvidence ExperimentOmittedEvidence `json:"omittedEvidence"`
-
-	// Outcome What the soft score alone decided. It is not what production did, and not what production would do today — the gates named above sit after this point and are not replayed.
-	Outcome   EvaluationOutcome `json:"outcome"`
-	Score     float32           `json:"score"`
-	Threshold float32           `json:"threshold"`
-}
-
-// ExperimentResultDefinition defines model for ExperimentResultDefinition.
-type ExperimentResultDefinition struct {
-	// Kind Identifies one pull-request result within an experiment.
-	Kind     ExperimentResultKind       `json:"kind"`
-	Metadata ExperimentResultMetadata   `json:"metadata"`
-	Spec     ExperimentResultDetailSpec `json:"spec"`
-}
-
-// ExperimentResultDetailSpec defines model for ExperimentResultDetailSpec.
-type ExperimentResultDetailSpec struct {
-	Candidate            *ExperimentScoreSummary `json:"candidate"`
-	CandidateScoreResult *ExperimentScoreResult  `json:"candidateScoreResult"`
-
-	// CommitSha The commit the source evaluation scored, and the commit a replay checks out; for a closed pull request with no prior scored evaluation, its final head. Null only on a replay row skipped before a commit could be pinned. A `deterministic` or `prompt` result always has one.
-	CommitSha         *string                     `json:"commitSha"`
-	CriterionSources  []ExperimentCriterionSource `json:"criterionSources"`
-	DecisionChanged   *bool                       `json:"decisionChanged"`
-	ErrorReason       *string                     `json:"errorReason"`
-	Feedback          FeedbackCounts              `json:"feedback"`
-	PullRequestNumber int                         `json:"pullRequestNumber"`
-
-	// PullRequestState The lifecycle state of a pull request.
-	// - `open`: Open and not yet merged or closed.
-	// - `closed`: Closed without merging.
-	// - `merged`: Merged.
-	PullRequestState     PullRequestState        `json:"pullRequestState"`
-	PullRequestTitle     string                  `json:"pullRequestTitle"`
-	Reference            *ExperimentScoreSummary `json:"reference"`
-	ReferenceScoreResult *ExperimentScoreResult  `json:"referenceScoreResult"`
-
-	// Replay Present only on a completed `replay` result, and always describes the configuration under test. On a single-configuration replay `reference`, `candidate`, `scoreDelta` and `decisionChanged` are null; on a replay comparison they carry the baseline (reference) against the configuration (candidate), scored on the same evidence. The per-criterion detail is not in this summary at all — fetch the single result, whose `candidateScoreResult` (and, on a comparison, `referenceScoreResult`) holds it.
-	Replay     *ExperimentReplayResult `json:"replay"`
-	ScoreDelta *float32                `json:"scoreDelta"`
-	SkipReason *string                 `json:"skipReason"`
-
-	// SourceEvaluationId Null when the sampled pull request had no prior scored evaluation, or when the source evaluation was deleted after this result was written.
-	SourceEvaluationId *string `json:"sourceEvaluationId"`
-
-	// SourceEvaluationStartedAt When the production evaluation being replayed began. Null on every row without a source evaluation, including a replay pinned to a closed pull request's final head.
-	SourceEvaluationStartedAt *time.Time `json:"sourceEvaluationStartedAt"`
-
-	// Status The lifecycle state of one pull-request result in an experiment.
-	// - `pending`: Queued and not yet processed.
-	// - `running`: The pull request is currently being processed.
-	// - `completed`: Both current and candidate results were calculated successfully.
-	// - `failed`: Processing ended with an evaluation error.
-	// - `skipped`: Intentionally not evaluated because the required pull request or source commit was unavailable or had changed.
-	// - `cancelled`: The experiment stopped before this result completed.
-	Status ExperimentResultStatus `json:"status"`
-}
-
-// ExperimentResultKind Identifies one pull-request result within an experiment.
-type ExperimentResultKind string
-
-// ExperimentResultMetadata defines model for ExperimentResultMetadata.
-type ExperimentResultMetadata struct {
-	// Annotations Timestamp annotations shared by every Darkplane CRD resource.
-	Annotations ResourceAnnotations `json:"annotations"`
-
-	// Labels Identity labels shared by every Darkplane CRD resource.
-	Labels ResourceLabels `json:"labels"`
-	Name   string         `json:"name"`
-}
-
-// ExperimentResultSpec defines model for ExperimentResultSpec.
-type ExperimentResultSpec struct {
-	Candidate *ExperimentScoreSummary `json:"candidate"`
-
-	// CommitSha The commit the source evaluation scored, and the commit a replay checks out; for a closed pull request with no prior scored evaluation, its final head. Null only on a replay row skipped before a commit could be pinned. A `deterministic` or `prompt` result always has one.
-	CommitSha         *string        `json:"commitSha"`
-	DecisionChanged   *bool          `json:"decisionChanged"`
-	ErrorReason       *string        `json:"errorReason"`
-	Feedback          FeedbackCounts `json:"feedback"`
-	PullRequestNumber int            `json:"pullRequestNumber"`
-
-	// PullRequestState The lifecycle state of a pull request.
-	// - `open`: Open and not yet merged or closed.
-	// - `closed`: Closed without merging.
-	// - `merged`: Merged.
-	PullRequestState PullRequestState        `json:"pullRequestState"`
-	PullRequestTitle string                  `json:"pullRequestTitle"`
-	Reference        *ExperimentScoreSummary `json:"reference"`
-
-	// Replay Present only on a completed `replay` result, and always describes the configuration under test. On a single-configuration replay `reference`, `candidate`, `scoreDelta` and `decisionChanged` are null; on a replay comparison they carry the baseline (reference) against the configuration (candidate), scored on the same evidence. The per-criterion detail is not in this summary at all — fetch the single result, whose `candidateScoreResult` (and, on a comparison, `referenceScoreResult`) holds it.
-	Replay     *ExperimentReplayResult `json:"replay"`
-	ScoreDelta *float32                `json:"scoreDelta"`
-	SkipReason *string                 `json:"skipReason"`
-
-	// SourceEvaluationStartedAt When the production evaluation being replayed began. Null on every row without a source evaluation, including a replay pinned to a closed pull request's final head.
-	SourceEvaluationStartedAt *time.Time `json:"sourceEvaluationStartedAt"`
-
-	// Status The lifecycle state of one pull-request result in an experiment.
-	// - `pending`: Queued and not yet processed.
-	// - `running`: The pull request is currently being processed.
-	// - `completed`: Both current and candidate results were calculated successfully.
-	// - `failed`: Processing ended with an evaluation error.
-	// - `skipped`: Intentionally not evaluated because the required pull request or source commit was unavailable or had changed.
-	// - `cancelled`: The experiment stopped before this result completed.
-	Status ExperimentResultStatus `json:"status"`
-}
-
-// ExperimentResultStatus The lifecycle state of one pull-request result in an experiment.
-// - `pending`: Queued and not yet processed.
-// - `running`: The pull request is currently being processed.
-// - `completed`: Both current and candidate results were calculated successfully.
-// - `failed`: Processing ended with an evaluation error.
-// - `skipped`: Intentionally not evaluated because the required pull request or source commit was unavailable or had changed.
-// - `cancelled`: The experiment stopped before this result completed.
-type ExperimentResultStatus string
-
-// ExperimentResultSummary defines model for ExperimentResultSummary.
-type ExperimentResultSummary struct {
-	Candidate *ExperimentScoreSummary `json:"candidate"`
-
-	// CommitSha The commit the source evaluation scored, and the commit a replay checks out; for a closed pull request with no prior scored evaluation, its final head. Null only on a replay row skipped before a commit could be pinned. A `deterministic` or `prompt` result always has one.
-	CommitSha         *string        `json:"commitSha"`
-	DecisionChanged   *bool          `json:"decisionChanged"`
-	ErrorReason       *string        `json:"errorReason"`
-	Feedback          FeedbackCounts `json:"feedback"`
-	Id                string         `json:"id"`
-	PullRequestNumber int            `json:"pullRequestNumber"`
-
-	// PullRequestState The lifecycle state of a pull request.
-	// - `open`: Open and not yet merged or closed.
-	// - `closed`: Closed without merging.
-	// - `merged`: Merged.
-	PullRequestState PullRequestState        `json:"pullRequestState"`
-	PullRequestTitle string                  `json:"pullRequestTitle"`
-	Reference        *ExperimentScoreSummary `json:"reference"`
-
-	// Replay Present only on a completed `replay` result, and always describes the configuration under test. On a single-configuration replay `reference`, `candidate`, `scoreDelta` and `decisionChanged` are null; on a replay comparison they carry the baseline (reference) against the configuration (candidate), scored on the same evidence. The per-criterion detail is not in this summary at all — fetch the single result, whose `candidateScoreResult` (and, on a comparison, `referenceScoreResult`) holds it.
-	Replay     *ExperimentReplayResult `json:"replay"`
-	ScoreDelta *float32                `json:"scoreDelta"`
-	SkipReason *string                 `json:"skipReason"`
-
-	// SourceEvaluationStartedAt When the production evaluation being replayed began. Null on every row without a source evaluation, including a replay pinned to a closed pull request's final head.
-	SourceEvaluationStartedAt *time.Time `json:"sourceEvaluationStartedAt"`
-
-	// Status The lifecycle state of one pull-request result in an experiment.
-	// - `pending`: Queued and not yet processed.
-	// - `running`: The pull request is currently being processed.
-	// - `completed`: Both current and candidate results were calculated successfully.
-	// - `failed`: Processing ended with an evaluation error.
-	// - `skipped`: Intentionally not evaluated because the required pull request or source commit was unavailable or had changed.
-	// - `cancelled`: The experiment stopped before this result completed.
-	Status ExperimentResultStatus `json:"status"`
-}
-
-// ExperimentScoreResult A threshold decision with criterion detail; it does not replay hard gates or provider approval actions.
-type ExperimentScoreResult struct {
-	Criteria []CriterionScore `json:"criteria"`
-
-	// Outcome The decision a completed evaluation reached.
-	// - `approved`: The score met the repository's soft threshold and no hard gate tripped.
-	// - `rejected`: The score fell below the threshold, or a hard gate (e.g. a protected path) tripped.
-	Outcome   EvaluationOutcome `json:"outcome"`
-	Score     float32           `json:"score"`
-	Threshold float32           `json:"threshold"`
-}
-
-// ExperimentScoreSummary A threshold decision only; it does not replay hard gates or provider approval actions.
-type ExperimentScoreSummary struct {
-	// Outcome The decision a completed evaluation reached.
-	// - `approved`: The score met the repository's soft threshold and no hard gate tripped.
-	// - `rejected`: The score fell below the threshold, or a hard gate (e.g. a protected path) tripped.
-	Outcome   EvaluationOutcome `json:"outcome"`
-	Score     float32           `json:"score"`
-	Threshold float32           `json:"threshold"`
-}
-
-// ExperimentSpec defines model for ExperimentSpec.
-type ExperimentSpec struct {
-	// BaselineSettingsVersion The settings version a replay comparison's baseline was read at. Null when the run has no baseline, or none was recorded.
-	BaselineSettingsVersion *string `json:"baselineSettingsVersion"`
-
-	// ChangedDecisions On a `replay`, how many results the configuration decided differently from its
-	// baseline; always `0` for a single-configuration replay, which has nothing to
-	// compare against. On a `deterministic` or `prompt` run, how many results reached
-	// a different decision under the candidate settings.
-	ChangedDecisions int `json:"changedDecisions"`
-
-	// ComparedToBaseline True for a replay that scores a baseline beside its configuration, and so reports reference and candidate scores per pull request. Always false for `deterministic` and `prompt` runs, which report both columns by construction, and for a single-configuration replay.
-	ComparedToBaseline bool   `json:"comparedToBaseline"`
-	CreatorId          string `json:"creatorId"`
-
-	// DraftConfiguration True for a replay whose configuration under test was unsaved settings (`source` `draft`). Such a run has no `settingsVersion` and cannot be asked for again.
-	DraftConfiguration bool `json:"draftConfiguration"`
-
-	// ExecutionMode How an experiment calculates its results.
-	// - `deterministic`: Recomputes scores and decisions from stored criterion values without model calls. Used for threshold-only and weight-only changes.
-	// - `prompt`: Runs scoring agents against the pull request for prompt, tool, or criterion-structure changes, comparing current settings against candidate settings.
-	// - `replay`: Runs scoring agents per pull request over a saved sample, with evidence filtered to each pull request's cutoff. A replay scores one frozen configuration, or — when it names a baseline — the configuration and its baseline side by side on the same evidence, which reports a comparison.
-	//
-	// `deterministic` and `prompt` runs come from an older request shape.
-	ExecutionMode ExperimentExecutionMode `json:"executionMode"`
-	FinishedAt    *time.Time              `json:"finishedAt"`
-	Progress      ExperimentProgress      `json:"progress"`
-	RepositoryId  string                  `json:"repositoryId"`
-
-	// RequestedPrCount How many pull requests the run was asked to cover. On a replay the sample decides,
-	// and this is the sample's own size. A fixed sample can name a pull request that was
-	// never recorded; it gets no result row, so `progress.total` can be smaller. On a
-	// `deterministic` or `prompt` run, it is the number of recent scored pull requests
-	// the run selected. A run covers at most 100 pull requests.
-	RequestedPrCount ExperimentPrCount `json:"requestedPrCount"`
-	RunError         *string           `json:"runError"`
-
-	// SampleId Null for a `deterministic` or `prompt` run, and for a replay whose sample was deleted afterwards.
-	SampleId *string `json:"sampleId"`
-
-	// SampleName The sample's name when the run was created, kept so a run stays readable after the sample is deleted.
-	SampleName *string `json:"sampleName"`
-
-	// SettingsVersion The settings version the frozen configuration — the one under test, on a replay comparison — was read at, when one was recorded.
-	SettingsVersion *string    `json:"settingsVersion"`
-	StartedAt       *time.Time `json:"startedAt"`
-
-	// Status The lifecycle state of an experiment run.
-	// - `pending`: Saved and waiting for its run to start.
-	// - `running`: Pull-request results are being processed.
-	// - `completed`: Finished without failed pull-request results; some results may have been skipped.
-	// - `completed_with_failures`: Finished, but at least one pull-request result failed.
-	// - `failed`: A run-level error prevented the experiment from completing normally.
-	// - `cancelled`: Stopped before completion. Only older runs carry this state; an interrupted run now resumes or fails.
-	Status ExperimentStatus `json:"status"`
-}
-
-// ExperimentStatus The lifecycle state of an experiment run.
-// - `pending`: Saved and waiting for its run to start.
-// - `running`: Pull-request results are being processed.
-// - `completed`: Finished without failed pull-request results; some results may have been skipped.
-// - `completed_with_failures`: Finished, but at least one pull-request result failed.
-// - `failed`: A run-level error prevented the experiment from completing normally.
-// - `cancelled`: Stopped before completion. Only older runs carry this state; an interrupted run now resumes or fails.
-type ExperimentStatus string
-
 // FailedCheckAgenticWorkflowTrigger defines model for FailedCheckAgenticWorkflowTrigger.
 type FailedCheckAgenticWorkflowTrigger struct {
 	Kind FailedCheckAgenticWorkflowTriggerKind `json:"kind"`
@@ -15481,6 +15704,7 @@ type FailedCheckAgenticWorkflowTriggerSpec_AvailableVariables_Item struct {
 // - `issue.silenced`: `true` when a silence covered the failed check when it fired, `false` otherwise.
 // - `issue.status`: `degraded` or `critical`, the highest status the failed check reached by the time it fired. Absent when the dispatching producer predates the field.
 // - `issue.id`: The ID of the failed check that fired. Absent when the dispatching producer predates the field.
+// - `issue.start`: When the failed check that fired started, as an RFC 3339 timestamp in UTC. Absent when the dispatching producer predates the field.
 type FailedCheckSilencedTriggerVariableName string
 
 // FailedCheckTriggerVariableName Variables provided by every failed-check trigger.
@@ -15965,6 +16189,32 @@ type GetAgenticWorkflowsResponse struct {
 	AgenticWorkflows []AgenticWorkflowDefinition `json:"agenticWorkflows"`
 }
 
+// GetAutoMergeTestResponse defines model for GetAutoMergeTestResponse.
+type GetAutoMergeTestResponse struct {
+	// CandidateSettings The reviewer and auto-approval configuration for a repository. A repository that
+	// has never been configured uses the documented defaults (bot `off`, manual
+	// trigger, reviewer disabled, the starting scoring criteria).
+	CandidateSettings RepositorySettingsSpec `json:"candidateSettings"`
+
+	// CurrentSettings The reviewer and auto-approval configuration for a repository. A repository that
+	// has never been configured uses the documented defaults (bot `off`, manual
+	// trigger, reviewer disabled, the starting scoring criteria).
+	CurrentSettings RepositorySettingsSpec       `json:"currentSettings"`
+	Results         []AutoMergeTestResultSummary `json:"results"`
+
+	// Test An AutoMerge test. It is a run, not configuration.
+	Test AutoMergeTest `json:"test"`
+}
+
+// GetAutoMergeTestResultResponse defines model for GetAutoMergeTestResultResponse.
+type GetAutoMergeTestResultResponse struct {
+	// Feedback Aggregated human feedback on a pull request's latest auto-approval
+	// evaluation. Present with zero counts when the bot ran but nobody has
+	// given feedback yet.
+	Feedback PullRequestFeedback `json:"feedback"`
+	Result   AutoMergeTestResult `json:"result"`
+}
+
 // GetDynamicForecastResponse defines model for GetDynamicForecastResponse.
 type GetDynamicForecastResponse struct {
 	// BaselineEnd End of the measured baseline window (exclusive). This is the last instant usage has
@@ -16015,32 +16265,6 @@ type GetDynamicForecastResponse struct {
 
 	// Window Requested baseline window for signals other than Agent0 credits and code agent committers.
 	Window ForecastBaselineWindow `json:"window"`
-}
-
-// GetExperimentResponse defines model for GetExperimentResponse.
-type GetExperimentResponse struct {
-	// CandidateSettings The reviewer and auto-approval configuration for a repository. A repository that
-	// has never been configured uses the documented defaults (bot `off`, manual
-	// trigger, reviewer disabled, the starting scoring criteria).
-	CandidateSettings RepositorySettingsSpec `json:"candidateSettings"`
-
-	// CurrentSettings The reviewer and auto-approval configuration for a repository. A repository that
-	// has never been configured uses the documented defaults (bot `off`, manual
-	// trigger, reviewer disabled, the starting scoring criteria).
-	CurrentSettings RepositorySettingsSpec `json:"currentSettings"`
-
-	// Experiment An experiment, which the product calls a test. It is a run, not configuration.
-	Experiment ExperimentDefinition      `json:"experiment"`
-	Results    []ExperimentResultSummary `json:"results"`
-}
-
-// GetExperimentResultResponse defines model for GetExperimentResultResponse.
-type GetExperimentResultResponse struct {
-	// Feedback Aggregated human feedback on a pull request's latest auto-approval
-	// evaluation. Present with zero counts when the bot ran but nobody has
-	// given feedback yet.
-	Feedback PullRequestFeedback        `json:"feedback"`
-	Result   ExperimentResultDefinition `json:"result"`
 }
 
 // GetLogRecordsRequest defines model for GetLogRecordsRequest.
@@ -16121,10 +16345,8 @@ type GetOrganizationBillingUsageResponse struct {
 	TotalAmount string `json:"totalAmount"`
 }
 
-// GetSampleResponse defines model for GetSampleResponse.
-type GetSampleResponse struct {
-	Sample SampleDefinition `json:"sample"`
-}
+// GetSampleResponse A sample with the state its use gives it, which is not part of the definition.
+type GetSampleResponse = SampleEntry
 
 // GetSamplingRulesResponse defines model for GetSamplingRulesResponse.
 type GetSamplingRulesResponse struct {
@@ -17663,6 +17885,10 @@ type GitHubReleaseAgenticWorkflowTriggerKind string
 //   - `github.account`: The login of the account (organization or user) that owns the repository, not the sender.
 //   - `github.repository`: Full repository name (e.g., `owner/repo`).
 //   - `github.installation.id`: The GitHub App installation id the event came from.
+//   - `github.sender.login`: The login of the user who triggered the event. Present on pull-request,
+//     review, review-comment, and issue-comment triggers.
+//   - `github.author.login`: The login of the pull request author. Present on pull-request, review,
+//     review-comment, and issue-comment triggers when the comment is on a PR.
 //   - `github.pull_request.number`: The pull request number. Present on pull-request, review,
 //     review-comment, and issue-comment triggers (when the comment is on a PR; these are the
 //     triggers that can continue an agent by PR).
@@ -18407,7 +18633,11 @@ type GitLabTriggerVariableName string
 
 // GoogleChatWebhookConfig defines model for GoogleChatWebhookConfig.
 type GoogleChatWebhookConfig struct {
-	Url string `json:"url"`
+	// ThreadByAlert Posts an alert's updates, and the results of automations it starts, as replies in
+	// the alert's thread. When `false`, every notification is a new message in the space.
+	// Omitted threads only when `url` sets `messageReplyOption`.
+	ThreadByAlert *bool  `json:"threadByAlert,omitempty"`
+	Url           string `json:"url"`
 }
 
 // Gradient A color gradient from one color to another.
@@ -18660,6 +18890,21 @@ type InvoiceCostBreakdown struct {
 
 // InvoiceSignalTypeCost The cost of one signal type on an invoice, before and after pricing terms.
 type InvoiceSignalTypeCost struct {
+	// Family The family of SKUs that bill one kind of usage, so the SKUs of a family add up to its cost.
+	// Each value is the signal type that names the family. Every signal type has a family, also
+	// a retired one such as `codeAgentCommitters`. New values may be added.
+	// - `logs`: `logs`, `signalControlEdgeLogs`, `signalControlManagedLogs` and
+	//   `extendedRetentionLogs`.
+	// - `metricDataPoints`: `metricDataPoints`, `signalControlEdgeMetrics` and
+	//   `signalControlManagedMetrics`.
+	// - `spans`: `spans`, `signalControlEdgeTraces`, `signalControlManagedTraces` and
+	//   `extendedRetentionSpans`.
+	// - `webEvents`: `webEvents`, `signalControlManagedWebEvents` and `extendedRetentionWebEvents`.
+	// - `profiles`: `profiles`, `signalControlEdgeProfiles` and `signalControlManagedProfiles`.
+	// - `syntheticApiChecks`, `sessionReplays`, `agent0Credits` and `codeAgentCommitters`: only
+	//   the signal type of the same name.
+	Family *SkuFamily `json:"family,omitempty"`
+
 	// GrossAmount Usage of this signal type times the organization's rates.
 	GrossAmount string `json:"grossAmount"`
 
@@ -19553,6 +19798,11 @@ type JiraVersionAgenticWorkflowTriggerSpec struct {
 	// This is in addition to the built-in variables that are always available.
 	AvailableVariables *[]JiraVersionTriggerVariableName `json:"availableVariables,omitempty"`
 
+	// NameRegex Optional RE2 regular expression the whole version name must match, such as
+	// `2\.4\..*` for every 2.4 release. It runs over the name, never the ID. When omitted
+	// or empty, every name matches. Set for `jira.version` only.
+	NameRegex *string `json:"nameRegex,omitempty"`
+
 	// ProjectIds List of Jira project IDs to scope the trigger to. When non-empty, the trigger fires
 	// only for events in a project whose ID is in this list. Mutually exclusive with
 	// `allProjects`; a request that sets both, or that leaves both `projectIds` and
@@ -19576,7 +19826,19 @@ type JiraVersionAgenticWorkflowTriggerSpec struct {
 	// `https://example.atlassian.net` or `https://jira.example.com`. Omit to match every
 	// Jira site the organization has connected.
 	SiteUrls *[]string `json:"siteUrls,omitempty"`
+
+	// Statuses Optional list of version statuses to filter on. The version's status after the event
+	// must be one of them. When omitted or empty, every status matches.
+	Statuses *[]JiraVersionStatus `json:"statuses,omitempty"`
 }
+
+// JiraVersionStatus The status of a Jira version. An archived version is `archived` whether or not it was
+// released.
+//
+// - `unreleased`: The version is neither released nor archived.
+// - `released`: The version is released and not archived.
+// - `archived`: The version is archived.
+type JiraVersionStatus string
 
 // JiraVersionTriggerVariableName Variables provided by the `jira.version` trigger. Fields Jira omits from the event are empty.
 //
@@ -20844,10 +21106,10 @@ type LinearTeamScope struct {
 // - `remove`: The entity was removed.
 type LinearWebhookAction string
 
-// ListExperimentsResponse defines model for ListExperimentsResponse.
-type ListExperimentsResponse struct {
-	Cursors NextCursors            `json:"cursors"`
-	Items   []ExperimentDefinition `json:"items"`
+// ListAutoMergeTestsResponse defines model for ListAutoMergeTestsResponse.
+type ListAutoMergeTestsResponse struct {
+	Cursors NextCursors     `json:"cursors"`
+	Items   []AutoMergeTest `json:"items"`
 }
 
 // ListOrganizationBillingPeriodsResponse defines model for ListOrganizationBillingPeriodsResponse.
@@ -20864,8 +21126,8 @@ type ListRepositoriesResponse struct {
 // ListSamplesResponse defines model for ListSamplesResponse.
 type ListSamplesResponse struct {
 	// MaxPullRequests The most pull requests a sample may select, which is also the most one test run replays.
-	MaxPullRequests int                `json:"maxPullRequests"`
-	Samples         []SampleDefinition `json:"samples"`
+	MaxPullRequests int           `json:"maxPullRequests"`
+	Samples         []SampleEntry `json:"samples"`
 }
 
 // LogRecord defines model for LogRecord.
@@ -21150,29 +21412,29 @@ type MetricSamples = []MetricSample
 // normalized to `13M`. Responses always return `13M`.
 type MetricsRetentionClass string
 
-// MovingSampleFilters defines model for MovingSampleFilters.
-type MovingSampleFilters struct {
-	AgreementOutcomes  *[]AgreementOutcome  `json:"agreementOutcomes,omitempty"`
-	DetectedRevert     *bool                `json:"detectedRevert,omitempty"`
-	EvaluationOutcomes *[]EvaluationOutcome `json:"evaluationOutcomes,omitempty"`
-
-	// FeedbackSentiments Matches pull requests whose latest evaluation has feedback with any of these sentiments.
-	FeedbackSentiments *[]FeedbackSentiment `json:"feedbackSentiments,omitempty"`
-
-	// MergedWithinDays Rolling merge-time window for a moving sample.
-	// - `30`: Include pull requests merged in the last 30 days.
-	// - `90`: Include pull requests merged in the last 90 days.
-	MergedWithinDays *SampleMergedWithinDays `json:"mergedWithinDays,omitempty"`
-	WorkTypes        *[]PrWorkType           `json:"workTypes,omitempty"`
-}
-
 // MovingSampleSelector defines model for MovingSampleSelector.
 type MovingSampleSelector struct {
-	Filters MovingSampleFilters `json:"filters"`
+	// Filters Every filter must match; absent or empty matches every pull request. Each key
+	// may appear once. The keys, their operators and their values:
+	//
+	// | Key | Operators | Values |
+	// | --- | --- | --- |
+	// | `work_type` | `is`, `is_one_of` | `feature`, `bug_fix`, `performance`, `refactor`, `dependency_update`, `internal_tooling`, `documentation`, `test_only`, `chore` |
+	// | `evaluation_outcome` | `is`, `is_one_of` | `approved`, `rejected`: the decision of the pull request's latest AutoMerge evaluation |
+	// | `agreement_outcome` | `is`, `is_one_of` | `agree`, `darkplane_over_approved`, `darkplane_over_cautious`, `agree_hold`: how that decision compares with what happened to the pull request |
+	// | `feedback_sentiment` | `is`, `is_one_of` | `positive`, `negative`: feedback people gave on the latest evaluation |
+	// | `detected_revert` | `is` | `"true"`: only pull requests that revert another; `"false"`: only ones that do not |
+	//
+	// `is` takes one string in `value`, and `is_one_of` a list of distinct strings in
+	// `values`. Any other key, operator or value is rejected.
+	Filters *FilterCriteria `json:"filters,omitempty"`
 
 	// Limit At most `maxPullRequests` from the list response.
-	Limit int                      `json:"limit"`
-	Type  MovingSampleSelectorType `json:"type"`
+	Limit int `json:"limit"`
+
+	// MergedWithin Absent for no merge-time window.
+	MergedWithin *SampleMergedWithin      `json:"mergedWithin,omitempty"`
+	Type         MovingSampleSelectorType `json:"type"`
 }
 
 // MovingSampleSelectorType defines model for MovingSampleSelector.Type.
@@ -21730,19 +21992,6 @@ type PathRuleUnauthorizedFallback string
 // PinnedRetentionClass The retention of profiling data: always 30 days, not customer-selectable.
 type PinnedRetentionClass string
 
-// PrWorkType The fixed taxonomy of pull-request work types. A closed union (never free
-// text) so classifications stay filterable and aggregatable.
-// - `feature`: Adds or changes user-facing behavior.
-// - `bug_fix`: Fixes incorrect behavior.
-// - `performance`: Improves performance without changing behavior.
-// - `refactor`: Restructures code without changing behavior.
-// - `dependency_update`: Bumps or changes dependencies.
-// - `internal_tooling`: Changes build, CI, or developer tooling.
-// - `documentation`: Documentation-only changes.
-// - `test_only`: Test-only changes.
-// - `chore`: Routine maintenance that fits no other category.
-type PrWorkType string
-
 // ProfileFrameAddressMatch Constrains the instruction address of one prefix frame. Set exactly one
 // of `value` and `isNull`.
 type ProfileFrameAddressMatch struct {
@@ -22041,6 +22290,10 @@ type ProfileStacktraceOperator string
 //
 // Every field is required. An omitted field would widen a query to
 // profile types the caller never asked for, rather than narrow it.
+//
+// The period fields are empty for a profile without a sampling period,
+// such as the OpenTelemetry eBPF profiler's off-CPU profile, whose values
+// are measured durations. An empty period matches only those profiles.
 type ProfileTypeIdentity struct {
 	// Delta Whether the samples are deltas over the profile's duration rather
 	// than cumulative totals.
@@ -22773,6 +23026,9 @@ type PullRequestFeedback struct {
 	Positive int `json:"positive"`
 }
 
+// PullRequestListDirection The direction a pull-request listing is sorted in by its `order`.
+type PullRequestListDirection string
+
 // PullRequestState The lifecycle state of a pull request.
 // - `open`: Open and not yet merged or closed.
 // - `closed`: Closed without merging.
@@ -22785,29 +23041,18 @@ type PutSampleRequest struct {
 	ApiVersion *SampleApiVersion `json:"apiVersion,omitempty"`
 	Kind       SampleKind        `json:"kind"`
 
-	// Metadata The metadata a write may carry. Everything but the origin label is ignored.
-	Metadata *SampleWriteMetadata `json:"metadata,omitempty"`
+	// Metadata The metadata a write may carry.
+	Metadata SampleWriteMetadata `json:"metadata"`
 
-	// Spec The whole sample. `selector` is required, so a write cannot replace a sample
-	// with an empty one. `creatorId`, `pullRequestCount` and `lastUsedAt` are
-	// server-set; they are accepted so a document read from the API can be written
-	// back, and their values are ignored.
+	// Spec The whole sample. `selector` is required, so a write cannot replace a sample with an empty one.
 	Spec PutSampleSpec `json:"spec"`
 }
 
-// PutSampleSpec The whole sample. `selector` is required, so a write cannot replace a sample
-// with an empty one. `creatorId`, `pullRequestCount` and `lastUsedAt` are
-// server-set; they are accepted so a document read from the API can be written
-// back, and their values are ignored.
+// PutSampleSpec The whole sample. `selector` is required, so a write cannot replace a sample with an empty one.
 type PutSampleSpec struct {
-	CreatorId        *string `json:"creatorId,omitempty"`
-	LastUsedAt       *string `json:"lastUsedAt,omitempty"`
-	Name             string  `json:"name"`
-	PullRequestCount *int    `json:"pullRequestCount,omitempty"`
-
-	// RepositoryId The repository the sample selects from. A sample cannot move to another repository.
-	RepositoryId string         `json:"repositoryId"`
-	Selector     SampleSelector `json:"selector"`
+	// Repository The repository the sample selects from. A sample cannot move to another repository.
+	Repository SampleRepository `json:"repository"`
+	Selector   SampleSelector   `json:"selector"`
 }
 
 // QueryError Structured error information for query errors. Present alongside the error string when the error is related to the user's query (syntax, semantic, or execution errors). Not present for system-level errors (unauthorized access, unexpected failures).
@@ -22899,6 +23144,17 @@ type RepositoryGinmiSettings struct {
 	// Reviewer runs as usual. Provider user ids, as in `authors`.
 	SuspendedAuthors *[]string `json:"suspendedAuthors,omitempty"`
 }
+
+// RepositoryListOrder The key a repository listing is sorted by.
+//
+//   - `status`: by AutoReview status. Ascending lists running repositories
+//     (connected, not paused, with AutoReview switched on) first, then the
+//     other connected ones, then the disconnected ones. A disconnected
+//     repository counts as disconnected whether or not AutoReview is
+//     switched on.
+//
+// Ties fall back to the most recently added repository first.
+type RepositoryListOrder string
 
 // RepositoryMetadata Identity for a repository. `name` is the human-readable `account/name`
 // slug (e.g. `acme/api`); the server-set id lives in
@@ -23043,6 +23299,11 @@ type RepositoryPathRule struct {
 // - `bitbucket`: Bitbucket Cloud.
 type RepositoryProvider string
 
+// RepositoryReviewerMode How thoroughly the Reviewer reviews. `standard` runs on the standard model.
+// `deep` runs the same review on a stronger model, for setups where pull
+// requests merge with no person reading them.
+type RepositoryReviewerMode string
+
 // RepositoryReviewerSettings Repository-level controls for the Darkplane code reviewer. Independent of
 // `botMode`: enabling reviews does not grant permission to approve or merge.
 // An omitted configuration resolves to both controls disabled.
@@ -23074,6 +23335,11 @@ type RepositoryReviewerSettings struct {
 	// RequireForAutomerge Whether AutoMerge waits for a completed, validated review of the
 	// exact revision it is evaluating. Requires `enabled` to be `true`.
 	RequireForAutomerge bool `json:"requireForAutomerge"`
+
+	// ReviewMode How thoroughly the Reviewer reviews. `standard` runs on the standard model.
+	// `deep` runs the same review on a stronger model, for setups where pull
+	// requests merge with no person reading them.
+	ReviewMode *RepositoryReviewerMode `json:"reviewMode,omitempty"`
 
 	// SettleDelaySeconds Delay automatic reviews to let commits settle. Explicit requests start immediately.
 	SettleDelaySeconds *int32 `json:"settleDelaySeconds,omitempty"`
@@ -23339,6 +23605,10 @@ type RepositorySpec struct {
 	// - `bitbucket`: Bitbucket Cloud.
 	Provider RepositoryProvider `json:"provider"`
 
+	// ReviewerEnabled Whether AutoReview is switched on in the repository's settings. May be
+	// absent.
+	ReviewerEnabled *bool `json:"reviewerEnabled,omitempty"`
+
 	// Synthetic True for a demo repository. It exists on no provider and its settings
 	// cannot be saved. Absent means false.
 	Synthetic *bool `json:"synthetic,omitempty"`
@@ -23498,12 +23768,31 @@ type ResultRows = []ResultRow
 // - `390d`: 390 days total.
 type RetentionClass string
 
+// SampleAnnotations defines model for SampleAnnotations.
+type SampleAnnotations struct {
+	// Dash0ComcreatedAt When the resource was first recorded (server-set, read-only).
+	Dash0ComcreatedAt *time.Time `json:"dash0.com/created-at,omitempty"`
+
+	// Dash0ComcreatedBy The member id of the user who saved this resource (server-set,
+	// read-only). Empty for a version written by a machine token, by
+	// desired-state configuration, or before this field was recorded —
+	// readers must render those as an unattributed change rather than as
+	// a user they cannot resolve.
+	Dash0ComcreatedBy *string `json:"dash0.com/created-by,omitempty"`
+
+	// Dash0ComdisplayName The human-readable name shown instead of `metadata.name`. Absent when the sample has none.
+	Dash0ComdisplayName *string `json:"dash0.com/display-name,omitempty"`
+
+	// Dash0ComupdatedAt When the resource was last updated (server-set, read-only).
+	Dash0ComupdatedAt *time.Time `json:"dash0.com/updated-at,omitempty"`
+}
+
 // SampleApiVersion The version of the sample document's shape. `dash0.com/v1alpha1` is the only
 // version, and every read returns it. A later version will change the shape; a
 // client written against this one can tell it apart by this field.
 type SampleApiVersion string
 
-// SampleDefinition defines model for SampleDefinition.
+// SampleDefinition The sample as written. A read can be written back unchanged with `PUT`.
 type SampleDefinition struct {
 	// ApiVersion The version of the sample document's shape. `dash0.com/v1alpha1` is the only
 	// version, and every read returns it. A later version will change the shape; a
@@ -23514,22 +23803,39 @@ type SampleDefinition struct {
 	Spec       SampleSpec       `json:"spec"`
 }
 
+// SampleEntry A sample with the state its use gives it, which is not part of the definition.
+type SampleEntry struct {
+	// LastUsedAt When a test last started on the sample; null when none has.
+	LastUsedAt *time.Time `json:"lastUsedAt"`
+
+	// PullRequestCount The pull requests the sample selects now: a fixed sample's listed numbers, or
+	// how many pull requests a moving sample matches, up to its limit.
+	PullRequestCount int `json:"pullRequestCount"`
+
+	// Sample The sample as written. A read can be written back unchanged with `PUT`.
+	Sample SampleDefinition `json:"sample"`
+}
+
 // SampleKind defines model for SampleKind.
 type SampleKind string
 
-// SampleMergedWithinDays Rolling merge-time window for a moving sample.
-// - `30`: Include pull requests merged in the last 30 days.
-// - `90`: Include pull requests merged in the last 90 days.
-type SampleMergedWithinDays int
+// SampleMergedWithin A rolling merge-time window: a whole number of days from `1d` to `365d`, such as
+// `30d` or `90d`. Only pull requests merged within the window match.
+type SampleMergedWithin = string
 
 // SampleMetadata defines model for SampleMetadata.
 type SampleMetadata struct {
-	// Annotations Timestamp annotations shared by every Darkplane CRD resource.
-	Annotations ResourceAnnotations `json:"annotations"`
+	Annotations SampleAnnotations `json:"annotations"`
 
 	// Labels Identity labels shared by every Darkplane CRD resource.
 	Labels ResourceLabels `json:"labels"`
 	Name   string         `json:"name"`
+}
+
+// SampleRepository defines model for SampleRepository.
+type SampleRepository struct {
+	// Id The `dash0.com/id` of the repository the sample selects from.
+	Id string `json:"id"`
 }
 
 // SampleSelector defines model for SampleSelector.
@@ -23539,12 +23845,18 @@ type SampleSelector struct {
 
 // SampleSpec defines model for SampleSpec.
 type SampleSpec struct {
-	CreatorId        string         `json:"creatorId"`
-	LastUsedAt       *time.Time     `json:"lastUsedAt"`
-	Name             string         `json:"name"`
-	PullRequestCount int            `json:"pullRequestCount"`
-	RepositoryId     string         `json:"repositoryId"`
-	Selector         SampleSelector `json:"selector"`
+	Repository SampleRepository `json:"repository"`
+	Selector   SampleSelector   `json:"selector"`
+}
+
+// SampleWriteAnnotations Annotations a write may carry. Only `dash0.com/display-name` is read; the server
+// sets the others, so values sent for them are ignored.
+type SampleWriteAnnotations struct {
+	// Dash0ComdisplayName The human-readable name shown instead of `metadata.name`, at most 120
+	// characters. A blank value is the same as none. A write that replaces the
+	// sample without it removes the stored one.
+	Dash0ComdisplayName  *string           `json:"dash0.com/display-name,omitempty"`
+	AdditionalProperties map[string]string `json:"-"`
 }
 
 // SampleWriteLabels Labels a write may carry. Only `dash0.com/origin` is read: it is stored when the
@@ -23560,16 +23872,22 @@ type SampleWriteLabels struct {
 	AdditionalProperties map[string]string `json:"-"`
 }
 
-// SampleWriteMetadata The metadata a write may carry. Everything but the origin label is ignored.
+// SampleWriteMetadata The metadata a write may carry.
 type SampleWriteMetadata struct {
-	// Annotations Timestamp annotations shared by every Darkplane CRD resource.
-	Annotations *ResourceAnnotations `json:"annotations,omitempty"`
+	// Annotations Annotations a write may carry. Only `dash0.com/display-name` is read; the server
+	// sets the others, so values sent for them are ignored.
+	Annotations *SampleWriteAnnotations `json:"annotations,omitempty"`
 
 	// Labels Labels a write may carry. Only `dash0.com/origin` is read: it is stored when the
 	// sample is created and kept unchanged afterwards. The server sets every other
 	// label, so values sent for them are ignored.
 	Labels *SampleWriteLabels `json:"labels,omitempty"`
-	Name   *string            `json:"name,omitempty"`
+
+	// Name The sample's name: an RFC 1123 subdomain name of lowercase letters, digits,
+	// `-` and `.`, starting and ending with a letter or digit. Stored as sent and
+	// replaced by every write. Not unique and not an identifier: a sample is
+	// addressed by its `dash0.com/origin` or `dash0.com/id`.
+	Name string `json:"name"`
 }
 
 // Sampling defines model for Sampling.
@@ -23971,6 +24289,12 @@ type SettingsPerOrganizationAndDatasetInfo struct {
 	// must be deployed with this field before control-plane-api serves it.
 	SignalControlOperationPatternRules *SignalControlOperationPatternRulesSettings `json:"signalControlOperationPatternRules,omitempty"`
 
+	// SignalControlTracesSamplingFloor The organization's trace sampling floor mode and the region's highest floor. Absent
+	// means the floor is off. Deliberately **not** required: the API service decodes CPA's
+	// edge response strictly, so it must be deployed with this field before control-plane-api
+	// serves it.
+	SignalControlTracesSamplingFloor *SignalControlTracesSamplingFloorSettings `json:"signalControlTracesSamplingFloor,omitempty"`
+
 	// SignalToMetricsSettings Signal-to-metrics rules without `spec.output.type`, which every collector version
 	// understands.
 	SignalToMetricsSettings []SignalToMetricsDefinition `json:"signalToMetricsSettings"`
@@ -24080,6 +24404,17 @@ type SignalControlOperationPatternRulesSettings struct {
 	// `dry_run`: the edge built its metrics from the name it sent, so SaaS does not rename it.
 	// A value the collector does not know counts as `disable`.
 	Mode *OperationPatternRulesMode `json:"mode,omitempty"`
+}
+
+// SignalControlTracesSamplingFloorSettings The organization's trace sampling floor mode and the region's highest floor, set centrally
+// by Dash0 and not customer-configurable. Decision makers and collectors read both.
+type SignalControlTracesSamplingFloorSettings struct {
+	// Max The highest floor the region applies. A dataset's floor above it is kept as set and
+	// applied as `max`. Absent means 0.
+	Max *float64 `json:"max,omitempty"`
+
+	// Mode Absent means `disable`. A value a reader does not know counts as `disable`.
+	Mode *TracesSamplingFloorMode `json:"mode,omitempty"`
 }
 
 // SignalKind Enumeration of valid signal kinds in Dash0.
@@ -24485,6 +24820,21 @@ type SkillSpec struct {
 // SkillUpdateRequest defines model for SkillUpdateRequest.
 type SkillUpdateRequest = SkillDefinition
 
+// SkuFamily The family of SKUs that bill one kind of usage, so the SKUs of a family add up to its cost.
+// Each value is the signal type that names the family. Every signal type has a family, also
+// a retired one such as `codeAgentCommitters`. New values may be added.
+//   - `logs`: `logs`, `signalControlEdgeLogs`, `signalControlManagedLogs` and
+//     `extendedRetentionLogs`.
+//   - `metricDataPoints`: `metricDataPoints`, `signalControlEdgeMetrics` and
+//     `signalControlManagedMetrics`.
+//   - `spans`: `spans`, `signalControlEdgeTraces`, `signalControlManagedTraces` and
+//     `extendedRetentionSpans`.
+//   - `webEvents`: `webEvents`, `signalControlManagedWebEvents` and `extendedRetentionWebEvents`.
+//   - `profiles`: `profiles`, `signalControlEdgeProfiles` and `signalControlManagedProfiles`.
+//   - `syntheticApiChecks`, `sessionReplays`, `agent0Credits` and `codeAgentCommitters`: only
+//     the signal type of the same name.
+type SkuFamily string
+
 // SlackBotConfig defines model for SlackBotConfig.
 type SlackBotConfig struct {
 	Channel string `json:"channel"`
@@ -24825,10 +25175,6 @@ type SloComparisonOperator string
 //   - an inline `thresholdMetric` indicator and `Timeslices` budgeting, where the objective sets
 //     `op` and `value`. Every minute is one time slice: it is good when the indicator's value
 //     meets `op value`, bad when it does not, and not counted when the query returns no value.
-//
-// Threshold SLOs (the second option) are enabled per organization. In an organization where
-// they are not enabled, a create or update that uses a `thresholdMetric` indicator or
-// `Timeslices` budgeting is rejected with a 400.
 //
 // The following are not currently supported, and requests that use any of them are rejected
 // with a 400 (the one exception is `alertPolicies`, see below): `indicatorRef`;
@@ -26793,10 +27139,11 @@ type TimeSeriesAggregationSpec struct {
 	GaugeAggregation *TimeSeriesAggregationGaugeAggregation `json:"gaugeAggregation,omitempty"`
 	Match            TimeSeriesAggregationMetricNameMatch   `json:"match"`
 
-	// Priority Precedence when more than one rule matches a metric. Lower values are evaluated first
-	// (higher precedence). Defaults to 2, the middle of the range, so a rule can be ranked
-	// both above and below the default without renumbering the others. Rules with equal
-	// priority are ordered deterministically by creation time, then by id.
+	// Priority Precedence when more than one rule matches a metric: only the matching rule with the
+	// lowest value applies, so 0 (Highest in the UI) beats 4 (Lowest). Defaults to 2, the
+	// middle of the range, so a rule can be ranked both above and below the default without
+	// renumbering the others. Avoid rules that match the same metrics at the same priority;
+	// which of them applies is not part of the contract.
 	Priority *int                        `json:"priority,omitempty"`
 	Sample   TimeSeriesAggregationSample `json:"sample"`
 }
@@ -27063,6 +27410,11 @@ type TopologyResponse struct {
 type TotalCountStatistic struct {
 	Count *int `json:"count,omitempty"`
 }
+
+// TracesSamplingFloorMode - `disable`: keeps no trace because of the floor.
+// - `dry_run`: records which traces the floor would keep and keeps none of them.
+// - `enable`: keeps the dataset's floor share of the traces no rule applies to.
+type TracesSamplingFloorMode string
 
 // TracingSettings defines model for TracingSettings.
 type TracingSettings struct {
@@ -27407,11 +27759,11 @@ type WebhookConfig struct {
 	Url             string             `json:"url"`
 }
 
-// ExperimentId defines model for ExperimentId.
-type ExperimentId = string
+// AutoMergeTestId defines model for AutoMergeTestId.
+type AutoMergeTestId = string
 
-// ExperimentResultId defines model for ExperimentResultId.
-type ExperimentResultId = string
+// AutoMergeTestResultId defines model for AutoMergeTestResultId.
+type AutoMergeTestResultId = string
 
 // Limit defines model for Limit.
 type Limit = int
@@ -27560,6 +27912,37 @@ type GetApiBillingUsageParams struct {
 	GroupBy *[]BillingUsageGroupBy `form:"groupBy,omitempty" json:"groupBy,omitempty"`
 }
 
+// GetApiCheckRulesParams defines parameters for GetApiCheckRules.
+type GetApiCheckRulesParams struct {
+	// Dataset Filter by dataset.
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// OriginPrefix If provided, only check rules for which the origin starts with the given string are returned.
+	OriginPrefix *string `form:"originPrefix,omitempty" json:"originPrefix,omitempty"`
+}
+
+// PostApiCheckRulesParams defines parameters for PostApiCheckRules.
+type PostApiCheckRulesParams struct {
+	// Dataset Target dataset. This parameter, or the `Dash0-Dataset` header when it is absent, overrides `dash0.com/dataset` in `metadata.labels`.
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// DeleteApiCheckRulesOriginOrIdParams defines parameters for DeleteApiCheckRulesOriginOrId.
+type DeleteApiCheckRulesOriginOrIdParams struct {
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// GetApiCheckRulesOriginOrIdParams defines parameters for GetApiCheckRulesOriginOrId.
+type GetApiCheckRulesOriginOrIdParams struct {
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// PutApiCheckRulesOriginOrIdParams defines parameters for PutApiCheckRulesOriginOrId.
+type PutApiCheckRulesOriginOrIdParams struct {
+	// Dataset Target dataset. This parameter, or the `Dash0-Dataset` header when it is absent, overrides `dash0.com/dataset` in `metadata.labels`.
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
 // GetApiDarkplaneRepositoriesParams defines parameters for GetApiDarkplaneRepositories.
 type GetApiDarkplaneRepositoriesParams struct {
 	// Provider Display filter applied before paging or counting. Comma-separated provider
@@ -27589,10 +27972,22 @@ type GetApiDarkplaneRepositoriesParams struct {
 	// repository with no reported connection counts as `unknown`. Omitted
 	// or empty means no filter. Applied before paging.
 	Connection *DarkplaneRepositoryConnection `form:"connection,omitempty" json:"connection,omitempty"`
+
+	// Order The key to sort the list by. Omitted lists the most recently added
+	// repositories first. Applied before paging, so the order holds across
+	// pages.
+	Order *RepositoryListOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Direction The direction to sort the list in by its `order`. Defaults to
+	// `ascending`. Ignored without `order`, so the default list stays
+	// newest first. With `order=status`, `descending` reverses the order
+	// of the status groups only; within a group repositories stay newest
+	// first.
+	Direction *PullRequestListDirection `form:"direction,omitempty" json:"direction,omitempty"`
 }
 
-// GetApiDarkplaneRepositoriesRepositoryIdExperimentsParams defines parameters for GetApiDarkplaneRepositoriesRepositoryIdExperiments.
-type GetApiDarkplaneRepositoriesRepositoryIdExperimentsParams struct {
+// GetApiDarkplaneRepositoriesRepositoryIdTestsParams defines parameters for GetApiDarkplaneRepositoriesRepositoryIdTests.
+type GetApiDarkplaneRepositoriesRepositoryIdTestsParams struct {
 	// Cursor Opaque cursor for the page to return, taken from a previous response's
 	// `cursors.after` (next page) or `cursors.before` (previous page). Omit to
 	// return the first page.
@@ -27601,14 +27996,14 @@ type GetApiDarkplaneRepositoriesRepositoryIdExperimentsParams struct {
 	// Limit Maximum number of items to return in the page.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// ExecutionMode Restricts the list to experiments of this execution mode. Omitted or empty
+	// ExecutionMode Restricts the list to tests of this execution mode. Omitted or empty
 	// means no filter. Applied before paging, so a page holds only matching
-	// experiments.
-	ExecutionMode *ExperimentExecutionMode `form:"executionMode,omitempty" json:"executionMode,omitempty"`
+	// tests.
+	ExecutionMode *AutoMergeTestExecutionMode `form:"executionMode,omitempty" json:"executionMode,omitempty"`
 }
 
-// GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityParams defines parameters for GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability.
-type GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityParams struct {
+// GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams defines parameters for GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability.
+type GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams struct {
 	// SampleId Saved sample whose replayable pull requests should be counted, by its `dash0.com/origin` or its `dash0.com/id`.
 	SampleId *string `form:"sampleId,omitempty" json:"sampleId,omitempty"`
 }
@@ -28178,14 +28573,20 @@ type PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody = AwsL
 // PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody defines body for PutApiAwsMetricScrapeConfigsIntegrationId for application/json ContentType.
 type PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody = AwsMetricScrapeConfigDefinition
 
-// PostApiDarkplaneRepositoriesRepositoryIdExperimentsJSONRequestBody defines body for PostApiDarkplaneRepositoriesRepositoryIdExperiments for application/json ContentType.
-type PostApiDarkplaneRepositoriesRepositoryIdExperimentsJSONRequestBody = CreateExperimentRequest
+// PostApiCheckRulesJSONRequestBody defines body for PostApiCheckRules for application/json ContentType.
+type PostApiCheckRulesJSONRequestBody = generatedPrometheusRule
+
+// PutApiCheckRulesOriginOrIdJSONRequestBody defines body for PutApiCheckRulesOriginOrId for application/json ContentType.
+type PutApiCheckRulesOriginOrIdJSONRequestBody = generatedPrometheusRule
 
 // PostApiDarkplaneRepositoriesRepositoryIdSamplesJSONRequestBody defines body for PostApiDarkplaneRepositoriesRepositoryIdSamples for application/json ContentType.
 type PostApiDarkplaneRepositoriesRepositoryIdSamplesJSONRequestBody = CreateSampleRequest
 
 // PutApiDarkplaneRepositoriesRepositoryIdSettingsJSONRequestBody defines body for PutApiDarkplaneRepositoriesRepositoryIdSettings for application/json ContentType.
 type PutApiDarkplaneRepositoriesRepositoryIdSettingsJSONRequestBody = RepositorySettingsRequest
+
+// PostApiDarkplaneRepositoriesRepositoryIdTestsJSONRequestBody defines body for PostApiDarkplaneRepositoriesRepositoryIdTests for application/json ContentType.
+type PostApiDarkplaneRepositoriesRepositoryIdTestsJSONRequestBody = CreateAutoMergeTestRequest
 
 // PutApiDarkplaneSamplesOriginOrIdJSONRequestBody defines body for PutApiDarkplaneSamplesOriginOrId for application/json ContentType.
 type PutApiDarkplaneSamplesOriginOrIdJSONRequestBody = PutSampleRequest
@@ -28489,6 +28890,74 @@ func (a PrometheusAlertRule_Annotations) MarshalJSON() ([]byte, error) {
 		object["summary"], err = json.Marshal(a.Summary)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'summary': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for SampleWriteAnnotations. Returns the specified
+// element and whether it was found
+func (a SampleWriteAnnotations) Get(fieldName string) (value string, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for SampleWriteAnnotations
+func (a *SampleWriteAnnotations) Set(fieldName string, value string) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]string)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for SampleWriteAnnotations to handle AdditionalProperties
+func (a *SampleWriteAnnotations) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["dash0.com/display-name"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComdisplayName)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/display-name': %w", err)
+		}
+		delete(object, "dash0.com/display-name")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]string)
+		for fieldName, fieldBuf := range object {
+			var fieldVal string
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for SampleWriteAnnotations to handle AdditionalProperties
+func (a SampleWriteAnnotations) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Dash0ComdisplayName != nil {
+		object["dash0.com/display-name"], err = json.Marshal(a.Dash0ComdisplayName)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/display-name': %w", err)
 		}
 	}
 
@@ -30299,22 +30768,22 @@ func (t *AttributeFilter_Values_Item) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsExperimentReplayCreateSpec returns the union data inside the ExperimentCreateSpec as a ExperimentReplayCreateSpec
-func (t ExperimentCreateSpec) AsExperimentReplayCreateSpec() (ExperimentReplayCreateSpec, error) {
-	var body ExperimentReplayCreateSpec
+// AsAutoMergeTestReplayCreateSpec returns the union data inside the AutoMergeTestCreateSpec as a AutoMergeTestReplayCreateSpec
+func (t AutoMergeTestCreateSpec) AsAutoMergeTestReplayCreateSpec() (AutoMergeTestReplayCreateSpec, error) {
+	var body AutoMergeTestReplayCreateSpec
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromExperimentReplayCreateSpec overwrites any union data inside the ExperimentCreateSpec as the provided ExperimentReplayCreateSpec
-func (t *ExperimentCreateSpec) FromExperimentReplayCreateSpec(v ExperimentReplayCreateSpec) error {
+// FromAutoMergeTestReplayCreateSpec overwrites any union data inside the AutoMergeTestCreateSpec as the provided AutoMergeTestReplayCreateSpec
+func (t *AutoMergeTestCreateSpec) FromAutoMergeTestReplayCreateSpec(v AutoMergeTestReplayCreateSpec) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeExperimentReplayCreateSpec performs a merge with any union data inside the ExperimentCreateSpec, using the provided ExperimentReplayCreateSpec
-func (t *ExperimentCreateSpec) MergeExperimentReplayCreateSpec(v ExperimentReplayCreateSpec) error {
+// MergeAutoMergeTestReplayCreateSpec performs a merge with any union data inside the AutoMergeTestCreateSpec, using the provided AutoMergeTestReplayCreateSpec
+func (t *AutoMergeTestCreateSpec) MergeAutoMergeTestReplayCreateSpec(v AutoMergeTestReplayCreateSpec) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -30325,12 +30794,12 @@ func (t *ExperimentCreateSpec) MergeExperimentReplayCreateSpec(v ExperimentRepla
 	return err
 }
 
-func (t ExperimentCreateSpec) MarshalJSON() ([]byte, error) {
+func (t AutoMergeTestCreateSpec) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *ExperimentCreateSpec) UnmarshalJSON(b []byte) error {
+func (t *AutoMergeTestCreateSpec) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -32609,23 +33078,64 @@ type ClientInterface interface {
 	// Corresponds with GET /api/billing/usage (the `GetApiBillingUsage` operationId).
 	GetApiBillingUsage(ctx context.Context, params *GetApiBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetApiDarkplaneExperimentsExperimentId Get an experiment and its per-pull-request results
+	// GetApiCheckRules Retrieve a list of check rule ids
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Lists the PromQL check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 	//
-	// Corresponds with GET /api/darkplane/experiments/{experimentId} (the `GetApiDarkplaneExperimentsExperimentId` operationId).
-	GetApiDarkplaneExperimentsExperimentId(ctx context.Context, experimentId ExperimentId, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
+	GetApiCheckRules(ctx context.Context, params *GetApiCheckRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetApiDarkplaneExperimentsExperimentIdResultsResultId Get one pull request's full result in an experiment
+	// PostApiCheckRulesWithBody Create a check rule
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Creates a check rule from a `PrometheusRule` with exactly one group that holds exactly one alerting rule.
+	// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
+	// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
+	// Check Detector annotations.
 	//
-	// Corresponds with GET /api/darkplane/experiments/{experimentId}/results/{resultId} (the `GetApiDarkplaneExperimentsExperimentIdResultsResultId` operationId).
-	GetApiDarkplaneExperimentsExperimentIdResultsResultId(ctx context.Context, experimentId ExperimentId, resultId ExperimentResultId, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
+	PostApiCheckRulesWithBody(ctx context.Context, params *PostApiCheckRulesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiCheckRules Create a check rule
+	//
+	// Creates a check rule from a `PrometheusRule` with exactly one group that holds exactly one alerting rule.
+	// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
+	// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
+	// Check Detector annotations.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
+	PostApiCheckRules(ctx context.Context, params *PostApiCheckRulesParams, body PostApiCheckRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiCheckRulesOriginOrId Delete a specific check rule
+	//
+	// Corresponds with DELETE /api/check-rules/{originOrId} (the `DeleteApiCheckRulesOriginOrId` operationId).
+	DeleteApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiCheckRulesOriginOrId Retrieve the latest version of a specific check rule
+	//
+	// Corresponds with GET /api/check-rules/{originOrId} (the `GetApiCheckRulesOriginOrId` operationId).
+	GetApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiCheckRulesOriginOrIdWithBody Update or insert a specific check rule
+	//
+	// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
+	PutApiCheckRulesOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiCheckRulesOriginOrId Update or insert a specific check rule
+	//
+	// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
+	PutApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, body PutApiCheckRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiDarkplaneRepositories List the repositories Darkplane observes for the caller's organization
 	//
@@ -32633,52 +33143,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/darkplane/repositories (the `GetApiDarkplaneRepositories` operationId).
 	GetApiDarkplaneRepositories(ctx context.Context, params *GetApiDarkplaneRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetApiDarkplaneRepositoriesRepositoryIdExperiments List a repository's experiments
-	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
-	//
-	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/experiments (the `GetApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-	GetApiDarkplaneRepositoriesRepositoryIdExperiments(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBody Create an experiment and run it in the background
-	//
-	// Saves the experiment and runs it in the background.
-	// Poll the experiment until its `status` is no longer `pending` or `running`.
-	//
-	// Needs a token with the `*` permission; a user's token also needs organization
-	// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
-	// `403`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/experiments (the `PostApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-	PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBody(ctx context.Context, repositoryId RepositoryId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostApiDarkplaneRepositoriesRepositoryIdExperiments Create an experiment and run it in the background
-	//
-	// Saves the experiment and runs it in the background.
-	// Poll the experiment until its `status` is no longer `pending` or `running`.
-	//
-	// Needs a token with the `*` permission; a user's token also needs organization
-	// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
-	// `403`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/experiments (the `PostApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-	PostApiDarkplaneRepositoriesRepositoryIdExperiments(ctx context.Context, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdExperimentsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability Get the current scoring settings and eligible pull-request counts for experiments
-	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
-	//
-	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/experiments/availability (the `GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability` operationId).
-	GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiDarkplaneRepositoriesRepositoryIdSamples List saved pull request samples for a repository
 	//
@@ -32781,6 +33245,48 @@ type ClientInterface interface {
 	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/settings/versions (the `GetApiDarkplaneRepositoriesRepositoryIdSettingsVersions` operationId).
 	GetApiDarkplaneRepositoriesRepositoryIdSettingsVersions(ctx context.Context, repositoryId RepositoryId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiDarkplaneRepositoriesRepositoryIdTests List a repository's AutoMerge tests
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests (the `GetApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+	GetApiDarkplaneRepositoriesRepositoryIdTests(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiDarkplaneRepositoriesRepositoryIdTestsWithBody Create an AutoMerge test and run it in the background
+	//
+	// Saves the test and runs it in the background.
+	// Poll the test until its `status` is no longer `pending` or `running`.
+	//
+	// Needs a token with the `*` permission; a user's token also needs organization
+	// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
+	// `403`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/tests (the `PostApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+	PostApiDarkplaneRepositoriesRepositoryIdTestsWithBody(ctx context.Context, repositoryId RepositoryId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiDarkplaneRepositoriesRepositoryIdTests Create an AutoMerge test and run it in the background
+	//
+	// Saves the test and runs it in the background.
+	// Poll the test until its `status` is no longer `pending` or `running`.
+	//
+	// Needs a token with the `*` permission; a user's token also needs organization
+	// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
+	// `403`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/tests (the `PostApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+	PostApiDarkplaneRepositoriesRepositoryIdTests(ctx context.Context, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdTestsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability Get the current scoring settings and the pull requests an AutoMerge test can cover
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests/availability (the `GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability` operationId).
+	GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteApiDarkplaneSamplesOriginOrId Delete a saved pull request sample
 	//
 	// Needs a token with the `*` permission; a user's token also needs organization
@@ -32834,6 +33340,20 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/darkplane/samples/{originOrId} (the `PutApiDarkplaneSamplesOriginOrId` operationId).
 	PutApiDarkplaneSamplesOriginOrId(ctx context.Context, originOrId string, body PutApiDarkplaneSamplesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiDarkplaneTestsTestId Get an AutoMerge test and its per-pull-request results
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Corresponds with GET /api/darkplane/tests/{testId} (the `GetApiDarkplaneTestsTestId` operationId).
+	GetApiDarkplaneTestsTestId(ctx context.Context, testId AutoMergeTestId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiDarkplaneTestsTestIdResultsResultId Get one pull request's full result in an AutoMerge test
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Corresponds with GET /api/darkplane/tests/{testId}/results/{resultId} (the `GetApiDarkplaneTestsTestIdResultsResultId` operationId).
+	GetApiDarkplaneTestsTestIdResultsResultId(ctx context.Context, testId AutoMergeTestId, resultId AutoMergeTestResultId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiDashboards Receive a list of dashboards
 	//
@@ -35596,15 +36116,13 @@ func (c *generatedClient) GetApiBillingUsage(ctx context.Context, params *GetApi
 	return c.Client.Do(req)
 }
 
-// GetApiDarkplaneExperimentsExperimentId Get an experiment and its per-pull-request results
+// GetApiCheckRules Retrieve a list of check rule ids
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Lists the PromQL check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 //
-// Corresponds with GET /api/darkplane/experiments/{experimentId} (the `GetApiDarkplaneExperimentsExperimentId` operationId).
-func (c *generatedClient) GetApiDarkplaneExperimentsExperimentId(ctx context.Context, experimentId ExperimentId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetApiDarkplaneExperimentsExperimentIdRequest(c.Server, experimentId)
+// Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
+func (c *generatedClient) GetApiCheckRules(ctx context.Context, params *GetApiCheckRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiCheckRulesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -35615,15 +36133,108 @@ func (c *generatedClient) GetApiDarkplaneExperimentsExperimentId(ctx context.Con
 	return c.Client.Do(req)
 }
 
-// GetApiDarkplaneExperimentsExperimentIdResultsResultId Get one pull request's full result in an experiment
+// PostApiCheckRulesWithBody Create a check rule
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Creates a check rule from a `PrometheusRule` with exactly one group that holds exactly one alerting rule.
+// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
+// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
+// Check Detector annotations.
 //
-// Corresponds with GET /api/darkplane/experiments/{experimentId}/results/{resultId} (the `GetApiDarkplaneExperimentsExperimentIdResultsResultId` operationId).
-func (c *generatedClient) GetApiDarkplaneExperimentsExperimentIdResultsResultId(ctx context.Context, experimentId ExperimentId, resultId ExperimentResultId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetApiDarkplaneExperimentsExperimentIdResultsResultIdRequest(c.Server, experimentId, resultId)
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
+func (c *generatedClient) PostApiCheckRulesWithBody(ctx context.Context, params *PostApiCheckRulesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiCheckRulesRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiCheckRules Create a check rule
+//
+// Creates a check rule from a `PrometheusRule` with exactly one group that holds exactly one alerting rule.
+// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
+// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
+// Check Detector annotations.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
+func (c *generatedClient) PostApiCheckRules(ctx context.Context, params *PostApiCheckRulesParams, body PostApiCheckRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiCheckRulesRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiCheckRulesOriginOrId Delete a specific check rule
+//
+// Corresponds with DELETE /api/check-rules/{originOrId} (the `DeleteApiCheckRulesOriginOrId` operationId).
+func (c *generatedClient) DeleteApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiCheckRulesOriginOrIdRequest(c.Server, originOrId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiCheckRulesOriginOrId Retrieve the latest version of a specific check rule
+//
+// Corresponds with GET /api/check-rules/{originOrId} (the `GetApiCheckRulesOriginOrId` operationId).
+func (c *generatedClient) GetApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiCheckRulesOriginOrIdRequest(c.Server, originOrId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiCheckRulesOriginOrIdWithBody Update or insert a specific check rule
+//
+// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
+func (c *generatedClient) PutApiCheckRulesOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiCheckRulesOriginOrIdRequestWithBody(c.Server, originOrId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiCheckRulesOriginOrId Update or insert a specific check rule
+//
+// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
+func (c *generatedClient) PutApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, body PutApiCheckRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiCheckRulesOriginOrIdRequest(c.Server, originOrId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -35641,92 +36252,6 @@ func (c *generatedClient) GetApiDarkplaneExperimentsExperimentIdResultsResultId(
 // Corresponds with GET /api/darkplane/repositories (the `GetApiDarkplaneRepositories` operationId).
 func (c *generatedClient) GetApiDarkplaneRepositories(ctx context.Context, params *GetApiDarkplaneRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiDarkplaneRepositoriesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetApiDarkplaneRepositoriesRepositoryIdExperiments List a repository's experiments
-//
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
-//
-// Corresponds with GET /api/darkplane/repositories/{repositoryId}/experiments (the `GetApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-func (c *generatedClient) GetApiDarkplaneRepositoriesRepositoryIdExperiments(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetApiDarkplaneRepositoriesRepositoryIdExperimentsRequest(c.Server, repositoryId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBody Create an experiment and run it in the background
-//
-// Saves the experiment and runs it in the background.
-// Poll the experiment until its `status` is no longer `pending` or `running`.
-//
-// Needs a token with the `*` permission; a user's token also needs organization
-// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
-// `403`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/darkplane/repositories/{repositoryId}/experiments (the `PostApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-func (c *generatedClient) PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBody(ctx context.Context, repositoryId RepositoryId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiDarkplaneRepositoriesRepositoryIdExperimentsRequestWithBody(c.Server, repositoryId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostApiDarkplaneRepositoriesRepositoryIdExperiments Create an experiment and run it in the background
-//
-// Saves the experiment and runs it in the background.
-// Poll the experiment until its `status` is no longer `pending` or `running`.
-//
-// Needs a token with the `*` permission; a user's token also needs organization
-// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
-// `403`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/darkplane/repositories/{repositoryId}/experiments (the `PostApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-func (c *generatedClient) PostApiDarkplaneRepositoriesRepositoryIdExperiments(ctx context.Context, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdExperimentsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiDarkplaneRepositoriesRepositoryIdExperimentsRequest(c.Server, repositoryId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability Get the current scoring settings and eligible pull-request counts for experiments
-//
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
-//
-// Corresponds with GET /api/darkplane/repositories/{repositoryId}/experiments/availability (the `GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability` operationId).
-func (c *generatedClient) GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityRequest(c.Server, repositoryId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -35918,6 +36443,88 @@ func (c *generatedClient) GetApiDarkplaneRepositoriesRepositoryIdSettingsVersion
 	return c.Client.Do(req)
 }
 
+// GetApiDarkplaneRepositoriesRepositoryIdTests List a repository's AutoMerge tests
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests (the `GetApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+func (c *generatedClient) GetApiDarkplaneRepositoriesRepositoryIdTests(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiDarkplaneRepositoriesRepositoryIdTestsRequest(c.Server, repositoryId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiDarkplaneRepositoriesRepositoryIdTestsWithBody Create an AutoMerge test and run it in the background
+//
+// Saves the test and runs it in the background.
+// Poll the test until its `status` is no longer `pending` or `running`.
+//
+// Needs a token with the `*` permission; a user's token also needs organization
+// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
+// `403`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/darkplane/repositories/{repositoryId}/tests (the `PostApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+func (c *generatedClient) PostApiDarkplaneRepositoriesRepositoryIdTestsWithBody(ctx context.Context, repositoryId RepositoryId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiDarkplaneRepositoriesRepositoryIdTestsRequestWithBody(c.Server, repositoryId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiDarkplaneRepositoriesRepositoryIdTests Create an AutoMerge test and run it in the background
+//
+// Saves the test and runs it in the background.
+// Poll the test until its `status` is no longer `pending` or `running`.
+//
+// Needs a token with the `*` permission; a user's token also needs organization
+// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
+// `403`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/darkplane/repositories/{repositoryId}/tests (the `PostApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+func (c *generatedClient) PostApiDarkplaneRepositoriesRepositoryIdTests(ctx context.Context, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdTestsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiDarkplaneRepositoriesRepositoryIdTestsRequest(c.Server, repositoryId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability Get the current scoring settings and the pull requests an AutoMerge test can cover
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests/availability (the `GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability` operationId).
+func (c *generatedClient) GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityRequest(c.Server, repositoryId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteApiDarkplaneSamplesOriginOrId Delete a saved pull request sample
 //
 // Needs a token with the `*` permission; a user's token also needs organization
@@ -36002,6 +36609,40 @@ func (c *generatedClient) PutApiDarkplaneSamplesOriginOrIdWithBody(ctx context.C
 // Corresponds with PUT /api/darkplane/samples/{originOrId} (the `PutApiDarkplaneSamplesOriginOrId` operationId).
 func (c *generatedClient) PutApiDarkplaneSamplesOriginOrId(ctx context.Context, originOrId string, body PutApiDarkplaneSamplesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutApiDarkplaneSamplesOriginOrIdRequest(c.Server, originOrId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiDarkplaneTestsTestId Get an AutoMerge test and its per-pull-request results
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Corresponds with GET /api/darkplane/tests/{testId} (the `GetApiDarkplaneTestsTestId` operationId).
+func (c *generatedClient) GetApiDarkplaneTestsTestId(ctx context.Context, testId AutoMergeTestId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiDarkplaneTestsTestIdRequest(c.Server, testId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiDarkplaneTestsTestIdResultsResultId Get one pull request's full result in an AutoMerge test
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Corresponds with GET /api/darkplane/tests/{testId}/results/{resultId} (the `GetApiDarkplaneTestsTestIdResultsResultId` operationId).
+func (c *generatedClient) GetApiDarkplaneTestsTestIdResultsResultId(ctx context.Context, testId AutoMergeTestId, resultId AutoMergeTestResultId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiDarkplaneTestsTestIdResultsResultIdRequest(c.Server, testId, resultId)
 	if err != nil {
 		return nil, err
 	}
@@ -41335,23 +41976,16 @@ func NewGetApiBillingUsageRequest(server string, params *GetApiBillingUsageParam
 	return req, nil
 }
 
-// NewGetApiDarkplaneExperimentsExperimentIdRequest constructs an http.Request for the GetApiDarkplaneExperimentsExperimentId method
-func NewGetApiDarkplaneExperimentsExperimentIdRequest(server string, experimentId ExperimentId) (*http.Request, error) {
+// NewGetApiCheckRulesRequest constructs an http.Request for the GetApiCheckRules method
+func NewGetApiCheckRulesRequest(server string, params *GetApiCheckRulesParams) (*http.Request, error) {
 	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "experimentId", experimentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
 
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/darkplane/experiments/%s", pathParam0)
+	operationPath := fmt.Sprintf("/api/check-rules")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -41359,6 +41993,45 @@ func NewGetApiDarkplaneExperimentsExperimentIdRequest(server string, experimentI
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OriginPrefix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "originPrefix", *params.OriginPrefix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -41369,30 +42042,27 @@ func NewGetApiDarkplaneExperimentsExperimentIdRequest(server string, experimentI
 	return req, nil
 }
 
-// NewGetApiDarkplaneExperimentsExperimentIdResultsResultIdRequest constructs an http.Request for the GetApiDarkplaneExperimentsExperimentIdResultsResultId method
-func NewGetApiDarkplaneExperimentsExperimentIdResultsResultIdRequest(server string, experimentId ExperimentId, resultId ExperimentResultId) (*http.Request, error) {
+// NewPostApiCheckRulesRequest calls the generic PostApiCheckRules builder with application/json body
+func NewPostApiCheckRulesRequest(server string, params *PostApiCheckRulesParams, body PostApiCheckRulesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiCheckRulesRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewPostApiCheckRulesRequestWithBody constructs an http.Request for the PostApiCheckRules method, with any body, and a specified content type
+func NewPostApiCheckRulesRequestWithBody(server string, params *PostApiCheckRulesParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "experimentId", experimentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "resultId", resultId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
 
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/darkplane/experiments/%s/results/%s", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/api/check-rules")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -41402,10 +42072,235 @@ func NewGetApiDarkplaneExperimentsExperimentIdResultsResultIdRequest(server stri
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApiCheckRulesOriginOrIdRequest constructs an http.Request for the DeleteApiCheckRulesOriginOrId method
+func NewDeleteApiCheckRulesOriginOrIdRequest(server string, originOrId string, params *DeleteApiCheckRulesOriginOrIdParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "originOrId", originOrId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/check-rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiCheckRulesOriginOrIdRequest constructs an http.Request for the GetApiCheckRulesOriginOrId method
+func NewGetApiCheckRulesOriginOrIdRequest(server string, originOrId string, params *GetApiCheckRulesOriginOrIdParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "originOrId", originOrId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/check-rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewPutApiCheckRulesOriginOrIdRequest calls the generic PutApiCheckRulesOriginOrId builder with application/json body
+func NewPutApiCheckRulesOriginOrIdRequest(server string, originOrId string, params *PutApiCheckRulesOriginOrIdParams, body PutApiCheckRulesOriginOrIdJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiCheckRulesOriginOrIdRequestWithBody(server, originOrId, params, "application/json", bodyReader)
+}
+
+// NewPutApiCheckRulesOriginOrIdRequestWithBody constructs an http.Request for the PutApiCheckRulesOriginOrId method, with any body, and a specified content type
+func NewPutApiCheckRulesOriginOrIdRequestWithBody(server string, originOrId string, params *PutApiCheckRulesOriginOrIdParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "originOrId", originOrId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/check-rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -41510,58 +42405,9 @@ func NewGetApiDarkplaneRepositoriesRequest(server string, params *GetApiDarkplan
 
 		}
 
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
+		if params.Order != nil {
 
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetApiDarkplaneRepositoriesRepositoryIdExperimentsRequest constructs an http.Request for the GetApiDarkplaneRepositoriesRepositoryIdExperiments method
-func NewGetApiDarkplaneRepositoriesRepositoryIdExperimentsRequest(server string, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "repositoryId", repositoryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/darkplane/repositories/%s/experiments", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -41571,129 +42417,9 @@ func NewGetApiDarkplaneRepositoriesRepositoryIdExperimentsRequest(server string,
 
 		}
 
-		if params.Limit != nil {
+		if params.Direction != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ExecutionMode != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "executionMode", *params.ExecutionMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPostApiDarkplaneRepositoriesRepositoryIdExperimentsRequest calls the generic PostApiDarkplaneRepositoriesRepositoryIdExperiments builder with application/json body
-func NewPostApiDarkplaneRepositoriesRepositoryIdExperimentsRequest(server string, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdExperimentsJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostApiDarkplaneRepositoriesRepositoryIdExperimentsRequestWithBody(server, repositoryId, "application/json", bodyReader)
-}
-
-// NewPostApiDarkplaneRepositoriesRepositoryIdExperimentsRequestWithBody constructs an http.Request for the PostApiDarkplaneRepositoriesRepositoryIdExperiments method, with any body, and a specified content type
-func NewPostApiDarkplaneRepositoriesRepositoryIdExperimentsRequestWithBody(server string, repositoryId RepositoryId, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "repositoryId", repositoryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/darkplane/repositories/%s/experiments", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityRequest constructs an http.Request for the GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability method
-func NewGetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityRequest(server string, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "repositoryId", repositoryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/darkplane/repositories/%s/experiments/availability", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.SampleId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sampleId", *params.SampleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "direction", *params.Direction, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -41947,6 +42673,199 @@ func NewGetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsRequest(server st
 	return req, nil
 }
 
+// NewGetApiDarkplaneRepositoriesRepositoryIdTestsRequest constructs an http.Request for the GetApiDarkplaneRepositoriesRepositoryIdTests method
+func NewGetApiDarkplaneRepositoriesRepositoryIdTestsRequest(server string, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "repositoryId", repositoryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/darkplane/repositories/%s/tests", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExecutionMode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "executionMode", *params.ExecutionMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiDarkplaneRepositoriesRepositoryIdTestsRequest calls the generic PostApiDarkplaneRepositoriesRepositoryIdTests builder with application/json body
+func NewPostApiDarkplaneRepositoriesRepositoryIdTestsRequest(server string, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdTestsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiDarkplaneRepositoriesRepositoryIdTestsRequestWithBody(server, repositoryId, "application/json", bodyReader)
+}
+
+// NewPostApiDarkplaneRepositoriesRepositoryIdTestsRequestWithBody constructs an http.Request for the PostApiDarkplaneRepositoriesRepositoryIdTests method, with any body, and a specified content type
+func NewPostApiDarkplaneRepositoriesRepositoryIdTestsRequestWithBody(server string, repositoryId RepositoryId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "repositoryId", repositoryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/darkplane/repositories/%s/tests", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityRequest constructs an http.Request for the GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability method
+func NewGetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityRequest(server string, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "repositoryId", repositoryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/darkplane/repositories/%s/tests/availability", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.SampleId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sampleId", *params.SampleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteApiDarkplaneSamplesOriginOrIdRequest constructs an http.Request for the DeleteApiDarkplaneSamplesOriginOrId method
 func NewDeleteApiDarkplaneSamplesOriginOrIdRequest(server string, originOrId string) (*http.Request, error) {
 	var err error
@@ -42058,6 +42977,81 @@ func NewPutApiDarkplaneSamplesOriginOrIdRequestWithBody(server string, originOrI
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetApiDarkplaneTestsTestIdRequest constructs an http.Request for the GetApiDarkplaneTestsTestId method
+func NewGetApiDarkplaneTestsTestIdRequest(server string, testId AutoMergeTestId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "testId", testId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/darkplane/tests/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiDarkplaneTestsTestIdResultsResultIdRequest constructs an http.Request for the GetApiDarkplaneTestsTestIdResultsResultId method
+func NewGetApiDarkplaneTestsTestIdResultsResultIdRequest(server string, testId AutoMergeTestId, resultId AutoMergeTestResultId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "testId", testId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "resultId", resultId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/darkplane/tests/%s/results/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -49520,27 +50514,70 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/billing/usage (the `GetApiBillingUsage` operationId).
 	GetApiBillingUsageWithResponse(ctx context.Context, params *GetApiBillingUsageParams, reqEditors ...RequestEditorFn) (*GetApiBillingUsageResponse, error)
 
-	// GetApiDarkplaneExperimentsExperimentIdWithResponse Get an experiment and its per-pull-request results
+	// GetApiCheckRulesWithResponse Retrieve a list of check rule ids
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Lists the PromQL check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/darkplane/experiments/{experimentId} (the `GetApiDarkplaneExperimentsExperimentId` operationId).
-	GetApiDarkplaneExperimentsExperimentIdWithResponse(ctx context.Context, experimentId ExperimentId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneExperimentsExperimentIdResponse, error)
+	// Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
+	GetApiCheckRulesWithResponse(ctx context.Context, params *GetApiCheckRulesParams, reqEditors ...RequestEditorFn) (*GetApiCheckRulesResponse, error)
 
-	// GetApiDarkplaneExperimentsExperimentIdResultsResultIdWithResponse Get one pull request's full result in an experiment
+	// PostApiCheckRulesWithBodyWithResponse Create a check rule
 	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
+	// Creates a check rule from a `PrometheusRule` with exactly one group that holds exactly one alerting rule.
+	// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
+	// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
+	// Check Detector annotations.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
+	PostApiCheckRulesWithBodyWithResponse(ctx context.Context, params *PostApiCheckRulesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiCheckRulesResponse, error)
+
+	// PostApiCheckRulesWithResponse Create a check rule
+	//
+	// Creates a check rule from a `PrometheusRule` with exactly one group that holds exactly one alerting rule.
+	// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
+	// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
+	// Check Detector annotations.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
+	PostApiCheckRulesWithResponse(ctx context.Context, params *PostApiCheckRulesParams, body PostApiCheckRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiCheckRulesResponse, error)
+
+	// DeleteApiCheckRulesOriginOrIdWithResponse Delete a specific check rule
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/darkplane/experiments/{experimentId}/results/{resultId} (the `GetApiDarkplaneExperimentsExperimentIdResultsResultId` operationId).
-	GetApiDarkplaneExperimentsExperimentIdResultsResultIdWithResponse(ctx context.Context, experimentId ExperimentId, resultId ExperimentResultId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse, error)
+	// Corresponds with DELETE /api/check-rules/{originOrId} (the `DeleteApiCheckRulesOriginOrId` operationId).
+	DeleteApiCheckRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiCheckRulesOriginOrIdResponse, error)
+
+	// GetApiCheckRulesOriginOrIdWithResponse Retrieve the latest version of a specific check rule
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/check-rules/{originOrId} (the `GetApiCheckRulesOriginOrId` operationId).
+	GetApiCheckRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *GetApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*GetApiCheckRulesOriginOrIdResponse, error)
+
+	// PutApiCheckRulesOriginOrIdWithBodyWithResponse Update or insert a specific check rule
+	//
+	// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
+	PutApiCheckRulesOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiCheckRulesOriginOrIdResponse, error)
+
+	// PutApiCheckRulesOriginOrIdWithResponse Update or insert a specific check rule
+	//
+	// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
+	PutApiCheckRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, body PutApiCheckRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiCheckRulesOriginOrIdResponse, error)
 
 	// GetApiDarkplaneRepositoriesWithResponse List the repositories Darkplane observes for the caller's organization
 	//
@@ -49550,56 +50587,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/darkplane/repositories (the `GetApiDarkplaneRepositories` operationId).
 	GetApiDarkplaneRepositoriesWithResponse(ctx context.Context, params *GetApiDarkplaneRepositoriesParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesResponse, error)
-
-	// GetApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse List a repository's experiments
-	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/experiments (the `GetApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-	GetApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse, error)
-
-	// PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBodyWithResponse Create an experiment and run it in the background
-	//
-	// Saves the experiment and runs it in the background.
-	// Poll the experiment until its `status` is no longer `pending` or `running`.
-	//
-	// Needs a token with the `*` permission; a user's token also needs organization
-	// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
-	// `403`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/experiments (the `PostApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-	PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBodyWithResponse(ctx context.Context, repositoryId RepositoryId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse, error)
-
-	// PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse Create an experiment and run it in the background
-	//
-	// Saves the experiment and runs it in the background.
-	// Poll the experiment until its `status` is no longer `pending` or `running`.
-	//
-	// Needs a token with the `*` permission; a user's token also needs organization
-	// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
-	// `403`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/experiments (the `PostApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-	PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse(ctx context.Context, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdExperimentsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse, error)
-
-	// GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityWithResponse Get the current scoring settings and eligible pull-request counts for experiments
-	//
-	// Needs organization-admin access: a token that belongs to a user needs that
-	// user to be an admin of the organization, and any other token needs the `*`
-	// permission. Any other caller gets a `403`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/experiments/availability (the `GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability` operationId).
-	GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityWithResponse(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse, error)
 
 	// GetApiDarkplaneRepositoriesRepositoryIdSamplesWithResponse List saved pull request samples for a repository
 	//
@@ -49710,6 +50697,52 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/settings/versions (the `GetApiDarkplaneRepositoriesRepositoryIdSettingsVersions` operationId).
 	GetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsWithResponse(ctx context.Context, repositoryId RepositoryId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsResponse, error)
 
+	// GetApiDarkplaneRepositoriesRepositoryIdTestsWithResponse List a repository's AutoMerge tests
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests (the `GetApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+	GetApiDarkplaneRepositoriesRepositoryIdTestsWithResponse(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdTestsResponse, error)
+
+	// PostApiDarkplaneRepositoriesRepositoryIdTestsWithBodyWithResponse Create an AutoMerge test and run it in the background
+	//
+	// Saves the test and runs it in the background.
+	// Poll the test until its `status` is no longer `pending` or `running`.
+	//
+	// Needs a token with the `*` permission; a user's token also needs organization
+	// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
+	// `403`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/tests (the `PostApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+	PostApiDarkplaneRepositoriesRepositoryIdTestsWithBodyWithResponse(ctx context.Context, repositoryId RepositoryId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdTestsResponse, error)
+
+	// PostApiDarkplaneRepositoriesRepositoryIdTestsWithResponse Create an AutoMerge test and run it in the background
+	//
+	// Saves the test and runs it in the background.
+	// Poll the test until its `status` is no longer `pending` or `running`.
+	//
+	// Needs a token with the `*` permission; a user's token also needs organization
+	// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
+	// `403`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/tests (the `PostApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+	PostApiDarkplaneRepositoriesRepositoryIdTestsWithResponse(ctx context.Context, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdTestsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdTestsResponse, error)
+
+	// GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityWithResponse Get the current scoring settings and the pull requests an AutoMerge test can cover
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests/availability (the `GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability` operationId).
+	GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityWithResponse(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse, error)
+
 	// DeleteApiDarkplaneSamplesOriginOrIdWithResponse Delete a saved pull request sample
 	//
 	// Needs a token with the `*` permission; a user's token also needs organization
@@ -49767,6 +50800,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/darkplane/samples/{originOrId} (the `PutApiDarkplaneSamplesOriginOrId` operationId).
 	PutApiDarkplaneSamplesOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiDarkplaneSamplesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiDarkplaneSamplesOriginOrIdResponse, error)
+
+	// GetApiDarkplaneTestsTestIdWithResponse Get an AutoMerge test and its per-pull-request results
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/darkplane/tests/{testId} (the `GetApiDarkplaneTestsTestId` operationId).
+	GetApiDarkplaneTestsTestIdWithResponse(ctx context.Context, testId AutoMergeTestId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneTestsTestIdResponse, error)
+
+	// GetApiDarkplaneTestsTestIdResultsResultIdWithResponse Get one pull request's full result in an AutoMerge test
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/darkplane/tests/{testId}/results/{resultId} (the `GetApiDarkplaneTestsTestIdResultsResultId` operationId).
+	GetApiDarkplaneTestsTestIdResultsResultIdWithResponse(ctx context.Context, testId AutoMergeTestId, resultId AutoMergeTestResultId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneTestsTestIdResultsResultIdResponse, error)
 
 	// GetApiDashboardsWithResponse Receive a list of dashboards
 	//
@@ -52350,6 +53401,8 @@ type PostApiAlertingCheckRulesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PrometheusAlertRule
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *ErrorResponse
 }
@@ -52357,6 +53410,11 @@ type PostApiAlertingCheckRulesResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PostApiAlertingCheckRulesResponse) GetJSON200() *PrometheusAlertRule {
 	return r.JSON200
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostApiAlertingCheckRulesResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
 }
 
 // GetJSONDefault returns the response for an HTTP default `application/json` response
@@ -52535,6 +53593,8 @@ type PutApiAlertingCheckRulesOriginOrIdResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PrometheusAlertRule
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *ErrorResponse
 }
@@ -52542,6 +53602,11 @@ type PutApiAlertingCheckRulesOriginOrIdResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PutApiAlertingCheckRulesOriginOrIdResponse) GetJSON200() *PrometheusAlertRule {
 	return r.JSON200
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PutApiAlertingCheckRulesOriginOrIdResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
 }
 
 // GetJSONDefault returns the response for an HTTP default `application/json` response
@@ -53292,32 +54357,32 @@ func (r GetApiBillingUsageResponse) ContentType() string {
 	return ""
 }
 
-type GetApiDarkplaneExperimentsExperimentIdResponse struct {
+type GetApiCheckRulesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetExperimentResponse
+	JSON200 *[]PrometheusAlertRuleApiListItem
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetApiDarkplaneExperimentsExperimentIdResponse) GetJSON200() *GetExperimentResponse {
+func (r GetApiCheckRulesResponse) GetJSON200() *[]PrometheusAlertRuleApiListItem {
 	return r.JSON200
 }
 
 // GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetApiDarkplaneExperimentsExperimentIdResponse) GetJSONDefault() *ErrorResponse {
+func (r GetApiCheckRulesResponse) GetJSONDefault() *ErrorResponse {
 	return r.JSONDefault
 }
 
 // GetBody returns the raw response body bytes
-func (r GetApiDarkplaneExperimentsExperimentIdResponse) GetBody() []byte {
+func (r GetApiCheckRulesResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r GetApiDarkplaneExperimentsExperimentIdResponse) Status() string {
+func (r GetApiCheckRulesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -53325,7 +54390,7 @@ func (r GetApiDarkplaneExperimentsExperimentIdResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetApiDarkplaneExperimentsExperimentIdResponse) StatusCode() int {
+func (r GetApiCheckRulesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -53333,39 +54398,46 @@ func (r GetApiDarkplaneExperimentsExperimentIdResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetApiDarkplaneExperimentsExperimentIdResponse) ContentType() string {
+func (r GetApiCheckRulesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse struct {
+type PostApiCheckRulesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetExperimentResultResponse
+	JSON200 *generatedPrometheusRule
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse) GetJSON200() *GetExperimentResultResponse {
+func (r PostApiCheckRulesResponse) GetJSON200() *generatedPrometheusRule {
 	return r.JSON200
 }
 
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostApiCheckRulesResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
 // GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse) GetJSONDefault() *ErrorResponse {
+func (r PostApiCheckRulesResponse) GetJSONDefault() *ErrorResponse {
 	return r.JSONDefault
 }
 
 // GetBody returns the raw response body bytes
-func (r GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse) GetBody() []byte {
+func (r PostApiCheckRulesResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse) Status() string {
+func (r PostApiCheckRulesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -53373,7 +54445,7 @@ func (r GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse) Status() 
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse) StatusCode() int {
+func (r PostApiCheckRulesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -53381,7 +54453,151 @@ func (r GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse) StatusCod
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse) ContentType() string {
+func (r PostApiCheckRulesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiCheckRulesOriginOrIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteApiCheckRulesOriginOrIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiCheckRulesOriginOrIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiCheckRulesOriginOrIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiCheckRulesOriginOrIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiCheckRulesOriginOrIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiCheckRulesOriginOrIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *generatedPrometheusRule
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiCheckRulesOriginOrIdResponse) GetJSON200() *generatedPrometheusRule {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiCheckRulesOriginOrIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiCheckRulesOriginOrIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiCheckRulesOriginOrIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiCheckRulesOriginOrIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiCheckRulesOriginOrIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiCheckRulesOriginOrIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *generatedPrometheusRule
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiCheckRulesOriginOrIdResponse) GetJSON200() *generatedPrometheusRule {
+	return r.JSON200
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PutApiCheckRulesOriginOrIdResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiCheckRulesOriginOrIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiCheckRulesOriginOrIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiCheckRulesOriginOrIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiCheckRulesOriginOrIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiCheckRulesOriginOrIdResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -53430,150 +54646,6 @@ func (r GetApiDarkplaneRepositoriesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetApiDarkplaneRepositoriesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ListExperimentsResponse
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) GetJSON200() *ListExperimentsResponse {
-	return r.JSON200
-}
-
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) GetJSONDefault() *ErrorResponse {
-	return r.JSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON202 the response for an HTTP 202 `application/json` response
-	JSON202 *CreateExperimentResponse
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorResponse
-}
-
-// GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) GetJSON202() *CreateExperimentResponse {
-	return r.JSON202
-}
-
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) GetJSONDefault() *ErrorResponse {
-	return r.JSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ExperimentAvailabilityResponse
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse) GetJSON200() *ExperimentAvailabilityResponse {
-	return r.JSON200
-}
-
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse) GetJSONDefault() *ErrorResponse {
-	return r.JSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -53875,6 +54947,150 @@ func (r GetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsResponse) Content
 	return ""
 }
 
+type GetApiDarkplaneRepositoriesRepositoryIdTestsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListAutoMergeTestsResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsResponse) GetJSON200() *ListAutoMergeTestsResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiDarkplaneRepositoriesRepositoryIdTestsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *CreateAutoMergeTestResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdTestsResponse) GetJSON202() *CreateAutoMergeTestResponse {
+	return r.JSON202
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdTestsResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiDarkplaneRepositoriesRepositoryIdTestsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiDarkplaneRepositoriesRepositoryIdTestsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiDarkplaneRepositoriesRepositoryIdTestsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiDarkplaneRepositoriesRepositoryIdTestsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AutoMergeTestAvailability
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse) GetJSON200() *AutoMergeTestAvailability {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteApiDarkplaneSamplesOriginOrIdResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -54006,6 +55222,102 @@ func (r PutApiDarkplaneSamplesOriginOrIdResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PutApiDarkplaneSamplesOriginOrIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiDarkplaneTestsTestIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetAutoMergeTestResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiDarkplaneTestsTestIdResponse) GetJSON200() *GetAutoMergeTestResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiDarkplaneTestsTestIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiDarkplaneTestsTestIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiDarkplaneTestsTestIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiDarkplaneTestsTestIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiDarkplaneTestsTestIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiDarkplaneTestsTestIdResultsResultIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetAutoMergeTestResultResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiDarkplaneTestsTestIdResultsResultIdResponse) GetJSON200() *GetAutoMergeTestResultResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiDarkplaneTestsTestIdResultsResultIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiDarkplaneTestsTestIdResultsResultIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiDarkplaneTestsTestIdResultsResultIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiDarkplaneTestsTestIdResultsResultIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiDarkplaneTestsTestIdResultsResultIdResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -54778,6 +56090,8 @@ type PostApiImportCheckRuleResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PrometheusAlertRule
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *ErrorResponse
 }
@@ -54785,6 +56099,11 @@ type PostApiImportCheckRuleResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PostApiImportCheckRuleResponse) GetJSON200() *PrometheusAlertRule {
 	return r.JSON200
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostApiImportCheckRuleResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
 }
 
 // GetJSONDefault returns the response for an HTTP default `application/json` response
@@ -60679,38 +61998,111 @@ func (c *ClientWithResponses) GetApiBillingUsageWithResponse(ctx context.Context
 	return ParseGetApiBillingUsageResponse(rsp)
 }
 
-// GetApiDarkplaneExperimentsExperimentIdWithResponse Get an experiment and its per-pull-request results
+// GetApiCheckRulesWithResponse Retrieve a list of check rule ids
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Lists the PromQL check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/darkplane/experiments/{experimentId} (the `GetApiDarkplaneExperimentsExperimentId` operationId).
-func (c *ClientWithResponses) GetApiDarkplaneExperimentsExperimentIdWithResponse(ctx context.Context, experimentId ExperimentId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneExperimentsExperimentIdResponse, error) {
-	rsp, err := c.GetApiDarkplaneExperimentsExperimentId(ctx, experimentId, reqEditors...)
+// Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
+func (c *ClientWithResponses) GetApiCheckRulesWithResponse(ctx context.Context, params *GetApiCheckRulesParams, reqEditors ...RequestEditorFn) (*GetApiCheckRulesResponse, error) {
+	rsp, err := c.GetApiCheckRules(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetApiDarkplaneExperimentsExperimentIdResponse(rsp)
+	return ParseGetApiCheckRulesResponse(rsp)
 }
 
-// GetApiDarkplaneExperimentsExperimentIdResultsResultIdWithResponse Get one pull request's full result in an experiment
+// PostApiCheckRulesWithBodyWithResponse Create a check rule
 //
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
+// Creates a check rule from a `PrometheusRule` with exactly one group that holds exactly one alerting rule.
+// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
+// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
+// Check Detector annotations.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/darkplane/experiments/{experimentId}/results/{resultId} (the `GetApiDarkplaneExperimentsExperimentIdResultsResultId` operationId).
-func (c *ClientWithResponses) GetApiDarkplaneExperimentsExperimentIdResultsResultIdWithResponse(ctx context.Context, experimentId ExperimentId, resultId ExperimentResultId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse, error) {
-	rsp, err := c.GetApiDarkplaneExperimentsExperimentIdResultsResultId(ctx, experimentId, resultId, reqEditors...)
+// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
+func (c *ClientWithResponses) PostApiCheckRulesWithBodyWithResponse(ctx context.Context, params *PostApiCheckRulesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiCheckRulesResponse, error) {
+	rsp, err := c.PostApiCheckRulesWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse(rsp)
+	return ParsePostApiCheckRulesResponse(rsp)
+}
+
+// PostApiCheckRulesWithResponse Create a check rule
+//
+// Creates a check rule from a `PrometheusRule` with exactly one group that holds exactly one alerting rule.
+// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
+// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
+// Check Detector annotations.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
+func (c *ClientWithResponses) PostApiCheckRulesWithResponse(ctx context.Context, params *PostApiCheckRulesParams, body PostApiCheckRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiCheckRulesResponse, error) {
+	rsp, err := c.PostApiCheckRules(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiCheckRulesResponse(rsp)
+}
+
+// DeleteApiCheckRulesOriginOrIdWithResponse Delete a specific check rule
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/check-rules/{originOrId} (the `DeleteApiCheckRulesOriginOrId` operationId).
+func (c *ClientWithResponses) DeleteApiCheckRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiCheckRulesOriginOrIdResponse, error) {
+	rsp, err := c.DeleteApiCheckRulesOriginOrId(ctx, originOrId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiCheckRulesOriginOrIdResponse(rsp)
+}
+
+// GetApiCheckRulesOriginOrIdWithResponse Retrieve the latest version of a specific check rule
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/check-rules/{originOrId} (the `GetApiCheckRulesOriginOrId` operationId).
+func (c *ClientWithResponses) GetApiCheckRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *GetApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*GetApiCheckRulesOriginOrIdResponse, error) {
+	rsp, err := c.GetApiCheckRulesOriginOrId(ctx, originOrId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiCheckRulesOriginOrIdResponse(rsp)
+}
+
+// PutApiCheckRulesOriginOrIdWithBodyWithResponse Update or insert a specific check rule
+//
+// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
+func (c *ClientWithResponses) PutApiCheckRulesOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiCheckRulesOriginOrIdResponse, error) {
+	rsp, err := c.PutApiCheckRulesOriginOrIdWithBody(ctx, originOrId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiCheckRulesOriginOrIdResponse(rsp)
+}
+
+// PutApiCheckRulesOriginOrIdWithResponse Update or insert a specific check rule
+//
+// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
+func (c *ClientWithResponses) PutApiCheckRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, body PutApiCheckRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiCheckRulesOriginOrIdResponse, error) {
+	rsp, err := c.PutApiCheckRulesOriginOrId(ctx, originOrId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiCheckRulesOriginOrIdResponse(rsp)
 }
 
 // GetApiDarkplaneRepositoriesWithResponse List the repositories Darkplane observes for the caller's organization
@@ -60726,80 +62118,6 @@ func (c *ClientWithResponses) GetApiDarkplaneRepositoriesWithResponse(ctx contex
 		return nil, err
 	}
 	return ParseGetApiDarkplaneRepositoriesResponse(rsp)
-}
-
-// GetApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse List a repository's experiments
-//
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/darkplane/repositories/{repositoryId}/experiments (the `GetApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-func (c *ClientWithResponses) GetApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse, error) {
-	rsp, err := c.GetApiDarkplaneRepositoriesRepositoryIdExperiments(ctx, repositoryId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse(rsp)
-}
-
-// PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBodyWithResponse Create an experiment and run it in the background
-//
-// Saves the experiment and runs it in the background.
-// Poll the experiment until its `status` is no longer `pending` or `running`.
-//
-// Needs a token with the `*` permission; a user's token also needs organization
-// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
-// `403`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/darkplane/repositories/{repositoryId}/experiments (the `PostApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-func (c *ClientWithResponses) PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBodyWithResponse(ctx context.Context, repositoryId RepositoryId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse, error) {
-	rsp, err := c.PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithBody(ctx, repositoryId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse(rsp)
-}
-
-// PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse Create an experiment and run it in the background
-//
-// Saves the experiment and runs it in the background.
-// Poll the experiment until its `status` is no longer `pending` or `running`.
-//
-// Needs a token with the `*` permission; a user's token also needs organization
-// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
-// `403`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/darkplane/repositories/{repositoryId}/experiments (the `PostApiDarkplaneRepositoriesRepositoryIdExperiments` operationId).
-func (c *ClientWithResponses) PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse(ctx context.Context, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdExperimentsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse, error) {
-	rsp, err := c.PostApiDarkplaneRepositoriesRepositoryIdExperiments(ctx, repositoryId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse(rsp)
-}
-
-// GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityWithResponse Get the current scoring settings and eligible pull-request counts for experiments
-//
-// Needs organization-admin access: a token that belongs to a user needs that
-// user to be an admin of the organization, and any other token needs the `*`
-// permission. Any other caller gets a `403`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/darkplane/repositories/{repositoryId}/experiments/availability (the `GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability` operationId).
-func (c *ClientWithResponses) GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityWithResponse(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse, error) {
-	rsp, err := c.GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailability(ctx, repositoryId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse(rsp)
 }
 
 // GetApiDarkplaneRepositoriesRepositoryIdSamplesWithResponse List saved pull request samples for a repository
@@ -60959,6 +62277,76 @@ func (c *ClientWithResponses) GetApiDarkplaneRepositoriesRepositoryIdSettingsVer
 	return ParseGetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsResponse(rsp)
 }
 
+// GetApiDarkplaneRepositoriesRepositoryIdTestsWithResponse List a repository's AutoMerge tests
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests (the `GetApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+func (c *ClientWithResponses) GetApiDarkplaneRepositoriesRepositoryIdTestsWithResponse(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdTestsResponse, error) {
+	rsp, err := c.GetApiDarkplaneRepositoriesRepositoryIdTests(ctx, repositoryId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiDarkplaneRepositoriesRepositoryIdTestsResponse(rsp)
+}
+
+// PostApiDarkplaneRepositoriesRepositoryIdTestsWithBodyWithResponse Create an AutoMerge test and run it in the background
+//
+// Saves the test and runs it in the background.
+// Poll the test until its `status` is no longer `pending` or `running`.
+//
+// Needs a token with the `*` permission; a user's token also needs organization
+// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
+// `403`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/darkplane/repositories/{repositoryId}/tests (the `PostApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+func (c *ClientWithResponses) PostApiDarkplaneRepositoriesRepositoryIdTestsWithBodyWithResponse(ctx context.Context, repositoryId RepositoryId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdTestsResponse, error) {
+	rsp, err := c.PostApiDarkplaneRepositoriesRepositoryIdTestsWithBody(ctx, repositoryId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiDarkplaneRepositoriesRepositoryIdTestsResponse(rsp)
+}
+
+// PostApiDarkplaneRepositoriesRepositoryIdTestsWithResponse Create an AutoMerge test and run it in the background
+//
+// Saves the test and runs it in the background.
+// Poll the test until its `status` is no longer `pending` or `running`.
+//
+// Needs a token with the `*` permission; a user's token also needs organization
+// admin. Any other caller, including an admin's read-only (`*:read`) token, gets a
+// `403`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/darkplane/repositories/{repositoryId}/tests (the `PostApiDarkplaneRepositoriesRepositoryIdTests` operationId).
+func (c *ClientWithResponses) PostApiDarkplaneRepositoriesRepositoryIdTestsWithResponse(ctx context.Context, repositoryId RepositoryId, body PostApiDarkplaneRepositoriesRepositoryIdTestsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdTestsResponse, error) {
+	rsp, err := c.PostApiDarkplaneRepositoriesRepositoryIdTests(ctx, repositoryId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiDarkplaneRepositoriesRepositoryIdTestsResponse(rsp)
+}
+
+// GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityWithResponse Get the current scoring settings and the pull requests an AutoMerge test can cover
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/darkplane/repositories/{repositoryId}/tests/availability (the `GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability` operationId).
+func (c *ClientWithResponses) GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityWithResponse(ctx context.Context, repositoryId RepositoryId, params *GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse, error) {
+	rsp, err := c.GetApiDarkplaneRepositoriesRepositoryIdTestsAvailability(ctx, repositoryId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse(rsp)
+}
+
 // DeleteApiDarkplaneSamplesOriginOrIdWithResponse Delete a saved pull request sample
 //
 // Needs a token with the `*` permission; a user's token also needs organization
@@ -61039,6 +62427,36 @@ func (c *ClientWithResponses) PutApiDarkplaneSamplesOriginOrIdWithResponse(ctx c
 		return nil, err
 	}
 	return ParsePutApiDarkplaneSamplesOriginOrIdResponse(rsp)
+}
+
+// GetApiDarkplaneTestsTestIdWithResponse Get an AutoMerge test and its per-pull-request results
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/darkplane/tests/{testId} (the `GetApiDarkplaneTestsTestId` operationId).
+func (c *ClientWithResponses) GetApiDarkplaneTestsTestIdWithResponse(ctx context.Context, testId AutoMergeTestId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneTestsTestIdResponse, error) {
+	rsp, err := c.GetApiDarkplaneTestsTestId(ctx, testId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiDarkplaneTestsTestIdResponse(rsp)
+}
+
+// GetApiDarkplaneTestsTestIdResultsResultIdWithResponse Get one pull request's full result in an AutoMerge test
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/darkplane/tests/{testId}/results/{resultId} (the `GetApiDarkplaneTestsTestIdResultsResultId` operationId).
+func (c *ClientWithResponses) GetApiDarkplaneTestsTestIdResultsResultIdWithResponse(ctx context.Context, testId AutoMergeTestId, resultId AutoMergeTestResultId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneTestsTestIdResultsResultIdResponse, error) {
+	rsp, err := c.GetApiDarkplaneTestsTestIdResultsResultId(ctx, testId, resultId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiDarkplaneTestsTestIdResultsResultIdResponse(rsp)
 }
 
 // GetApiDashboardsWithResponse Receive a list of dashboards
@@ -64559,6 +65977,13 @@ func ParsePostApiAlertingCheckRulesResponse(rsp *http.Response) (*PostApiAlertin
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -64686,6 +66111,13 @@ func ParsePutApiAlertingCheckRulesOriginOrIdResponse(rsp *http.Response) (*PutAp
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorResponse
@@ -65209,22 +66641,22 @@ func ParseGetApiBillingUsageResponse(rsp *http.Response) (*GetApiBillingUsageRes
 	return response, nil
 }
 
-// ParseGetApiDarkplaneExperimentsExperimentIdResponse parses an HTTP response from a GetApiDarkplaneExperimentsExperimentIdWithResponse call
-func ParseGetApiDarkplaneExperimentsExperimentIdResponse(rsp *http.Response) (*GetApiDarkplaneExperimentsExperimentIdResponse, error) {
+// ParseGetApiCheckRulesResponse parses an HTTP response from a GetApiCheckRulesWithResponse call
+func ParseGetApiCheckRulesResponse(rsp *http.Response) (*GetApiCheckRulesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetApiDarkplaneExperimentsExperimentIdResponse{
+	response := &GetApiCheckRulesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetExperimentResponse
+		var dest []PrometheusAlertRuleApiListItem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -65242,26 +66674,135 @@ func ParseGetApiDarkplaneExperimentsExperimentIdResponse(rsp *http.Response) (*G
 	return response, nil
 }
 
-// ParseGetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse parses an HTTP response from a GetApiDarkplaneExperimentsExperimentIdResultsResultIdWithResponse call
-func ParseGetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse(rsp *http.Response) (*GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse, error) {
+// ParsePostApiCheckRulesResponse parses an HTTP response from a PostApiCheckRulesWithResponse call
+func ParsePostApiCheckRulesResponse(rsp *http.Response) (*PostApiCheckRulesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetApiDarkplaneExperimentsExperimentIdResultsResultIdResponse{
+	response := &PostApiCheckRulesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetExperimentResultResponse
+		var dest generatedPrometheusRule
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiCheckRulesOriginOrIdResponse parses an HTTP response from a DeleteApiCheckRulesOriginOrIdWithResponse call
+func ParseDeleteApiCheckRulesOriginOrIdResponse(rsp *http.Response) (*DeleteApiCheckRulesOriginOrIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiCheckRulesOriginOrIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiCheckRulesOriginOrIdResponse parses an HTTP response from a GetApiCheckRulesOriginOrIdWithResponse call
+func ParseGetApiCheckRulesOriginOrIdResponse(rsp *http.Response) (*GetApiCheckRulesOriginOrIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiCheckRulesOriginOrIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest generatedPrometheusRule
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiCheckRulesOriginOrIdResponse parses an HTTP response from a PutApiCheckRulesOriginOrIdWithResponse call
+func ParsePutApiCheckRulesOriginOrIdResponse(rsp *http.Response) (*PutApiCheckRulesOriginOrIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiCheckRulesOriginOrIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest generatedPrometheusRule
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorResponse
@@ -65291,105 +66832,6 @@ func ParseGetApiDarkplaneRepositoriesResponse(rsp *http.Response) (*GetApiDarkpl
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ListRepositoriesResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse parses an HTTP response from a GetApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse call
-func ParseGetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse(rsp *http.Response) (*GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetApiDarkplaneRepositoriesRepositoryIdExperimentsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ListExperimentsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse parses an HTTP response from a PostApiDarkplaneRepositoriesRepositoryIdExperimentsWithResponse call
-func ParsePostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse(rsp *http.Response) (*PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostApiDarkplaneRepositoriesRepositoryIdExperimentsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest CreateExperimentResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse parses an HTTP response from a GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityWithResponse call
-func ParseGetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse(rsp *http.Response) (*GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetApiDarkplaneRepositoriesRepositoryIdExperimentsAvailabilityResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ExperimentAvailabilityResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -65615,6 +67057,105 @@ func ParseGetApiDarkplaneRepositoriesRepositoryIdSettingsVersionsResponse(rsp *h
 	return response, nil
 }
 
+// ParseGetApiDarkplaneRepositoriesRepositoryIdTestsResponse parses an HTTP response from a GetApiDarkplaneRepositoriesRepositoryIdTestsWithResponse call
+func ParseGetApiDarkplaneRepositoriesRepositoryIdTestsResponse(rsp *http.Response) (*GetApiDarkplaneRepositoriesRepositoryIdTestsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiDarkplaneRepositoriesRepositoryIdTestsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListAutoMergeTestsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiDarkplaneRepositoriesRepositoryIdTestsResponse parses an HTTP response from a PostApiDarkplaneRepositoriesRepositoryIdTestsWithResponse call
+func ParsePostApiDarkplaneRepositoriesRepositoryIdTestsResponse(rsp *http.Response) (*PostApiDarkplaneRepositoriesRepositoryIdTestsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiDarkplaneRepositoriesRepositoryIdTestsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest CreateAutoMergeTestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse parses an HTTP response from a GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityWithResponse call
+func ParseGetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse(rsp *http.Response) (*GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AutoMergeTestAvailability
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteApiDarkplaneSamplesOriginOrIdResponse parses an HTTP response from a DeleteApiDarkplaneSamplesOriginOrIdWithResponse call
 func ParseDeleteApiDarkplaneSamplesOriginOrIdResponse(rsp *http.Response) (*DeleteApiDarkplaneSamplesOriginOrIdResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -65693,6 +67234,72 @@ func ParsePutApiDarkplaneSamplesOriginOrIdResponse(rsp *http.Response) (*PutApiD
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SampleDefinition
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiDarkplaneTestsTestIdResponse parses an HTTP response from a GetApiDarkplaneTestsTestIdWithResponse call
+func ParseGetApiDarkplaneTestsTestIdResponse(rsp *http.Response) (*GetApiDarkplaneTestsTestIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiDarkplaneTestsTestIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetAutoMergeTestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiDarkplaneTestsTestIdResultsResultIdResponse parses an HTTP response from a GetApiDarkplaneTestsTestIdResultsResultIdWithResponse call
+func ParseGetApiDarkplaneTestsTestIdResultsResultIdResponse(rsp *http.Response) (*GetApiDarkplaneTestsTestIdResultsResultIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiDarkplaneTestsTestIdResultsResultIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetAutoMergeTestResultResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -66272,6 +67879,13 @@ func ParsePostApiImportCheckRuleResponse(rsp *http.Response) (*PostApiImportChec
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorResponse

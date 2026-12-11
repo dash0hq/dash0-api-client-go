@@ -285,6 +285,24 @@ package dash0
 // Write a grant as a level with [DatasetGrantActionDatasetRead], [DatasetGrantActionDatasetWrite], and [DatasetGrantActionDatasetDelete], or convert a [DatasetAction] with DatasetGrantAction(action).
 // [DatasetSpec].PermittedActions is gone, and [StripDatasetServerFields] no longer clears it.
 // There is no alias, because a struct field type cannot be aliased.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// [DatasetRetention] gained SessionReplays, so a dataset's session replay retention now survives a read and a write.
+//
+// The Darkplane experiments are now auto-merge tests.
+// Every Experiment* type is renamed to AutoMergeTest*, for example ExperimentDefinition is now [AutoMergeTest], ExperimentResultDefinition is now [AutoMergeTestResult], and ExperimentAvailabilityResponse is now [AutoMergeTestAvailability].
+// The enum constants follow the same rename, for example ExperimentStatusRunning is now [AutoMergeTestStatusRunning].
+// The endpoints moved from /api/darkplane/.../experiments to /api/darkplane/.../tests, so use [ClientWithResponses.GetApiDarkplaneRepositoriesRepositoryIdTestsWithResponse], [ClientWithResponses.PostApiDarkplaneRepositoriesRepositoryIdTestsWithResponse], [ClientWithResponses.GetApiDarkplaneRepositoriesRepositoryIdTestsAvailabilityWithResponse], [ClientWithResponses.GetApiDarkplaneTestsTestIdWithResponse], and [ClientWithResponses.GetApiDarkplaneTestsTestIdResultsResultIdWithResponse].
+// The test and result kinds changed on the wire from DarkplaneExperiment and DarkplaneExperimentResult to [AutoMergeTestKindAutoMergeTest] and [AutoMergeTestResultKindAutoMergeTestResult].
+//
+// The Darkplane sample kind changed on the wire from DarkplaneSample to AutoMergeSample, so SampleKindDarkplaneSample is now [SampleKindAutoMergeSample].
+// The sample name, creator, repository id, last-used time, and pull request count moved out of [SampleSpec] and [PutSampleSpec], and sample metadata uses [SampleAnnotations] and [SampleWriteAnnotations].
+// SampleMergedWithinDays is now [SampleMergedWithin], and MovingSampleFilters is now a [FilterCriteria] in [MovingSampleSelector].Filters.
+//
+// The spec removed AgreementOutcome, PrWorkType, and AgenticWorkflowAgent.Description, with no replacement.
+//
+// There are no aliases, because the endpoints moved and the kind values changed on the wire, so code that used the old names needs review anyway.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //
