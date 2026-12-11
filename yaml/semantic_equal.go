@@ -318,7 +318,8 @@ func stringifyMapValues(m map[string]any) {
 // setting a default value is treated as semantically equivalent to omitting
 // the annotation.
 //   - dash0-threshold-critical: "0" and dash0-threshold-degraded: "0" are
-//     removed for static rules because their zero-value thresholds are omitted during conversion.
+//     removed for static rules, so YAML written before MarshalPrometheusRule
+//     kept zero thresholds compares equal to YAML written after it.
 //     Detector rules retain zero-valued severity tiers.
 //   - dash0-enabled: "true" is removed because true is the default and is
 //     omitted during the same conversion.
