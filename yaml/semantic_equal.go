@@ -2,6 +2,7 @@ package yaml
 
 import (
 	"fmt"
+	"maps"
 	"regexp"
 	"sort"
 	"strconv"
@@ -313,49 +314,14 @@ func stringifyMapValues(m map[string]any) {
 	}
 }
 
-// removeDefaultAnnotationValues removes annotations whose values match the
-// defaults used by the check rule round-trip conversion, so explicitly
-// setting a default value is treated as semantically equivalent to omitting
-// the annotation.
-//   - dash0-threshold-critical: "0" and dash0-threshold-degraded: "0" are
-//     removed for static rules, so YAML written before MarshalPrometheusRule
-//     kept zero thresholds compares equal to YAML written after it.
-//     Detector rules retain zero-valued severity tiers.
-//   - dash0-enabled: "true" is removed because true is the default and is
-//     omitted during the same conversion.
+// removeDefaultAnnotationValues removes dash0-enabled: "true", because true
+// is the default and the check rule round-trip conversion omits it.
+// Threshold annotations stay, because a zero threshold is a real value that
+// $__threshold uses.
 func removeDefaultAnnotationValues(annotations map[string]any) {
-	direction, _ := annotations[dash0.AnnotationBaselineDirection].(string)
-	comparison, _ := annotations[dash0.AnnotationChangeGateComparison].(string)
-	hasDetector := direction != "" || comparison != ""
-	for key, value := range annotations {
-		strVal, ok := value.(string)
-		if !ok {
-			continue
-		}
-		if isThresholdCriticalAnnotationKey(key) || isThresholdDegradedAnnotationKey(key) {
-			if strVal == "0" && !hasDetector {
-				delete(annotations, key)
-			}
-			continue
-		}
-		if key == dash0.AnnotationPrometheusRuleEnabled && strVal == "true" {
-			delete(annotations, key)
-		}
+	if annotations[dash0.AnnotationPrometheusRuleEnabled] == "true" {
+		delete(annotations, dash0.AnnotationPrometheusRuleEnabled)
 	}
-}
-
-// isThresholdCriticalAnnotationKey and isThresholdDegradedAnnotationKey also
-// match the legacy unprefixed spellings (threshold-critical/
-// threshold-degraded) the root package's extractThresholdsFromAnnotations
-// still accepts (prometheus_alert_rules.go) -- hand-written rule YAML using
-// the legacy spelling with a default value must round-trip the same way as
-// the current dash0-prefixed one.
-func isThresholdCriticalAnnotationKey(key string) bool {
-	return key == dash0.AnnotationThresholdCritical || key == dash0.AnnotationThresholdCriticalLegacy
-}
-
-func isThresholdDegradedAnnotationKey(key string) bool {
-	return key == dash0.AnnotationThresholdDegraded || key == dash0.AnnotationThresholdDegradedLegacy
 }
 
 // zeroOmittedDurationFields are map keys backed by a Duration field with
@@ -933,7 +899,7 @@ func stripAbsentZeroValues(reference, target map[string]any) {
 	for key, targetVal := range target {
 		refVal, existsInRef := reference[key]
 		if !existsInRef {
-			if isZeroValue(targetVal) {
+			if isZeroValue(targetVal) && !hasThresholdTier(key, targetVal) {
 				delete(target, key)
 			}
 			continue
@@ -941,7 +907,11 @@ func stripAbsentZeroValues(reference, target map[string]any) {
 		switch refTyped := refVal.(type) {
 		case map[string]any:
 			if targetMap, ok := targetVal.(map[string]any); ok {
-				stripAbsentZeroValues(refTyped, targetMap)
+				if key == thresholdsKey {
+					stripAbsentZeroValuesExcept(refTyped, targetMap, thresholdTierKeys)
+				} else {
+					stripAbsentZeroValues(refTyped, targetMap)
+				}
 				if len(targetMap) == 0 {
 					delete(target, key)
 				}
@@ -964,6 +934,39 @@ func stripAbsentZeroValues(reference, target map[string]any) {
 			}
 		}
 	}
+}
+
+// A check rule's failed and degraded thresholds are real values at zero,
+// because the expression uses them through $__threshold, so a stored zero
+// tier the reference leaves out is drift, not a server-added default.
+const thresholdsKey = "thresholds"
+
+var thresholdTierKeys = []string{"failed", "degraded"}
+
+func hasThresholdTier(key string, value any) bool {
+	thresholds, ok := value.(map[string]any)
+	if key != thresholdsKey || !ok {
+		return false
+	}
+	for _, tier := range thresholdTierKeys {
+		if _, set := thresholds[tier]; set {
+			return true
+		}
+	}
+	return false
+}
+
+// stripAbsentZeroValuesExcept is stripAbsentZeroValues for one level that
+// keeps the given keys.
+func stripAbsentZeroValuesExcept(reference, target map[string]any, keep []string) {
+	kept := make(map[string]any, len(keep))
+	for _, key := range keep {
+		if value, ok := target[key]; ok {
+			kept[key] = value
+		}
+	}
+	stripAbsentZeroValues(reference, target)
+	maps.Copy(target, kept)
 }
 
 // stripAbsentZeroValuesByBestMatch pairs each target map element with the
