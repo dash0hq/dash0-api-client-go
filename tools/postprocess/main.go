@@ -189,6 +189,14 @@ var typedConstRenames = map[string]map[string]string{
 	},
 	// New enums share these values, which prefixed the released bare names.
 	// Keep the released names.
+	"OrderingDirection": {
+		"OrderingDirectionAscending":  "Ascending",
+		"OrderingDirectionDescending": "Descending",
+	},
+	"PullRequestListDirection": {
+		"Ascending":  "PullRequestListDirectionAscending",
+		"Descending": "PullRequestListDirectionDescending",
+	},
 	"Agent0SandboxProfileType": {
 		"Agent0SandboxProfileTypeCatalog": "Catalog",
 		"Agent0SandboxProfileTypeCustom":  "Custom",

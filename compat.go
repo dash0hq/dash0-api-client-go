@@ -285,6 +285,14 @@ package dash0
 // Write a grant as a level with [DatasetGrantActionDatasetRead], [DatasetGrantActionDatasetWrite], and [DatasetGrantActionDatasetDelete], or convert a [DatasetAction] with DatasetGrantAction(action).
 // [DatasetSpec].PermittedActions is gone, and [StripDatasetServerFields] no longer clears it.
 // There is no alias, because a struct field type cannot be aliased.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// [DatasetRetention] gained SessionReplays, so a dataset's session replay retention now survives a read and a write.
+//
+// The spec no longer has the Darkplane experiment endpoints and types, AgreementOutcome, PrWorkType, SampleMergedWithinDays, MovingSampleFilters, SampleKindDarkplaneSample, or AgenticWorkflowAgent.Description.
+// The Darkplane sample types changed shape: the sample name, creator, repository id, last-used time, and pull request count moved out of [SampleSpec] and [PutSampleSpec], and sample metadata uses [SampleAnnotations] and [SampleWriteAnnotations].
+// There is no alias, because the endpoints and fields are gone or changed type.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //
