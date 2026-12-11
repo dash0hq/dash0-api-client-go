@@ -657,6 +657,37 @@ func TestMarshalChangeGateZeroDegradedThreshold(t *testing.T) {
 	assert.Zero(t, *read.Thresholds.Degraded)
 }
 
+// A static zero threshold is a real value for an expression using $__threshold,
+// so it must survive the round trip and keep its tier (terraform-provider-dash0#224).
+func TestStaticThresholdRoundTrip(t *testing.T) {
+	for _, test := range []struct {
+		name       string
+		thresholds *dash0.CheckThresholds
+		absent     []string
+	}{
+		{"failed zero", &dash0.CheckThresholds{Failed: dash0.Ptr(0.0)}, []string{dash0.AnnotationThresholdDegraded}},
+		{"degraded zero", &dash0.CheckThresholds{Degraded: dash0.Ptr(0.0)}, []string{dash0.AnnotationThresholdCritical}},
+		{"nil tiers", &dash0.CheckThresholds{}, []string{dash0.AnnotationThresholdCritical, dash0.AnnotationThresholdDegraded}},
+		{"nil thresholds", nil, []string{dash0.AnnotationThresholdCritical, dash0.AnnotationThresholdDegraded}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			rule := &dash0.PrometheusAlertRule{Name: "rule", Expression: "observed > $__threshold", Thresholds: test.thresholds}
+			data, err := MarshalPrometheusRule(rule)
+			require.NoError(t, err)
+			for _, key := range test.absent {
+				assert.NotContains(t, string(data), key)
+			}
+			read, err := UnmarshalPrometheusRule(data)
+			require.NoError(t, err)
+			if test.thresholds == nil || (test.thresholds.Failed == nil && test.thresholds.Degraded == nil) {
+				assert.Nil(t, read.Thresholds)
+				return
+			}
+			assert.Equal(t, test.thresholds, read.Thresholds)
+		})
+	}
+}
+
 func TestMarshalAPIReadDetectorConditions(t *testing.T) {
 	for _, test := range []struct {
 		name       string
