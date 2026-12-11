@@ -189,6 +189,18 @@ var typedConstRenames = map[string]map[string]string{
 	},
 	// New enums share these values, which prefixed the released bare names.
 	// Keep the released names.
+	// Enum constants new since v1.40.0 with bare names. Pinned to prefixed
+	// names before their first release.
+	"Agent0ModelSelectionOrigin": {
+		"ParentPick":    "Agent0ModelSelectionOriginParentPick",
+		"PromptRequest": "Agent0ModelSelectionOriginPromptRequest",
+	},
+	"FailedCheckSilencedTriggerVariableName": {
+		"IssueStart": "FailedCheckSilencedTriggerVariableNameIssueStart",
+	},
+	"RepositoryListOrder": {
+		"Status": "RepositoryListOrderStatus",
+	},
 	"OrderingDirection": {
 		"OrderingDirectionAscending":  "Ascending",
 		"OrderingDirectionDescending": "Descending",
@@ -257,12 +269,6 @@ var typedConstRenames = map[string]map[string]string{
 		"Batch": "AgenticWorkflowBusyThreadPolicyBatch",
 		"Queue": "AgenticWorkflowBusyThreadPolicyQueue",
 	},
-	"AgreementOutcome": {
-		"Agree":                 "AgreementOutcomeAgree",
-		"AgreeHold":             "AgreementOutcomeAgreeHold",
-		"DarkplaneOverApproved": "AgreementOutcomeDarkplaneOverApproved",
-		"DarkplaneOverCautious": "AgreementOutcomeDarkplaneOverCautious",
-	},
 	"AppliedPricingTermType": {
 		"GracePeriod": "AppliedPricingTermTypeGracePeriod",
 		"Percentage":  "AppliedPricingTermTypePercentage",
@@ -294,60 +300,60 @@ var typedConstRenames = map[string]map[string]string{
 		"Approved": "EvaluationOutcomeApproved",
 		"Rejected": "EvaluationOutcomeRejected",
 	},
-	"ExperimentApiVersion": {
-		"Dash0Comv1alpha1": "ExperimentApiVersionDash0Comv1alpha1",
+	"AutoMergeTestApiVersion": {
+		"Dash0Comv1alpha1": "AutoMergeTestApiVersionDash0Comv1alpha1",
 	},
-	"ExperimentCreateStatus": {
-		"Accepted": "ExperimentCreateStatusAccepted",
+	"AutoMergeTestCreateStatus": {
+		"Accepted": "AutoMergeTestCreateStatusAccepted",
 	},
-	"ExperimentCriterionValueSource": {
-		"CandidatePromptRerun":  "ExperimentCriterionValueSourceCandidatePromptRerun",
-		"CurrentRunReused":      "ExperimentCriterionValueSourceCurrentRunReused",
-		"ProductionValueReused": "ExperimentCriterionValueSourceProductionValueReused",
+	"AutoMergeTestCriterionValueSource": {
+		"CandidatePromptRerun":  "AutoMergeTestCriterionValueSourceCandidatePromptRerun",
+		"CurrentRunReused":      "AutoMergeTestCriterionValueSourceCurrentRunReused",
+		"ProductionValueReused": "AutoMergeTestCriterionValueSourceProductionValueReused",
 	},
-	"ExperimentEvidenceCutoffReason": {
-		"FinalHeadCommit":       "ExperimentEvidenceCutoffReasonFinalHeadCommit",
-		"LinkedApproval":        "ExperimentEvidenceCutoffReasonLinkedApproval",
-		"SourceEvaluationStart": "ExperimentEvidenceCutoffReasonSourceEvaluationStart",
+	"AutoMergeTestEvidenceCutoffReason": {
+		"FinalHeadCommit":       "AutoMergeTestEvidenceCutoffReasonFinalHeadCommit",
+		"LinkedApproval":        "AutoMergeTestEvidenceCutoffReasonLinkedApproval",
+		"SourceEvaluationStart": "AutoMergeTestEvidenceCutoffReasonSourceEvaluationStart",
 	},
-	"ExperimentExecutionMode": {
-		"Deterministic": "ExperimentExecutionModeDeterministic",
-		"Prompt":        "ExperimentExecutionModePrompt",
-		"Replay":        "ExperimentExecutionModeReplay",
+	"AutoMergeTestExecutionMode": {
+		"Deterministic": "AutoMergeTestExecutionModeDeterministic",
+		"Prompt":        "AutoMergeTestExecutionModePrompt",
+		"Replay":        "AutoMergeTestExecutionModeReplay",
 	},
-	"ExperimentKind": {
-		"DarkplaneExperiment": "ExperimentKindDarkplaneExperiment",
+	"AutoMergeTestKind": {
+		"AutoMergeTest": "AutoMergeTestKindAutoMergeTest",
 	},
-	"ExperimentReplayBaselineSource": {
-		"Current": "ExperimentReplayBaselineSourceCurrent",
-		"Version": "ExperimentReplayBaselineSourceVersion",
+	"AutoMergeTestReplayBaselineSource": {
+		"Current": "AutoMergeTestReplayBaselineSourceCurrent",
+		"Version": "AutoMergeTestReplayBaselineSourceVersion",
 	},
-	"ExperimentReplayConfigurationSource": {
-		"Current": "ExperimentReplayConfigurationSourceCurrent",
-		"Draft":   "ExperimentReplayConfigurationSourceDraft",
-		"Version": "ExperimentReplayConfigurationSourceVersion",
+	"AutoMergeTestReplayConfigurationSource": {
+		"Current": "AutoMergeTestReplayConfigurationSourceCurrent",
+		"Draft":   "AutoMergeTestReplayConfigurationSourceDraft",
+		"Version": "AutoMergeTestReplayConfigurationSourceVersion",
 	},
-	"ExperimentReplayMode": {
-		"Replay": "ExperimentReplayModeReplay",
+	"AutoMergeTestReplayMode": {
+		"Replay": "AutoMergeTestReplayModeReplay",
 	},
-	"ExperimentResultKind": {
-		"DarkplaneExperimentResult": "ExperimentResultKindDarkplaneExperimentResult",
+	"AutoMergeTestResultKind": {
+		"AutoMergeTestResult": "AutoMergeTestResultKindAutoMergeTestResult",
 	},
-	"ExperimentResultStatus": {
-		"Cancelled": "ExperimentResultStatusCancelled",
-		"Completed": "ExperimentResultStatusCompleted",
-		"Failed":    "ExperimentResultStatusFailed",
-		"Pending":   "ExperimentResultStatusPending",
-		"Running":   "ExperimentResultStatusRunning",
-		"Skipped":   "ExperimentResultStatusSkipped",
+	"AutoMergeTestResultStatus": {
+		"Cancelled": "AutoMergeTestResultStatusCancelled",
+		"Completed": "AutoMergeTestResultStatusCompleted",
+		"Failed":    "AutoMergeTestResultStatusFailed",
+		"Pending":   "AutoMergeTestResultStatusPending",
+		"Running":   "AutoMergeTestResultStatusRunning",
+		"Skipped":   "AutoMergeTestResultStatusSkipped",
 	},
-	"ExperimentStatus": {
-		"Cancelled":             "ExperimentStatusCancelled",
-		"Completed":             "ExperimentStatusCompleted",
-		"CompletedWithFailures": "ExperimentStatusCompletedWithFailures",
-		"Failed":                "ExperimentStatusFailed",
-		"Pending":               "ExperimentStatusPending",
-		"Running":               "ExperimentStatusRunning",
+	"AutoMergeTestStatus": {
+		"Cancelled":             "AutoMergeTestStatusCancelled",
+		"Completed":             "AutoMergeTestStatusCompleted",
+		"CompletedWithFailures": "AutoMergeTestStatusCompletedWithFailures",
+		"Failed":                "AutoMergeTestStatusFailed",
+		"Pending":               "AutoMergeTestStatusPending",
+		"Running":               "AutoMergeTestStatusRunning",
 	},
 	"FeedbackDefinitionKind": {
 		"DarkplaneFeedback": "FeedbackDefinitionKindDarkplaneFeedback",
@@ -394,17 +400,6 @@ var typedConstRenames = map[string]map[string]string{
 		"DryRun":  "OperationPatternRulesModeDryRun",
 		"Enable":  "OperationPatternRulesModeEnable",
 	},
-	"PrWorkType": {
-		"BugFix":           "PrWorkTypeBugFix",
-		"Chore":            "PrWorkTypeChore",
-		"DependencyUpdate": "PrWorkTypeDependencyUpdate",
-		"Documentation":    "PrWorkTypeDocumentation",
-		"Feature":          "PrWorkTypeFeature",
-		"InternalTooling":  "PrWorkTypeInternalTooling",
-		"Performance":      "PrWorkTypePerformance",
-		"Refactor":         "PrWorkTypeRefactor",
-		"TestOnly":         "PrWorkTypeTestOnly",
-	},
 	"PullRequestState": {
 		"Closed": "PullRequestStateClosed",
 		"Merged": "PullRequestStateMerged",
@@ -417,11 +412,7 @@ var typedConstRenames = map[string]map[string]string{
 		"Dash0Comv1alpha1": "SampleApiVersionDash0Comv1alpha1",
 	},
 	"SampleKind": {
-		"DarkplaneSample": "SampleKindDarkplaneSample",
-	},
-	"SampleMergedWithinDays": {
-		"N30": "SampleMergedWithinDaysN30",
-		"N90": "SampleMergedWithinDaysN90",
+		"AutoMergeSample": "SampleKindAutoMergeSample",
 	},
 	"SignalKind": {
 		"Agent0Credit":         "SignalKindAgent0Credit",

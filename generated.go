@@ -108,16 +108,16 @@ func (e Agent0ModelMaker) Valid() bool {
 
 // Defines values for Agent0ModelSelectionOrigin.
 const (
-	ParentPick    Agent0ModelSelectionOrigin = "parent_pick"
-	PromptRequest Agent0ModelSelectionOrigin = "prompt_request"
+	Agent0ModelSelectionOriginParentPick    Agent0ModelSelectionOrigin = "parent_pick"
+	Agent0ModelSelectionOriginPromptRequest Agent0ModelSelectionOrigin = "prompt_request"
 )
 
 // Valid indicates whether the value is a known member of the Agent0ModelSelectionOrigin enum.
 func (e Agent0ModelSelectionOrigin) Valid() bool {
 	switch e {
-	case ParentPick:
+	case Agent0ModelSelectionOriginParentPick:
 		return true
-	case PromptRequest:
+	case Agent0ModelSelectionOriginPromptRequest:
 		return true
 	default:
 		return false
@@ -690,13 +690,13 @@ func (e AutoMergeTestApiVersion) Valid() bool {
 
 // Defines values for AutoMergeTestCreateStatus.
 const (
-	Accepted AutoMergeTestCreateStatus = "accepted"
+	AutoMergeTestCreateStatusAccepted AutoMergeTestCreateStatus = "accepted"
 )
 
 // Valid indicates whether the value is a known member of the AutoMergeTestCreateStatus enum.
 func (e AutoMergeTestCreateStatus) Valid() bool {
 	switch e {
-	case Accepted:
+	case AutoMergeTestCreateStatusAccepted:
 		return true
 	default:
 		return false
@@ -705,19 +705,19 @@ func (e AutoMergeTestCreateStatus) Valid() bool {
 
 // Defines values for AutoMergeTestCriterionValueSource.
 const (
-	CandidatePromptRerun  AutoMergeTestCriterionValueSource = "candidate_prompt_rerun"
-	CurrentRunReused      AutoMergeTestCriterionValueSource = "current_run_reused"
-	ProductionValueReused AutoMergeTestCriterionValueSource = "production_value_reused"
+	AutoMergeTestCriterionValueSourceCandidatePromptRerun  AutoMergeTestCriterionValueSource = "candidate_prompt_rerun"
+	AutoMergeTestCriterionValueSourceCurrentRunReused      AutoMergeTestCriterionValueSource = "current_run_reused"
+	AutoMergeTestCriterionValueSourceProductionValueReused AutoMergeTestCriterionValueSource = "production_value_reused"
 )
 
 // Valid indicates whether the value is a known member of the AutoMergeTestCriterionValueSource enum.
 func (e AutoMergeTestCriterionValueSource) Valid() bool {
 	switch e {
-	case CandidatePromptRerun:
+	case AutoMergeTestCriterionValueSourceCandidatePromptRerun:
 		return true
-	case CurrentRunReused:
+	case AutoMergeTestCriterionValueSourceCurrentRunReused:
 		return true
-	case ProductionValueReused:
+	case AutoMergeTestCriterionValueSourceProductionValueReused:
 		return true
 	default:
 		return false
@@ -726,19 +726,19 @@ func (e AutoMergeTestCriterionValueSource) Valid() bool {
 
 // Defines values for AutoMergeTestEvidenceCutoffReason.
 const (
-	FinalHeadCommit       AutoMergeTestEvidenceCutoffReason = "final_head_commit"
-	LinkedApproval        AutoMergeTestEvidenceCutoffReason = "linked_approval"
-	SourceEvaluationStart AutoMergeTestEvidenceCutoffReason = "source_evaluation_start"
+	AutoMergeTestEvidenceCutoffReasonFinalHeadCommit       AutoMergeTestEvidenceCutoffReason = "final_head_commit"
+	AutoMergeTestEvidenceCutoffReasonLinkedApproval        AutoMergeTestEvidenceCutoffReason = "linked_approval"
+	AutoMergeTestEvidenceCutoffReasonSourceEvaluationStart AutoMergeTestEvidenceCutoffReason = "source_evaluation_start"
 )
 
 // Valid indicates whether the value is a known member of the AutoMergeTestEvidenceCutoffReason enum.
 func (e AutoMergeTestEvidenceCutoffReason) Valid() bool {
 	switch e {
-	case FinalHeadCommit:
+	case AutoMergeTestEvidenceCutoffReasonFinalHeadCommit:
 		return true
-	case LinkedApproval:
+	case AutoMergeTestEvidenceCutoffReasonLinkedApproval:
 		return true
-	case SourceEvaluationStart:
+	case AutoMergeTestEvidenceCutoffReasonSourceEvaluationStart:
 		return true
 	default:
 		return false
@@ -1871,7 +1871,7 @@ func (e FailedCheckAgenticWorkflowTriggerKind) Valid() bool {
 const (
 	FailedCheckSilencedTriggerVariableNameIssueId     FailedCheckSilencedTriggerVariableName = "issue.id"
 	IssueSilenced                                     FailedCheckSilencedTriggerVariableName = "issue.silenced"
-	IssueStart                                        FailedCheckSilencedTriggerVariableName = "issue.start"
+	FailedCheckSilencedTriggerVariableNameIssueStart  FailedCheckSilencedTriggerVariableName = "issue.start"
 	FailedCheckSilencedTriggerVariableNameIssueStatus FailedCheckSilencedTriggerVariableName = "issue.status"
 )
 
@@ -1882,7 +1882,7 @@ func (e FailedCheckSilencedTriggerVariableName) Valid() bool {
 		return true
 	case IssueSilenced:
 		return true
-	case IssueStart:
+	case FailedCheckSilencedTriggerVariableNameIssueStart:
 		return true
 	case FailedCheckSilencedTriggerVariableNameIssueStatus:
 		return true
@@ -9816,13 +9816,13 @@ func (e RepositoryDefinitionKind) Valid() bool {
 
 // Defines values for RepositoryListOrder.
 const (
-	Status RepositoryListOrder = "status"
+	RepositoryListOrderStatus RepositoryListOrder = "status"
 )
 
 // Valid indicates whether the value is a known member of the RepositoryListOrder enum.
 func (e RepositoryListOrder) Valid() bool {
 	switch e {
-	case Status:
+	case RepositoryListOrderStatus:
 		return true
 	default:
 		return false
@@ -10035,13 +10035,13 @@ func (e SampleApiVersion) Valid() bool {
 
 // Defines values for SampleKind.
 const (
-	AutoMergeSample SampleKind = "AutoMergeSample"
+	SampleKindAutoMergeSample SampleKind = "AutoMergeSample"
 )
 
 // Valid indicates whether the value is a known member of the SampleKind enum.
 func (e SampleKind) Valid() bool {
 	switch e {
-	case AutoMergeSample:
+	case SampleKindAutoMergeSample:
 		return true
 	default:
 		return false
