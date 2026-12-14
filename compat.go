@@ -286,7 +286,7 @@ package dash0
 // [DatasetSpec].PermittedActions is gone, and [StripDatasetServerFields] no longer clears it.
 // There is no alias, because a struct field type cannot be aliased.
 //
-// # Migration guide (<NEXT_RELEASE>)
+// # Migration guide (v1.41.0)
 //
 // [DatasetRetention] gained SessionReplays, so a dataset's session replay retention now survives a read and a write.
 //

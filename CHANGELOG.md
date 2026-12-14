@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.41.0
+
+
+### Bug Fixes
+- keep zero thresholds in the YAML round trip (#107)
+
+### Features
+- regenerate from the latest spec and keep dataset session replay retention (#106)
+
 ## v1.40.0
 
 
