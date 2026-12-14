@@ -155,12 +155,13 @@ func MarshalPrometheusRule(rule *dash0.PrometheusAlertRule) ([]byte, error) {
 		annotations[dash0.AnnotationPrometheusRuleEnabled] = strconv.FormatBool(false)
 	}
 
-	// Detector thresholds preserve configured tiers even at zero; static zero remains the default.
+	// A set threshold is written even at zero: an expression using $__threshold needs it,
+	// and the tier (critical or degraded) cannot be recovered otherwise.
 	if rule.Thresholds != nil {
-		if rule.Thresholds.Failed != nil && (*rule.Thresholds.Failed != 0 || rule.Thresholds.Baseline != nil || rule.Thresholds.ChangeGate != nil) {
+		if rule.Thresholds.Failed != nil {
 			annotations[dash0.AnnotationThresholdCritical] = strconv.FormatFloat(*rule.Thresholds.Failed, 'f', -1, 64)
 		}
-		if rule.Thresholds.Degraded != nil && (*rule.Thresholds.Degraded != 0 || rule.Thresholds.Baseline != nil || rule.Thresholds.ChangeGate != nil) {
+		if rule.Thresholds.Degraded != nil {
 			annotations[dash0.AnnotationThresholdDegraded] = strconv.FormatFloat(*rule.Thresholds.Degraded, 'f', -1, 64)
 		}
 	}

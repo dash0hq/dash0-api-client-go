@@ -580,7 +580,7 @@ spec:
 			wantErr:    false,
 		},
 		{
-			name: "equivalent when one has zero threshold annotations and other omits them",
+			name: "NOT equivalent when one has zero threshold annotations and other omits them",
 			yaml1: `
 spec:
   groups:
@@ -597,7 +597,7 @@ spec:
         - annotations:
             summary: Test
 `,
-			equivalent: true,
+			equivalent: false,
 			wantErr:    false,
 		},
 		{
@@ -2152,13 +2152,11 @@ func TestNormalizeYAML_Dash0VersionLabelIsAlwaysStripped(t *testing.T) {
 	assert.NotContains(t, string(result), "dash0.com/version", "dash0.com/version must never survive normalization")
 }
 
-// TestEquivalent_LegacyUnprefixedThresholdDefaultIsAbsentNotDrift guards
-// against removeDefaultAnnotationValues only recognizing the current
-// dash0-prefixed threshold annotation spelling: the root package's
-// extractThresholdsFromAnnotations still accepts the legacy unprefixed
-// threshold-critical/threshold-degraded spelling too, and hand-written rule
-// YAML may use either.
-func TestEquivalent_LegacyUnprefixedThresholdDefaultIsAbsentNotDrift(t *testing.T) {
+// TestEquivalent_LegacyUnprefixedZeroThresholdIsDrift covers the legacy
+// unprefixed threshold-critical/threshold-degraded spelling, which the root
+// package's extractThresholdsFromAnnotations still accepts: a zero there is a
+// real threshold too.
+func TestEquivalent_LegacyUnprefixedZeroThresholdIsDrift(t *testing.T) {
 	tests := []struct {
 		name  string
 		yaml1 string
@@ -2177,7 +2175,7 @@ func TestEquivalent_LegacyUnprefixedThresholdDefaultIsAbsentNotDrift(t *testing.
 		t.Run(tt.name, func(t *testing.T) {
 			result, err := Equivalent([]byte(tt.yaml1), []byte(yaml2), nil, nil)
 			require.NoError(t, err)
-			assert.True(t, result, "a zero-value legacy threshold annotation must round-trip as absent, the same as its dash0-prefixed form")
+			assert.False(t, result, "a zero-value legacy threshold annotation is a real threshold, not absent")
 		})
 	}
 }
@@ -2264,10 +2262,11 @@ annotations:
 `
 	result, err := Normalize([]byte(input), nil, nil, WithAnnotationsRoot(""), WithAnnotationsUnfiltered())
 	require.NoError(t, err)
-	// summary/description/sharing survive in full (no preserved-key
-	// filtering); the two known default values are still removed by the
+	// summary/description/sharing and the zero threshold survive in full (no
+	// preserved-key filtering); dash0-enabled: "true" is still removed by the
 	// unconditional cleanup cleanupMap always does.
 	assert.Equal(t, `annotations:
+  dash0-threshold-critical: "0"
   description: Test description
   sharing: team:team_01abc
   summary: Test summary
@@ -2326,7 +2325,6 @@ name: test-rule
 expression: up == 0
 annotations:
   summary: Test
-  dash0-threshold-critical: "0"
   dash0-enabled: "true"
 `
 	b := `
@@ -2338,7 +2336,7 @@ annotations:
 `
 	equivalent, err := Equivalent([]byte(a), []byte(b), nil, nil, WithAnnotationsRoot(""), WithAnnotationsUnfiltered())
 	require.NoError(t, err)
-	assert.True(t, equivalent, "known default annotation values must still be treated as equivalent to their absence")
+	assert.True(t, equivalent, "dash0-enabled: true must still be treated as equivalent to its absence")
 }
 
 // TestConditionallyIgnoredFields_MutatingResultDoesNotAffectOtherCallers
@@ -2357,7 +2355,7 @@ func TestConditionallyIgnoredFields_MutatingResultDoesNotAffectOtherCallers(t *t
 	assert.Equal(t, []string{"metadata.name", "spec.permissions"}, second)
 }
 
-func TestEquivalentPreservesDetectorZeroTiers(t *testing.T) {
+func TestEquivalentPreservesZeroTiers(t *testing.T) {
 	const rule = `apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -2372,7 +2370,7 @@ spec:
             custom: keep
 `
 	for _, detector := range []string{
-		"", // Static zero remains the existing implicit default.
+		"",
 		"            dash0.com/baseline-direction: above\n",
 		"            dash0.com/change-gate-comparison: relative_factor\n            dash0.com/change-gate-value: '2'\n            dash0.com/change-gate-baseline-window: 1h\n",
 	} {
@@ -2381,7 +2379,7 @@ spec:
 			withTier := withoutTier + "            " + tier + ": '0'\n"
 			equivalent, err := Equivalent([]byte(withTier), []byte(withoutTier), nil, nil)
 			require.NoError(t, err)
-			assert.Equal(t, detector == "", equivalent, "detector=%q tier=%s", detector, tier)
+			assert.False(t, equivalent, "detector=%q tier=%s", detector, tier)
 		}
 	}
 }
@@ -2492,4 +2490,55 @@ func TestNormalizePair_ErrorNamesTheInvalidSide(t *testing.T) {
 	assert.ErrorContains(t, err, "reference document")
 	_, _, err = NormalizePair([]byte("a: 1"), []byte("a: ["), nil, nil)
 	assert.ErrorContains(t, err, "target document")
+}
+
+// A static zero threshold is a real value that $__threshold uses, so dash0 diff
+// must report it as drift against no threshold and between tiers (terraform-provider-dash0#224).
+func TestEquivalent_StaticZeroThresholdIsCompared(t *testing.T) {
+	const rule = "spec:\n  groups:\n    - rules:\n        - alert: x\n          expr: observed > $__threshold\n          annotations:\n            summary: s\n"
+	critical := rule + "            dash0-threshold-critical: \"0\"\n"
+	degraded := rule + "            dash0-threshold-degraded: \"0\"\n"
+	tests := []struct {
+		name       string
+		reference  string
+		target     string
+		equivalent bool
+	}{
+		{"both zero", critical, critical, true},
+		{"reference without threshold, target zero", rule, critical, false},
+		{"reference zero, target without threshold", critical, rule, false},
+		{"critical zero vs degraded zero", critical, degraded, false},
+		{"legacy critical zero vs none", rule + "            threshold-critical: \"0\"\n", rule, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			equivalent, err := Equivalent([]byte(tt.reference), []byte(tt.target), nil, nil)
+			require.NoError(t, err)
+			assert.Equal(t, tt.equivalent, equivalent)
+		})
+	}
+}
+
+// A stored zero threshold is a real value even when the local file leaves it
+// out, so the generic "server-added zero is not drift" rule must not drop it.
+func TestEquivalent_FlatStoredZeroThresholdIsDrift(t *testing.T) {
+	const rule = "name: r\nexpression: observed > $__threshold\n"
+	tests := []struct {
+		name       string
+		reference  string
+		stored     string
+		equivalent bool
+	}{
+		{"stored failed zero", rule, rule + "thresholds:\n  failed: 0\n", false},
+		{"stored degraded zero", rule, rule + "thresholds:\n  degraded: 0\n", false},
+		{"stored zero tier next to a set tier", rule + "thresholds:\n  degraded: 1\n", rule + "thresholds:\n  degraded: 1\n  failed: 0\n", false},
+		{"other server-added zero field", rule, rule + "keep_firing_for: 0s\nenabled: false\n", true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			equivalent, err := Equivalent([]byte(tt.reference), []byte(tt.stored), nil, nil, WithFlatDocument())
+			require.NoError(t, err)
+			assert.Equal(t, tt.equivalent, equivalent)
+		})
+	}
 }
