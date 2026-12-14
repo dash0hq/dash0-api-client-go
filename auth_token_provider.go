@@ -16,8 +16,9 @@ import (
 // [MaxConcurrentRequests] requests in parallel, and each one asks for a token.
 type AuthTokenProvider interface {
 	// AuthToken returns the bearer token to authenticate the next request.
-	// The returned token must start with "auth_" or "dash0_at_"; the client
-	// rejects anything else before the request leaves the process.
+	// The returned token must start with one of the AuthTokenPrefix*
+	// constants; the client rejects anything else before the request leaves
+	// the process.
 	AuthToken(ctx context.Context) (string, error)
 }
 
@@ -78,6 +79,13 @@ const (
 	// AuthTokenPrefixOAuth marks an access token issued by the Dash0
 	// authorization server, which expires and has to be refreshed.
 	AuthTokenPrefixOAuth = "dash0_at_"
+	// AuthTokenPrefixSecret marks a long-lived secret organization token, the
+	// successor of [AuthTokenPrefixStatic] tokens.
+	AuthTokenPrefixSecret = "dash0_sk_"
+	// AuthTokenPrefixPublic marks a public organization token, which may be
+	// embedded in web pages and only sends Web SDK telemetry.
+	// The Dash0 API rejects it.
+	AuthTokenPrefixPublic = "dash0_pk_"
 )
 
 // validateAuthToken rejects a token whose shape cannot be a Dash0 credential.
@@ -91,9 +99,11 @@ func validateAuthToken(authToken string) error {
 		return fmt.Errorf("dash0: auth token is empty")
 	}
 	if !strings.HasPrefix(authToken, AuthTokenPrefixStatic) &&
-		!strings.HasPrefix(authToken, AuthTokenPrefixOAuth) {
-		return fmt.Errorf("dash0: auth token must start with %q or %q",
-			AuthTokenPrefixStatic, AuthTokenPrefixOAuth)
+		!strings.HasPrefix(authToken, AuthTokenPrefixOAuth) &&
+		!strings.HasPrefix(authToken, AuthTokenPrefixSecret) &&
+		!strings.HasPrefix(authToken, AuthTokenPrefixPublic) {
+		return fmt.Errorf("dash0: auth token must start with %q, %q, %q, or %q",
+			AuthTokenPrefixStatic, AuthTokenPrefixOAuth, AuthTokenPrefixSecret, AuthTokenPrefixPublic)
 	}
 	return nil
 }

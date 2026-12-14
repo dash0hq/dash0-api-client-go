@@ -36,7 +36,7 @@ func TestNewClient(t *testing.T) {
 		}
 	})
 
-	t.Run("auth token must start with auth_ or dash0_at_", func(t *testing.T) {
+	t.Run("auth token must start with a known prefix", func(t *testing.T) {
 		_, err := NewClient(
 			WithApiUrl("https://api.example.com"),
 			WithAuthToken("invalid_token"),
@@ -63,6 +63,22 @@ func TestNewClient(t *testing.T) {
 			t.Fatal("expected client to be created")
 		}
 	})
+
+	for _, authToken := range []string{"dash0_sk_AbC1234secret", "dash0_pk_AbC1234public"} {
+		t.Run("accepts "+authToken[:len("dash0_xx_")]+" token", func(t *testing.T) {
+			client, err := NewClient(
+				WithApiUrl("https://api.example.com"),
+				WithAuthToken(authToken),
+			)
+
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if client == nil {
+				t.Fatal("expected client to be created")
+			}
+		})
+	}
 
 	t.Run("accepts valid auth token", func(t *testing.T) {
 		client, err := NewClient(

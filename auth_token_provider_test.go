@@ -48,6 +48,15 @@ func TestStaticAuthTokenProvider(t *testing.T) {
 	})
 }
 
+func TestValidateAuthTokenErrorListsEveryPrefix(t *testing.T) {
+	err := validateAuthToken("invalid_token")
+	if err == nil {
+		t.Fatal("expected an error")
+	}
+	want := `dash0: auth token must start with "auth_", "dash0_at_", "dash0_sk_", or "dash0_pk_"`
+	assertEqual(t, "error", err.Error(), want)
+}
+
 func TestValidateAuthToken(t *testing.T) {
 	tests := []struct {
 		name      string
@@ -56,12 +65,17 @@ func TestValidateAuthToken(t *testing.T) {
 	}{
 		{name: "static token prefix", authToken: "auth_abc123"},
 		{name: "OAuth access token prefix", authToken: "dash0_at_abc123"},
+		{name: "secret token prefix", authToken: "dash0_sk_AbC1234xyz"},
+		{name: "public token prefix", authToken: "dash0_pk_AbC1234xyz"},
 		{name: "prefix only", authToken: "auth_"},
 		{name: "empty", authToken: "", wantErr: "auth token is empty"},
 		{name: "no recognized prefix", authToken: "abc123", wantErr: "must start with"},
 		{name: "prefix not at the start", authToken: "xauth_abc123", wantErr: "must start with"},
 		{name: "wrong case", authToken: "AUTH_abc123", wantErr: "must start with"},
 		{name: "bearer prefix included", authToken: "Bearer auth_abc", wantErr: "must start with"},
+		{name: "other Dash0 credential prefix", authToken: "dash0_rt_abc123", wantErr: "must start with"},
+		{name: "unregistered Dash0 tag", authToken: "dash0_xx_abc123", wantErr: "must start with"},
+		{name: "secret prefix in wrong case", authToken: "DASH0_SK_abc123", wantErr: "must start with"},
 	}
 
 	for _, tc := range tests {

@@ -131,6 +131,24 @@ func TestAuthTransport(t *testing.T) {
 		assertEqual(t, "Authorization", base.authHeaders[0], "Bearer auth_static")
 	})
 
+	for _, authToken := range []string{"dash0_sk_AbC1234secret", "dash0_pk_AbC1234public"} {
+		t.Run("sends a "+authToken[:len("dash0_xx_")]+" token from the provider", func(t *testing.T) {
+			base := &recordingRoundTripper{}
+			transport := newTestAuthTransport(t, base, StaticAuthTokenProvider(authToken))
+
+			resp, err := transport.RoundTrip(newTestRequest(t, http.MethodGet, ""))
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			discardResponse(resp)
+
+			if len(base.authHeaders) != 1 {
+				t.Fatalf("base saw %d requests, want 1", len(base.authHeaders))
+			}
+			assertEqual(t, "Authorization", base.authHeaders[0], "Bearer "+authToken)
+		})
+	}
+
 	t.Run("asks the provider for a token on every request", func(t *testing.T) {
 		// This is the regression test for the reported bug: a client built once
 		// and used for a long paginated operation must not keep re-sending the
