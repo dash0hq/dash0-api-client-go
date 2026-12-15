@@ -104,6 +104,16 @@ OTLP requests use the same HTTP client, retry logic, and rate limiting as the RE
 
 `NewClient` requires `WithAuthToken` and at least one of `WithApiUrl` or `WithOtlpEndpoint`. REST API methods (dashboards, check rules, etc.) require `WithApiUrl`; OTLP methods (`SendTraces`, `SendMetrics`, `SendLogs`) require `WithOtlpEndpoint`. Calling a method whose endpoint was not configured returns an error.
 
+### Auth tokens
+
+The client checks only the shape of an auth token, so a new Dash0 token type works without a client release:
+
+- It rejects an empty token, a token with leading or trailing whitespace (such as a newline read from a file), and a token that starts with `Bearer `.
+- It rejects a public token (`dash0_pk_`) on Dash0 API requests with `ErrPublicAuthToken`, because public tokens only send Web SDK data. `NewClient` already returns this error for a public token passed with `WithAuthToken` when `WithApiUrl` is set. OTLP requests accept public tokens.
+- It sends any other token. When the API answers 401 and the token does not start with `auth_`, `dash0_sk_`, or `dash0_at_`, the `APIError` carries a `Hint` saying so.
+
+The `AuthTokenPrefix*` constants name the known prefixes.
+
 ## Automatic Retries
 
 The client automatically retries failed requests with exponential backoff:

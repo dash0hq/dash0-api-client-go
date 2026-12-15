@@ -2,6 +2,7 @@ package dash0
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 )
@@ -16,9 +17,11 @@ import (
 // [MaxConcurrentRequests] requests in parallel, and each one asks for a token.
 type AuthTokenProvider interface {
 	// AuthToken returns the bearer token to authenticate the next request.
-	// The returned token must start with one of the AuthTokenPrefix*
-	// constants; the client rejects anything else before the request leaves
-	// the process.
+	// The client checks only the token's shape before the request leaves the
+	// process: it rejects an empty token, surrounding whitespace, and a
+	// leading "Bearer " scheme. It also rejects a public token
+	// ([AuthTokenPrefixPublic]) on Dash0 API requests, because the API never
+	// accepts one. Any other prefix is sent, and the Dash0 API decides.
 	AuthToken(ctx context.Context) (string, error)
 }
 
@@ -69,9 +72,10 @@ func (p staticAuthTokenProvider) AuthToken(context.Context) (string, error) {
 	return string(p), nil
 }
 
-// Auth token prefixes. Every Dash0 credential carries one of these, and callers
-// that validate a token before handing it over should compare against them
-// rather than repeating the literals.
+// Auth token prefixes. The client does not require a token to carry one of
+// them; it uses them to reject public tokens on API requests and to explain a
+// 401 for a token that carries none. Callers that inspect a token should
+// compare against these constants rather than repeating the literals.
 const (
 	// AuthTokenPrefixStatic marks a long-lived organization token, created in
 	// the Dash0 settings UI.
@@ -84,26 +88,55 @@ const (
 	AuthTokenPrefixSecret = "dash0_sk_"
 	// AuthTokenPrefixPublic marks a public organization token, which may be
 	// embedded in web pages and only sends Web SDK telemetry.
-	// The Dash0 API rejects it.
+	// The Dash0 API rejects it, so the client refuses to send it there.
 	AuthTokenPrefixPublic = "dash0_pk_"
 )
 
-// validateAuthToken rejects a token whose shape cannot be a Dash0 credential.
-//
-// Checking at the point of use turns a would-be 401 from the server into an
-// actionable local error, which matters most for provider-supplied tokens: the
-// caller never sees those values, so an empty or malformed one is otherwise
-// indistinguishable from a genuine authentication failure.
+// ErrPublicAuthToken is returned when a public token ([AuthTokenPrefixPublic])
+// would be sent to the Dash0 API, by [NewClient] for a token passed with
+// [WithAuthToken] and on the request for a provider-supplied one.
+var ErrPublicAuthToken = errors.New("dash0: public tokens (" + AuthTokenPrefixPublic +
+	") only send Web SDK data, and the Dash0 API rejects them; use a secret token (" +
+	AuthTokenPrefixSecret + " or " + AuthTokenPrefixStatic + ")")
+
+// knownAPIAuthTokenPrefixes are the prefixes of tokens the Dash0 API accepts.
+var knownAPIAuthTokenPrefixes = []string{AuthTokenPrefixStatic, AuthTokenPrefixSecret, AuthTokenPrefixOAuth}
+
+// unknownAuthTokenPrefixHint is added to the [APIError] of a 401 whose token
+// carries none of [knownAPIAuthTokenPrefixes].
+var unknownAuthTokenPrefixHint = fmt.Sprintf(
+	"the auth token does not start with a known Dash0 prefix (%s); check that it is a Dash0 auth token",
+	strings.Join(knownAPIAuthTokenPrefixes, ", "))
+
+// validateAuthToken rejects a token whose shape cannot be a valid credential.
+// It deliberately accepts any prefix, so a new Dash0 token type works without a
+// client release.
 func validateAuthToken(authToken string) error {
 	if authToken == "" {
 		return fmt.Errorf("dash0: auth token is empty")
 	}
-	if !strings.HasPrefix(authToken, AuthTokenPrefixStatic) &&
-		!strings.HasPrefix(authToken, AuthTokenPrefixOAuth) &&
-		!strings.HasPrefix(authToken, AuthTokenPrefixSecret) &&
-		!strings.HasPrefix(authToken, AuthTokenPrefixPublic) {
-		return fmt.Errorf("dash0: auth token must start with %q, %q, %q, or %q",
-			AuthTokenPrefixStatic, AuthTokenPrefixOAuth, AuthTokenPrefixSecret, AuthTokenPrefixPublic)
+	if strings.TrimSpace(authToken) != authToken {
+		return fmt.Errorf("dash0: auth token has leading or trailing whitespace; remove it, for example a newline read from a file")
+	}
+	if len(authToken) >= len("Bearer ") && strings.EqualFold(authToken[:len("Bearer ")], "Bearer ") {
+		return fmt.Errorf(`dash0: auth token starts with "Bearer "; pass the token alone, the client adds the scheme`)
 	}
 	return nil
+}
+
+// validateAPIAuthToken rejects a token that the Dash0 API never accepts.
+func validateAPIAuthToken(authToken string) error {
+	if strings.HasPrefix(authToken, AuthTokenPrefixPublic) {
+		return ErrPublicAuthToken
+	}
+	return nil
+}
+
+func hasKnownAPIAuthTokenPrefix(authToken string) bool {
+	for _, prefix := range knownAPIAuthTokenPrefixes {
+		if strings.HasPrefix(authToken, prefix) {
+			return true
+		}
+	}
+	return false
 }

@@ -26,7 +26,7 @@ func (c *client) sendOTLP(ctx context.Context, path string, body []byte, dataset
 	url := strings.TrimRight(c.config.otlpEndpoint, "/") + path
 
 	req, err := http.NewRequestWithContext(
-		withIdempotent(ctx),
+		withOTLP(withIdempotent(ctx)),
 		http.MethodPost,
 		url,
 		bytes.NewReader(body),

@@ -2,6 +2,7 @@ package dash0
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"testing"
 )
@@ -48,15 +49,6 @@ func TestStaticAuthTokenProvider(t *testing.T) {
 	})
 }
 
-func TestValidateAuthTokenErrorListsEveryPrefix(t *testing.T) {
-	err := validateAuthToken("invalid_token")
-	if err == nil {
-		t.Fatal("expected an error")
-	}
-	want := `dash0: auth token must start with "auth_", "dash0_at_", "dash0_sk_", or "dash0_pk_"`
-	assertEqual(t, "error", err.Error(), want)
-}
-
 func TestValidateAuthToken(t *testing.T) {
 	tests := []struct {
 		name      string
@@ -68,14 +60,15 @@ func TestValidateAuthToken(t *testing.T) {
 		{name: "secret token prefix", authToken: "dash0_sk_AbC1234xyz"},
 		{name: "public token prefix", authToken: "dash0_pk_AbC1234xyz"},
 		{name: "prefix only", authToken: "auth_"},
+		{name: "future Dash0 token type", authToken: "dash0_xx_abc123"},
+		{name: "no Dash0 prefix", authToken: "abc123"},
 		{name: "empty", authToken: "", wantErr: "auth token is empty"},
-		{name: "no recognized prefix", authToken: "abc123", wantErr: "must start with"},
-		{name: "prefix not at the start", authToken: "xauth_abc123", wantErr: "must start with"},
-		{name: "wrong case", authToken: "AUTH_abc123", wantErr: "must start with"},
-		{name: "bearer prefix included", authToken: "Bearer auth_abc", wantErr: "must start with"},
-		{name: "other Dash0 credential prefix", authToken: "dash0_rt_abc123", wantErr: "must start with"},
-		{name: "unregistered Dash0 tag", authToken: "dash0_xx_abc123", wantErr: "must start with"},
-		{name: "secret prefix in wrong case", authToken: "DASH0_SK_abc123", wantErr: "must start with"},
+		{name: "leading space", authToken: " auth_abc123", wantErr: "whitespace"},
+		{name: "trailing newline", authToken: "auth_abc123\n", wantErr: "whitespace"},
+		{name: "trailing CRLF", authToken: "auth_abc123\r\n", wantErr: "whitespace"},
+		{name: "leading tab", authToken: "\tdash0_sk_abc123", wantErr: "whitespace"},
+		{name: "bearer scheme included", authToken: "Bearer auth_abc", wantErr: `"Bearer "`},
+		{name: "lowercase bearer scheme included", authToken: "bearer dash0_sk_abc", wantErr: `"Bearer "`},
 	}
 
 	for _, tc := range tests {
@@ -94,5 +87,54 @@ func TestValidateAuthToken(t *testing.T) {
 				t.Errorf("error = %q, want it to contain %q", err, tc.wantErr)
 			}
 		})
+	}
+}
+
+// TestValidateAuthTokenAcceptsNearMisses guards against reintroducing a prefix
+// allow-list: tokens that merely look like a known prefix reach the API, which
+// decides, and a 401 then carries the unknown-prefix hint.
+func TestValidateAuthTokenAcceptsNearMisses(t *testing.T) {
+	for _, authToken := range []string{"DASH0_SK_abc123", "dash0_rt_abc123", "dash0_xx_abc123", "AUTH_abc123", "xauth_abc123"} {
+		t.Run(authToken, func(t *testing.T) {
+			if err := validateAuthToken(authToken); err != nil {
+				t.Errorf("validateAuthToken: unexpected error: %v", err)
+			}
+			if err := validateAPIAuthToken(authToken); err != nil {
+				t.Errorf("validateAPIAuthToken: unexpected error: %v", err)
+			}
+			if hasKnownAPIAuthTokenPrefix(authToken) {
+				t.Error("hasKnownAPIAuthTokenPrefix = true, want false so a 401 carries the hint")
+			}
+		})
+	}
+}
+
+func TestValidateAPIAuthToken(t *testing.T) {
+	t.Run("rejects a public token", func(t *testing.T) {
+		err := validateAPIAuthToken("dash0_pk_AbC1234xyz")
+		if !errors.Is(err, ErrPublicAuthToken) {
+			t.Fatalf("error = %v, want ErrPublicAuthToken", err)
+		}
+		for _, want := range []string{"dash0_pk_", "Web SDK", "dash0_sk_"} {
+			if !strings.Contains(err.Error(), want) {
+				t.Errorf("error = %q, want it to mention %q", err, want)
+			}
+		}
+	})
+
+	for _, authToken := range []string{"auth_abc123", "dash0_at_abc123", "dash0_sk_abc123", "dash0_xx_abc123"} {
+		t.Run("accepts "+authToken, func(t *testing.T) {
+			if err := validateAPIAuthToken(authToken); err != nil {
+				t.Errorf("unexpected error: %v", err)
+			}
+		})
+	}
+}
+
+func TestHasKnownAPIAuthTokenPrefix(t *testing.T) {
+	for _, authToken := range []string{"auth_abc123", "dash0_at_abc123", "dash0_sk_abc123"} {
+		if !hasKnownAPIAuthTokenPrefix(authToken) {
+			t.Errorf("hasKnownAPIAuthTokenPrefix(%q) = false, want true", authToken)
+		}
 	}
 }

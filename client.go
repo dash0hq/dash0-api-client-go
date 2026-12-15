@@ -269,6 +269,11 @@ func NewClient(opts ...ClientOption) (Client, error) {
 		if err := validateAuthToken(cfg.authToken); err != nil {
 			return nil, err
 		}
+		if cfg.apiUrl != "" {
+			if err := validateAPIAuthToken(cfg.authToken); err != nil {
+				return nil, err
+			}
+		}
 		cfg.authTokenProvider = StaticAuthTokenProvider(cfg.authToken)
 	}
 
