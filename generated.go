@@ -328,6 +328,57 @@ func (e AgenticWorkflowNotificationEvent) Valid() bool {
 	}
 }
 
+// Defines values for AgenticWorkflowRequiredConnector.
+const (
+	AgenticWorkflowRequiredConnectorBitbucketUser AgenticWorkflowRequiredConnector = "bitbucket:user"
+	AgenticWorkflowRequiredConnectorChatOrg       AgenticWorkflowRequiredConnector = "chat:org"
+	AgenticWorkflowRequiredConnectorGithubOrg     AgenticWorkflowRequiredConnector = "github:org"
+	AgenticWorkflowRequiredConnectorGithubUser    AgenticWorkflowRequiredConnector = "github:user"
+	AgenticWorkflowRequiredConnectorGitlabUser    AgenticWorkflowRequiredConnector = "gitlab:user"
+	AgenticWorkflowRequiredConnectorJiraCloudUser AgenticWorkflowRequiredConnector = "jira_cloud:user"
+	AgenticWorkflowRequiredConnectorLinearOrg     AgenticWorkflowRequiredConnector = "linear:org"
+	AgenticWorkflowRequiredConnectorLinearUser    AgenticWorkflowRequiredConnector = "linear:user"
+	AgenticWorkflowRequiredConnectorSlackOrg      AgenticWorkflowRequiredConnector = "slack:org"
+	AgenticWorkflowRequiredConnectorVcsOrg        AgenticWorkflowRequiredConnector = "vcs:org"
+	AgenticWorkflowRequiredConnectorVcsUser       AgenticWorkflowRequiredConnector = "vcs:user"
+	AgenticWorkflowRequiredConnectorWorkOrg       AgenticWorkflowRequiredConnector = "work:org"
+	AgenticWorkflowRequiredConnectorWorkUser      AgenticWorkflowRequiredConnector = "work:user"
+)
+
+// Valid indicates whether the value is a known member of the AgenticWorkflowRequiredConnector enum.
+func (e AgenticWorkflowRequiredConnector) Valid() bool {
+	switch e {
+	case AgenticWorkflowRequiredConnectorBitbucketUser:
+		return true
+	case AgenticWorkflowRequiredConnectorChatOrg:
+		return true
+	case AgenticWorkflowRequiredConnectorGithubOrg:
+		return true
+	case AgenticWorkflowRequiredConnectorGithubUser:
+		return true
+	case AgenticWorkflowRequiredConnectorGitlabUser:
+		return true
+	case AgenticWorkflowRequiredConnectorJiraCloudUser:
+		return true
+	case AgenticWorkflowRequiredConnectorLinearOrg:
+		return true
+	case AgenticWorkflowRequiredConnectorLinearUser:
+		return true
+	case AgenticWorkflowRequiredConnectorSlackOrg:
+		return true
+	case AgenticWorkflowRequiredConnectorVcsOrg:
+		return true
+	case AgenticWorkflowRequiredConnectorVcsUser:
+		return true
+	case AgenticWorkflowRequiredConnectorWorkOrg:
+		return true
+	case AgenticWorkflowRequiredConnectorWorkUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgenticWorkflowTriggerDelivery.
 const (
 	AgenticWorkflowTriggerDeliveryContinue AgenticWorkflowTriggerDelivery = "continue"
@@ -3774,6 +3825,7 @@ const (
 	GithubDeploymentId             GitHubTriggerVariableName = "github.deployment.id"
 	GithubDeploymentStatusState    GitHubTriggerVariableName = "github.deployment_status.state"
 	GithubInstallationId           GitHubTriggerVariableName = "github.installation.id"
+	GithubPullRequestMerged        GitHubTriggerVariableName = "github.pull_request.merged"
 	GithubPullRequestNumber        GitHubTriggerVariableName = "github.pull_request.number"
 	GithubPushBranch               GitHubTriggerVariableName = "github.push.branch"
 	GithubPushChangedFiles         GitHubTriggerVariableName = "github.push.changed_files"
@@ -3837,6 +3889,8 @@ func (e GitHubTriggerVariableName) Valid() bool {
 	case GithubDeploymentStatusState:
 		return true
 	case GithubInstallationId:
+		return true
+	case GithubPullRequestMerged:
 		return true
 	case GithubPullRequestNumber:
 		return true
@@ -10321,6 +10375,57 @@ func (e ScheduledAgenticWorkflowTriggerKind) Valid() bool {
 	}
 }
 
+// Defines values for ScheduledSilenceApiVersion.
+const (
+	ScheduledSilenceApiVersionDash0Comv1alpha1 ScheduledSilenceApiVersion = "dash0.com/v1alpha1"
+)
+
+// Valid indicates whether the value is a known member of the ScheduledSilenceApiVersion enum.
+func (e ScheduledSilenceApiVersion) Valid() bool {
+	switch e {
+	case ScheduledSilenceApiVersionDash0Comv1alpha1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScheduledSilenceKind.
+const (
+	Dash0ScheduledSilence ScheduledSilenceKind = "Dash0ScheduledSilence"
+)
+
+// Valid indicates whether the value is a known member of the ScheduledSilenceKind enum.
+func (e ScheduledSilenceKind) Valid() bool {
+	switch e {
+	case Dash0ScheduledSilence:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScheduledSilenceState.
+const (
+	ScheduledSilenceStateActive    ScheduledSilenceState = "active"
+	ScheduledSilenceStateCompleted ScheduledSilenceState = "completed"
+	ScheduledSilenceStateScheduled ScheduledSilenceState = "scheduled"
+)
+
+// Valid indicates whether the value is a known member of the ScheduledSilenceState enum.
+func (e ScheduledSilenceState) Valid() bool {
+	switch e {
+	case ScheduledSilenceStateActive:
+		return true
+	case ScheduledSilenceStateCompleted:
+		return true
+	case ScheduledSilenceStateScheduled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ServiceStatistic.
 const (
 	ServiceStatisticCount        ServiceStatistic = "count"
@@ -10539,27 +10644,28 @@ func (e SignalToMetricsTargetDatasetMode) Valid() bool {
 
 // Defines values for SignalType.
 const (
-	SignalTypeAgent0Credits                 SignalType = "agent0Credits"
-	SignalTypeCodeAgentCommitters           SignalType = "codeAgentCommitters"
-	SignalTypeExtendedRetentionLogs         SignalType = "extendedRetentionLogs"
-	SignalTypeExtendedRetentionSpans        SignalType = "extendedRetentionSpans"
-	SignalTypeExtendedRetentionWebEvents    SignalType = "extendedRetentionWebEvents"
-	SignalTypeLogs                          SignalType = "logs"
-	SignalTypeMetricDataPoints              SignalType = "metricDataPoints"
-	SignalTypeProfiles                      SignalType = "profiles"
-	SignalTypeSessionReplays                SignalType = "sessionReplays"
-	SignalTypeSignalControlEdgeLogs         SignalType = "signalControlEdgeLogs"
-	SignalTypeSignalControlEdgeMetrics      SignalType = "signalControlEdgeMetrics"
-	SignalTypeSignalControlEdgeProfiles     SignalType = "signalControlEdgeProfiles"
-	SignalTypeSignalControlEdgeTraces       SignalType = "signalControlEdgeTraces"
-	SignalTypeSignalControlManagedLogs      SignalType = "signalControlManagedLogs"
-	SignalTypeSignalControlManagedMetrics   SignalType = "signalControlManagedMetrics"
-	SignalTypeSignalControlManagedProfiles  SignalType = "signalControlManagedProfiles"
-	SignalTypeSignalControlManagedTraces    SignalType = "signalControlManagedTraces"
-	SignalTypeSignalControlManagedWebEvents SignalType = "signalControlManagedWebEvents"
-	SignalTypeSpans                         SignalType = "spans"
-	SignalTypeSyntheticApiChecks            SignalType = "syntheticApiChecks"
-	SignalTypeWebEvents                     SignalType = "webEvents"
+	SignalTypeAgent0Credits                   SignalType = "agent0Credits"
+	SignalTypeCodeAgentCommitters             SignalType = "codeAgentCommitters"
+	SignalTypeExtendedRetentionLogs           SignalType = "extendedRetentionLogs"
+	SignalTypeExtendedRetentionSessionReplays SignalType = "extendedRetentionSessionReplays"
+	SignalTypeExtendedRetentionSpans          SignalType = "extendedRetentionSpans"
+	SignalTypeExtendedRetentionWebEvents      SignalType = "extendedRetentionWebEvents"
+	SignalTypeLogs                            SignalType = "logs"
+	SignalTypeMetricDataPoints                SignalType = "metricDataPoints"
+	SignalTypeProfiles                        SignalType = "profiles"
+	SignalTypeSessionReplays                  SignalType = "sessionReplays"
+	SignalTypeSignalControlEdgeLogs           SignalType = "signalControlEdgeLogs"
+	SignalTypeSignalControlEdgeMetrics        SignalType = "signalControlEdgeMetrics"
+	SignalTypeSignalControlEdgeProfiles       SignalType = "signalControlEdgeProfiles"
+	SignalTypeSignalControlEdgeTraces         SignalType = "signalControlEdgeTraces"
+	SignalTypeSignalControlManagedLogs        SignalType = "signalControlManagedLogs"
+	SignalTypeSignalControlManagedMetrics     SignalType = "signalControlManagedMetrics"
+	SignalTypeSignalControlManagedProfiles    SignalType = "signalControlManagedProfiles"
+	SignalTypeSignalControlManagedTraces      SignalType = "signalControlManagedTraces"
+	SignalTypeSignalControlManagedWebEvents   SignalType = "signalControlManagedWebEvents"
+	SignalTypeSpans                           SignalType = "spans"
+	SignalTypeSyntheticApiChecks              SignalType = "syntheticApiChecks"
+	SignalTypeWebEvents                       SignalType = "webEvents"
 )
 
 // Valid indicates whether the value is a known member of the SignalType enum.
@@ -10570,6 +10676,8 @@ func (e SignalType) Valid() bool {
 	case SignalTypeCodeAgentCommitters:
 		return true
 	case SignalTypeExtendedRetentionLogs:
+		return true
+	case SignalTypeExtendedRetentionSessionReplays:
 		return true
 	case SignalTypeExtendedRetentionSpans:
 		return true
@@ -12855,6 +12963,12 @@ type AgenticWorkflowAction string
 // sets another type, `managedAgentRef` or `version`, or sets the agent on a platform-owned
 // automation, is rejected with 400.
 type AgenticWorkflowAgent struct {
+	// ComplimentaryOf (Internal) The key of the Dash0-owned agent this `background` agent is a free copy of. Dash0 pays
+	// for its runs: they need no Agent0 credits and bill the organization nothing, and the
+	// organization can read their threads. Each run follows that agent's procedure. Set by
+	// Dash0 in the definition; absent on every other automation.
+	ComplimentaryOf *string `json:"complimentaryOf,omitempty"`
+
 	// ManagedAgentRef The key of the Dash0-owned managed agent definition this automation was created from.
 	// Set by Dash0; absent for `custom` agents.
 	ManagedAgentRef *string `json:"managedAgentRef,omitempty"`
@@ -12986,8 +13100,12 @@ type AgenticWorkflowGuardrails struct {
 	// affected. Naming a skill as `/name` in the prompt does not add it to this list.
 	AllowedSkills *[]string `json:"allowedSkills,omitempty"`
 
-	// AllowedTools Optionally restrict which tools are allowed. By default, all tools are allowed to be used. You can use the
-	// `*` character to allow all tools matching a pattern.
+	// AllowedTools Select tools by `namespace:name` or `namespace:*`. Dash0-owned managed and background runs use only
+	// this selection when the field is present; an empty list allows no tools from this list. Only Dash0-owned runs
+	// recognize `opencode:` selections. Use `opencode:*` or select `skill`, `read`, `bash`, `edit`,
+	// `glob`, `grep`, `list`, `todowrite`, `webfetch`, or `websearch` by name. Use `mcpTools` to select
+	// MCP tools. All runs use the default tool policy when this field is omitted. Other runs also use
+	// the default tool policy when this list is empty.
 	AllowedTools *[]string                   `json:"allowedTools,omitempty"`
 	Concurrency  *AgenticWorkflowConcurrency `json:"concurrency,omitempty"`
 
@@ -13003,12 +13121,27 @@ type AgenticWorkflowGuardrails struct {
 	// Set to "0s" to disable debounce. This setting does not enforce a cooldown between runs.
 	Debounce *Duration `json:"debounce,omitempty"`
 
+	// DeniedSkills Exclude custom skills from this automation run by name, even if `allowedSkills` lists them
+	// or the prompt names them as `/name`. Dash0's built-in skills are not affected.
+	DeniedSkills *[]string `json:"deniedSkills,omitempty"`
+
+	// DeniedTools Exclude Dash0 catalog tools from this automation run by `namespace:name` or `namespace:*`.
+	// Denials take precedence over both explicit selections and the default policy. A run cannot
+	// require a denied tool. Use `mcpTools` with `enabled: false` to exclude MCP tools.
+	DeniedTools *[]string `json:"deniedTools,omitempty"`
+
 	// McpTools Per-automation overrides for MCP server tools. Each entry sets whether a specific MCP
 	// tool is available to this automation, overriding the tool's enabled/disabled state in
 	// the organization's MCP integration settings. Tools not listed here fall back to their
 	// integration-settings default. This lets an automation enable a tool that is disabled in
 	// settings, or disable a tool that is enabled there, scoped to this automation only.
+	// Dash0-owned managed runs instead require each tool to be listed here with enabled: true
+	// and enabled in the organization's MCP integration settings. Unlisted tools are unavailable.
 	McpTools *[]AgenticWorkflowMcpTool `json:"mcpTools,omitempty"`
+
+	// RequiredConnectors Refuse to start unless every entry has an enabled, authorized connection available to the run.
+	// Connectors selected by the tool policy are optional unless required here. Requirements do not grant access.
+	RequiredConnectors *[]AgenticWorkflowRequiredConnector `json:"requiredConnectors,omitempty"`
 
 	// RequiredToolCalls Optionally enforce that the Agent0 automation has executed these tool calls. If the agent is concluding is
 	// automation, but hasn't called these tools, the agent receives a follow-up prompt to call these tools. This
@@ -13114,6 +13247,12 @@ type AgenticWorkflowNotifications struct {
 	// Destinations Notification destinations. When supplied on a write, replaces the legacy channel lists. Use an empty list to clear customer destinations.
 	Destinations *[]AgenticWorkflowNotificationDestination `json:"destinations,omitempty"`
 
+	// FollowAlertChannels When a failed check starts a Dash0 managed agent, its finding also goes to the channels the
+	// alert went to, whether label routing or the check rule picked them. `false` sends the finding only to
+	// `onSuccessChannels`, unless the check rule's own setting for the agent delivers to the alert's
+	// channels. Absent means `true`. Custom automations ignore it.
+	FollowAlertChannels *bool `json:"followAlertChannels,omitempty"`
+
 	// IncludeRunOutput When `true`, the notification for a successful run carries Agent0's final answer, and
 	// notification channels that support it show the answer with the notification. Absent or
 	// `false` keeps the notification as a status message with a link to the run.
@@ -13160,6 +13299,18 @@ type AgenticWorkflowPermission struct {
 type AgenticWorkflowPrompt struct {
 	User string `json:"user"`
 }
+
+// AgenticWorkflowRequiredConnector `:user` requires the acting user's credential. `:org` requires a connection shared by the organization.
+// `vcs:user` accepts GitHub, GitLab, or Bitbucket; `vcs:org` accepts GitHub.
+// `work:user` accepts Linear or Jira Cloud; `work:org` accepts Linear.
+// `chat:org` accepts Slack.
+// GitHub provides only one scope per organization. If GitHub user connections are enabled,
+// use `github:user` or `vcs:user`; a GitHub App installation cannot satisfy an organization-scope requirement in that mode.
+// Linear also provides only one scope per organization. With Linear user connections enabled, Linear can satisfy
+// `linear:user` or `work:user`, but cannot satisfy `linear:org` or `work:org`. With user connections disabled,
+// Linear can satisfy only the organization-scope requirements.
+// MCP servers are selected separately through `mcpTools`.
+type AgenticWorkflowRequiredConnector string
 
 // AgenticWorkflowResponse defines model for AgenticWorkflowResponse.
 type AgenticWorkflowResponse = AgenticWorkflowDefinition
@@ -14522,8 +14673,9 @@ type BillingUsageItemGroup struct {
 	//   `extendedRetentionSpans`.
 	// - `webEvents`: `webEvents`, `signalControlManagedWebEvents` and `extendedRetentionWebEvents`.
 	// - `profiles`: `profiles`, `signalControlEdgeProfiles` and `signalControlManagedProfiles`.
-	// - `syntheticApiChecks`, `sessionReplays`, `agent0Credits` and `codeAgentCommitters`: only
-	//   the signal type of the same name.
+	// - `sessionReplays`: `sessionReplays` and `extendedRetentionSessionReplays`.
+	// - `syntheticApiChecks`, `agent0Credits` and `codeAgentCommitters`: only the signal type of
+	//   the same name.
 	Family *SkuFamily `json:"family,omitempty"`
 
 	// Items The pricing tiers of this signal type, and the `unbilled` item when some usage was
@@ -15464,8 +15616,8 @@ type DynamicForecastItem struct {
 	// the baseline. The first row takes the rounding remainder. Thus the rows sum to
 	// `projectedUsage` and `projectedCost`. A dataset with zero or negative baseline usage,
 	// such as from a usage correction, gets no row, so the rows sum to `baselineUsage` only
-	// when no dataset has a negative baseline. With `dataset`, only the row of that dataset
-	// is returned.
+	// when no dataset has a negative baseline. With `datasets`, only the rows of the given
+	// datasets are returned, and they sum to the item narrowed to those datasets.
 	Breakdown *[]DynamicForecastBreakdownRow `json:"breakdown,omitempty"`
 
 	// ExtensionDays Days of retention beyond the included 30 days, for example 30 for `storage60days`.
@@ -15483,8 +15635,9 @@ type DynamicForecastItem struct {
 	//   `extendedRetentionSpans`.
 	// - `webEvents`: `webEvents`, `signalControlManagedWebEvents` and `extendedRetentionWebEvents`.
 	// - `profiles`: `profiles`, `signalControlEdgeProfiles` and `signalControlManagedProfiles`.
-	// - `syntheticApiChecks`, `sessionReplays`, `agent0Credits` and `codeAgentCommitters`: only
-	//   the signal type of the same name.
+	// - `sessionReplays`: `sessionReplays` and `extendedRetentionSessionReplays`.
+	// - `syntheticApiChecks`, `agent0Credits` and `codeAgentCommitters`: only the signal type of
+	//   the same name.
 	Family *SkuFamily `json:"family,omitempty"`
 
 	// ProjectedCost Cost of the projected usage at the organization's rates, in US dollars as a decimal
@@ -15507,9 +15660,9 @@ type DynamicForecastItem struct {
 	// Tiers The projected usage split across the pricing tiers of this signal type, from the
 	// lowest tier to the highest. A signal type with a price has all its tiers, also tiers
 	// without usage, so the unit prices are always available. Empty when the signal type
-	// has no price. With `dataset`, the tier ranges stay those of the organization's volume,
-	// and each tier carries the dataset's share of the organization's usage and cost in that
-	// tier. The tiers sum to the item.
+	// has no price. With `datasets`, the tier ranges stay those of the organization's volume,
+	// and each tier carries the given datasets' share of the organization's usage and cost in
+	// that tier. The tiers sum to the item.
 	Tiers []ForecastTierProjection `json:"tiers"`
 }
 
@@ -16330,7 +16483,7 @@ type GetOrganizationBillingUsageResponse struct {
 	// one group per signal kind with usage. `/api/billing/usage` leaves out signal types that
 	// Dash0 has not released yet. It also leaves out a signal type that is no longer billed, such as
 	// `codeAgentCommitters`, when the type has no usage in the period, and always when the
-	// request sets `dataset`, because the usage of such a type has no dataset of its own.
+	// request sets `datasets` or `dataset`, because the usage of such a type has no dataset of its own.
 	ItemGroup []BillingUsageItemGroup `json:"itemGroup"`
 
 	// PeriodEnd The `periodEnd` of the request (exclusive).
@@ -17892,6 +18045,8 @@ type GitHubReleaseAgenticWorkflowTriggerKind string
 //   - `github.pull_request.number`: The pull request number. Present on pull-request, review,
 //     review-comment, and issue-comment triggers (when the comment is on a PR; these are the
 //     triggers that can continue an agent by PR).
+//   - `github.pull_request.merged`: `true` when the pull request was merged. Present only on the
+//     pull-request trigger for a merged pull request; GitHub reports a merge as the action `closed`.
 //   - `github.deployment.id`: The deployment id. Present on deployment and deployment-status
 //     triggers; routes "continue" triggers back to the agent thread owning the deployment.
 //   - `github.deployment.environment`: The deployment environment (e.g., `production`). Present
@@ -18901,8 +19056,9 @@ type InvoiceSignalTypeCost struct {
 	//   `extendedRetentionSpans`.
 	// - `webEvents`: `webEvents`, `signalControlManagedWebEvents` and `extendedRetentionWebEvents`.
 	// - `profiles`: `profiles`, `signalControlEdgeProfiles` and `signalControlManagedProfiles`.
-	// - `syntheticApiChecks`, `sessionReplays`, `agent0Credits` and `codeAgentCommitters`: only
-	//   the signal type of the same name.
+	// - `sessionReplays`: `sessionReplays` and `extendedRetentionSessionReplays`.
+	// - `syntheticApiChecks`, `agent0Credits` and `codeAgentCommitters`: only the signal type of
+	//   the same name.
 	Family *SkuFamily `json:"family,omitempty"`
 
 	// GrossAmount Usage of this signal type times the organization's rates.
@@ -24103,6 +24259,225 @@ type ScheduledAgenticWorkflowTriggerSpec struct {
 	Cron string `json:"cron"`
 }
 
+// ScheduledSilenceAnnotations Resource annotations. Keys prefixed with `dash0.com/` are reserved for Dash0-managed metadata. The server
+// sets the timestamp annotations, `dash0.com/created-by`, `dash0.com/creator-name` and
+// `dash0.com/creator-avatar-url`, and ignores them on write. `dash0.com/display-name` is the one reserved key that a caller can set. Any other key is a user-defined annotation, which the server stores and
+// returns on read. At most 50 user-defined annotations are allowed.
+type ScheduledSilenceAnnotations struct {
+	// Dash0ComcreatedAt Timestamp when the Scheduled Silence was created.
+	Dash0ComcreatedAt *time.Time `json:"dash0.com/created-at,omitempty"`
+
+	// Dash0ComcreatedBy The Dash0 user ID of the user who created the Scheduled Silence. Absent when an API token created it.
+	Dash0ComcreatedBy *string `json:"dash0.com/created-by,omitempty"`
+
+	// Dash0ComcreatorAvatarUrl Avatar URL of the user in `dash0.com/created-by`. The server sets it on every read and ignores it on write.
+	Dash0ComcreatorAvatarUrl *string `json:"dash0.com/creator-avatar-url,omitempty"`
+
+	// Dash0ComcreatorName Display name of the creator: the first and last name of the user in `dash0.com/created-by`, or their email. Without `dash0.com/created-by`, the name of the token that created the Scheduled Silence. The server sets it on every read and ignores it on write.
+	Dash0ComcreatorName *string `json:"dash0.com/creator-name,omitempty"`
+
+	// Dash0ComdeletedAt Soft-delete timestamp. Present when the Scheduled Silence was deleted and not yet purged.
+	Dash0ComdeletedAt *time.Time `json:"dash0.com/deleted-at,omitempty"`
+
+	// Dash0ComdisplayName Optional human-readable title of the Scheduled Silence, up to 256 characters. The server stores it as sent. Each occurrence Silence takes it as its name. Without it, each occurrence Silence takes `metadata.name`. A blank value counts as absent.
+	Dash0ComdisplayName *string `json:"dash0.com/display-name,omitempty"`
+
+	// Dash0ComupdatedAt Timestamp of the last update.
+	Dash0ComupdatedAt    *time.Time        `json:"dash0.com/updated-at,omitempty"`
+	AdditionalProperties map[string]string `json:"-"`
+}
+
+// ScheduledSilenceApiVersion Version of the Scheduled Silence document format. A write with another value is rejected.
+type ScheduledSilenceApiVersion string
+
+// ScheduledSilenceCurrentOccurrence defines model for ScheduledSilenceCurrentOccurrence.
+type ScheduledSilenceCurrentOccurrence struct {
+	// End End in UTC.
+	End time.Time `json:"end"`
+
+	// Start Start in UTC.
+	Start time.Time `json:"start"`
+}
+
+// ScheduledSilenceDefinition A Scheduled Silence: a failed-checks filter, a schedule and an IANA time zone. For each occurrence, Dash0 writes one Silence that mutes the matching failed checks while the occurrence runs.
+type ScheduledSilenceDefinition struct {
+	// ApiVersion Version of the Scheduled Silence document format. A write with another value is rejected.
+	ApiVersion ScheduledSilenceApiVersion `json:"apiVersion"`
+	Kind       ScheduledSilenceKind       `json:"kind"`
+	Metadata   ScheduledSilenceMetadata   `json:"metadata"`
+
+	// Spec A failed check is silenced during an occurrence when it matches all criteria of `filter`.
+	Spec ScheduledSilenceSpec `json:"spec"`
+
+	// Status Computed at the time of the read, read-only, and ignored on write.
+	Status *ScheduledSilenceStatus `json:"status,omitempty"`
+}
+
+// ScheduledSilenceKind defines model for ScheduledSilenceKind.
+type ScheduledSilenceKind string
+
+// ScheduledSilenceLabels Resource labels. Keys prefixed with `dash0.com/` are reserved for Dash0-managed metadata, and the server
+// ignores reserved or blank keys from the caller. Any other key is a user-defined label, which the server
+// stores and returns on read. At most 50 user-defined labels are allowed.
+type ScheduledSilenceLabels struct {
+	// Dash0Comdataset Dataset this Scheduled Silence belongs to. Defaults to the default dataset when absent.
+	Dash0Comdataset *string `json:"dash0.com/dataset,omitempty"`
+
+	// Dash0Comid Unique internal ID of the Scheduled Silence. Set by the server on creation. Do not set it.
+	Dash0Comid *string `json:"dash0.com/id,omitempty"`
+
+	// Dash0Comorigin External identifier for API-managed resources, for example a Terraform resource ID. Immutable after create.
+	Dash0Comorigin *string `json:"dash0.com/origin,omitempty"`
+
+	// Dash0Comsource Origin of a Dash0 resource, derived from `dash0.com/origin` on read.
+	// - `ui`: created interactively in the Dash0 UI.
+	// - `terraform`: managed via the Dash0 Terraform provider.
+	// - `operator`: managed via the Dash0 Kubernetes operator.
+	// - `dash0-cli`: managed via the Dash0 CLI.
+	// - `platform`: owned by Dash0 rather than by anyone in your organization. Covers both
+	//   resources Dash0 generates from another resource you own (the recording rules an SLO
+	//   produces) and resources Dash0 ships with the product (the built-in views).
+	// - `identity-provider`: a team whose membership Dash0 keeps in sync with a directory
+	//   group from the organization's identity provider. Membership edits made by hand
+	//   revert on the next reconcile.
+	// - `api`: created directly through the API, and the fallback for any origin whose
+	//   prefix is not recognized.
+	//
+	// New values may be added over time. Treat an unrecognized value as `api`
+	// rather than rejecting the response.
+	Dash0Comsource *CrdSource `json:"dash0.com/source,omitempty"`
+
+	// Dash0Comversion Current version of the Scheduled Silence. An update can send it to prevent conflicting writes.
+	Dash0Comversion      *string           `json:"dash0.com/version,omitempty"`
+	AdditionalProperties map[string]string `json:"-"`
+}
+
+// ScheduledSilenceListResponse defines model for ScheduledSilenceListResponse.
+type ScheduledSilenceListResponse struct {
+	HasMore           *bool                        `json:"hasMore,omitempty"`
+	ScheduledSilences []ScheduledSilenceDefinition `json:"scheduledSilences"`
+
+	// Total Number of Scheduled Silences matching the request filters, ignoring pagination.
+	Total *int `json:"total,omitempty"`
+}
+
+// ScheduledSilenceMetadata defines model for ScheduledSilenceMetadata.
+type ScheduledSilenceMetadata struct {
+	// Annotations Resource annotations. Keys prefixed with `dash0.com/` are reserved for Dash0-managed metadata. The server
+	// sets the timestamp annotations, `dash0.com/created-by`, `dash0.com/creator-name` and
+	// `dash0.com/creator-avatar-url`, and ignores them on write. `dash0.com/display-name` is the one reserved key that a caller can set. Any other key is a user-defined annotation, which the server stores and
+	// returns on read. At most 50 user-defined annotations are allowed.
+	Annotations *ScheduledSilenceAnnotations `json:"annotations,omitempty"`
+
+	// Labels Resource labels. Keys prefixed with `dash0.com/` are reserved for Dash0-managed metadata, and the server
+	// ignores reserved or blank keys from the caller. Any other key is a user-defined label, which the server
+	// stores and returns on read. At most 50 user-defined labels are allowed.
+	Labels *ScheduledSilenceLabels `json:"labels,omitempty"`
+
+	// Name Name of the Scheduled Silence: an RFC 1123 subdomain name of up to 253 characters, as Kubernetes requires. It is not unique, and it is immutable after create. A create without a name gets one from the filter values and a hash of the filter. An update without a name keeps the stored name, and an update with a different name is rejected. A read always returns it.
+	Name *ScheduledSilenceName `json:"name,omitempty"`
+}
+
+// ScheduledSilenceName Name of the Scheduled Silence: an RFC 1123 subdomain name of up to 253 characters, as Kubernetes requires. It is not unique, and it is immutable after create. A create without a name gets one from the filter values and a hash of the filter. An update without a name keeps the stored name, and an update with a different name is rejected. A read always returns it.
+type ScheduledSilenceName = string
+
+// ScheduledSilenceNextOccurrence defines model for ScheduledSilenceNextOccurrence.
+type ScheduledSilenceNextOccurrence struct {
+	// End End in UTC.
+	End time.Time `json:"end"`
+
+	// Start Start in UTC.
+	Start time.Time `json:"start"`
+}
+
+// ScheduledSilenceOccurrence defines model for ScheduledSilenceOccurrence.
+type ScheduledSilenceOccurrence struct {
+	// Date Local date of the occurrence in `timeZone`. A skip date names this date.
+	Date openapi_types.Date `json:"date"`
+
+	// End End in UTC.
+	End time.Time `json:"end"`
+
+	// Skipped True when a skip date removes the occurrence. A skipped occurrence silences nothing.
+	Skipped bool `json:"skipped"`
+
+	// Start Start in UTC.
+	Start time.Time `json:"start"`
+}
+
+// ScheduledSilencePreviewRequest The schedule to preview, at the top level of the body. A full Scheduled Silence body holds the schedule under `spec` and returns 400.
+type ScheduledSilencePreviewRequest struct {
+	// Schedule When the occurrences run. The field names follow JSCalendar (RFC 8984), and the recurrence rule follows RFC 5545.
+	Schedule ScheduledSilenceSchedule `json:"schedule"`
+}
+
+// ScheduledSilencePreviewResponse defines model for ScheduledSilencePreviewResponse.
+type ScheduledSilencePreviewResponse struct {
+	// From Start of the window, the time of the request.
+	From time.Time `json:"from"`
+
+	// Occurrences The occurrences that overlap the window, in start order. Empty when no occurrence overlaps the window.
+	Occurrences []ScheduledSilenceOccurrence `json:"occurrences"`
+
+	// TimeZone IANA time zone of the schedule. `UTC` when the request has none.
+	TimeZone string `json:"timeZone"`
+
+	// To End of the window.
+	To time.Time `json:"to"`
+}
+
+// ScheduledSilenceSchedule When the occurrences run. The field names follow JSCalendar (RFC 8984), and the recurrence rule follows RFC 5545.
+type ScheduledSilenceSchedule struct {
+	// Duration Elapsed length of each occurrence, as a Prometheus duration such as `30m`, `4h` or `1d`. At least `2m`, at most the silence limit of 365 days, and shorter than the gap to the next occurrence.
+	Duration string `json:"duration"`
+
+	// RecurrenceRule RFC 5545 recurrence rule. Absent means a one-off. Supported: `FREQ=DAILY`, `FREQ=WEEKLY` with an optional `BYDAY` list, and `FREQ=MONTHLY` with one `BYDAY` ordinal (1 to 4, or -1) or one `BYMONTHDAY`. `INTERVAL` is allowed. `UNTIL`, `COUNT`, `EXDATE` and `BYSETPOS` are rejected.
+	RecurrenceRule *string `json:"recurrenceRule,omitempty"`
+
+	// SkipDates Up to 366 local dates, as `YYYY-MM-DD`, on which no occurrence starts. Each date must be on or after the date of `start`, and on or before `until`.
+	SkipDates *[]openapi_types.Date `json:"skipDates,omitempty"`
+
+	// Start Local start of the first occurrence in `timeZone`, as `YYYY-MM-DDTHH:MM`.
+	Start string `json:"start"`
+
+	// TimeZone IANA time zone of `start`, `until` and `skipDates`. Defaults to `UTC`. A start in a spring gap moves forward by the shift. A start in an autumn fold takes the first instant.
+	TimeZone *string `json:"timeZone,omitempty"`
+
+	// Until Last local date, as `YYYY-MM-DD`, on which an occurrence can start. Absent means no end.
+	Until *openapi_types.Date `json:"until,omitempty"`
+}
+
+// ScheduledSilenceSpec A failed check is silenced during an occurrence when it matches all criteria of `filter`.
+type ScheduledSilenceSpec struct {
+	// Filter Criteria that select the failed checks to silence, AND-ed together, up to 50. Must hold at least one positive criterion, so a list of only negations is rejected. A `matches` criterion is an unanchored, case-insensitive regex. An exact value on `dash0.failed_check.id` must be a failed check id, a decimal number such as `16335886384287002743`. The issue UUID is not a failed check id.
+	Filter FilterCriteria `json:"filter"`
+
+	// Reason Why the Scheduled Silence exists, up to 1024 characters. Must not be blank.
+	Reason string `json:"reason"`
+
+	// Schedule When the occurrences run. The field names follow JSCalendar (RFC 8984), and the recurrence rule follows RFC 5545.
+	Schedule ScheduledSilenceSchedule `json:"schedule"`
+}
+
+// ScheduledSilenceState - `scheduled`: no occurrence runs now, and a later occurrence exists.
+// - `active`: an occurrence runs now.
+// - `completed`: the last occurrence ended, or the Scheduled Silence was deleted and no occurrence runs.
+type ScheduledSilenceState string
+
+// ScheduledSilenceStatus Computed at the time of the read, read-only, and ignored on write.
+type ScheduledSilenceStatus struct {
+	// CurrentOccurrence The occurrence that runs at the read. Present exactly when `state` is `active`. It follows the occurrence Silence when one covers the read, so a moved or extended occurrence shows here. Before the Silence is written, it follows the schedule. When two occurrences overlap, the one that started first shows here.
+	CurrentOccurrence *ScheduledSilenceCurrentOccurrence `json:"currentOccurrence,omitempty"`
+
+	// NextOccurrence The next occurrence that starts after the read. It follows the occurrence Silence when one exists, so a moved or ended occurrence shows here. Absent when no later occurrence exists.
+	NextOccurrence *ScheduledSilenceNextOccurrence `json:"nextOccurrence,omitempty"`
+
+	// State - `scheduled`: no occurrence runs now, and a later occurrence exists.
+	// - `active`: an occurrence runs now.
+	// - `completed`: the last occurrence ended, or the Scheduled Silence was deleted and no occurrence runs.
+	State ScheduledSilenceState `json:"state"`
+}
+
 // ScopeLogs defines model for ScopeLogs.
 type ScopeLogs struct {
 	LogRecords []LogRecord `json:"logRecords"`
@@ -24831,8 +25206,9 @@ type SkillUpdateRequest = SkillDefinition
 //     `extendedRetentionSpans`.
 //   - `webEvents`: `webEvents`, `signalControlManagedWebEvents` and `extendedRetentionWebEvents`.
 //   - `profiles`: `profiles`, `signalControlEdgeProfiles` and `signalControlManagedProfiles`.
-//   - `syntheticApiChecks`, `sessionReplays`, `agent0Credits` and `codeAgentCommitters`: only
-//     the signal type of the same name.
+//   - `sessionReplays`: `sessionReplays` and `extendedRetentionSessionReplays`.
+//   - `syntheticApiChecks`, `agent0Credits` and `codeAgentCommitters`: only the signal type of
+//     the same name.
 type SkuFamily string
 
 // SlackBotConfig defines model for SlackBotConfig.
@@ -27843,6 +28219,9 @@ type PostApiAlertingCheckRulesBulkParams struct {
 // DeleteApiAlertingCheckRulesOriginOrIdParams defines parameters for DeleteApiAlertingCheckRulesOriginOrId.
 type DeleteApiAlertingCheckRulesOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation, limits and conflicts with stored check rules, and returns the response it would return, without storing, deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiAlertingCheckRulesOriginOrIdParams defines parameters for GetApiAlertingCheckRulesOriginOrId.
@@ -27853,6 +28232,9 @@ type GetApiAlertingCheckRulesOriginOrIdParams struct {
 // PutApiAlertingCheckRulesOriginOrIdParams defines parameters for PutApiAlertingCheckRulesOriginOrId.
 type PutApiAlertingCheckRulesOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation, limits and conflicts with stored check rules, and returns the response it would return, without storing, deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // DeleteApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams defines parameters for DeleteApiAwsLogGroupInstrumentationPoliciesIntegrationId.
@@ -27874,13 +28256,22 @@ type GetApiBillingForecastParams struct {
 	// started.
 	Agent0Baseline *ForecastBaselineWindow `form:"agent0Baseline,omitempty" json:"agent0Baseline,omitempty"`
 
-	// Dataset Limits the forecast to the usage of one dataset. Default: all datasets. The dataset is
-	// priced on the tiers that the usage of the whole organization reaches, as on the invoice:
-	// each item is priced on the organization's usage, and the dataset gets its share of the
-	// projected usage and cost, in proportion to its baseline usage. Thus the cost of a
-	// dataset is the same as its row in a breakdown by `dataset`. A token that is limited to
-	// some datasets gets 403 for a dataset that it cannot access.
+	// Dataset Deprecated: use `datasets`. Limits the forecast to the usage of one dataset. An empty
+	// value is ignored. A request with a value in both `dataset` and `datasets` gets 400.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// Datasets Limits the forecast to the usage of the given datasets. To give more than one dataset,
+	// repeat the parameter, as in `datasets=prod&datasets=staging`. You can give at most 64
+	// values. Empty and repeated values are ignored. A value that is not a dataset slug, such
+	// as `prod,staging`, gets 400. Default: all datasets. The datasets are priced on the tiers
+	// that the usage of the whole organization reaches, as on the invoice: each item is priced
+	// on the organization's usage, and the datasets get their share of the projected usage and
+	// cost, in proportion to their baseline usage. Thus the cost of the datasets is the sum of
+	// their rows in a breakdown by `dataset`. With `groupBy=dataset`, only the rows of the
+	// given datasets are returned. A token that is limited to some datasets gets 403 when it
+	// cannot access one of the datasets.
+	Datasets *[]Dataset `form:"datasets,omitempty" json:"datasets,omitempty"`
 
 	// GroupBy Dimensions to break each item down by. When set, every item carries a `breakdown`.
 	// A token that is limited to some datasets gets 403, because a breakdown shows the usage
@@ -27898,11 +28289,19 @@ type GetApiBillingUsageParams struct {
 	// period.
 	PeriodEnd FixedTime `form:"periodEnd" json:"periodEnd"`
 
-	// Dataset Limits the usage to one dataset. Default: all datasets. A token that is limited to
-	// some datasets gets 403 for a dataset that it cannot access. Without `dataset`, such a
+	// Dataset Deprecated: use `datasets`. Limits the usage to one dataset. An empty value is ignored.
+	// A request with a value in both `dataset` and `datasets` gets 400.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// Datasets Limits the usage to the given datasets. To give more than one dataset, repeat the
+	// parameter, as in `datasets=prod&datasets=staging`. You can give at most 64 values. Empty
+	// and repeated values are ignored. A value that is not a dataset slug, such as
+	// `prod,staging`, gets 400. Default: all datasets. A token that is limited to some
+	// datasets gets 403 when it cannot access one of the datasets. Without `datasets`, such a
 	// token gets the totals of the whole organization, because billing counts the whole
 	// organization.
-	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+	Datasets *[]Dataset `form:"datasets,omitempty" json:"datasets,omitempty"`
 
 	// GroupBy The dimensions to break each item group down by. To use more than one dimension,
 	// repeat the parameter, as in `groupBy=principal&groupBy=model_class`. A comma-separated
@@ -27930,6 +28329,9 @@ type PostApiCheckRulesParams struct {
 // DeleteApiCheckRulesOriginOrIdParams defines parameters for DeleteApiCheckRulesOriginOrId.
 type DeleteApiCheckRulesOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation, limits and conflicts with stored check rules, and returns the response it would return, without storing, deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiCheckRulesOriginOrIdParams defines parameters for GetApiCheckRulesOriginOrId.
@@ -27941,6 +28343,9 @@ type GetApiCheckRulesOriginOrIdParams struct {
 type PutApiCheckRulesOriginOrIdParams struct {
 	// Dataset Target dataset. This parameter, or the `Dash0-Dataset` header when it is absent, overrides `dash0.com/dataset` in `metadata.labels`.
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation, limits and conflicts with stored check rules, and returns the response it would return, without storing, deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiDarkplaneRepositoriesParams defines parameters for GetApiDarkplaneRepositories.
@@ -28021,6 +28426,9 @@ type PostApiDashboardsParams struct {
 // DeleteApiDashboardsOriginOrIdParams defines parameters for DeleteApiDashboardsOriginOrId.
 type DeleteApiDashboardsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiDashboardsOriginOrIdParams defines parameters for GetApiDashboardsOriginOrId.
@@ -28031,6 +28439,9 @@ type GetApiDashboardsOriginOrIdParams struct {
 // PutApiDashboardsOriginOrIdParams defines parameters for PutApiDashboardsOriginOrId.
 type PutApiDashboardsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation and conflicts with stored dashboards, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a dashboard the write would create and the timestamps the write sets.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiEdgeSettingsParams defines parameters for GetApiEdgeSettings.
@@ -28100,6 +28511,18 @@ type PostApiImportSyntheticCheckParams struct {
 // PostApiImportViewParams defines parameters for PostApiImportView.
 type PostApiImportViewParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// DeleteApiNotificationChannelsOriginOrIdParams defines parameters for DeleteApiNotificationChannelsOriginOrId.
+type DeleteApiNotificationChannelsOriginOrIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization and the synthetic checks that still route to the channel, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
+// PutApiNotificationChannelsOriginOrIdParams defines parameters for PutApiNotificationChannelsOriginOrId.
+type PutApiNotificationChannelsOriginOrIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, validation and conflicts with stored notification channels, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a channel the write would create and the timestamps the write sets.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiPrometheusApiV1FormatQueryParams defines parameters for GetApiPrometheusApiV1FormatQuery.
@@ -28298,6 +28721,48 @@ type PutApiSamplingRulesOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
 }
 
+// GetApiScheduledSilencesParams defines parameters for GetApiScheduledSilences.
+type GetApiScheduledSilencesParams struct {
+	// Dataset Filter by dataset.
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// Limit Maximum number of items to return.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Number of items to skip.
+	Offset *int `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Status Return only the Scheduled Silences with this `status.state`. Leaving it out returns every state.
+	Status *ScheduledSilenceState `form:"status,omitempty" json:"status,omitempty"`
+}
+
+// PostApiScheduledSilencesParams defines parameters for PostApiScheduledSilences.
+type PostApiScheduledSilencesParams struct {
+	// Dataset Target dataset. This parameter, or the `Dash0-Dataset` header when it is absent, overrides `dash0.com/dataset` in `metadata.labels`.
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// PostApiScheduledSilencesPreviewParams defines parameters for PostApiScheduledSilencesPreview.
+type PostApiScheduledSilencesPreviewParams struct {
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// DeleteApiScheduledSilencesOriginOrIdParams defines parameters for DeleteApiScheduledSilencesOriginOrId.
+type DeleteApiScheduledSilencesOriginOrIdParams struct {
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// GetApiScheduledSilencesOriginOrIdParams defines parameters for GetApiScheduledSilencesOriginOrId.
+type GetApiScheduledSilencesOriginOrIdParams struct {
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
+// PutApiScheduledSilencesOriginOrIdParams defines parameters for PutApiScheduledSilencesOriginOrId.
+type PutApiScheduledSilencesOriginOrIdParams struct {
+	// Dataset Target dataset. This parameter, or the `Dash0-Dataset` header when it is absent, overrides `dash0.com/dataset` in `metadata.labels`.
+	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+}
+
 // GetApiSignalToMetricsParams defines parameters for GetApiSignalToMetrics.
 type GetApiSignalToMetricsParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
@@ -28334,6 +28799,9 @@ type PostApiSignalToMetricsTestParams struct {
 // DeleteApiSignalToMetricsOriginOrIdParams defines parameters for DeleteApiSignalToMetricsOriginOrId.
 type DeleteApiSignalToMetricsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation and conflicts with stored signal-to-metrics configs, and returns the response it would return, without storing, deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiSignalToMetricsOriginOrIdParams defines parameters for GetApiSignalToMetricsOriginOrId.
@@ -28344,6 +28812,9 @@ type GetApiSignalToMetricsOriginOrIdParams struct {
 // PutApiSignalToMetricsOriginOrIdParams defines parameters for PutApiSignalToMetricsOriginOrId.
 type PutApiSignalToMetricsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation and conflicts with stored signal-to-metrics configs, and returns the response it would return, without storing, deleting or auditing anything. The response leaves out the ID of a config the write would create and the timestamps the write sets.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiSlosParams defines parameters for GetApiSlos.
@@ -28501,6 +28972,9 @@ type PostApiViewsParams struct {
 // DeleteApiViewsOriginOrIdParams defines parameters for DeleteApiViewsOriginOrId.
 type DeleteApiViewsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiViewsOriginOrIdParams defines parameters for GetApiViewsOriginOrId.
@@ -28511,6 +28985,9 @@ type GetApiViewsOriginOrIdParams struct {
 // PutApiViewsOriginOrIdParams defines parameters for PutApiViewsOriginOrId.
 type PutApiViewsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation and conflicts with stored views, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a view the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetOauthAuthorizeParams defines parameters for GetOauthAuthorize.
@@ -28698,6 +29175,15 @@ type PostApiSamplingRulesJSONRequestBody = SamplingRuleCreateRequest
 
 // PutApiSamplingRulesOriginOrIdJSONRequestBody defines body for PutApiSamplingRulesOriginOrId for application/json ContentType.
 type PutApiSamplingRulesOriginOrIdJSONRequestBody = SamplingRuleResponse
+
+// PostApiScheduledSilencesJSONRequestBody defines body for PostApiScheduledSilences for application/json ContentType.
+type PostApiScheduledSilencesJSONRequestBody = ScheduledSilenceDefinition
+
+// PostApiScheduledSilencesPreviewJSONRequestBody defines body for PostApiScheduledSilencesPreview for application/json ContentType.
+type PostApiScheduledSilencesPreviewJSONRequestBody = ScheduledSilencePreviewRequest
+
+// PutApiScheduledSilencesOriginOrIdJSONRequestBody defines body for PutApiScheduledSilencesOriginOrId for application/json ContentType.
+type PutApiScheduledSilencesOriginOrIdJSONRequestBody = ScheduledSilenceDefinition
 
 // PostApiSignalToMetricsJSONRequestBody defines body for PostApiSignalToMetrics for application/json ContentType.
 type PostApiSignalToMetricsJSONRequestBody = SignalToMetricsCreateRequest
@@ -29026,6 +29512,292 @@ func (a SampleWriteLabels) MarshalJSON() ([]byte, error) {
 		object["dash0.com/origin"], err = json.Marshal(a.Dash0Comorigin)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'dash0.com/origin': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for ScheduledSilenceAnnotations. Returns the specified
+// element and whether it was found
+func (a ScheduledSilenceAnnotations) Get(fieldName string) (value string, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for ScheduledSilenceAnnotations
+func (a *ScheduledSilenceAnnotations) Set(fieldName string, value string) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]string)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for ScheduledSilenceAnnotations to handle AdditionalProperties
+func (a *ScheduledSilenceAnnotations) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["dash0.com/created-at"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComcreatedAt)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/created-at': %w", err)
+		}
+		delete(object, "dash0.com/created-at")
+	}
+
+	if raw, found := object["dash0.com/created-by"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComcreatedBy)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/created-by': %w", err)
+		}
+		delete(object, "dash0.com/created-by")
+	}
+
+	if raw, found := object["dash0.com/creator-avatar-url"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComcreatorAvatarUrl)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/creator-avatar-url': %w", err)
+		}
+		delete(object, "dash0.com/creator-avatar-url")
+	}
+
+	if raw, found := object["dash0.com/creator-name"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComcreatorName)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/creator-name': %w", err)
+		}
+		delete(object, "dash0.com/creator-name")
+	}
+
+	if raw, found := object["dash0.com/deleted-at"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComdeletedAt)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/deleted-at': %w", err)
+		}
+		delete(object, "dash0.com/deleted-at")
+	}
+
+	if raw, found := object["dash0.com/display-name"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComdisplayName)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/display-name': %w", err)
+		}
+		delete(object, "dash0.com/display-name")
+	}
+
+	if raw, found := object["dash0.com/updated-at"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComupdatedAt)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/updated-at': %w", err)
+		}
+		delete(object, "dash0.com/updated-at")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]string)
+		for fieldName, fieldBuf := range object {
+			var fieldVal string
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for ScheduledSilenceAnnotations to handle AdditionalProperties
+func (a ScheduledSilenceAnnotations) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Dash0ComcreatedAt != nil {
+		object["dash0.com/created-at"], err = json.Marshal(a.Dash0ComcreatedAt)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/created-at': %w", err)
+		}
+	}
+
+	if a.Dash0ComcreatedBy != nil {
+		object["dash0.com/created-by"], err = json.Marshal(a.Dash0ComcreatedBy)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/created-by': %w", err)
+		}
+	}
+
+	if a.Dash0ComcreatorAvatarUrl != nil {
+		object["dash0.com/creator-avatar-url"], err = json.Marshal(a.Dash0ComcreatorAvatarUrl)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/creator-avatar-url': %w", err)
+		}
+	}
+
+	if a.Dash0ComcreatorName != nil {
+		object["dash0.com/creator-name"], err = json.Marshal(a.Dash0ComcreatorName)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/creator-name': %w", err)
+		}
+	}
+
+	if a.Dash0ComdeletedAt != nil {
+		object["dash0.com/deleted-at"], err = json.Marshal(a.Dash0ComdeletedAt)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/deleted-at': %w", err)
+		}
+	}
+
+	if a.Dash0ComdisplayName != nil {
+		object["dash0.com/display-name"], err = json.Marshal(a.Dash0ComdisplayName)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/display-name': %w", err)
+		}
+	}
+
+	if a.Dash0ComupdatedAt != nil {
+		object["dash0.com/updated-at"], err = json.Marshal(a.Dash0ComupdatedAt)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/updated-at': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for ScheduledSilenceLabels. Returns the specified
+// element and whether it was found
+func (a ScheduledSilenceLabels) Get(fieldName string) (value string, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for ScheduledSilenceLabels
+func (a *ScheduledSilenceLabels) Set(fieldName string, value string) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]string)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for ScheduledSilenceLabels to handle AdditionalProperties
+func (a *ScheduledSilenceLabels) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["dash0.com/dataset"]; found {
+		err = json.Unmarshal(raw, &a.Dash0Comdataset)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/dataset': %w", err)
+		}
+		delete(object, "dash0.com/dataset")
+	}
+
+	if raw, found := object["dash0.com/id"]; found {
+		err = json.Unmarshal(raw, &a.Dash0Comid)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/id': %w", err)
+		}
+		delete(object, "dash0.com/id")
+	}
+
+	if raw, found := object["dash0.com/origin"]; found {
+		err = json.Unmarshal(raw, &a.Dash0Comorigin)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/origin': %w", err)
+		}
+		delete(object, "dash0.com/origin")
+	}
+
+	if raw, found := object["dash0.com/source"]; found {
+		err = json.Unmarshal(raw, &a.Dash0Comsource)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/source': %w", err)
+		}
+		delete(object, "dash0.com/source")
+	}
+
+	if raw, found := object["dash0.com/version"]; found {
+		err = json.Unmarshal(raw, &a.Dash0Comversion)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/version': %w", err)
+		}
+		delete(object, "dash0.com/version")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]string)
+		for fieldName, fieldBuf := range object {
+			var fieldVal string
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for ScheduledSilenceLabels to handle AdditionalProperties
+func (a ScheduledSilenceLabels) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Dash0Comdataset != nil {
+		object["dash0.com/dataset"], err = json.Marshal(a.Dash0Comdataset)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/dataset': %w", err)
+		}
+	}
+
+	if a.Dash0Comid != nil {
+		object["dash0.com/id"], err = json.Marshal(a.Dash0Comid)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/id': %w", err)
+		}
+	}
+
+	if a.Dash0Comorigin != nil {
+		object["dash0.com/origin"], err = json.Marshal(a.Dash0Comorigin)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/origin': %w", err)
+		}
+	}
+
+	if a.Dash0Comsource != nil {
+		object["dash0.com/source"], err = json.Marshal(a.Dash0Comsource)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/source': %w", err)
+		}
+	}
+
+	if a.Dash0Comversion != nil {
+		object["dash0.com/version"], err = json.Marshal(a.Dash0Comversion)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/version': %w", err)
 		}
 	}
 
@@ -33021,9 +33793,9 @@ type ClientInterface interface {
 	// `insufficientData` is true when the organization has less usage history than `window`.
 	// Signal types that Dash0 has not released yet are not in the response.
 	//
-	// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
-	// header does not. Without `dataset`, a token that is limited to some datasets also gets
-	// the totals of the whole organization.
+	// Only the `datasets` query parameter, or the deprecated `dataset`, limits the result to some
+	// datasets. The `Dash0-Dataset` header does not. Without them, a token that is limited to
+	// some datasets also gets the totals of the whole organization.
 	//
 	// Organization admins can read billing data. An auth token can read billing data only when
 	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
@@ -33065,11 +33837,11 @@ type ClientInterface interface {
 	// `totalAmount` is the sum of the returned item groups. Signal types that Dash0 has not
 	// released yet are not in the response. A signal type that is no longer billed, such as
 	// `codeAgentCommitters`, is in the response only when it has usage in the period and the
-	// request does not set `dataset`.
+	// request sets neither `datasets` nor `dataset`.
 	//
-	// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
-	// header does not. Without `dataset`, a token that is limited to some datasets also gets
-	// the totals of the whole organization.
+	// Only the `datasets` query parameter, or the deprecated `dataset`, limits the result to some
+	// datasets. The `Dash0-Dataset` header does not. Without them, a token that is limited to
+	// some datasets also gets the totals of the whole organization.
 	//
 	// Organization admins can read billing data. An auth token can read billing data only when
 	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
@@ -33080,7 +33852,7 @@ type ClientInterface interface {
 
 	// GetApiCheckRules Retrieve a list of check rule ids
 	//
-	// Lists the PromQL check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
+	// Lists the check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 	//
 	// Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
 	GetApiCheckRules(ctx context.Context, params *GetApiCheckRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -33960,7 +34732,7 @@ type ClientInterface interface {
 	// Deletes a specific notification channel identified by its UUID or origin.
 	//
 	// Corresponds with DELETE /api/notification-channels/{originOrId} (the `DeleteApiNotificationChannelsOriginOrId` operationId).
-	DeleteApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiNotificationChannelsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiNotificationChannelsOriginOrId Get a specific notification channel
 	//
@@ -33976,7 +34748,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
-	PutApiNotificationChannelsOriginOrIdWithBody(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiNotificationChannelsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiNotificationChannelsOriginOrId Update a notification channel
 	//
@@ -33985,7 +34757,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
-	PutApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, body PutApiNotificationChannelsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, body PutApiNotificationChannelsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiPrometheusApiV1FormatQuery Evaluates and returns a formatted version of the query
 	//
@@ -34286,6 +35058,79 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/sampling-rules/{originOrId} (the `PutApiSamplingRulesOriginOrId` operationId).
 	PutApiSamplingRulesOriginOrId(ctx context.Context, originOrId string, params *PutApiSamplingRulesOriginOrIdParams, body PutApiSamplingRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiScheduledSilences Retrieve the Scheduled Silences of a dataset
+	//
+	// Returns one page of the Scheduled Silences of the dataset that are not deleted, newest first. A Scheduled Silence whose series ended stays in the list until it is deleted. `status` keeps only the Scheduled Silences in that state at the time of the request. `total` counts every match, and `hasMore` tells if a next page exists.
+	//
+	// Corresponds with GET /api/scheduled-silences (the `GetApiScheduledSilences` operationId).
+	GetApiScheduledSilences(ctx context.Context, params *GetApiScheduledSilencesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiScheduledSilencesWithBody Create a Scheduled Silence
+	//
+	// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
+	PostApiScheduledSilencesWithBody(ctx context.Context, params *PostApiScheduledSilencesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiScheduledSilences Create a Scheduled Silence
+	//
+	// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
+	PostApiScheduledSilences(ctx context.Context, params *PostApiScheduledSilencesParams, body PostApiScheduledSilencesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiScheduledSilencesPreviewWithBody Preview the occurrences of an unsaved schedule
+	//
+	// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
+	PostApiScheduledSilencesPreviewWithBody(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiScheduledSilencesPreview Preview the occurrences of an unsaved schedule
+	//
+	// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
+	PostApiScheduledSilencesPreview(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, body PostApiScheduledSilencesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiScheduledSilencesOriginOrId Delete a Scheduled Silence
+	//
+	// Corresponds with DELETE /api/scheduled-silences/{originOrId} (the `DeleteApiScheduledSilencesOriginOrId` operationId).
+	DeleteApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiScheduledSilencesOriginOrId Retrieve the latest version of a Scheduled Silence
+	//
+	// A deleted Scheduled Silence returns 200 with the `dash0.com/deleted-at` annotation until it is purged.
+	//
+	// Corresponds with GET /api/scheduled-silences/{originOrId} (the `GetApiScheduledSilencesOriginOrId` operationId).
+	GetApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *GetApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiScheduledSilencesOriginOrIdWithBody Create or update a Scheduled Silence
+	//
+	// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
+	PutApiScheduledSilencesOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiScheduledSilencesOriginOrId Create or update a Scheduled Silence
+	//
+	// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
+	PutApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, body PutApiScheduledSilencesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiSignalToMetrics List all signal-to-metrics configs for the organization
 	//
@@ -36029,9 +36874,9 @@ func (c *generatedClient) PutApiAwsMetricScrapeConfigsIntegrationId(ctx context.
 // `insufficientData` is true when the organization has less usage history than `window`.
 // Signal types that Dash0 has not released yet are not in the response.
 //
-// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
-// header does not. Without `dataset`, a token that is limited to some datasets also gets
-// the totals of the whole organization.
+// Only the `datasets` query parameter, or the deprecated `dataset`, limits the result to some
+// datasets. The `Dash0-Dataset` header does not. Without them, a token that is limited to
+// some datasets also gets the totals of the whole organization.
 //
 // Organization admins can read billing data. An auth token can read billing data only when
 // it has the `*` action or the `billing:read` action. The `*:read` action does not give
@@ -36093,11 +36938,11 @@ func (c *generatedClient) GetApiBillingPeriods(ctx context.Context, reqEditors .
 // `totalAmount` is the sum of the returned item groups. Signal types that Dash0 has not
 // released yet are not in the response. A signal type that is no longer billed, such as
 // `codeAgentCommitters`, is in the response only when it has usage in the period and the
-// request does not set `dataset`.
+// request sets neither `datasets` nor `dataset`.
 //
-// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
-// header does not. Without `dataset`, a token that is limited to some datasets also gets
-// the totals of the whole organization.
+// Only the `datasets` query parameter, or the deprecated `dataset`, limits the result to some
+// datasets. The `Dash0-Dataset` header does not. Without them, a token that is limited to
+// some datasets also gets the totals of the whole organization.
 //
 // Organization admins can read billing data. An auth token can read billing data only when
 // it has the `*` action or the `billing:read` action. The `*:read` action does not give
@@ -36118,7 +36963,7 @@ func (c *generatedClient) GetApiBillingUsage(ctx context.Context, params *GetApi
 
 // GetApiCheckRules Retrieve a list of check rule ids
 //
-// Lists the PromQL check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
+// Lists the check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 //
 // Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
 func (c *generatedClient) GetApiCheckRules(ctx context.Context, params *GetApiCheckRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -37748,8 +38593,8 @@ func (c *generatedClient) PostApiNotificationChannels(ctx context.Context, body 
 // Deletes a specific notification channel identified by its UUID or origin.
 //
 // Corresponds with DELETE /api/notification-channels/{originOrId} (the `DeleteApiNotificationChannelsOriginOrId` operationId).
-func (c *generatedClient) DeleteApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteApiNotificationChannelsOriginOrIdRequest(c.Server, originOrId)
+func (c *generatedClient) DeleteApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiNotificationChannelsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiNotificationChannelsOriginOrIdRequest(c.Server, originOrId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -37784,8 +38629,8 @@ func (c *generatedClient) GetApiNotificationChannelsOriginOrId(ctx context.Conte
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
-func (c *generatedClient) PutApiNotificationChannelsOriginOrIdWithBody(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiNotificationChannelsOriginOrIdRequestWithBody(c.Server, originOrId, contentType, body)
+func (c *generatedClient) PutApiNotificationChannelsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiNotificationChannelsOriginOrIdRequestWithBody(c.Server, originOrId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -37803,8 +38648,8 @@ func (c *generatedClient) PutApiNotificationChannelsOriginOrIdWithBody(ctx conte
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
-func (c *generatedClient) PutApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, body PutApiNotificationChannelsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiNotificationChannelsOriginOrIdRequest(c.Server, originOrId, body)
+func (c *generatedClient) PutApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, body PutApiNotificationChannelsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiNotificationChannelsOriginOrIdRequest(c.Server, originOrId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -38545,6 +39390,169 @@ func (c *generatedClient) PutApiSamplingRulesOriginOrIdWithBody(ctx context.Cont
 // Corresponds with PUT /api/sampling-rules/{originOrId} (the `PutApiSamplingRulesOriginOrId` operationId).
 func (c *generatedClient) PutApiSamplingRulesOriginOrId(ctx context.Context, originOrId string, params *PutApiSamplingRulesOriginOrIdParams, body PutApiSamplingRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutApiSamplingRulesOriginOrIdRequest(c.Server, originOrId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiScheduledSilences Retrieve the Scheduled Silences of a dataset
+//
+// Returns one page of the Scheduled Silences of the dataset that are not deleted, newest first. A Scheduled Silence whose series ended stays in the list until it is deleted. `status` keeps only the Scheduled Silences in that state at the time of the request. `total` counts every match, and `hasMore` tells if a next page exists.
+//
+// Corresponds with GET /api/scheduled-silences (the `GetApiScheduledSilences` operationId).
+func (c *generatedClient) GetApiScheduledSilences(ctx context.Context, params *GetApiScheduledSilencesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiScheduledSilencesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiScheduledSilencesWithBody Create a Scheduled Silence
+//
+// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
+func (c *generatedClient) PostApiScheduledSilencesWithBody(ctx context.Context, params *PostApiScheduledSilencesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiScheduledSilencesRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiScheduledSilences Create a Scheduled Silence
+//
+// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
+func (c *generatedClient) PostApiScheduledSilences(ctx context.Context, params *PostApiScheduledSilencesParams, body PostApiScheduledSilencesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiScheduledSilencesRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiScheduledSilencesPreviewWithBody Preview the occurrences of an unsaved schedule
+//
+// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
+func (c *generatedClient) PostApiScheduledSilencesPreviewWithBody(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiScheduledSilencesPreviewRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiScheduledSilencesPreview Preview the occurrences of an unsaved schedule
+//
+// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
+func (c *generatedClient) PostApiScheduledSilencesPreview(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, body PostApiScheduledSilencesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiScheduledSilencesPreviewRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiScheduledSilencesOriginOrId Delete a Scheduled Silence
+//
+// Corresponds with DELETE /api/scheduled-silences/{originOrId} (the `DeleteApiScheduledSilencesOriginOrId` operationId).
+func (c *generatedClient) DeleteApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiScheduledSilencesOriginOrIdRequest(c.Server, originOrId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiScheduledSilencesOriginOrId Retrieve the latest version of a Scheduled Silence
+//
+// A deleted Scheduled Silence returns 200 with the `dash0.com/deleted-at` annotation until it is purged.
+//
+// Corresponds with GET /api/scheduled-silences/{originOrId} (the `GetApiScheduledSilencesOriginOrId` operationId).
+func (c *generatedClient) GetApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *GetApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiScheduledSilencesOriginOrIdRequest(c.Server, originOrId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiScheduledSilencesOriginOrIdWithBody Create or update a Scheduled Silence
+//
+// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
+func (c *generatedClient) PutApiScheduledSilencesOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiScheduledSilencesOriginOrIdRequestWithBody(c.Server, originOrId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiScheduledSilencesOriginOrId Create or update a Scheduled Silence
+//
+// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
+func (c *generatedClient) PutApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, body PutApiScheduledSilencesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiScheduledSilencesOriginOrIdRequest(c.Server, originOrId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -41185,6 +42193,18 @@ func NewDeleteApiAlertingCheckRulesOriginOrIdRequest(server string, originOrId s
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -41309,6 +42329,18 @@ func NewPutApiAlertingCheckRulesOriginOrIdRequestWithBody(server string, originO
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -41841,6 +42873,18 @@ func NewGetApiBillingForecastRequest(server string, params *GetApiBillingForecas
 
 		}
 
+		if params.Datasets != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "datasets", *params.Datasets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.GroupBy != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "groupBy", *params.GroupBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -41941,6 +42985,18 @@ func NewGetApiBillingUsageRequest(server string, params *GetApiBillingUsageParam
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Datasets != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "datasets", *params.Datasets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -42156,6 +43212,18 @@ func NewDeleteApiCheckRulesOriginOrIdRequest(server string, originOrId string, p
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -42280,6 +43348,18 @@ func NewPutApiCheckRulesOriginOrIdRequestWithBody(server string, originOrId stri
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -43224,6 +44304,18 @@ func NewDeleteApiDashboardsOriginOrIdRequest(server string, originOrId string, p
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -43348,6 +44440,18 @@ func NewPutApiDashboardsOriginOrIdRequestWithBody(server string, originOrId stri
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -44681,7 +45785,7 @@ func NewPostApiNotificationChannelsRequestWithBody(server string, contentType st
 }
 
 // NewDeleteApiNotificationChannelsOriginOrIdRequest constructs an http.Request for the DeleteApiNotificationChannelsOriginOrId method
-func NewDeleteApiNotificationChannelsOriginOrIdRequest(server string, originOrId string) (*http.Request, error) {
+func NewDeleteApiNotificationChannelsOriginOrIdRequest(server string, originOrId string, params *DeleteApiNotificationChannelsOriginOrIdParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -44704,6 +45808,33 @@ func NewDeleteApiNotificationChannelsOriginOrIdRequest(server string, originOrId
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -44749,18 +45880,18 @@ func NewGetApiNotificationChannelsOriginOrIdRequest(server string, originOrId st
 }
 
 // NewPutApiNotificationChannelsOriginOrIdRequest calls the generic PutApiNotificationChannelsOriginOrId builder with application/json body
-func NewPutApiNotificationChannelsOriginOrIdRequest(server string, originOrId string, body PutApiNotificationChannelsOriginOrIdJSONRequestBody) (*http.Request, error) {
+func NewPutApiNotificationChannelsOriginOrIdRequest(server string, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, body PutApiNotificationChannelsOriginOrIdJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutApiNotificationChannelsOriginOrIdRequestWithBody(server, originOrId, "application/json", bodyReader)
+	return NewPutApiNotificationChannelsOriginOrIdRequestWithBody(server, originOrId, params, "application/json", bodyReader)
 }
 
 // NewPutApiNotificationChannelsOriginOrIdRequestWithBody constructs an http.Request for the PutApiNotificationChannelsOriginOrId method, with any body, and a specified content type
-func NewPutApiNotificationChannelsOriginOrIdRequestWithBody(server string, originOrId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutApiNotificationChannelsOriginOrIdRequestWithBody(server string, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -44783,6 +45914,33 @@ func NewPutApiNotificationChannelsOriginOrIdRequestWithBody(server string, origi
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -46552,6 +47710,426 @@ func NewPutApiSamplingRulesOriginOrIdRequestWithBody(server string, originOrId s
 	return req, nil
 }
 
+// NewGetApiScheduledSilencesRequest constructs an http.Request for the GetApiScheduledSilences method
+func NewGetApiScheduledSilencesRequest(server string, params *GetApiScheduledSilencesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/scheduled-silences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiScheduledSilencesRequest calls the generic PostApiScheduledSilences builder with application/json body
+func NewPostApiScheduledSilencesRequest(server string, params *PostApiScheduledSilencesParams, body PostApiScheduledSilencesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiScheduledSilencesRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewPostApiScheduledSilencesRequestWithBody constructs an http.Request for the PostApiScheduledSilences method, with any body, and a specified content type
+func NewPostApiScheduledSilencesRequestWithBody(server string, params *PostApiScheduledSilencesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/scheduled-silences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPostApiScheduledSilencesPreviewRequest calls the generic PostApiScheduledSilencesPreview builder with application/json body
+func NewPostApiScheduledSilencesPreviewRequest(server string, params *PostApiScheduledSilencesPreviewParams, body PostApiScheduledSilencesPreviewJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiScheduledSilencesPreviewRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewPostApiScheduledSilencesPreviewRequestWithBody constructs an http.Request for the PostApiScheduledSilencesPreview method, with any body, and a specified content type
+func NewPostApiScheduledSilencesPreviewRequestWithBody(server string, params *PostApiScheduledSilencesPreviewParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/scheduled-silences/preview")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApiScheduledSilencesOriginOrIdRequest constructs an http.Request for the DeleteApiScheduledSilencesOriginOrId method
+func NewDeleteApiScheduledSilencesOriginOrIdRequest(server string, originOrId string, params *DeleteApiScheduledSilencesOriginOrIdParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "originOrId", originOrId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/scheduled-silences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiScheduledSilencesOriginOrIdRequest constructs an http.Request for the GetApiScheduledSilencesOriginOrId method
+func NewGetApiScheduledSilencesOriginOrIdRequest(server string, originOrId string, params *GetApiScheduledSilencesOriginOrIdParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "originOrId", originOrId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/scheduled-silences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutApiScheduledSilencesOriginOrIdRequest calls the generic PutApiScheduledSilencesOriginOrId builder with application/json body
+func NewPutApiScheduledSilencesOriginOrIdRequest(server string, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, body PutApiScheduledSilencesOriginOrIdJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiScheduledSilencesOriginOrIdRequestWithBody(server, originOrId, params, "application/json", bodyReader)
+}
+
+// NewPutApiScheduledSilencesOriginOrIdRequestWithBody constructs an http.Request for the PutApiScheduledSilencesOriginOrId method, with any body, and a specified content type
+func NewPutApiScheduledSilencesOriginOrIdRequestWithBody(server string, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "originOrId", originOrId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/scheduled-silences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Dataset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetApiSignalToMetricsRequest constructs an http.Request for the GetApiSignalToMetrics method
 func NewGetApiSignalToMetricsRequest(server string, params *GetApiSignalToMetricsParams) (*http.Request, error) {
 	var err error
@@ -46859,6 +48437,18 @@ func NewDeleteApiSignalToMetricsOriginOrIdRequest(server string, originOrId stri
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -46983,6 +48573,18 @@ func NewPutApiSignalToMetricsOriginOrIdRequestWithBody(server string, originOrId
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -49482,6 +51084,18 @@ func NewDeleteApiViewsOriginOrIdRequest(server string, originOrId string, params
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -49606,6 +51220,18 @@ func NewPutApiViewsOriginOrIdRequestWithBody(server string, originOrId string, p
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -50451,9 +52077,9 @@ type ClientWithResponsesInterface interface {
 	// `insufficientData` is true when the organization has less usage history than `window`.
 	// Signal types that Dash0 has not released yet are not in the response.
 	//
-	// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
-	// header does not. Without `dataset`, a token that is limited to some datasets also gets
-	// the totals of the whole organization.
+	// Only the `datasets` query parameter, or the deprecated `dataset`, limits the result to some
+	// datasets. The `Dash0-Dataset` header does not. Without them, a token that is limited to
+	// some datasets also gets the totals of the whole organization.
 	//
 	// Organization admins can read billing data. An auth token can read billing data only when
 	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
@@ -50499,11 +52125,11 @@ type ClientWithResponsesInterface interface {
 	// `totalAmount` is the sum of the returned item groups. Signal types that Dash0 has not
 	// released yet are not in the response. A signal type that is no longer billed, such as
 	// `codeAgentCommitters`, is in the response only when it has usage in the period and the
-	// request does not set `dataset`.
+	// request sets neither `datasets` nor `dataset`.
 	//
-	// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
-	// header does not. Without `dataset`, a token that is limited to some datasets also gets
-	// the totals of the whole organization.
+	// Only the `datasets` query parameter, or the deprecated `dataset`, limits the result to some
+	// datasets. The `Dash0-Dataset` header does not. Without them, a token that is limited to
+	// some datasets also gets the totals of the whole organization.
 	//
 	// Organization admins can read billing data. An auth token can read billing data only when
 	// it has the `*` action or the `billing:read` action. The `*:read` action does not give
@@ -50516,7 +52142,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiCheckRulesWithResponse Retrieve a list of check rule ids
 	//
-	// Lists the PromQL check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
+	// Lists the check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -51456,7 +53082,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/notification-channels/{originOrId} (the `DeleteApiNotificationChannelsOriginOrId` operationId).
-	DeleteApiNotificationChannelsOriginOrIdWithResponse(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*DeleteApiNotificationChannelsOriginOrIdResponse, error)
+	DeleteApiNotificationChannelsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiNotificationChannelsOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiNotificationChannelsOriginOrIdResponse, error)
 
 	// GetApiNotificationChannelsOriginOrIdWithResponse Get a specific notification channel
 	//
@@ -51474,7 +53100,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
-	PutApiNotificationChannelsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiNotificationChannelsOriginOrIdResponse, error)
+	PutApiNotificationChannelsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiNotificationChannelsOriginOrIdResponse, error)
 
 	// PutApiNotificationChannelsOriginOrIdWithResponse Update a notification channel
 	//
@@ -51483,7 +53109,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
-	PutApiNotificationChannelsOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiNotificationChannelsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiNotificationChannelsOriginOrIdResponse, error)
+	PutApiNotificationChannelsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, body PutApiNotificationChannelsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiNotificationChannelsOriginOrIdResponse, error)
 
 	// GetApiPrometheusApiV1FormatQueryWithResponse Evaluates and returns a formatted version of the query
 	//
@@ -51814,6 +53440,85 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/sampling-rules/{originOrId} (the `PutApiSamplingRulesOriginOrId` operationId).
 	PutApiSamplingRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiSamplingRulesOriginOrIdParams, body PutApiSamplingRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSamplingRulesOriginOrIdResponse, error)
+
+	// GetApiScheduledSilencesWithResponse Retrieve the Scheduled Silences of a dataset
+	//
+	// Returns one page of the Scheduled Silences of the dataset that are not deleted, newest first. A Scheduled Silence whose series ended stays in the list until it is deleted. `status` keeps only the Scheduled Silences in that state at the time of the request. `total` counts every match, and `hasMore` tells if a next page exists.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/scheduled-silences (the `GetApiScheduledSilences` operationId).
+	GetApiScheduledSilencesWithResponse(ctx context.Context, params *GetApiScheduledSilencesParams, reqEditors ...RequestEditorFn) (*GetApiScheduledSilencesResponse, error)
+
+	// PostApiScheduledSilencesWithBodyWithResponse Create a Scheduled Silence
+	//
+	// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
+	PostApiScheduledSilencesWithBodyWithResponse(ctx context.Context, params *PostApiScheduledSilencesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesResponse, error)
+
+	// PostApiScheduledSilencesWithResponse Create a Scheduled Silence
+	//
+	// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
+	PostApiScheduledSilencesWithResponse(ctx context.Context, params *PostApiScheduledSilencesParams, body PostApiScheduledSilencesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesResponse, error)
+
+	// PostApiScheduledSilencesPreviewWithBodyWithResponse Preview the occurrences of an unsaved schedule
+	//
+	// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
+	PostApiScheduledSilencesPreviewWithBodyWithResponse(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesPreviewResponse, error)
+
+	// PostApiScheduledSilencesPreviewWithResponse Preview the occurrences of an unsaved schedule
+	//
+	// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
+	PostApiScheduledSilencesPreviewWithResponse(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, body PostApiScheduledSilencesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesPreviewResponse, error)
+
+	// DeleteApiScheduledSilencesOriginOrIdWithResponse Delete a Scheduled Silence
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/scheduled-silences/{originOrId} (the `DeleteApiScheduledSilencesOriginOrId` operationId).
+	DeleteApiScheduledSilencesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiScheduledSilencesOriginOrIdResponse, error)
+
+	// GetApiScheduledSilencesOriginOrIdWithResponse Retrieve the latest version of a Scheduled Silence
+	//
+	// A deleted Scheduled Silence returns 200 with the `dash0.com/deleted-at` annotation until it is purged.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/scheduled-silences/{originOrId} (the `GetApiScheduledSilencesOriginOrId` operationId).
+	GetApiScheduledSilencesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *GetApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*GetApiScheduledSilencesOriginOrIdResponse, error)
+
+	// PutApiScheduledSilencesOriginOrIdWithBodyWithResponse Create or update a Scheduled Silence
+	//
+	// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
+	PutApiScheduledSilencesOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiScheduledSilencesOriginOrIdResponse, error)
+
+	// PutApiScheduledSilencesOriginOrIdWithResponse Create or update a Scheduled Silence
+	//
+	// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
+	PutApiScheduledSilencesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, body PutApiScheduledSilencesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiScheduledSilencesOriginOrIdResponse, error)
 
 	// GetApiSignalToMetricsWithResponse List all signal-to-metrics configs for the organization
 	//
@@ -58267,6 +59972,287 @@ func (r PutApiSamplingRulesOriginOrIdResponse) ContentType() string {
 	return ""
 }
 
+type GetApiScheduledSilencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScheduledSilenceListResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiScheduledSilencesResponse) GetJSON200() *ScheduledSilenceListResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiScheduledSilencesResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiScheduledSilencesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiScheduledSilencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiScheduledSilencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiScheduledSilencesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiScheduledSilencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScheduledSilenceDefinition
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiScheduledSilencesResponse) GetJSON200() *ScheduledSilenceDefinition {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiScheduledSilencesResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiScheduledSilencesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiScheduledSilencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiScheduledSilencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiScheduledSilencesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiScheduledSilencesPreviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScheduledSilencePreviewResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiScheduledSilencesPreviewResponse) GetJSON200() *ScheduledSilencePreviewResponse {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiScheduledSilencesPreviewResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiScheduledSilencesPreviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiScheduledSilencesPreviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiScheduledSilencesPreviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiScheduledSilencesPreviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiScheduledSilencesOriginOrIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteApiScheduledSilencesOriginOrIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiScheduledSilencesOriginOrIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiScheduledSilencesOriginOrIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiScheduledSilencesOriginOrIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiScheduledSilencesOriginOrIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiScheduledSilencesOriginOrIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScheduledSilenceDefinition
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiScheduledSilencesOriginOrIdResponse) GetJSON200() *ScheduledSilenceDefinition {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiScheduledSilencesOriginOrIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiScheduledSilencesOriginOrIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiScheduledSilencesOriginOrIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiScheduledSilencesOriginOrIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiScheduledSilencesOriginOrIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiScheduledSilencesOriginOrIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScheduledSilenceDefinition
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiScheduledSilencesOriginOrIdResponse) GetJSON200() *ScheduledSilenceDefinition {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiScheduledSilencesOriginOrIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiScheduledSilencesOriginOrIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiScheduledSilencesOriginOrIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiScheduledSilencesOriginOrIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiScheduledSilencesOriginOrIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiSignalToMetricsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -61917,9 +63903,9 @@ func (c *ClientWithResponses) PutApiAwsMetricScrapeConfigsIntegrationIdWithRespo
 // `insufficientData` is true when the organization has less usage history than `window`.
 // Signal types that Dash0 has not released yet are not in the response.
 //
-// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
-// header does not. Without `dataset`, a token that is limited to some datasets also gets
-// the totals of the whole organization.
+// Only the `datasets` query parameter, or the deprecated `dataset`, limits the result to some
+// datasets. The `Dash0-Dataset` header does not. Without them, a token that is limited to
+// some datasets also gets the totals of the whole organization.
 //
 // Organization admins can read billing data. An auth token can read billing data only when
 // it has the `*` action or the `billing:read` action. The `*:read` action does not give
@@ -61977,11 +63963,11 @@ func (c *ClientWithResponses) GetApiBillingPeriodsWithResponse(ctx context.Conte
 // `totalAmount` is the sum of the returned item groups. Signal types that Dash0 has not
 // released yet are not in the response. A signal type that is no longer billed, such as
 // `codeAgentCommitters`, is in the response only when it has usage in the period and the
-// request does not set `dataset`.
+// request sets neither `datasets` nor `dataset`.
 //
-// Only the `dataset` query parameter limits the result to one dataset. The `Dash0-Dataset`
-// header does not. Without `dataset`, a token that is limited to some datasets also gets
-// the totals of the whole organization.
+// Only the `datasets` query parameter, or the deprecated `dataset`, limits the result to some
+// datasets. The `Dash0-Dataset` header does not. Without them, a token that is limited to
+// some datasets also gets the totals of the whole organization.
 //
 // Organization admins can read billing data. An auth token can read billing data only when
 // it has the `*` action or the `billing:read` action. The `*:read` action does not give
@@ -62000,7 +63986,7 @@ func (c *ClientWithResponses) GetApiBillingUsageWithResponse(ctx context.Context
 
 // GetApiCheckRulesWithResponse Retrieve a list of check rule ids
 //
-// Lists the PromQL check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
+// Lists the check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -63390,8 +65376,8 @@ func (c *ClientWithResponses) PostApiNotificationChannelsWithResponse(ctx contex
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/notification-channels/{originOrId} (the `DeleteApiNotificationChannelsOriginOrId` operationId).
-func (c *ClientWithResponses) DeleteApiNotificationChannelsOriginOrIdWithResponse(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*DeleteApiNotificationChannelsOriginOrIdResponse, error) {
-	rsp, err := c.DeleteApiNotificationChannelsOriginOrId(ctx, originOrId, reqEditors...)
+func (c *ClientWithResponses) DeleteApiNotificationChannelsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiNotificationChannelsOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiNotificationChannelsOriginOrIdResponse, error) {
+	rsp, err := c.DeleteApiNotificationChannelsOriginOrId(ctx, originOrId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -63420,8 +65406,8 @@ func (c *ClientWithResponses) GetApiNotificationChannelsOriginOrIdWithResponse(c
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
-func (c *ClientWithResponses) PutApiNotificationChannelsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiNotificationChannelsOriginOrIdResponse, error) {
-	rsp, err := c.PutApiNotificationChannelsOriginOrIdWithBody(ctx, originOrId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutApiNotificationChannelsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiNotificationChannelsOriginOrIdResponse, error) {
+	rsp, err := c.PutApiNotificationChannelsOriginOrIdWithBody(ctx, originOrId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -63435,8 +65421,8 @@ func (c *ClientWithResponses) PutApiNotificationChannelsOriginOrIdWithBodyWithRe
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
-func (c *ClientWithResponses) PutApiNotificationChannelsOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiNotificationChannelsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiNotificationChannelsOriginOrIdResponse, error) {
-	rsp, err := c.PutApiNotificationChannelsOriginOrId(ctx, originOrId, body, reqEditors...)
+func (c *ClientWithResponses) PutApiNotificationChannelsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiNotificationChannelsOriginOrIdParams, body PutApiNotificationChannelsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiNotificationChannelsOriginOrIdResponse, error) {
+	rsp, err := c.PutApiNotificationChannelsOriginOrId(ctx, originOrId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -64035,6 +66021,139 @@ func (c *ClientWithResponses) PutApiSamplingRulesOriginOrIdWithResponse(ctx cont
 		return nil, err
 	}
 	return ParsePutApiSamplingRulesOriginOrIdResponse(rsp)
+}
+
+// GetApiScheduledSilencesWithResponse Retrieve the Scheduled Silences of a dataset
+//
+// Returns one page of the Scheduled Silences of the dataset that are not deleted, newest first. A Scheduled Silence whose series ended stays in the list until it is deleted. `status` keeps only the Scheduled Silences in that state at the time of the request. `total` counts every match, and `hasMore` tells if a next page exists.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/scheduled-silences (the `GetApiScheduledSilences` operationId).
+func (c *ClientWithResponses) GetApiScheduledSilencesWithResponse(ctx context.Context, params *GetApiScheduledSilencesParams, reqEditors ...RequestEditorFn) (*GetApiScheduledSilencesResponse, error) {
+	rsp, err := c.GetApiScheduledSilences(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiScheduledSilencesResponse(rsp)
+}
+
+// PostApiScheduledSilencesWithBodyWithResponse Create a Scheduled Silence
+//
+// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
+func (c *ClientWithResponses) PostApiScheduledSilencesWithBodyWithResponse(ctx context.Context, params *PostApiScheduledSilencesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesResponse, error) {
+	rsp, err := c.PostApiScheduledSilencesWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiScheduledSilencesResponse(rsp)
+}
+
+// PostApiScheduledSilencesWithResponse Create a Scheduled Silence
+//
+// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
+func (c *ClientWithResponses) PostApiScheduledSilencesWithResponse(ctx context.Context, params *PostApiScheduledSilencesParams, body PostApiScheduledSilencesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesResponse, error) {
+	rsp, err := c.PostApiScheduledSilences(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiScheduledSilencesResponse(rsp)
+}
+
+// PostApiScheduledSilencesPreviewWithBodyWithResponse Preview the occurrences of an unsaved schedule
+//
+// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
+func (c *ClientWithResponses) PostApiScheduledSilencesPreviewWithBodyWithResponse(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesPreviewResponse, error) {
+	rsp, err := c.PostApiScheduledSilencesPreviewWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiScheduledSilencesPreviewResponse(rsp)
+}
+
+// PostApiScheduledSilencesPreviewWithResponse Preview the occurrences of an unsaved schedule
+//
+// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
+func (c *ClientWithResponses) PostApiScheduledSilencesPreviewWithResponse(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, body PostApiScheduledSilencesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesPreviewResponse, error) {
+	rsp, err := c.PostApiScheduledSilencesPreview(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiScheduledSilencesPreviewResponse(rsp)
+}
+
+// DeleteApiScheduledSilencesOriginOrIdWithResponse Delete a Scheduled Silence
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/scheduled-silences/{originOrId} (the `DeleteApiScheduledSilencesOriginOrId` operationId).
+func (c *ClientWithResponses) DeleteApiScheduledSilencesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiScheduledSilencesOriginOrIdResponse, error) {
+	rsp, err := c.DeleteApiScheduledSilencesOriginOrId(ctx, originOrId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiScheduledSilencesOriginOrIdResponse(rsp)
+}
+
+// GetApiScheduledSilencesOriginOrIdWithResponse Retrieve the latest version of a Scheduled Silence
+//
+// A deleted Scheduled Silence returns 200 with the `dash0.com/deleted-at` annotation until it is purged.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/scheduled-silences/{originOrId} (the `GetApiScheduledSilencesOriginOrId` operationId).
+func (c *ClientWithResponses) GetApiScheduledSilencesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *GetApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*GetApiScheduledSilencesOriginOrIdResponse, error) {
+	rsp, err := c.GetApiScheduledSilencesOriginOrId(ctx, originOrId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiScheduledSilencesOriginOrIdResponse(rsp)
+}
+
+// PutApiScheduledSilencesOriginOrIdWithBodyWithResponse Create or update a Scheduled Silence
+//
+// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
+func (c *ClientWithResponses) PutApiScheduledSilencesOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiScheduledSilencesOriginOrIdResponse, error) {
+	rsp, err := c.PutApiScheduledSilencesOriginOrIdWithBody(ctx, originOrId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiScheduledSilencesOriginOrIdResponse(rsp)
+}
+
+// PutApiScheduledSilencesOriginOrIdWithResponse Create or update a Scheduled Silence
+//
+// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
+func (c *ClientWithResponses) PutApiScheduledSilencesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiScheduledSilencesOriginOrIdParams, body PutApiScheduledSilencesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiScheduledSilencesOriginOrIdResponse, error) {
+	rsp, err := c.PutApiScheduledSilencesOriginOrId(ctx, originOrId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiScheduledSilencesOriginOrIdResponse(rsp)
 }
 
 // GetApiSignalToMetricsWithResponse List all signal-to-metrics configs for the organization
@@ -69386,6 +71505,200 @@ func ParsePutApiSamplingRulesOriginOrIdResponse(rsp *http.Response) (*PutApiSamp
 			return nil, err
 		}
 		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiScheduledSilencesResponse parses an HTTP response from a GetApiScheduledSilencesWithResponse call
+func ParseGetApiScheduledSilencesResponse(rsp *http.Response) (*GetApiScheduledSilencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiScheduledSilencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScheduledSilenceListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiScheduledSilencesResponse parses an HTTP response from a PostApiScheduledSilencesWithResponse call
+func ParsePostApiScheduledSilencesResponse(rsp *http.Response) (*PostApiScheduledSilencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiScheduledSilencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScheduledSilenceDefinition
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiScheduledSilencesPreviewResponse parses an HTTP response from a PostApiScheduledSilencesPreviewWithResponse call
+func ParsePostApiScheduledSilencesPreviewResponse(rsp *http.Response) (*PostApiScheduledSilencesPreviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiScheduledSilencesPreviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScheduledSilencePreviewResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiScheduledSilencesOriginOrIdResponse parses an HTTP response from a DeleteApiScheduledSilencesOriginOrIdWithResponse call
+func ParseDeleteApiScheduledSilencesOriginOrIdResponse(rsp *http.Response) (*DeleteApiScheduledSilencesOriginOrIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiScheduledSilencesOriginOrIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiScheduledSilencesOriginOrIdResponse parses an HTTP response from a GetApiScheduledSilencesOriginOrIdWithResponse call
+func ParseGetApiScheduledSilencesOriginOrIdResponse(rsp *http.Response) (*GetApiScheduledSilencesOriginOrIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiScheduledSilencesOriginOrIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScheduledSilenceDefinition
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiScheduledSilencesOriginOrIdResponse parses an HTTP response from a PutApiScheduledSilencesOriginOrIdWithResponse call
+func ParsePutApiScheduledSilencesOriginOrIdResponse(rsp *http.Response) (*PutApiScheduledSilencesOriginOrIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiScheduledSilencesOriginOrIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScheduledSilenceDefinition
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorResponse

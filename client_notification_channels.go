@@ -67,7 +67,7 @@ func (c *client) UpdateNotificationChannel(ctx context.Context, originOrID strin
 	if err := c.requireAPI(); err != nil {
 		return nil, err
 	}
-	resp, err := c.inner.PutApiNotificationChannelsOriginOrIdWithResponse(ctx, originOrID, *channel)
+	resp, err := c.inner.PutApiNotificationChannelsOriginOrIdWithResponse(ctx, originOrID, &PutApiNotificationChannelsOriginOrIdParams{}, *channel)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update notification channel failed: %w", err)
 	}
@@ -82,7 +82,7 @@ func (c *client) DeleteNotificationChannel(ctx context.Context, originOrID strin
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiNotificationChannelsOriginOrIdWithResponse(ctx, originOrID)
+	resp, err := c.inner.DeleteApiNotificationChannelsOriginOrIdWithResponse(ctx, originOrID, &DeleteApiNotificationChannelsOriginOrIdParams{})
 	if err != nil {
 		return fmt.Errorf("dash0: delete notification channel failed: %w", err)
 	}
