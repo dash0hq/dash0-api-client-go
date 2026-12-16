@@ -7,3 +7,17 @@
 # Note: interface method additions (": added") are filtered out automatically
 # and do not need to be listed here.
 
+# <NEXT_RELEASE>: https://github.com/dash0hq/dash0/pull/33471 requires an access suffix on each required connector, so the spec removed the constants without one.
+AgenticWorkflowRequiredConnectorBitbucketUser
+AgenticWorkflowRequiredConnectorChatOrg
+AgenticWorkflowRequiredConnectorGithubOrg
+AgenticWorkflowRequiredConnectorGithubUser
+AgenticWorkflowRequiredConnectorGitlabUser
+AgenticWorkflowRequiredConnectorJiraCloudUser
+AgenticWorkflowRequiredConnectorLinearOrg
+AgenticWorkflowRequiredConnectorLinearUser
+AgenticWorkflowRequiredConnectorSlackOrg
+AgenticWorkflowRequiredConnectorVcsOrg
+AgenticWorkflowRequiredConnectorVcsUser
+AgenticWorkflowRequiredConnectorWorkOrg
+AgenticWorkflowRequiredConnectorWorkUser

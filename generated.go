@@ -304,6 +304,24 @@ func (e AgenticWorkflowDefinitionKind) Valid() bool {
 	}
 }
 
+// Defines values for AgenticWorkflowGitHubIdentity.
+const (
+	AgenticWorkflowGitHubIdentityApp   AgenticWorkflowGitHubIdentity = "app"
+	AgenticWorkflowGitHubIdentityOwner AgenticWorkflowGitHubIdentity = "owner"
+)
+
+// Valid indicates whether the value is a known member of the AgenticWorkflowGitHubIdentity enum.
+func (e AgenticWorkflowGitHubIdentity) Valid() bool {
+	switch e {
+	case AgenticWorkflowGitHubIdentityApp:
+		return true
+	case AgenticWorkflowGitHubIdentityOwner:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgenticWorkflowNotificationEvent.
 const (
 	AgenticWorkflowNotificationEventBudgetWarning    AgenticWorkflowNotificationEvent = "budgetWarning"
@@ -330,49 +348,127 @@ func (e AgenticWorkflowNotificationEvent) Valid() bool {
 
 // Defines values for AgenticWorkflowRequiredConnector.
 const (
-	AgenticWorkflowRequiredConnectorBitbucketUser AgenticWorkflowRequiredConnector = "bitbucket:user"
-	AgenticWorkflowRequiredConnectorChatOrg       AgenticWorkflowRequiredConnector = "chat:org"
-	AgenticWorkflowRequiredConnectorGithubOrg     AgenticWorkflowRequiredConnector = "github:org"
-	AgenticWorkflowRequiredConnectorGithubUser    AgenticWorkflowRequiredConnector = "github:user"
-	AgenticWorkflowRequiredConnectorGitlabUser    AgenticWorkflowRequiredConnector = "gitlab:user"
-	AgenticWorkflowRequiredConnectorJiraCloudUser AgenticWorkflowRequiredConnector = "jira_cloud:user"
-	AgenticWorkflowRequiredConnectorLinearOrg     AgenticWorkflowRequiredConnector = "linear:org"
-	AgenticWorkflowRequiredConnectorLinearUser    AgenticWorkflowRequiredConnector = "linear:user"
-	AgenticWorkflowRequiredConnectorSlackOrg      AgenticWorkflowRequiredConnector = "slack:org"
-	AgenticWorkflowRequiredConnectorVcsOrg        AgenticWorkflowRequiredConnector = "vcs:org"
-	AgenticWorkflowRequiredConnectorVcsUser       AgenticWorkflowRequiredConnector = "vcs:user"
-	AgenticWorkflowRequiredConnectorWorkOrg       AgenticWorkflowRequiredConnector = "work:org"
-	AgenticWorkflowRequiredConnectorWorkUser      AgenticWorkflowRequiredConnector = "work:user"
+	AgenticWorkflowRequiredConnectorBitbucketUserRead     AgenticWorkflowRequiredConnector = "bitbucket:user:read"
+	AgenticWorkflowRequiredConnectorBitbucketUserWildcard AgenticWorkflowRequiredConnector = "bitbucket:user:*"
+	AgenticWorkflowRequiredConnectorBitbucketUserWrite    AgenticWorkflowRequiredConnector = "bitbucket:user:write"
+	AgenticWorkflowRequiredConnectorChatOrgRead           AgenticWorkflowRequiredConnector = "chat:org:read"
+	AgenticWorkflowRequiredConnectorChatOrgWildcard       AgenticWorkflowRequiredConnector = "chat:org:*"
+	AgenticWorkflowRequiredConnectorChatOrgWrite          AgenticWorkflowRequiredConnector = "chat:org:write"
+	AgenticWorkflowRequiredConnectorGithubOrgRead         AgenticWorkflowRequiredConnector = "github:org:read"
+	AgenticWorkflowRequiredConnectorGithubOrgWildcard     AgenticWorkflowRequiredConnector = "github:org:*"
+	AgenticWorkflowRequiredConnectorGithubOrgWrite        AgenticWorkflowRequiredConnector = "github:org:write"
+	AgenticWorkflowRequiredConnectorGithubUserRead        AgenticWorkflowRequiredConnector = "github:user:read"
+	AgenticWorkflowRequiredConnectorGithubUserWildcard    AgenticWorkflowRequiredConnector = "github:user:*"
+	AgenticWorkflowRequiredConnectorGithubUserWrite       AgenticWorkflowRequiredConnector = "github:user:write"
+	AgenticWorkflowRequiredConnectorGitlabUserRead        AgenticWorkflowRequiredConnector = "gitlab:user:read"
+	AgenticWorkflowRequiredConnectorGitlabUserWildcard    AgenticWorkflowRequiredConnector = "gitlab:user:*"
+	AgenticWorkflowRequiredConnectorGitlabUserWrite       AgenticWorkflowRequiredConnector = "gitlab:user:write"
+	AgenticWorkflowRequiredConnectorJiraCloudUserRead     AgenticWorkflowRequiredConnector = "jira_cloud:user:read"
+	AgenticWorkflowRequiredConnectorJiraCloudUserWildcard AgenticWorkflowRequiredConnector = "jira_cloud:user:*"
+	AgenticWorkflowRequiredConnectorJiraCloudUserWrite    AgenticWorkflowRequiredConnector = "jira_cloud:user:write"
+	AgenticWorkflowRequiredConnectorLinearOrgRead         AgenticWorkflowRequiredConnector = "linear:org:read"
+	AgenticWorkflowRequiredConnectorLinearOrgWildcard     AgenticWorkflowRequiredConnector = "linear:org:*"
+	AgenticWorkflowRequiredConnectorLinearOrgWrite        AgenticWorkflowRequiredConnector = "linear:org:write"
+	AgenticWorkflowRequiredConnectorLinearUserRead        AgenticWorkflowRequiredConnector = "linear:user:read"
+	AgenticWorkflowRequiredConnectorLinearUserWildcard    AgenticWorkflowRequiredConnector = "linear:user:*"
+	AgenticWorkflowRequiredConnectorLinearUserWrite       AgenticWorkflowRequiredConnector = "linear:user:write"
+	AgenticWorkflowRequiredConnectorSlackOrgRead          AgenticWorkflowRequiredConnector = "slack:org:read"
+	AgenticWorkflowRequiredConnectorSlackOrgWildcard      AgenticWorkflowRequiredConnector = "slack:org:*"
+	AgenticWorkflowRequiredConnectorSlackOrgWrite         AgenticWorkflowRequiredConnector = "slack:org:write"
+	AgenticWorkflowRequiredConnectorVcsOrgRead            AgenticWorkflowRequiredConnector = "vcs:org:read"
+	AgenticWorkflowRequiredConnectorVcsOrgWildcard        AgenticWorkflowRequiredConnector = "vcs:org:*"
+	AgenticWorkflowRequiredConnectorVcsOrgWrite           AgenticWorkflowRequiredConnector = "vcs:org:write"
+	AgenticWorkflowRequiredConnectorVcsUserRead           AgenticWorkflowRequiredConnector = "vcs:user:read"
+	AgenticWorkflowRequiredConnectorVcsUserWildcard       AgenticWorkflowRequiredConnector = "vcs:user:*"
+	AgenticWorkflowRequiredConnectorVcsUserWrite          AgenticWorkflowRequiredConnector = "vcs:user:write"
+	AgenticWorkflowRequiredConnectorWorkOrgRead           AgenticWorkflowRequiredConnector = "work:org:read"
+	AgenticWorkflowRequiredConnectorWorkOrgWildcard       AgenticWorkflowRequiredConnector = "work:org:*"
+	AgenticWorkflowRequiredConnectorWorkOrgWrite          AgenticWorkflowRequiredConnector = "work:org:write"
+	AgenticWorkflowRequiredConnectorWorkUserRead          AgenticWorkflowRequiredConnector = "work:user:read"
+	AgenticWorkflowRequiredConnectorWorkUserWildcard      AgenticWorkflowRequiredConnector = "work:user:*"
+	AgenticWorkflowRequiredConnectorWorkUserWrite         AgenticWorkflowRequiredConnector = "work:user:write"
 )
 
 // Valid indicates whether the value is a known member of the AgenticWorkflowRequiredConnector enum.
 func (e AgenticWorkflowRequiredConnector) Valid() bool {
 	switch e {
-	case AgenticWorkflowRequiredConnectorBitbucketUser:
+	case AgenticWorkflowRequiredConnectorBitbucketUserRead:
 		return true
-	case AgenticWorkflowRequiredConnectorChatOrg:
+	case AgenticWorkflowRequiredConnectorBitbucketUserWildcard:
 		return true
-	case AgenticWorkflowRequiredConnectorGithubOrg:
+	case AgenticWorkflowRequiredConnectorBitbucketUserWrite:
 		return true
-	case AgenticWorkflowRequiredConnectorGithubUser:
+	case AgenticWorkflowRequiredConnectorChatOrgRead:
 		return true
-	case AgenticWorkflowRequiredConnectorGitlabUser:
+	case AgenticWorkflowRequiredConnectorChatOrgWildcard:
 		return true
-	case AgenticWorkflowRequiredConnectorJiraCloudUser:
+	case AgenticWorkflowRequiredConnectorChatOrgWrite:
 		return true
-	case AgenticWorkflowRequiredConnectorLinearOrg:
+	case AgenticWorkflowRequiredConnectorGithubOrgRead:
 		return true
-	case AgenticWorkflowRequiredConnectorLinearUser:
+	case AgenticWorkflowRequiredConnectorGithubOrgWildcard:
 		return true
-	case AgenticWorkflowRequiredConnectorSlackOrg:
+	case AgenticWorkflowRequiredConnectorGithubOrgWrite:
 		return true
-	case AgenticWorkflowRequiredConnectorVcsOrg:
+	case AgenticWorkflowRequiredConnectorGithubUserRead:
 		return true
-	case AgenticWorkflowRequiredConnectorVcsUser:
+	case AgenticWorkflowRequiredConnectorGithubUserWildcard:
 		return true
-	case AgenticWorkflowRequiredConnectorWorkOrg:
+	case AgenticWorkflowRequiredConnectorGithubUserWrite:
 		return true
-	case AgenticWorkflowRequiredConnectorWorkUser:
+	case AgenticWorkflowRequiredConnectorGitlabUserRead:
+		return true
+	case AgenticWorkflowRequiredConnectorGitlabUserWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorGitlabUserWrite:
+		return true
+	case AgenticWorkflowRequiredConnectorJiraCloudUserRead:
+		return true
+	case AgenticWorkflowRequiredConnectorJiraCloudUserWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorJiraCloudUserWrite:
+		return true
+	case AgenticWorkflowRequiredConnectorLinearOrgRead:
+		return true
+	case AgenticWorkflowRequiredConnectorLinearOrgWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorLinearOrgWrite:
+		return true
+	case AgenticWorkflowRequiredConnectorLinearUserRead:
+		return true
+	case AgenticWorkflowRequiredConnectorLinearUserWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorLinearUserWrite:
+		return true
+	case AgenticWorkflowRequiredConnectorSlackOrgRead:
+		return true
+	case AgenticWorkflowRequiredConnectorSlackOrgWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorSlackOrgWrite:
+		return true
+	case AgenticWorkflowRequiredConnectorVcsOrgRead:
+		return true
+	case AgenticWorkflowRequiredConnectorVcsOrgWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorVcsOrgWrite:
+		return true
+	case AgenticWorkflowRequiredConnectorVcsUserRead:
+		return true
+	case AgenticWorkflowRequiredConnectorVcsUserWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorVcsUserWrite:
+		return true
+	case AgenticWorkflowRequiredConnectorWorkOrgRead:
+		return true
+	case AgenticWorkflowRequiredConnectorWorkOrgWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorWorkOrgWrite:
+		return true
+	case AgenticWorkflowRequiredConnectorWorkUserRead:
+		return true
+	case AgenticWorkflowRequiredConnectorWorkUserWildcard:
+		return true
+	case AgenticWorkflowRequiredConnectorWorkUserWrite:
 		return true
 	default:
 		return false
@@ -416,6 +512,7 @@ const (
 	AgenticWorkflowTriggerKindGithubWorkflowRun              AgenticWorkflowTriggerKind = "github.workflow_run"
 	AgenticWorkflowTriggerKindGitlabMergeRequest             AgenticWorkflowTriggerKind = "gitlab.merge_request"
 	AgenticWorkflowTriggerKindGitlabNote                     AgenticWorkflowTriggerKind = "gitlab.note"
+	AgenticWorkflowTriggerKindInstrumentationCandidateFound  AgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	AgenticWorkflowTriggerKindJiraAttachment                 AgenticWorkflowTriggerKind = "jira.attachment"
 	AgenticWorkflowTriggerKindJiraBoard                      AgenticWorkflowTriggerKind = "jira.board"
 	AgenticWorkflowTriggerKindJiraComment                    AgenticWorkflowTriggerKind = "jira.comment"
@@ -481,6 +578,8 @@ func (e AgenticWorkflowTriggerKind) Valid() bool {
 	case AgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case AgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case AgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case AgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -1406,6 +1505,7 @@ const (
 	DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindGithubWorkflowRun              DarkplanePullRequestEvaluationAgenticWorkflowTriggerKind = "github.workflow_run"
 	DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindGitlabMergeRequest             DarkplanePullRequestEvaluationAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindGitlabNote                     DarkplanePullRequestEvaluationAgenticWorkflowTriggerKind = "gitlab.note"
+	DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindInstrumentationCandidateFound  DarkplanePullRequestEvaluationAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindJiraAttachment                 DarkplanePullRequestEvaluationAgenticWorkflowTriggerKind = "jira.attachment"
 	DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindJiraBoard                      DarkplanePullRequestEvaluationAgenticWorkflowTriggerKind = "jira.board"
 	DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindJiraComment                    DarkplanePullRequestEvaluationAgenticWorkflowTriggerKind = "jira.comment"
@@ -1471,6 +1571,8 @@ func (e DarkplanePullRequestEvaluationAgenticWorkflowTriggerKind) Valid() bool {
 	case DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case DarkplanePullRequestEvaluationAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -1793,6 +1895,7 @@ const (
 	FailedCheckAgenticWorkflowTriggerKindGithubWorkflowRun              FailedCheckAgenticWorkflowTriggerKind = "github.workflow_run"
 	FailedCheckAgenticWorkflowTriggerKindGitlabMergeRequest             FailedCheckAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	FailedCheckAgenticWorkflowTriggerKindGitlabNote                     FailedCheckAgenticWorkflowTriggerKind = "gitlab.note"
+	FailedCheckAgenticWorkflowTriggerKindInstrumentationCandidateFound  FailedCheckAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	FailedCheckAgenticWorkflowTriggerKindJiraAttachment                 FailedCheckAgenticWorkflowTriggerKind = "jira.attachment"
 	FailedCheckAgenticWorkflowTriggerKindJiraBoard                      FailedCheckAgenticWorkflowTriggerKind = "jira.board"
 	FailedCheckAgenticWorkflowTriggerKindJiraComment                    FailedCheckAgenticWorkflowTriggerKind = "jira.comment"
@@ -1858,6 +1961,8 @@ func (e FailedCheckAgenticWorkflowTriggerKind) Valid() bool {
 	case FailedCheckAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case FailedCheckAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case FailedCheckAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case FailedCheckAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -2249,6 +2354,7 @@ const (
 	GitHubCheckRunAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubCheckRunAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubCheckRunAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubCheckRunAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubCheckRunAgenticWorkflowTriggerKindGitlabNote                     GitHubCheckRunAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubCheckRunAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubCheckRunAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubCheckRunAgenticWorkflowTriggerKindJiraAttachment                 GitHubCheckRunAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubCheckRunAgenticWorkflowTriggerKindJiraBoard                      GitHubCheckRunAgenticWorkflowTriggerKind = "jira.board"
 	GitHubCheckRunAgenticWorkflowTriggerKindJiraComment                    GitHubCheckRunAgenticWorkflowTriggerKind = "jira.comment"
@@ -2314,6 +2420,8 @@ func (e GitHubCheckRunAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubCheckRunAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubCheckRunAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubCheckRunAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubCheckRunAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -2462,6 +2570,7 @@ const (
 	GitHubCheckSuiteAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubCheckSuiteAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubCheckSuiteAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubCheckSuiteAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubCheckSuiteAgenticWorkflowTriggerKindGitlabNote                     GitHubCheckSuiteAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubCheckSuiteAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubCheckSuiteAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubCheckSuiteAgenticWorkflowTriggerKindJiraAttachment                 GitHubCheckSuiteAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubCheckSuiteAgenticWorkflowTriggerKindJiraBoard                      GitHubCheckSuiteAgenticWorkflowTriggerKind = "jira.board"
 	GitHubCheckSuiteAgenticWorkflowTriggerKindJiraComment                    GitHubCheckSuiteAgenticWorkflowTriggerKind = "jira.comment"
@@ -2527,6 +2636,8 @@ func (e GitHubCheckSuiteAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubCheckSuiteAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubCheckSuiteAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubCheckSuiteAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubCheckSuiteAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -2672,6 +2783,7 @@ const (
 	GitHubDeploymentAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubDeploymentAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubDeploymentAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubDeploymentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubDeploymentAgenticWorkflowTriggerKindGitlabNote                     GitHubDeploymentAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubDeploymentAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubDeploymentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubDeploymentAgenticWorkflowTriggerKindJiraAttachment                 GitHubDeploymentAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubDeploymentAgenticWorkflowTriggerKindJiraBoard                      GitHubDeploymentAgenticWorkflowTriggerKind = "jira.board"
 	GitHubDeploymentAgenticWorkflowTriggerKindJiraComment                    GitHubDeploymentAgenticWorkflowTriggerKind = "jira.comment"
@@ -2737,6 +2849,8 @@ func (e GitHubDeploymentAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubDeploymentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubDeploymentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubDeploymentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubDeploymentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -2816,6 +2930,7 @@ const (
 	GitHubDeploymentStatusAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubDeploymentStatusAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubDeploymentStatusAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubDeploymentStatusAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubDeploymentStatusAgenticWorkflowTriggerKindGitlabNote                     GitHubDeploymentStatusAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubDeploymentStatusAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubDeploymentStatusAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubDeploymentStatusAgenticWorkflowTriggerKindJiraAttachment                 GitHubDeploymentStatusAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubDeploymentStatusAgenticWorkflowTriggerKindJiraBoard                      GitHubDeploymentStatusAgenticWorkflowTriggerKind = "jira.board"
 	GitHubDeploymentStatusAgenticWorkflowTriggerKindJiraComment                    GitHubDeploymentStatusAgenticWorkflowTriggerKind = "jira.comment"
@@ -2881,6 +2996,8 @@ func (e GitHubDeploymentStatusAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubDeploymentStatusAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubDeploymentStatusAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubDeploymentStatusAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubDeploymentStatusAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -2960,6 +3077,7 @@ const (
 	GitHubIssueCommentAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubIssueCommentAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubIssueCommentAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubIssueCommentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubIssueCommentAgenticWorkflowTriggerKindGitlabNote                     GitHubIssueCommentAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubIssueCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubIssueCommentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubIssueCommentAgenticWorkflowTriggerKindJiraAttachment                 GitHubIssueCommentAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubIssueCommentAgenticWorkflowTriggerKindJiraBoard                      GitHubIssueCommentAgenticWorkflowTriggerKind = "jira.board"
 	GitHubIssueCommentAgenticWorkflowTriggerKindJiraComment                    GitHubIssueCommentAgenticWorkflowTriggerKind = "jira.comment"
@@ -3025,6 +3143,8 @@ func (e GitHubIssueCommentAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubIssueCommentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubIssueCommentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubIssueCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubIssueCommentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -3104,6 +3224,7 @@ const (
 	GitHubPullRequestAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubPullRequestAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubPullRequestAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubPullRequestAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubPullRequestAgenticWorkflowTriggerKindGitlabNote                     GitHubPullRequestAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubPullRequestAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubPullRequestAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubPullRequestAgenticWorkflowTriggerKindJiraAttachment                 GitHubPullRequestAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubPullRequestAgenticWorkflowTriggerKindJiraBoard                      GitHubPullRequestAgenticWorkflowTriggerKind = "jira.board"
 	GitHubPullRequestAgenticWorkflowTriggerKindJiraComment                    GitHubPullRequestAgenticWorkflowTriggerKind = "jira.comment"
@@ -3169,6 +3290,8 @@ func (e GitHubPullRequestAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubPullRequestAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubPullRequestAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubPullRequestAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubPullRequestAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -3248,6 +3371,7 @@ const (
 	GitHubPullRequestReviewAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubPullRequestReviewAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubPullRequestReviewAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubPullRequestReviewAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubPullRequestReviewAgenticWorkflowTriggerKindGitlabNote                     GitHubPullRequestReviewAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubPullRequestReviewAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubPullRequestReviewAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubPullRequestReviewAgenticWorkflowTriggerKindJiraAttachment                 GitHubPullRequestReviewAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubPullRequestReviewAgenticWorkflowTriggerKindJiraBoard                      GitHubPullRequestReviewAgenticWorkflowTriggerKind = "jira.board"
 	GitHubPullRequestReviewAgenticWorkflowTriggerKindJiraComment                    GitHubPullRequestReviewAgenticWorkflowTriggerKind = "jira.comment"
@@ -3313,6 +3437,8 @@ func (e GitHubPullRequestReviewAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubPullRequestReviewAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubPullRequestReviewAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubPullRequestReviewAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubPullRequestReviewAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -3392,6 +3518,7 @@ const (
 	GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindGitlabNote                     GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindJiraAttachment                 GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindJiraBoard                      GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind = "jira.board"
 	GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindJiraComment                    GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind = "jira.comment"
@@ -3457,6 +3584,8 @@ func (e GitHubPullRequestReviewCommentAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubPullRequestReviewCommentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -3536,6 +3665,7 @@ const (
 	GitHubPushAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubPushAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubPushAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubPushAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubPushAgenticWorkflowTriggerKindGitlabNote                     GitHubPushAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubPushAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubPushAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubPushAgenticWorkflowTriggerKindJiraAttachment                 GitHubPushAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubPushAgenticWorkflowTriggerKindJiraBoard                      GitHubPushAgenticWorkflowTriggerKind = "jira.board"
 	GitHubPushAgenticWorkflowTriggerKindJiraComment                    GitHubPushAgenticWorkflowTriggerKind = "jira.comment"
@@ -3601,6 +3731,8 @@ func (e GitHubPushAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubPushAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubPushAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubPushAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubPushAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -3680,6 +3812,7 @@ const (
 	GitHubReleaseAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubReleaseAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubReleaseAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubReleaseAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubReleaseAgenticWorkflowTriggerKindGitlabNote                     GitHubReleaseAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubReleaseAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubReleaseAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubReleaseAgenticWorkflowTriggerKindJiraAttachment                 GitHubReleaseAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubReleaseAgenticWorkflowTriggerKindJiraBoard                      GitHubReleaseAgenticWorkflowTriggerKind = "jira.board"
 	GitHubReleaseAgenticWorkflowTriggerKindJiraComment                    GitHubReleaseAgenticWorkflowTriggerKind = "jira.comment"
@@ -3745,6 +3878,8 @@ func (e GitHubReleaseAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubReleaseAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubReleaseAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubReleaseAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubReleaseAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -3962,6 +4097,7 @@ const (
 	GitHubWorkflowDispatchAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubWorkflowDispatchAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubWorkflowDispatchAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubWorkflowDispatchAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubWorkflowDispatchAgenticWorkflowTriggerKindGitlabNote                     GitHubWorkflowDispatchAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubWorkflowDispatchAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubWorkflowDispatchAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubWorkflowDispatchAgenticWorkflowTriggerKindJiraAttachment                 GitHubWorkflowDispatchAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubWorkflowDispatchAgenticWorkflowTriggerKindJiraBoard                      GitHubWorkflowDispatchAgenticWorkflowTriggerKind = "jira.board"
 	GitHubWorkflowDispatchAgenticWorkflowTriggerKindJiraComment                    GitHubWorkflowDispatchAgenticWorkflowTriggerKind = "jira.comment"
@@ -4027,6 +4163,8 @@ func (e GitHubWorkflowDispatchAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubWorkflowDispatchAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubWorkflowDispatchAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubWorkflowDispatchAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubWorkflowDispatchAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -4106,6 +4244,7 @@ const (
 	GitHubWorkflowJobAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubWorkflowJobAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubWorkflowJobAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubWorkflowJobAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubWorkflowJobAgenticWorkflowTriggerKindGitlabNote                     GitHubWorkflowJobAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubWorkflowJobAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubWorkflowJobAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubWorkflowJobAgenticWorkflowTriggerKindJiraAttachment                 GitHubWorkflowJobAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubWorkflowJobAgenticWorkflowTriggerKindJiraBoard                      GitHubWorkflowJobAgenticWorkflowTriggerKind = "jira.board"
 	GitHubWorkflowJobAgenticWorkflowTriggerKindJiraComment                    GitHubWorkflowJobAgenticWorkflowTriggerKind = "jira.comment"
@@ -4171,6 +4310,8 @@ func (e GitHubWorkflowJobAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubWorkflowJobAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubWorkflowJobAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubWorkflowJobAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubWorkflowJobAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -4283,6 +4424,7 @@ const (
 	GitHubWorkflowRunAgenticWorkflowTriggerKindGithubWorkflowRun              GitHubWorkflowRunAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitHubWorkflowRunAgenticWorkflowTriggerKindGitlabMergeRequest             GitHubWorkflowRunAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitHubWorkflowRunAgenticWorkflowTriggerKindGitlabNote                     GitHubWorkflowRunAgenticWorkflowTriggerKind = "gitlab.note"
+	GitHubWorkflowRunAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitHubWorkflowRunAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitHubWorkflowRunAgenticWorkflowTriggerKindJiraAttachment                 GitHubWorkflowRunAgenticWorkflowTriggerKind = "jira.attachment"
 	GitHubWorkflowRunAgenticWorkflowTriggerKindJiraBoard                      GitHubWorkflowRunAgenticWorkflowTriggerKind = "jira.board"
 	GitHubWorkflowRunAgenticWorkflowTriggerKindJiraComment                    GitHubWorkflowRunAgenticWorkflowTriggerKind = "jira.comment"
@@ -4348,6 +4490,8 @@ func (e GitHubWorkflowRunAgenticWorkflowTriggerKind) Valid() bool {
 	case GitHubWorkflowRunAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitHubWorkflowRunAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitHubWorkflowRunAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitHubWorkflowRunAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -4466,6 +4610,7 @@ const (
 	GitLabMergeRequestAgenticWorkflowTriggerKindGithubWorkflowRun              GitLabMergeRequestAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitLabMergeRequestAgenticWorkflowTriggerKindGitlabMergeRequest             GitLabMergeRequestAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitLabMergeRequestAgenticWorkflowTriggerKindGitlabNote                     GitLabMergeRequestAgenticWorkflowTriggerKind = "gitlab.note"
+	GitLabMergeRequestAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitLabMergeRequestAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitLabMergeRequestAgenticWorkflowTriggerKindJiraAttachment                 GitLabMergeRequestAgenticWorkflowTriggerKind = "jira.attachment"
 	GitLabMergeRequestAgenticWorkflowTriggerKindJiraBoard                      GitLabMergeRequestAgenticWorkflowTriggerKind = "jira.board"
 	GitLabMergeRequestAgenticWorkflowTriggerKindJiraComment                    GitLabMergeRequestAgenticWorkflowTriggerKind = "jira.comment"
@@ -4531,6 +4676,8 @@ func (e GitLabMergeRequestAgenticWorkflowTriggerKind) Valid() bool {
 	case GitLabMergeRequestAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitLabMergeRequestAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitLabMergeRequestAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitLabMergeRequestAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -4610,6 +4757,7 @@ const (
 	GitLabNoteAgenticWorkflowTriggerKindGithubWorkflowRun              GitLabNoteAgenticWorkflowTriggerKind = "github.workflow_run"
 	GitLabNoteAgenticWorkflowTriggerKindGitlabMergeRequest             GitLabNoteAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	GitLabNoteAgenticWorkflowTriggerKindGitlabNote                     GitLabNoteAgenticWorkflowTriggerKind = "gitlab.note"
+	GitLabNoteAgenticWorkflowTriggerKindInstrumentationCandidateFound  GitLabNoteAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	GitLabNoteAgenticWorkflowTriggerKindJiraAttachment                 GitLabNoteAgenticWorkflowTriggerKind = "jira.attachment"
 	GitLabNoteAgenticWorkflowTriggerKindJiraBoard                      GitLabNoteAgenticWorkflowTriggerKind = "jira.board"
 	GitLabNoteAgenticWorkflowTriggerKindJiraComment                    GitLabNoteAgenticWorkflowTriggerKind = "jira.comment"
@@ -4675,6 +4823,8 @@ func (e GitLabNoteAgenticWorkflowTriggerKind) Valid() bool {
 	case GitLabNoteAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case GitLabNoteAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case GitLabNoteAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case GitLabNoteAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -4945,6 +5095,252 @@ func (e HttpResponseTextBodyAssertionKind) Valid() bool {
 	}
 }
 
+// Defines values for InstrumentationCandidateFoundAgenticWorkflowTriggerKind.
+const (
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindDarkplanePullRequestEvaluation InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "darkplane.pull_request.evaluation"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindFailedCheckNew                 InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "failed_check.new"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubCheckRun                 InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.check_run"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubCheckSuite               InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.check_suite"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubDeployment               InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.deployment"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubDeploymentStatus         InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.deployment_status"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubIssueComment             InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.issue_comment"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubPullRequest              InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.pull_request"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubPullRequestReview        InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.pull_request_review"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubPullRequestReviewComment InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.pull_request_review_comment"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubPush                     InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.push"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubRelease                  InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.release"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubWorkflowDispatch         InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.workflow_dispatch"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubWorkflowJob              InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.workflow_job"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubWorkflowRun              InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "github.workflow_run"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGitlabMergeRequest             InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "gitlab.merge_request"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindGitlabNote                     InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "gitlab.note"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindInstrumentationCandidateFound  InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraAttachment                 InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.attachment"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraBoard                      InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.board"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraComment                    InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.comment"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraComponent                  InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.component"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraIssue                      InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.issue"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraIssueLink                  InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.issue_link"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraProject                    InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.project"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraSprint                     InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.sprint"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraVersion                    InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.version"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraWorklog                    InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "jira.worklog"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearComment                  InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.comment"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearCommentReaction          InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.comment_reaction"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearInitiative               InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.initiative"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearInitiativeUpdate         InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.initiative_update"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearIssue                    InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.issue"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearIssueAttachment          InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.issue_attachment"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearIssueComment             InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.issue_comment"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearProject                  InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.project"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearProjectUpdate            InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.project_update"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearRelease                  InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.release"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearReleaseNote              InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "linear.release_note"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindManual                         InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "manual"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindSchedule                       InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "schedule"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindSlackBotFailedCheckNew         InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "slack_bot.failed_check.new"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindSlackBotMessage                InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "slack_bot.message"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindSlackBotReaction               InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "slack_bot.reaction"
+	InstrumentationCandidateFoundAgenticWorkflowTriggerKindWebhook                        InstrumentationCandidateFoundAgenticWorkflowTriggerKind = "webhook"
+)
+
+// Valid indicates whether the value is a known member of the InstrumentationCandidateFoundAgenticWorkflowTriggerKind enum.
+func (e InstrumentationCandidateFoundAgenticWorkflowTriggerKind) Valid() bool {
+	switch e {
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindDarkplanePullRequestEvaluation:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindFailedCheckNew:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubCheckRun:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubCheckSuite:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubDeployment:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubDeploymentStatus:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubIssueComment:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubPullRequest:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubPullRequestReview:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubPullRequestReviewComment:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubPush:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubRelease:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubWorkflowDispatch:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubWorkflowJob:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGithubWorkflowRun:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGitlabMergeRequest:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindInstrumentationCandidateFound:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraAttachment:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraBoard:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraComment:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraComponent:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraIssue:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraIssueLink:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraProject:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraSprint:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraVersion:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindJiraWorklog:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearComment:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearCommentReaction:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearInitiative:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearInitiativeUpdate:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearIssue:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearIssueAttachment:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearIssueComment:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearProject:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearProjectUpdate:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearRelease:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindLinearReleaseNote:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindManual:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindSchedule:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindSlackBotFailedCheckNew:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindSlackBotMessage:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindSlackBotReaction:
+		return true
+	case InstrumentationCandidateFoundAgenticWorkflowTriggerKindWebhook:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InstrumentationCandidateFoundTriggerDelivery.
+const (
+	InstrumentationCandidateFoundTriggerDeliverySpawn InstrumentationCandidateFoundTriggerDelivery = "spawn"
+)
+
+// Valid indicates whether the value is a known member of the InstrumentationCandidateFoundTriggerDelivery enum.
+func (e InstrumentationCandidateFoundTriggerDelivery) Valid() bool {
+	switch e {
+	case InstrumentationCandidateFoundTriggerDeliverySpawn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InstrumentationCandidateMatchStrength.
+const (
+	InstrumentationCandidateMatchStrengthMedium InstrumentationCandidateMatchStrength = "medium"
+	InstrumentationCandidateMatchStrengthStrong InstrumentationCandidateMatchStrength = "strong"
+	InstrumentationCandidateMatchStrengthWeak   InstrumentationCandidateMatchStrength = "weak"
+)
+
+// Valid indicates whether the value is a known member of the InstrumentationCandidateMatchStrength enum.
+func (e InstrumentationCandidateMatchStrength) Valid() bool {
+	switch e {
+	case InstrumentationCandidateMatchStrengthMedium:
+		return true
+	case InstrumentationCandidateMatchStrengthStrong:
+		return true
+	case InstrumentationCandidateMatchStrengthWeak:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InstrumentationCandidateState.
+const (
+	InstrumentationCandidateStateRepositoryOnly InstrumentationCandidateState = "repository_only"
+	InstrumentationCandidateStateUntraced       InstrumentationCandidateState = "untraced"
+	InstrumentationCandidateStateUnverified     InstrumentationCandidateState = "unverified"
+)
+
+// Valid indicates whether the value is a known member of the InstrumentationCandidateState enum.
+func (e InstrumentationCandidateState) Valid() bool {
+	switch e {
+	case InstrumentationCandidateStateRepositoryOnly:
+		return true
+	case InstrumentationCandidateStateUntraced:
+		return true
+	case InstrumentationCandidateStateUnverified:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InstrumentationCandidateTriggerVariableName.
+const (
+	InstrumentationCandidateTriggerVariableNameInstrumentationClassification InstrumentationCandidateTriggerVariableName = "instrumentation.classification"
+	InstrumentationCandidateTriggerVariableNameInstrumentationDataset        InstrumentationCandidateTriggerVariableName = "instrumentation.dataset"
+	InstrumentationCandidateTriggerVariableNameInstrumentationDetectionRunId InstrumentationCandidateTriggerVariableName = "instrumentation.detection_run_id"
+	InstrumentationCandidateTriggerVariableNameInstrumentationFolder         InstrumentationCandidateTriggerVariableName = "instrumentation.folder"
+	InstrumentationCandidateTriggerVariableNameInstrumentationMatchStrength  InstrumentationCandidateTriggerVariableName = "instrumentation.match_strength"
+	InstrumentationCandidateTriggerVariableNameInstrumentationNamespace      InstrumentationCandidateTriggerVariableName = "instrumentation.namespace"
+	InstrumentationCandidateTriggerVariableNameInstrumentationRepository     InstrumentationCandidateTriggerVariableName = "instrumentation.repository"
+	InstrumentationCandidateTriggerVariableNameInstrumentationState          InstrumentationCandidateTriggerVariableName = "instrumentation.state"
+	InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadKind   InstrumentationCandidateTriggerVariableName = "instrumentation.workload_kind"
+	InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadName   InstrumentationCandidateTriggerVariableName = "instrumentation.workload_name"
+)
+
+// Valid indicates whether the value is a known member of the InstrumentationCandidateTriggerVariableName enum.
+func (e InstrumentationCandidateTriggerVariableName) Valid() bool {
+	switch e {
+	case InstrumentationCandidateTriggerVariableNameInstrumentationClassification:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationDataset:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationDetectionRunId:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationFolder:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationMatchStrength:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationNamespace:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationRepository:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationState:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadKind:
+		return true
+	case InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadName:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for IpAddressStorageStrategy.
 const (
 	IpAddressStorageStrategyAnonymize  IpAddressStorageStrategy = "anonymize"
@@ -4982,6 +5378,7 @@ const (
 	JiraAttachmentAgenticWorkflowTriggerKindGithubWorkflowRun              JiraAttachmentAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraAttachmentAgenticWorkflowTriggerKindGitlabMergeRequest             JiraAttachmentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraAttachmentAgenticWorkflowTriggerKindGitlabNote                     JiraAttachmentAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraAttachmentAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraAttachmentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraAttachmentAgenticWorkflowTriggerKindJiraAttachment                 JiraAttachmentAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraAttachmentAgenticWorkflowTriggerKindJiraBoard                      JiraAttachmentAgenticWorkflowTriggerKind = "jira.board"
 	JiraAttachmentAgenticWorkflowTriggerKindJiraComment                    JiraAttachmentAgenticWorkflowTriggerKind = "jira.comment"
@@ -5047,6 +5444,8 @@ func (e JiraAttachmentAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraAttachmentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraAttachmentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraAttachmentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraAttachmentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -5180,6 +5579,7 @@ const (
 	JiraBoardAgenticWorkflowTriggerKindGithubWorkflowRun              JiraBoardAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraBoardAgenticWorkflowTriggerKindGitlabMergeRequest             JiraBoardAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraBoardAgenticWorkflowTriggerKindGitlabNote                     JiraBoardAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraBoardAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraBoardAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraBoardAgenticWorkflowTriggerKindJiraAttachment                 JiraBoardAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraBoardAgenticWorkflowTriggerKindJiraBoard                      JiraBoardAgenticWorkflowTriggerKind = "jira.board"
 	JiraBoardAgenticWorkflowTriggerKindJiraComment                    JiraBoardAgenticWorkflowTriggerKind = "jira.comment"
@@ -5245,6 +5645,8 @@ func (e JiraBoardAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraBoardAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraBoardAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraBoardAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraBoardAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -5354,6 +5756,7 @@ const (
 	JiraCommentAgenticWorkflowTriggerKindGithubWorkflowRun              JiraCommentAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraCommentAgenticWorkflowTriggerKindGitlabMergeRequest             JiraCommentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraCommentAgenticWorkflowTriggerKindGitlabNote                     JiraCommentAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraCommentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraCommentAgenticWorkflowTriggerKindJiraAttachment                 JiraCommentAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraCommentAgenticWorkflowTriggerKindJiraBoard                      JiraCommentAgenticWorkflowTriggerKind = "jira.board"
 	JiraCommentAgenticWorkflowTriggerKindJiraComment                    JiraCommentAgenticWorkflowTriggerKind = "jira.comment"
@@ -5419,6 +5822,8 @@ func (e JiraCommentAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraCommentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraCommentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraCommentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -5549,6 +5954,7 @@ const (
 	JiraComponentAgenticWorkflowTriggerKindGithubWorkflowRun              JiraComponentAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraComponentAgenticWorkflowTriggerKindGitlabMergeRequest             JiraComponentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraComponentAgenticWorkflowTriggerKindGitlabNote                     JiraComponentAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraComponentAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraComponentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraComponentAgenticWorkflowTriggerKindJiraAttachment                 JiraComponentAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraComponentAgenticWorkflowTriggerKindJiraBoard                      JiraComponentAgenticWorkflowTriggerKind = "jira.board"
 	JiraComponentAgenticWorkflowTriggerKindJiraComment                    JiraComponentAgenticWorkflowTriggerKind = "jira.comment"
@@ -5614,6 +6020,8 @@ func (e JiraComponentAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraComponentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraComponentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraComponentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraComponentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -5783,6 +6191,7 @@ const (
 	JiraIssueAgenticWorkflowTriggerKindGithubWorkflowRun              JiraIssueAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraIssueAgenticWorkflowTriggerKindGitlabMergeRequest             JiraIssueAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraIssueAgenticWorkflowTriggerKindGitlabNote                     JiraIssueAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraIssueAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraIssueAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraIssueAgenticWorkflowTriggerKindJiraAttachment                 JiraIssueAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraIssueAgenticWorkflowTriggerKindJiraBoard                      JiraIssueAgenticWorkflowTriggerKind = "jira.board"
 	JiraIssueAgenticWorkflowTriggerKindJiraComment                    JiraIssueAgenticWorkflowTriggerKind = "jira.comment"
@@ -5848,6 +6257,8 @@ func (e JiraIssueAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraIssueAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraIssueAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraIssueAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraIssueAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -5927,6 +6338,7 @@ const (
 	JiraIssueLinkAgenticWorkflowTriggerKindGithubWorkflowRun              JiraIssueLinkAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraIssueLinkAgenticWorkflowTriggerKindGitlabMergeRequest             JiraIssueLinkAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraIssueLinkAgenticWorkflowTriggerKindGitlabNote                     JiraIssueLinkAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraIssueLinkAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraIssueLinkAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraIssueLinkAgenticWorkflowTriggerKindJiraAttachment                 JiraIssueLinkAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraIssueLinkAgenticWorkflowTriggerKindJiraBoard                      JiraIssueLinkAgenticWorkflowTriggerKind = "jira.board"
 	JiraIssueLinkAgenticWorkflowTriggerKindJiraComment                    JiraIssueLinkAgenticWorkflowTriggerKind = "jira.comment"
@@ -5992,6 +6404,8 @@ func (e JiraIssueLinkAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraIssueLinkAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraIssueLinkAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraIssueLinkAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraIssueLinkAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -6167,6 +6581,7 @@ const (
 	JiraProjectAgenticWorkflowTriggerKindGithubWorkflowRun              JiraProjectAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraProjectAgenticWorkflowTriggerKindGitlabMergeRequest             JiraProjectAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraProjectAgenticWorkflowTriggerKindGitlabNote                     JiraProjectAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraProjectAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraProjectAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraProjectAgenticWorkflowTriggerKindJiraAttachment                 JiraProjectAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraProjectAgenticWorkflowTriggerKindJiraBoard                      JiraProjectAgenticWorkflowTriggerKind = "jira.board"
 	JiraProjectAgenticWorkflowTriggerKindJiraComment                    JiraProjectAgenticWorkflowTriggerKind = "jira.comment"
@@ -6232,6 +6647,8 @@ func (e JiraProjectAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraProjectAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraProjectAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraProjectAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraProjectAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -6341,6 +6758,7 @@ const (
 	JiraSprintAgenticWorkflowTriggerKindGithubWorkflowRun              JiraSprintAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraSprintAgenticWorkflowTriggerKindGitlabMergeRequest             JiraSprintAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraSprintAgenticWorkflowTriggerKindGitlabNote                     JiraSprintAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraSprintAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraSprintAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraSprintAgenticWorkflowTriggerKindJiraAttachment                 JiraSprintAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraSprintAgenticWorkflowTriggerKindJiraBoard                      JiraSprintAgenticWorkflowTriggerKind = "jira.board"
 	JiraSprintAgenticWorkflowTriggerKindJiraComment                    JiraSprintAgenticWorkflowTriggerKind = "jira.comment"
@@ -6406,6 +6824,8 @@ func (e JiraSprintAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraSprintAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraSprintAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraSprintAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraSprintAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -6539,6 +6959,7 @@ const (
 	JiraVersionAgenticWorkflowTriggerKindGithubWorkflowRun              JiraVersionAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraVersionAgenticWorkflowTriggerKindGitlabMergeRequest             JiraVersionAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraVersionAgenticWorkflowTriggerKindGitlabNote                     JiraVersionAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraVersionAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraVersionAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraVersionAgenticWorkflowTriggerKindJiraAttachment                 JiraVersionAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraVersionAgenticWorkflowTriggerKindJiraBoard                      JiraVersionAgenticWorkflowTriggerKind = "jira.board"
 	JiraVersionAgenticWorkflowTriggerKindJiraComment                    JiraVersionAgenticWorkflowTriggerKind = "jira.comment"
@@ -6604,6 +7025,8 @@ func (e JiraVersionAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraVersionAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraVersionAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraVersionAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraVersionAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -6782,6 +7205,7 @@ const (
 	JiraWorklogAgenticWorkflowTriggerKindGithubWorkflowRun              JiraWorklogAgenticWorkflowTriggerKind = "github.workflow_run"
 	JiraWorklogAgenticWorkflowTriggerKindGitlabMergeRequest             JiraWorklogAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	JiraWorklogAgenticWorkflowTriggerKindGitlabNote                     JiraWorklogAgenticWorkflowTriggerKind = "gitlab.note"
+	JiraWorklogAgenticWorkflowTriggerKindInstrumentationCandidateFound  JiraWorklogAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	JiraWorklogAgenticWorkflowTriggerKindJiraAttachment                 JiraWorklogAgenticWorkflowTriggerKind = "jira.attachment"
 	JiraWorklogAgenticWorkflowTriggerKindJiraBoard                      JiraWorklogAgenticWorkflowTriggerKind = "jira.board"
 	JiraWorklogAgenticWorkflowTriggerKindJiraComment                    JiraWorklogAgenticWorkflowTriggerKind = "jira.comment"
@@ -6847,6 +7271,8 @@ func (e JiraWorklogAgenticWorkflowTriggerKind) Valid() bool {
 	case JiraWorklogAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case JiraWorklogAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case JiraWorklogAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case JiraWorklogAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -6983,6 +7409,7 @@ const (
 	LinearCommentAgenticWorkflowTriggerKindGithubWorkflowRun              LinearCommentAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearCommentAgenticWorkflowTriggerKindGitlabMergeRequest             LinearCommentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearCommentAgenticWorkflowTriggerKindGitlabNote                     LinearCommentAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearCommentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearCommentAgenticWorkflowTriggerKindJiraAttachment                 LinearCommentAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearCommentAgenticWorkflowTriggerKindJiraBoard                      LinearCommentAgenticWorkflowTriggerKind = "jira.board"
 	LinearCommentAgenticWorkflowTriggerKindJiraComment                    LinearCommentAgenticWorkflowTriggerKind = "jira.comment"
@@ -7048,6 +7475,8 @@ func (e LinearCommentAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearCommentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearCommentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearCommentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -7127,6 +7556,7 @@ const (
 	LinearCommentReactionAgenticWorkflowTriggerKindGithubWorkflowRun              LinearCommentReactionAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearCommentReactionAgenticWorkflowTriggerKindGitlabMergeRequest             LinearCommentReactionAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearCommentReactionAgenticWorkflowTriggerKindGitlabNote                     LinearCommentReactionAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearCommentReactionAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearCommentReactionAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearCommentReactionAgenticWorkflowTriggerKindJiraAttachment                 LinearCommentReactionAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearCommentReactionAgenticWorkflowTriggerKindJiraBoard                      LinearCommentReactionAgenticWorkflowTriggerKind = "jira.board"
 	LinearCommentReactionAgenticWorkflowTriggerKindJiraComment                    LinearCommentReactionAgenticWorkflowTriggerKind = "jira.comment"
@@ -7192,6 +7622,8 @@ func (e LinearCommentReactionAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearCommentReactionAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearCommentReactionAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearCommentReactionAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearCommentReactionAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -7346,6 +7778,7 @@ const (
 	LinearInitiativeAgenticWorkflowTriggerKindGithubWorkflowRun              LinearInitiativeAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearInitiativeAgenticWorkflowTriggerKindGitlabMergeRequest             LinearInitiativeAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearInitiativeAgenticWorkflowTriggerKindGitlabNote                     LinearInitiativeAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearInitiativeAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearInitiativeAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearInitiativeAgenticWorkflowTriggerKindJiraAttachment                 LinearInitiativeAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearInitiativeAgenticWorkflowTriggerKindJiraBoard                      LinearInitiativeAgenticWorkflowTriggerKind = "jira.board"
 	LinearInitiativeAgenticWorkflowTriggerKindJiraComment                    LinearInitiativeAgenticWorkflowTriggerKind = "jira.comment"
@@ -7411,6 +7844,8 @@ func (e LinearInitiativeAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearInitiativeAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearInitiativeAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearInitiativeAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearInitiativeAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -7526,6 +7961,7 @@ const (
 	LinearInitiativeUpdateAgenticWorkflowTriggerKindGithubWorkflowRun              LinearInitiativeUpdateAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearInitiativeUpdateAgenticWorkflowTriggerKindGitlabMergeRequest             LinearInitiativeUpdateAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearInitiativeUpdateAgenticWorkflowTriggerKindGitlabNote                     LinearInitiativeUpdateAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearInitiativeUpdateAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearInitiativeUpdateAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearInitiativeUpdateAgenticWorkflowTriggerKindJiraAttachment                 LinearInitiativeUpdateAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearInitiativeUpdateAgenticWorkflowTriggerKindJiraBoard                      LinearInitiativeUpdateAgenticWorkflowTriggerKind = "jira.board"
 	LinearInitiativeUpdateAgenticWorkflowTriggerKindJiraComment                    LinearInitiativeUpdateAgenticWorkflowTriggerKind = "jira.comment"
@@ -7591,6 +8027,8 @@ func (e LinearInitiativeUpdateAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearInitiativeUpdateAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearInitiativeUpdateAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearInitiativeUpdateAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearInitiativeUpdateAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -7709,6 +8147,7 @@ const (
 	LinearIssueAgenticWorkflowTriggerKindGithubWorkflowRun              LinearIssueAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearIssueAgenticWorkflowTriggerKindGitlabMergeRequest             LinearIssueAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearIssueAgenticWorkflowTriggerKindGitlabNote                     LinearIssueAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearIssueAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearIssueAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearIssueAgenticWorkflowTriggerKindJiraAttachment                 LinearIssueAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearIssueAgenticWorkflowTriggerKindJiraBoard                      LinearIssueAgenticWorkflowTriggerKind = "jira.board"
 	LinearIssueAgenticWorkflowTriggerKindJiraComment                    LinearIssueAgenticWorkflowTriggerKind = "jira.comment"
@@ -7774,6 +8213,8 @@ func (e LinearIssueAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearIssueAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearIssueAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearIssueAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearIssueAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -7853,6 +8294,7 @@ const (
 	LinearIssueAttachmentAgenticWorkflowTriggerKindGithubWorkflowRun              LinearIssueAttachmentAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearIssueAttachmentAgenticWorkflowTriggerKindGitlabMergeRequest             LinearIssueAttachmentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearIssueAttachmentAgenticWorkflowTriggerKindGitlabNote                     LinearIssueAttachmentAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearIssueAttachmentAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearIssueAttachmentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearIssueAttachmentAgenticWorkflowTriggerKindJiraAttachment                 LinearIssueAttachmentAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearIssueAttachmentAgenticWorkflowTriggerKindJiraBoard                      LinearIssueAttachmentAgenticWorkflowTriggerKind = "jira.board"
 	LinearIssueAttachmentAgenticWorkflowTriggerKindJiraComment                    LinearIssueAttachmentAgenticWorkflowTriggerKind = "jira.comment"
@@ -7918,6 +8360,8 @@ func (e LinearIssueAttachmentAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearIssueAttachmentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearIssueAttachmentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearIssueAttachmentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearIssueAttachmentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -8051,6 +8495,7 @@ const (
 	LinearIssueCommentAgenticWorkflowTriggerKindGithubWorkflowRun              LinearIssueCommentAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearIssueCommentAgenticWorkflowTriggerKindGitlabMergeRequest             LinearIssueCommentAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearIssueCommentAgenticWorkflowTriggerKindGitlabNote                     LinearIssueCommentAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearIssueCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearIssueCommentAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearIssueCommentAgenticWorkflowTriggerKindJiraAttachment                 LinearIssueCommentAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearIssueCommentAgenticWorkflowTriggerKindJiraBoard                      LinearIssueCommentAgenticWorkflowTriggerKind = "jira.board"
 	LinearIssueCommentAgenticWorkflowTriggerKindJiraComment                    LinearIssueCommentAgenticWorkflowTriggerKind = "jira.comment"
@@ -8116,6 +8561,8 @@ func (e LinearIssueCommentAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearIssueCommentAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearIssueCommentAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearIssueCommentAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearIssueCommentAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -8309,6 +8756,7 @@ const (
 	LinearProjectAgenticWorkflowTriggerKindGithubWorkflowRun              LinearProjectAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearProjectAgenticWorkflowTriggerKindGitlabMergeRequest             LinearProjectAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearProjectAgenticWorkflowTriggerKindGitlabNote                     LinearProjectAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearProjectAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearProjectAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearProjectAgenticWorkflowTriggerKindJiraAttachment                 LinearProjectAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearProjectAgenticWorkflowTriggerKindJiraBoard                      LinearProjectAgenticWorkflowTriggerKind = "jira.board"
 	LinearProjectAgenticWorkflowTriggerKindJiraComment                    LinearProjectAgenticWorkflowTriggerKind = "jira.comment"
@@ -8374,6 +8822,8 @@ func (e LinearProjectAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearProjectAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearProjectAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearProjectAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearProjectAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -8489,6 +8939,7 @@ const (
 	LinearProjectUpdateAgenticWorkflowTriggerKindGithubWorkflowRun              LinearProjectUpdateAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearProjectUpdateAgenticWorkflowTriggerKindGitlabMergeRequest             LinearProjectUpdateAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearProjectUpdateAgenticWorkflowTriggerKindGitlabNote                     LinearProjectUpdateAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearProjectUpdateAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearProjectUpdateAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearProjectUpdateAgenticWorkflowTriggerKindJiraAttachment                 LinearProjectUpdateAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearProjectUpdateAgenticWorkflowTriggerKindJiraBoard                      LinearProjectUpdateAgenticWorkflowTriggerKind = "jira.board"
 	LinearProjectUpdateAgenticWorkflowTriggerKindJiraComment                    LinearProjectUpdateAgenticWorkflowTriggerKind = "jira.comment"
@@ -8554,6 +9005,8 @@ func (e LinearProjectUpdateAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearProjectUpdateAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearProjectUpdateAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearProjectUpdateAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearProjectUpdateAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -8672,6 +9125,7 @@ const (
 	LinearReleaseAgenticWorkflowTriggerKindGithubWorkflowRun              LinearReleaseAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearReleaseAgenticWorkflowTriggerKindGitlabMergeRequest             LinearReleaseAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearReleaseAgenticWorkflowTriggerKindGitlabNote                     LinearReleaseAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearReleaseAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearReleaseAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearReleaseAgenticWorkflowTriggerKindJiraAttachment                 LinearReleaseAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearReleaseAgenticWorkflowTriggerKindJiraBoard                      LinearReleaseAgenticWorkflowTriggerKind = "jira.board"
 	LinearReleaseAgenticWorkflowTriggerKindJiraComment                    LinearReleaseAgenticWorkflowTriggerKind = "jira.comment"
@@ -8737,6 +9191,8 @@ func (e LinearReleaseAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearReleaseAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearReleaseAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearReleaseAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearReleaseAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -8816,6 +9272,7 @@ const (
 	LinearReleaseNoteAgenticWorkflowTriggerKindGithubWorkflowRun              LinearReleaseNoteAgenticWorkflowTriggerKind = "github.workflow_run"
 	LinearReleaseNoteAgenticWorkflowTriggerKindGitlabMergeRequest             LinearReleaseNoteAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	LinearReleaseNoteAgenticWorkflowTriggerKindGitlabNote                     LinearReleaseNoteAgenticWorkflowTriggerKind = "gitlab.note"
+	LinearReleaseNoteAgenticWorkflowTriggerKindInstrumentationCandidateFound  LinearReleaseNoteAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	LinearReleaseNoteAgenticWorkflowTriggerKindJiraAttachment                 LinearReleaseNoteAgenticWorkflowTriggerKind = "jira.attachment"
 	LinearReleaseNoteAgenticWorkflowTriggerKindJiraBoard                      LinearReleaseNoteAgenticWorkflowTriggerKind = "jira.board"
 	LinearReleaseNoteAgenticWorkflowTriggerKindJiraComment                    LinearReleaseNoteAgenticWorkflowTriggerKind = "jira.comment"
@@ -8881,6 +9338,8 @@ func (e LinearReleaseNoteAgenticWorkflowTriggerKind) Valid() bool {
 	case LinearReleaseNoteAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case LinearReleaseNoteAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case LinearReleaseNoteAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case LinearReleaseNoteAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -9086,6 +9545,7 @@ const (
 	ManualAgenticWorkflowTriggerKindGithubWorkflowRun              ManualAgenticWorkflowTriggerKind = "github.workflow_run"
 	ManualAgenticWorkflowTriggerKindGitlabMergeRequest             ManualAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	ManualAgenticWorkflowTriggerKindGitlabNote                     ManualAgenticWorkflowTriggerKind = "gitlab.note"
+	ManualAgenticWorkflowTriggerKindInstrumentationCandidateFound  ManualAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	ManualAgenticWorkflowTriggerKindJiraAttachment                 ManualAgenticWorkflowTriggerKind = "jira.attachment"
 	ManualAgenticWorkflowTriggerKindJiraBoard                      ManualAgenticWorkflowTriggerKind = "jira.board"
 	ManualAgenticWorkflowTriggerKindJiraComment                    ManualAgenticWorkflowTriggerKind = "jira.comment"
@@ -9151,6 +9611,8 @@ func (e ManualAgenticWorkflowTriggerKind) Valid() bool {
 	case ManualAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case ManualAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case ManualAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case ManualAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -10250,6 +10712,7 @@ const (
 	ScheduledAgenticWorkflowTriggerKindGithubWorkflowRun              ScheduledAgenticWorkflowTriggerKind = "github.workflow_run"
 	ScheduledAgenticWorkflowTriggerKindGitlabMergeRequest             ScheduledAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	ScheduledAgenticWorkflowTriggerKindGitlabNote                     ScheduledAgenticWorkflowTriggerKind = "gitlab.note"
+	ScheduledAgenticWorkflowTriggerKindInstrumentationCandidateFound  ScheduledAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	ScheduledAgenticWorkflowTriggerKindJiraAttachment                 ScheduledAgenticWorkflowTriggerKind = "jira.attachment"
 	ScheduledAgenticWorkflowTriggerKindJiraBoard                      ScheduledAgenticWorkflowTriggerKind = "jira.board"
 	ScheduledAgenticWorkflowTriggerKindJiraComment                    ScheduledAgenticWorkflowTriggerKind = "jira.comment"
@@ -10315,6 +10778,8 @@ func (e ScheduledAgenticWorkflowTriggerKind) Valid() bool {
 	case ScheduledAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case ScheduledAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case ScheduledAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case ScheduledAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -10811,6 +11276,7 @@ const (
 	SlackBotFailedCheckAgenticWorkflowTriggerKindGithubWorkflowRun              SlackBotFailedCheckAgenticWorkflowTriggerKind = "github.workflow_run"
 	SlackBotFailedCheckAgenticWorkflowTriggerKindGitlabMergeRequest             SlackBotFailedCheckAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	SlackBotFailedCheckAgenticWorkflowTriggerKindGitlabNote                     SlackBotFailedCheckAgenticWorkflowTriggerKind = "gitlab.note"
+	SlackBotFailedCheckAgenticWorkflowTriggerKindInstrumentationCandidateFound  SlackBotFailedCheckAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	SlackBotFailedCheckAgenticWorkflowTriggerKindJiraAttachment                 SlackBotFailedCheckAgenticWorkflowTriggerKind = "jira.attachment"
 	SlackBotFailedCheckAgenticWorkflowTriggerKindJiraBoard                      SlackBotFailedCheckAgenticWorkflowTriggerKind = "jira.board"
 	SlackBotFailedCheckAgenticWorkflowTriggerKindJiraComment                    SlackBotFailedCheckAgenticWorkflowTriggerKind = "jira.comment"
@@ -10876,6 +11342,8 @@ func (e SlackBotFailedCheckAgenticWorkflowTriggerKind) Valid() bool {
 	case SlackBotFailedCheckAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case SlackBotFailedCheckAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case SlackBotFailedCheckAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case SlackBotFailedCheckAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -10955,6 +11423,7 @@ const (
 	SlackBotMessageAgenticWorkflowTriggerKindGithubWorkflowRun              SlackBotMessageAgenticWorkflowTriggerKind = "github.workflow_run"
 	SlackBotMessageAgenticWorkflowTriggerKindGitlabMergeRequest             SlackBotMessageAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	SlackBotMessageAgenticWorkflowTriggerKindGitlabNote                     SlackBotMessageAgenticWorkflowTriggerKind = "gitlab.note"
+	SlackBotMessageAgenticWorkflowTriggerKindInstrumentationCandidateFound  SlackBotMessageAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	SlackBotMessageAgenticWorkflowTriggerKindJiraAttachment                 SlackBotMessageAgenticWorkflowTriggerKind = "jira.attachment"
 	SlackBotMessageAgenticWorkflowTriggerKindJiraBoard                      SlackBotMessageAgenticWorkflowTriggerKind = "jira.board"
 	SlackBotMessageAgenticWorkflowTriggerKindJiraComment                    SlackBotMessageAgenticWorkflowTriggerKind = "jira.comment"
@@ -11020,6 +11489,8 @@ func (e SlackBotMessageAgenticWorkflowTriggerKind) Valid() bool {
 	case SlackBotMessageAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case SlackBotMessageAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case SlackBotMessageAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case SlackBotMessageAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -11099,6 +11570,7 @@ const (
 	SlackBotReactionAgenticWorkflowTriggerKindGithubWorkflowRun              SlackBotReactionAgenticWorkflowTriggerKind = "github.workflow_run"
 	SlackBotReactionAgenticWorkflowTriggerKindGitlabMergeRequest             SlackBotReactionAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	SlackBotReactionAgenticWorkflowTriggerKindGitlabNote                     SlackBotReactionAgenticWorkflowTriggerKind = "gitlab.note"
+	SlackBotReactionAgenticWorkflowTriggerKindInstrumentationCandidateFound  SlackBotReactionAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	SlackBotReactionAgenticWorkflowTriggerKindJiraAttachment                 SlackBotReactionAgenticWorkflowTriggerKind = "jira.attachment"
 	SlackBotReactionAgenticWorkflowTriggerKindJiraBoard                      SlackBotReactionAgenticWorkflowTriggerKind = "jira.board"
 	SlackBotReactionAgenticWorkflowTriggerKindJiraComment                    SlackBotReactionAgenticWorkflowTriggerKind = "jira.comment"
@@ -11164,6 +11636,8 @@ func (e SlackBotReactionAgenticWorkflowTriggerKind) Valid() bool {
 	case SlackBotReactionAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case SlackBotReactionAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case SlackBotReactionAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case SlackBotReactionAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -11632,6 +12106,21 @@ func (e SyntheticBrowserCheckTestStatus) Valid() bool {
 	case SyntheticBrowserCheckTestStatusSkipped:
 		return true
 	case SyntheticBrowserCheckTestStatusTimedOut:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyntheticBrowserCheckWarningKind.
+const (
+	SyntheticBrowserCheckWarningKindRouteHidesCors SyntheticBrowserCheckWarningKind = "route_hides_cors"
+)
+
+// Valid indicates whether the value is a known member of the SyntheticBrowserCheckWarningKind enum.
+func (e SyntheticBrowserCheckWarningKind) Valid() bool {
+	switch e {
+	case SyntheticBrowserCheckWarningKindRouteHidesCors:
 		return true
 	default:
 		return false
@@ -12142,6 +12631,225 @@ func (e TimingType) Valid() bool {
 	}
 }
 
+// Defines values for TlsCapabilityExpectation.
+const (
+	TlsAccepted TlsCapabilityExpectation = "accepted"
+	TlsRejected TlsCapabilityExpectation = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the TlsCapabilityExpectation enum.
+func (e TlsCapabilityExpectation) Valid() bool {
+	switch e {
+	case TlsAccepted:
+		return true
+	case TlsRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsCertificateIssuerAssertionKind.
+const (
+	TlsCertificateIssuerAssertionKindTlsCertificateIssuer TlsCertificateIssuerAssertionKind = "tls_certificate_issuer"
+)
+
+// Valid indicates whether the value is a known member of the TlsCertificateIssuerAssertionKind enum.
+func (e TlsCertificateIssuerAssertionKind) Valid() bool {
+	switch e {
+	case TlsCertificateIssuerAssertionKindTlsCertificateIssuer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsCertificateKeyAlgorithm.
+const (
+	TlsCertificateKeyAlgorithmEcdsa   TlsCertificateKeyAlgorithm = "ecdsa"
+	TlsCertificateKeyAlgorithmEd25519 TlsCertificateKeyAlgorithm = "ed25519"
+	TlsCertificateKeyAlgorithmRsa     TlsCertificateKeyAlgorithm = "rsa"
+)
+
+// Valid indicates whether the value is a known member of the TlsCertificateKeyAlgorithm enum.
+func (e TlsCertificateKeyAlgorithm) Valid() bool {
+	switch e {
+	case TlsCertificateKeyAlgorithmEcdsa:
+		return true
+	case TlsCertificateKeyAlgorithmEd25519:
+		return true
+	case TlsCertificateKeyAlgorithmRsa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsCertificateKeyAssertionKind.
+const (
+	TlsCertificateKeyAssertionKindTlsCertificateKey TlsCertificateKeyAssertionKind = "tls_certificate_key"
+)
+
+// Valid indicates whether the value is a known member of the TlsCertificateKeyAssertionKind enum.
+func (e TlsCertificateKeyAssertionKind) Valid() bool {
+	switch e {
+	case TlsCertificateKeyAssertionKindTlsCertificateKey:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsCipherSuiteAssertionKind.
+const (
+	TlsCipherSuiteAssertionKindTlsCipherSuite TlsCipherSuiteAssertionKind = "tls_cipher_suite"
+)
+
+// Valid indicates whether the value is a known member of the TlsCipherSuiteAssertionKind enum.
+func (e TlsCipherSuiteAssertionKind) Valid() bool {
+	switch e {
+	case TlsCipherSuiteAssertionKindTlsCipherSuite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsKeyExchangeGroupAssertionKind.
+const (
+	TlsKeyExchangeGroupAssertionKindTlsKeyExchangeGroup TlsKeyExchangeGroupAssertionKind = "tls_key_exchange_group"
+)
+
+// Valid indicates whether the value is a known member of the TlsKeyExchangeGroupAssertionKind enum.
+func (e TlsKeyExchangeGroupAssertionKind) Valid() bool {
+	switch e {
+	case TlsKeyExchangeGroupAssertionKindTlsKeyExchangeGroup:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsKeyExchangeGroupName.
+const (
+	TlsKeyExchangeGroupNameSecP256r1MLKEM768  TlsKeyExchangeGroupName = "SecP256r1MLKEM768"
+	TlsKeyExchangeGroupNameSecP384r1MLKEM1024 TlsKeyExchangeGroupName = "SecP384r1MLKEM1024"
+	TlsKeyExchangeGroupNameSecp256r1          TlsKeyExchangeGroupName = "secp256r1"
+	TlsKeyExchangeGroupNameSecp384r1          TlsKeyExchangeGroupName = "secp384r1"
+	TlsKeyExchangeGroupNameSecp521r1          TlsKeyExchangeGroupName = "secp521r1"
+	TlsKeyExchangeGroupNameX25519             TlsKeyExchangeGroupName = "x25519"
+	TlsKeyExchangeGroupNameX25519MLKEM768     TlsKeyExchangeGroupName = "X25519MLKEM768"
+)
+
+// Valid indicates whether the value is a known member of the TlsKeyExchangeGroupName enum.
+func (e TlsKeyExchangeGroupName) Valid() bool {
+	switch e {
+	case TlsKeyExchangeGroupNameSecP256r1MLKEM768:
+		return true
+	case TlsKeyExchangeGroupNameSecP384r1MLKEM1024:
+		return true
+	case TlsKeyExchangeGroupNameSecp256r1:
+		return true
+	case TlsKeyExchangeGroupNameSecp384r1:
+		return true
+	case TlsKeyExchangeGroupNameSecp521r1:
+		return true
+	case TlsKeyExchangeGroupNameX25519:
+		return true
+	case TlsKeyExchangeGroupNameX25519MLKEM768:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsKeyExchangeGroupSupportAssertionKind.
+const (
+	TlsKeyExchangeGroupSupportAssertionKindTlsKeyExchangeGroupSupport TlsKeyExchangeGroupSupportAssertionKind = "tls_key_exchange_group_support"
+)
+
+// Valid indicates whether the value is a known member of the TlsKeyExchangeGroupSupportAssertionKind enum.
+func (e TlsKeyExchangeGroupSupportAssertionKind) Valid() bool {
+	switch e {
+	case TlsKeyExchangeGroupSupportAssertionKindTlsKeyExchangeGroupSupport:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsProbeVersion.
+const (
+	TlsProbeVersionV10 TlsProbeVersion = "1.0"
+	TlsProbeVersionV11 TlsProbeVersion = "1.1"
+	TlsProbeVersionV12 TlsProbeVersion = "1.2"
+	TlsProbeVersionV13 TlsProbeVersion = "1.3"
+)
+
+// Valid indicates whether the value is a known member of the TlsProbeVersion enum.
+func (e TlsProbeVersion) Valid() bool {
+	switch e {
+	case TlsProbeVersionV10:
+		return true
+	case TlsProbeVersionV11:
+		return true
+	case TlsProbeVersionV12:
+		return true
+	case TlsProbeVersionV13:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsProtocolVersion.
+const (
+	TlsProtocolVersionV12 TlsProtocolVersion = "1.2"
+	TlsProtocolVersionV13 TlsProtocolVersion = "1.3"
+)
+
+// Valid indicates whether the value is a known member of the TlsProtocolVersion enum.
+func (e TlsProtocolVersion) Valid() bool {
+	switch e {
+	case TlsProtocolVersionV12:
+		return true
+	case TlsProtocolVersionV13:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsVersionAssertionKind.
+const (
+	TlsVersionAssertionKindTlsVersion TlsVersionAssertionKind = "tls_version"
+)
+
+// Valid indicates whether the value is a known member of the TlsVersionAssertionKind enum.
+func (e TlsVersionAssertionKind) Valid() bool {
+	switch e {
+	case TlsVersionAssertionKindTlsVersion:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TlsVersionSupportAssertionKind.
+const (
+	TlsVersionSupportAssertionKindTlsVersionSupport TlsVersionSupportAssertionKind = "tls_version_support"
+)
+
+// Valid indicates whether the value is a known member of the TlsVersionSupportAssertionKind enum.
+func (e TlsVersionSupportAssertionKind) Valid() bool {
+	switch e {
+	case TlsVersionSupportAssertionKindTlsVersionSupport:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TopologyEdgeStatistic.
 const (
 	TopologyEdgeStatisticCount        TopologyEdgeStatistic = "count"
@@ -12560,6 +13268,7 @@ const (
 	WebhookAgenticWorkflowTriggerKindGithubWorkflowRun              WebhookAgenticWorkflowTriggerKind = "github.workflow_run"
 	WebhookAgenticWorkflowTriggerKindGitlabMergeRequest             WebhookAgenticWorkflowTriggerKind = "gitlab.merge_request"
 	WebhookAgenticWorkflowTriggerKindGitlabNote                     WebhookAgenticWorkflowTriggerKind = "gitlab.note"
+	WebhookAgenticWorkflowTriggerKindInstrumentationCandidateFound  WebhookAgenticWorkflowTriggerKind = "instrumentation.candidate_found"
 	WebhookAgenticWorkflowTriggerKindJiraAttachment                 WebhookAgenticWorkflowTriggerKind = "jira.attachment"
 	WebhookAgenticWorkflowTriggerKindJiraBoard                      WebhookAgenticWorkflowTriggerKind = "jira.board"
 	WebhookAgenticWorkflowTriggerKindJiraComment                    WebhookAgenticWorkflowTriggerKind = "jira.comment"
@@ -12625,6 +13334,8 @@ func (e WebhookAgenticWorkflowTriggerKind) Valid() bool {
 	case WebhookAgenticWorkflowTriggerKindGitlabMergeRequest:
 		return true
 	case WebhookAgenticWorkflowTriggerKindGitlabNote:
+		return true
+	case WebhookAgenticWorkflowTriggerKindInstrumentationCandidateFound:
 		return true
 	case WebhookAgenticWorkflowTriggerKindJiraAttachment:
 		return true
@@ -13091,6 +13802,14 @@ type AgenticWorkflowDisplay struct {
 	Name        string  `json:"name"`
 }
 
+// AgenticWorkflowGitHubIdentity Who the automation's runs act as on GitHub, where commits, comments and pull requests are
+// attributed.
+//
+//   - `owner`: the automation's owner, through their personal GitHub connection.
+//   - `app`: the GitHub App of the organization's GitHub integration, which reaches every
+//     repository connected to the integration.
+type AgenticWorkflowGitHubIdentity string
+
 // AgenticWorkflowGuardrails defines model for AgenticWorkflowGuardrails.
 type AgenticWorkflowGuardrails struct {
 	// AllowedSkills The custom (organization-authored) skills this automation may use, by skill name (lowercase
@@ -13301,13 +14020,16 @@ type AgenticWorkflowPrompt struct {
 }
 
 // AgenticWorkflowRequiredConnector `:user` requires the acting user's credential. `:org` requires a connection shared by the organization.
-// `vcs:user` accepts GitHub, GitLab, or Bitbucket; `vcs:org` accepts GitHub.
-// `work:user` accepts Linear or Jira Cloud; `work:org` accepts Linear.
-// `chat:org` accepts Slack.
+// An access suffix is required. Use `:read` or `:write` to require that capability, for example `vcs:user:read`.
+// Use `:*` to accept any usable access without requiring both read and write.
+// These checks do not grant or limit access.
+// `vcs:user:*` accepts GitHub, GitLab, or Bitbucket; `vcs:org:*` accepts GitHub.
+// `work:user:*` accepts Linear or Jira Cloud; `work:org:*` accepts Linear.
+// `chat:org:*` accepts Slack.
 // GitHub provides only one scope per organization. If GitHub user connections are enabled,
-// use `github:user` or `vcs:user`; a GitHub App installation cannot satisfy an organization-scope requirement in that mode.
+// use `github:user:*` or `vcs:user:*`; a GitHub App installation cannot satisfy an organization-scope requirement in that mode.
 // Linear also provides only one scope per organization. With Linear user connections enabled, Linear can satisfy
-// `linear:user` or `work:user`, but cannot satisfy `linear:org` or `work:org`. With user connections disabled,
+// `linear:user:*` or `work:user:*`, but cannot satisfy `linear:org:*` or `work:org:*`. With user connections disabled,
 // Linear can satisfy only the organization-scope requirements.
 // MCP servers are selected separately through `mcpTools`.
 type AgenticWorkflowRequiredConnector string
@@ -13399,10 +14121,18 @@ type AgenticWorkflowSpec struct {
 	// variable) and LOSES to a built-in such as dash0.dataset — see resolveVariables in
 	// components/agents/src/server/routes/agentic-workflows/prompt.ts, whose merge order is
 	// caller < constants < builtIns.
-	Constants  *map[string]string        `json:"constants,omitempty"`
-	Display    AgenticWorkflowDisplay    `json:"display"`
-	Enabled    bool                      `json:"enabled"`
-	Guardrails AgenticWorkflowGuardrails `json:"guardrails"`
+	Constants *map[string]string     `json:"constants,omitempty"`
+	Display   AgenticWorkflowDisplay `json:"display"`
+	Enabled   bool                   `json:"enabled"`
+
+	// GithubIdentity When a create leaves it out, it is `owner`, or `app` for an automation created with an
+	// auth token, which has no owner. Only an organization admin can change it; a request from
+	// anyone else that changes it is refused with 403. On a write to an existing automation,
+	// omitting the field keeps the stored value. Choosing `app` lets everyone who can edit
+	// the automation decide what it does as the App: they can change its prompt, triggers
+	// and sandbox without an admin, and it keeps acting as the App.
+	GithubIdentity *AgenticWorkflowGitHubIdentity `json:"githubIdentity,omitempty"`
+	Guardrails     AgenticWorkflowGuardrails      `json:"guardrails"`
 
 	// ModelSelection Optional model selection, the routing counterpart of `modelSpec`. Resolved on every run
 	// the same way. Invalid together with `modelSpec`.
@@ -13510,6 +14240,7 @@ type AgenticWorkflowTriggerDelivery string
 // - `gitlab.merge_request`: Triggered when a GitLab merge request event occurs.
 // - `gitlab.note`: Triggered when a comment is created on a GitLab merge request, issue, commit, or snippet.
 // - `darkplane.pull_request.evaluation`: Triggered after a successful terminal Darkplane AutoMerge evaluation run that is not part of a test.
+// - `instrumentation.candidate_found`: Triggered once per new candidate of an instrumentation detection run: a service or repository without OpenTelemetry that was not a candidate in the organization's previous run. Only managed agents can use it.
 // - `linear.comment`: Triggered when the Dash0 agent is @mentioned or delegated in a Linear comment whose text contains the configured keyword. A mention in an issue description does not fire it. The same comment also fires `linear.issue_comment` automations when it is on an issue.
 // - `linear.issue_comment`: Triggered when a comment is created, updated, or removed on a Linear issue, in the configured teams.
 // - `linear.issue`: Triggered when a Linear issue is created, updated or removed in the selected teams. `actions` narrows which; omitted, every action matches.
@@ -18997,6 +19728,69 @@ type IncidentIOConfig struct {
 	Url     string `json:"url"`
 }
 
+// InstrumentationCandidateFoundAgenticWorkflowTrigger defines model for InstrumentationCandidateFoundAgenticWorkflowTrigger.
+type InstrumentationCandidateFoundAgenticWorkflowTrigger struct {
+	// Delivery Must be omitted or `spawn`; a new candidate cannot continue a thread.
+	Delivery *InstrumentationCandidateFoundTriggerDelivery           `json:"delivery,omitempty"`
+	Kind     InstrumentationCandidateFoundAgenticWorkflowTriggerKind `json:"kind"`
+	Spec     InstrumentationCandidateFoundAgenticWorkflowTriggerSpec `json:"spec"`
+
+	// Task Optional per-trigger task/instruction prompt. When set, it is rendered with the same
+	// `{{variable.name}}` substitution as `spec.prompt.user` and used as the task turn for
+	// invocations from this trigger: the kickoff framing when the trigger spawns a new agent,
+	// or the event framing when it continues an existing one. When omitted, the
+	// automation-level `spec.prompt.user` (on spawn) or a connector-default event summary (on
+	// continue) is used instead. The automation-level standing prompt is injected only once,
+	// on spawn, and is not re-sent on continue.
+	Task *AgenticWorkflowTriggerTask `json:"task,omitempty"`
+}
+
+// InstrumentationCandidateFoundAgenticWorkflowTriggerKind defines model for InstrumentationCandidateFoundAgenticWorkflowTrigger.Kind.
+type InstrumentationCandidateFoundAgenticWorkflowTriggerKind string
+
+// InstrumentationCandidateFoundAgenticWorkflowTriggerSpec defines model for InstrumentationCandidateFoundAgenticWorkflowTriggerSpec.
+type InstrumentationCandidateFoundAgenticWorkflowTriggerSpec struct {
+	AvailableVariables *[]InstrumentationCandidateTriggerVariableName `json:"availableVariables,omitempty"`
+
+	// MatchStrengths Strengths of the candidate's match to its repository to match. When omitted or empty, all
+	// candidates match. When set, a `repository_only` candidate, which has no match strength,
+	// does not match.
+	MatchStrengths *[]InstrumentationCandidateMatchStrength `json:"matchStrengths,omitempty"`
+
+	// States Candidate states to match. When omitted or empty, all states match.
+	States *[]InstrumentationCandidateState `json:"states,omitempty"`
+}
+
+// InstrumentationCandidateFoundTriggerDelivery Starts a new automation run for the candidate.
+type InstrumentationCandidateFoundTriggerDelivery string
+
+// InstrumentationCandidateMatchStrength How surely the workload was tied to its repository.
+//
+// - `strong`: a repository attribute, a commit or a build recipe.
+// - `medium`: a deploy config only.
+// - `weak`: the name only.
+type InstrumentationCandidateMatchStrength string
+
+// InstrumentationCandidateState - `untraced`: a running workload that sends no traces.
+// - `unverified`: a running workload whose traces could not be checked.
+// - `repository_only`: a deployable repository without OpenTelemetry that no running workload was tied to.
+type InstrumentationCandidateState string
+
+// InstrumentationCandidateTriggerVariableName Variables provided by the `instrumentation.candidate_found` trigger. The workload variables
+// and `instrumentation.match_strength` are omitted for a `repository_only` candidate.
+//
+// - `instrumentation.detection_run_id`: The ID of the detection run that found the candidate.
+// - `instrumentation.state`: `untraced`, `unverified` or `repository_only`.
+// - `instrumentation.repository`: The repository, as `github.com/<owner>/<name>`.
+// - `instrumentation.folder`: The folder of the workload's code; empty for the repository root.
+// - `instrumentation.classification`: The code's OpenTelemetry use, such as `none`.
+// - `instrumentation.match_strength`: `strong`, `medium` or `weak`.
+// - `instrumentation.dataset`: The dataset the workload was found in.
+// - `instrumentation.namespace`: The workload's Kubernetes namespace.
+// - `instrumentation.workload_kind`: The workload's Kubernetes kind, such as `Deployment`.
+// - `instrumentation.workload_name`: The workload's Kubernetes name.
+type InstrumentationCandidateTriggerVariableName string
+
 // InstrumentationScope InstrumentationScope is a message representing the instrumentation scope information such as the fully qualified name and version.
 type InstrumentationScope struct {
 	// Attributes Additional attributes that describe the scope. [Optional]. Attribute keys MUST be unique (it is not allowed to have more than one attribute with the same key).
@@ -23924,6 +24718,13 @@ type ResultRows = []ResultRow
 // - `390d`: 390 days total.
 type RetentionClass string
 
+// RuleLabels Labels of a SignalControl rule. Labels are case-sensitive and stored exactly as sent;
+// `key:value` is a convention only. Each label is 1 to 128 characters of letters, digits,
+// `.`, `_`, `:`, `/`, `=` and `-`, and starts and ends with a letter or digit. At most 32
+// labels, each at most once. A request that breaks these rules is rejected with a 400.
+// Absent and empty mean the same: the rule has no labels.
+type RuleLabels = []string
+
 // SampleAnnotations defines model for SampleAnnotations.
 type SampleAnnotations struct {
 	// Dash0ComcreatedAt When the resource was first recorded (server-set, read-only).
@@ -24202,6 +25003,13 @@ type SamplingSpec struct {
 	Conditions SamplingCondition `json:"conditions"`
 	Display    *SamplingDisplay  `json:"display,omitempty"`
 	Enabled    bool              `json:"enabled"`
+
+	// Labels Labels of a SignalControl rule. Labels are case-sensitive and stored exactly as sent;
+	// `key:value` is a convention only. Each label is 1 to 128 characters of letters, digits,
+	// `.`, `_`, `:`, `/`, `=` and `-`, and starts and ends with a letter or digit. At most 32
+	// labels, each at most once. A request that breaks these rules is rejected with a 400.
+	// Absent and empty mean the same: the rule has no labels.
+	Labels *RuleLabels `json:"labels,omitempty"`
 
 	// RateLimit Rate limit is helpful to avoid ingesting extremely large amounts of spans when the sampling conditions are
 	// triggering much more frequently than expected. For example, when the tail sampling rule is configured to match
@@ -24995,10 +25803,17 @@ type SignalToMetricsSpec struct {
 	// after signal-to-metrics conversion, so the dropped logs still count toward the metrics of every rule that matches them.
 	// Only supported for `logs` rules with at least one filter other than `is_any`. SignalControl Edge collectors
 	// do not apply it. Defaults to false when absent.
-	DropMatched *bool                 `json:"dropMatched,omitempty"`
-	Enabled     bool                  `json:"enabled"`
-	Match       SignalToMetricsMatch  `json:"match"`
-	Output      SignalToMetricsOutput `json:"output"`
+	DropMatched *bool `json:"dropMatched,omitempty"`
+	Enabled     bool  `json:"enabled"`
+
+	// Labels Labels of a SignalControl rule. Labels are case-sensitive and stored exactly as sent;
+	// `key:value` is a convention only. Each label is 1 to 128 characters of letters, digits,
+	// `.`, `_`, `:`, `/`, `=` and `-`, and starts and ends with a letter or digit. At most 32
+	// labels, each at most once. A request that breaks these rules is rejected with a 400.
+	// Absent and empty mean the same: the rule has no labels.
+	Labels *RuleLabels           `json:"labels,omitempty"`
+	Match  SignalToMetricsMatch  `json:"match"`
+	Output SignalToMetricsOutput `json:"output"`
 
 	// TargetDatasetMode Controls where the generated metric is written.
 	// Defaults to `original` when absent. Old-format rules omit this field entirely.
@@ -25498,11 +26313,17 @@ type SloAlertPolicySpec struct {
 // user-defined annotations, which are stored and returned on read. At most 50
 // user-defined annotations are allowed.
 type SloAnnotations struct {
+	// Dash0CombuiltInAlertEnabled Whether the built-in check rule is on for this SLO: 'true' or 'false'. This is the state Dash0 stores, which can differ from `dash0.com/enable-default-check-rules`: an SLO that existed before built-in check rules were available in the organization reads 'false' until that annotation is set to 'true', and an update without it keeps the state. Change it with `dash0.com/enable-default-check-rules`. Set by the server; read-only. Absent unless built-in check rules are available in the organization.
+	Dash0CombuiltInAlertEnabled *string `json:"dash0.com/built-in-alert-enabled,omitempty"`
+
 	// Dash0ComcreatedAt Timestamp when the SLO was created. Set by the server; read-only.
 	Dash0ComcreatedAt *time.Time `json:"dash0.com/created-at,omitempty"`
 
 	// Dash0ComdeletedAt Soft-delete timestamp. Present when the SLO has been deleted but not yet purged. Set by the server; read-only.
 	Dash0ComdeletedAt *time.Time `json:"dash0.com/deleted-at,omitempty"`
+
+	// Dash0ComenableDefaultCheckRules Whether Dash0 creates the built-in burn-rate check rule for this SLO: 'true' or 'false'. The check rule takes its name and labels from the SLO, and its thresholds are fixed: slow burn reports the SLO as degraded, and fast burn reports it as critical. Without this annotation, a new SLO gets the check rule and an update keeps the current state. SLOs that existed before built-in check rules were available in the organization keep the check rule off until this annotation is set to 'true'. An empty value counts as absent; any other value is rejected. Client-settable, and stored and returned exactly as sent: the current state is in `dash0.com/built-in-alert-enabled`. Dash0 does not create the check rule yet. Ignored unless built-in check rules are available in the organization.
+	Dash0ComenableDefaultCheckRules *string `json:"dash0.com/enable-default-check-rules,omitempty"`
 
 	// Dash0Comenabled Whether the SLO is actively tracked. Dash0 extension. Client-settable. Stored as a string; valid values are 'true' and 'false'. Defaults to 'true'.
 	Dash0Comenabled *string `json:"dash0.com/enabled,omitempty"`
@@ -26036,6 +26857,13 @@ type SpamFilterSpec struct {
 	// Filter Structured filter criteria. The server compiles this into an OTTL condition
 	// for evaluation.
 	Filter FilterCriteria `json:"filter"`
+
+	// Labels Labels of a SignalControl rule. Labels are case-sensitive and stored exactly as sent;
+	// `key:value` is a convention only. Each label is 1 to 128 characters of letters, digits,
+	// `.`, `_`, `:`, `/`, `=` and `-`, and starts and ends with a letter or digit. At most 32
+	// labels, each at most once. A request that breaks these rules is rejected with a 400.
+	// Absent and empty mean the same: the rule has no labels.
+	Labels *RuleLabels `json:"labels,omitempty"`
 }
 
 // SpamFilterSpecV1Alpha2 v1alpha2 spam filter specification. The `filter` field defines structured
@@ -26047,6 +26875,13 @@ type SpamFilterSpecV1Alpha2 struct {
 	// Filter Structured filter criteria. The server compiles this into an OTTL condition
 	// for evaluation.
 	Filter FilterCriteria `json:"filter"`
+
+	// Labels Labels of a SignalControl rule. Labels are case-sensitive and stored exactly as sent;
+	// `key:value` is a convention only. Each label is 1 to 128 characters of letters, digits,
+	// `.`, `_`, `:`, `/`, `=` and `-`, and starts and ends with a letter or digit. At most 32
+	// labels, each at most once. A request that breaks these rules is rejected with a 400.
+	// Absent and empty mean the same: the rule has no labels.
+	Labels *RuleLabels `json:"labels,omitempty"`
 }
 
 // Span defines model for Span.
@@ -26308,6 +27143,9 @@ type SyntheticBrowserCheckRun struct {
 
 	// Tests The Playwright tests the script declared, in the order they ran.
 	Tests []SyntheticBrowserCheckTest `json:"tests"`
+
+	// Warnings What the run could not check as a real user's browser would. Absent when there is none.
+	Warnings *[]SyntheticBrowserCheckWarning `json:"warnings,omitempty"`
 }
 
 // SyntheticBrowserCheckStep defines model for SyntheticBrowserCheckStep.
@@ -26348,6 +27186,23 @@ type SyntheticBrowserCheckTest struct {
 // - `skipped`: The test did not run.
 // - `interrupted`: The run stopped before the test finished.
 type SyntheticBrowserCheckTestStatus string
+
+// SyntheticBrowserCheckWarning defines model for SyntheticBrowserCheckWarning.
+type SyntheticBrowserCheckWarning struct {
+	// Detail What raised the warning. For route_hides_cors, the routing method, such as page.route.
+	Detail string `json:"detail"`
+
+	// Kind route_hides_cors: the script installed a Playwright route, so Playwright answered every CORS
+	// preflight itself and the backend's CORS rules went unchecked.
+	Kind SyntheticBrowserCheckWarningKind `json:"kind"`
+
+	// Project The Playwright project that raised the warning, empty when the check names none.
+	Project string `json:"project"`
+}
+
+// SyntheticBrowserCheckWarningKind route_hides_cors: the script installed a Playwright route, so Playwright answered every CORS
+// preflight itself and the backend's CORS rules went unchecked.
+type SyntheticBrowserCheckWarningKind string
 
 // SyntheticCheckAction defines model for SyntheticCheckAction.
 type SyntheticCheckAction string
@@ -27008,6 +27863,13 @@ type TelemetryFilter struct {
 	// from a hash of the filter specification or of the condition.
 	Id *openapi_types.UUID `json:"id,omitempty"`
 
+	// Labels Labels of a SignalControl rule. Labels are case-sensitive and stored exactly as sent;
+	// `key:value` is a convention only. Each label is 1 to 128 characters of letters, digits,
+	// `.`, `_`, `:`, `/`, `=` and `-`, and starts and ends with a letter or digit. At most 32
+	// labels, each at most once. A request that breaks these rules is rejected with a 400.
+	// Absent and empty mean the same: the rule has no labels.
+	Labels *RuleLabels `json:"labels,omitempty"`
+
 	// Name An optional human-readable name for this telemetry filter.
 	Name *string `json:"name,omitempty"`
 
@@ -27236,6 +28098,13 @@ type TelemetryTransformationRuleSpec struct {
 	// Examples are stored as rule configuration. Telemetry retention does not apply to them, so do not put
 	// sensitive data in them. Deleting the rule deletes its examples.
 	Examples *[]TelemetryTransformationRuleExample `json:"examples,omitempty"`
+
+	// Labels Labels of a SignalControl rule. Labels are case-sensitive and stored exactly as sent;
+	// `key:value` is a convention only. Each label is 1 to 128 characters of letters, digits,
+	// `.`, `_`, `:`, `/`, `=` and `-`, and starts and ends with a letter or digit. At most 32
+	// labels, each at most once. A request that breaks these rules is rejected with a 400.
+	// Absent and empty mean the same: the rule has no labels.
+	Labels *RuleLabels `json:"labels,omitempty"`
 
 	// Priority Order in which rules for the same signal run: 0, 100, 200, 300 or 400. Rules with a lower value run
 	// first. Defaults to 200, the middle value, so a rule can be ranked above and below the default. Rules
@@ -27513,7 +28382,14 @@ type TimeSeriesAggregationSpec struct {
 
 	// GaugeAggregation Applies to every gauge the rule matches; other metric types ignore it. Defaults to `last` when absent.
 	GaugeAggregation *TimeSeriesAggregationGaugeAggregation `json:"gaugeAggregation,omitempty"`
-	Match            TimeSeriesAggregationMetricNameMatch   `json:"match"`
+
+	// Labels Labels of a SignalControl rule. Labels are case-sensitive and stored exactly as sent;
+	// `key:value` is a convention only. Each label is 1 to 128 characters of letters, digits,
+	// `.`, `_`, `:`, `/`, `=` and `-`, and starts and ends with a letter or digit. At most 32
+	// labels, each at most once. A request that breaks these rules is rejected with a 400.
+	// Absent and empty mean the same: the rule has no labels.
+	Labels *RuleLabels                          `json:"labels,omitempty"`
+	Match  TimeSeriesAggregationMetricNameMatch `json:"match"`
 
 	// Priority Precedence when more than one rule matches a metric: only the matching rule with the
 	// lowest value applies, so 0 (Highest in the UI) beats 4 (Lowest). Defaults to 2, the
@@ -27553,9 +28429,193 @@ type TimingAssertionSpec struct {
 // TimingType defines model for TimingType.
 type TimingType string
 
+// TlsCapabilityExpectation Whether a TLS Capability Assertion expects the server to support at least one of the TLS versions or key exchange
+// groups it lists. Its TLS Probe offers only the listed values, and the server picks one of them or refuses.
+//   - `accepted`: the handshake completes, so the server accepts at least one listed value.
+//   - `rejected`: the server refuses the listed values in place of a ServerHello, for example with the alert
+//     `protocol_version` or a closed connection, so the server accepts none of them.
+//
+// A probe that cannot reach the server, for example because of a DNS error or a refused connection, or that gets no
+// answer, an answer that is not TLS, an alert that does not refuse the offer or a failure after the ServerHello, is
+// inconclusive and fails the assertion with either value.
+type TlsCapabilityExpectation string
+
+// TlsCertificateIssuerAssertion A condition on the issuer of the server's leaf certificate.
+type TlsCertificateIssuerAssertion struct {
+	Kind TlsCertificateIssuerAssertionKind `json:"kind"`
+	Spec TlsCertificateIssuerAssertionSpec `json:"spec"`
+}
+
+// TlsCertificateIssuerAssertionKind defines model for TlsCertificateIssuerAssertion.Kind.
+type TlsCertificateIssuerAssertionKind string
+
+// TlsCertificateIssuerAssertionSpec defines model for TlsCertificateIssuerAssertionSpec.
+type TlsCertificateIssuerAssertionSpec struct {
+	Operator StringAssertionOperator `json:"operator"`
+
+	// Value Compared with the full issuer distinguished name of the leaf certificate in RFC 2253 format,
+	// for example `CN=E8,O=Let's Encrypt,C=US`. Use `contains` to match one part of it.
+	Value string `json:"value"`
+}
+
+// TlsCertificateKeyAlgorithm The public key algorithm of the server's leaf certificate.
+// - `rsa`: an RSA key. Its size is the modulus length in bits.
+// - `ecdsa`: an ECDSA key. Its size is the curve size in bits, for example 384 for P-384.
+// - `ed25519`: an Ed25519 key. Its size is 256 bits.
+type TlsCertificateKeyAlgorithm string
+
+// TlsCertificateKeyAssertion A condition on the public key of the server's leaf certificate: its algorithm and, optionally, its size.
+type TlsCertificateKeyAssertion struct {
+	Kind TlsCertificateKeyAssertionKind `json:"kind"`
+	Spec TlsCertificateKeyAssertionSpec `json:"spec"`
+}
+
+// TlsCertificateKeyAssertionKind defines model for TlsCertificateKeyAssertion.Kind.
+type TlsCertificateKeyAssertionKind string
+
+// TlsCertificateKeyAssertionSpec defines model for TlsCertificateKeyAssertionSpec.
+type TlsCertificateKeyAssertionSpec struct {
+	// Algorithm The public key algorithm of the server's leaf certificate.
+	// - `rsa`: an RSA key. Its size is the modulus length in bits.
+	// - `ecdsa`: an ECDSA key. Its size is the curve size in bits, for example 384 for P-384.
+	// - `ed25519`: an Ed25519 key. Its size is 256 bits.
+	Algorithm TlsCertificateKeyAlgorithm `json:"algorithm"`
+
+	// Bits When absent, any key size passes.
+	Bits *TlsCertificateKeyBits `json:"bits,omitempty"`
+}
+
+// TlsCertificateKeyBits A condition on the size of the certificate key, in bits.
+type TlsCertificateKeyBits struct {
+	Operator NumericAssertionOperator `json:"operator"`
+	Value    int                      `json:"value"`
+}
+
+// TlsCipherSuiteAssertion A condition on the cipher suite the server negotiated.
+type TlsCipherSuiteAssertion struct {
+	Kind TlsCipherSuiteAssertionKind `json:"kind"`
+	Spec TlsCipherSuiteAssertionSpec `json:"spec"`
+}
+
+// TlsCipherSuiteAssertionKind defines model for TlsCipherSuiteAssertion.Kind.
+type TlsCipherSuiteAssertionKind string
+
+// TlsCipherSuiteAssertionSpec defines model for TlsCipherSuiteAssertionSpec.
+type TlsCipherSuiteAssertionSpec struct {
+	Operator StringAssertionOperator `json:"operator"`
+
+	// Value One name from `TlsCipherSuite` or `TlsInsecureCipherSuite`, for example `TLS_AES_256_GCM_SHA384`.
+	// A list operator takes several names, separated by commas.
+	Value string `json:"value"`
+}
+
+// TlsKeyExchangeGroupAssertion A condition on the key exchange group the server negotiated.
+type TlsKeyExchangeGroupAssertion struct {
+	Kind TlsKeyExchangeGroupAssertionKind `json:"kind"`
+	Spec TlsKeyExchangeGroupAssertionSpec `json:"spec"`
+}
+
+// TlsKeyExchangeGroupAssertionKind defines model for TlsKeyExchangeGroupAssertion.Kind.
+type TlsKeyExchangeGroupAssertionKind string
+
+// TlsKeyExchangeGroupAssertionSpec defines model for TlsKeyExchangeGroupAssertionSpec.
+type TlsKeyExchangeGroupAssertionSpec struct {
+	Operator StringAssertionOperator `json:"operator"`
+
+	// Value One name from `TlsKeyExchangeGroupName`, for example `X25519MLKEM768`. A list operator takes several names,
+	// separated by commas.
+	Value string `json:"value"`
+}
+
+// TlsKeyExchangeGroupName A TLS key exchange group, by its name in the IANA TLS Supported Groups registry.
+// - `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`: hybrid post-quantum groups. They need TLS 1.3.
+// - `x25519`, `secp256r1`, `secp384r1`, `secp521r1`: classical elliptic curve groups.
+type TlsKeyExchangeGroupName string
+
+// TlsKeyExchangeGroupSupportAssertion A TLS Capability Assertion on a set of key exchange groups. After the check request, a TLS Probe of the last hop
+// offers only the listed groups, and the assertion passes when the server answers as `expect` says.
+// Hybrid post-quantum groups need TLS 1.3.
+type TlsKeyExchangeGroupSupportAssertion struct {
+	Kind TlsKeyExchangeGroupSupportAssertionKind `json:"kind"`
+	Spec TlsKeyExchangeGroupSupportAssertionSpec `json:"spec"`
+}
+
+// TlsKeyExchangeGroupSupportAssertionKind defines model for TlsKeyExchangeGroupSupportAssertion.Kind.
+type TlsKeyExchangeGroupSupportAssertionKind string
+
+// TlsKeyExchangeGroupSupportAssertionSpec defines model for TlsKeyExchangeGroupSupportAssertionSpec.
+type TlsKeyExchangeGroupSupportAssertionSpec struct {
+	// Expect Whether a TLS Capability Assertion expects the server to support at least one of the TLS versions or key exchange
+	// groups it lists. Its TLS Probe offers only the listed values, and the server picks one of them or refuses.
+	// - `accepted`: the handshake completes, so the server accepts at least one listed value.
+	// - `rejected`: the server refuses the listed values in place of a ServerHello, for example with the alert
+	//   `protocol_version` or a closed connection, so the server accepts none of them.
+	// A probe that cannot reach the server, for example because of a DNS error or a refused connection, or that gets no
+	// answer, an answer that is not TLS, an alert that does not refuse the offer or a failure after the ServerHello, is
+	// inconclusive and fails the assertion with either value.
+	Expect TlsCapabilityExpectation `json:"expect"`
+
+	// Groups The key exchange groups the probe offers. The order has no effect.
+	Groups []TlsKeyExchangeGroupName `json:"groups"`
+}
+
+// TlsProbeVersion A TLS protocol version that a TLS Probe offers, in the format of the OpenTelemetry attribute `tls.protocol.version`.
+// It includes `1.0` and `1.1`, so that a check can assert that a server rejects them. The check request itself never
+// negotiates a version below `1.2`.
+type TlsProbeVersion string
+
+// TlsProtocolVersion A TLS protocol version, in the format of the OpenTelemetry attribute `tls.protocol.version`.
+// `tls_version` assertions compare versions by order: `1.2` is lower than `1.3`.
+type TlsProtocolVersion string
+
 // TlsSettings defines model for TlsSettings.
 type TlsSettings struct {
 	AllowInsecure bool `json:"allowInsecure"`
+}
+
+// TlsVersionAssertion A condition on the TLS version the server negotiated.
+type TlsVersionAssertion struct {
+	Kind TlsVersionAssertionKind `json:"kind"`
+	Spec TlsVersionAssertionSpec `json:"spec"`
+}
+
+// TlsVersionAssertionKind defines model for TlsVersionAssertion.Kind.
+type TlsVersionAssertionKind string
+
+// TlsVersionAssertionSpec defines model for TlsVersionAssertionSpec.
+type TlsVersionAssertionSpec struct {
+	Operator NumericAssertionOperator `json:"operator"`
+
+	// Value A TLS protocol version, in the format of the OpenTelemetry attribute `tls.protocol.version`.
+	// `tls_version` assertions compare versions by order: `1.2` is lower than `1.3`.
+	Value TlsProtocolVersion `json:"value"`
+}
+
+// TlsVersionSupportAssertion A TLS Capability Assertion on a range of TLS versions. After the check request, a TLS Probe of the last hop
+// offers only the listed versions, and the assertion passes when the server answers as `expect` says.
+type TlsVersionSupportAssertion struct {
+	Kind TlsVersionSupportAssertionKind `json:"kind"`
+	Spec TlsVersionSupportAssertionSpec `json:"spec"`
+}
+
+// TlsVersionSupportAssertionKind defines model for TlsVersionSupportAssertion.Kind.
+type TlsVersionSupportAssertionKind string
+
+// TlsVersionSupportAssertionSpec defines model for TlsVersionSupportAssertionSpec.
+type TlsVersionSupportAssertionSpec struct {
+	// Expect Whether a TLS Capability Assertion expects the server to support at least one of the TLS versions or key exchange
+	// groups it lists. Its TLS Probe offers only the listed values, and the server picks one of them or refuses.
+	// - `accepted`: the handshake completes, so the server accepts at least one listed value.
+	// - `rejected`: the server refuses the listed values in place of a ServerHello, for example with the alert
+	//   `protocol_version` or a closed connection, so the server accepts none of them.
+	// A probe that cannot reach the server, for example because of a DNS error or a refused connection, or that gets no
+	// answer, an answer that is not TLS, an alert that does not refuse the offer or a failure after the ServerHello, is
+	// inconclusive and fails the assertion with either value.
+	Expect TlsCapabilityExpectation `json:"expect"`
+
+	// Versions The TLS versions the probe offers. They must form a range without gaps, for example `1.0`, `1.1`, `1.2`,
+	// because a TLS client offers every version from its lowest to its highest. The order has no effect.
+	Versions []TlsProbeVersion `json:"versions"`
 }
 
 // TopologyEdge One direction of calls between two nodes, aggregated over the whole
@@ -28673,6 +29733,9 @@ type PostApiRecordingRulesParams struct {
 // DeleteApiRecordingRulesOriginOrIdParams defines parameters for DeleteApiRecordingRulesOriginOrId.
 type DeleteApiRecordingRulesOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiRecordingRulesOriginOrIdParams defines parameters for GetApiRecordingRulesOriginOrId.
@@ -28684,6 +29747,9 @@ type GetApiRecordingRulesOriginOrIdParams struct {
 type PutApiRecordingRulesOriginOrIdParams struct {
 	// Dataset Target dataset. This parameter, or the `Dash0-Dataset` header when it is absent, overrides `dash0.com/dataset` in `metadata.labels`.
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation and the recording rule group limit, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a recording rule the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiSamplingRulesParams defines parameters for GetApiSamplingRules.
@@ -28704,6 +29770,9 @@ type PostApiSamplingRulesParams struct {
 // DeleteApiSamplingRulesOriginOrIdParams defines parameters for DeleteApiSamplingRulesOriginOrId.
 type DeleteApiSamplingRulesOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiSamplingRulesOriginOrIdParams defines parameters for GetApiSamplingRulesOriginOrId.
@@ -28719,6 +29788,9 @@ type PutApiSamplingRulesOriginOrIdParams struct {
 	// When both are set they must name the same dataset. A request in which they differ
 	// is deprecated: the label currently wins, and a future release will reject it with 400.
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation and the version check, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a sampling rule the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiScheduledSilencesParams defines parameters for GetApiScheduledSilences.
@@ -28835,6 +29907,9 @@ type PostApiSlosParams struct {
 // DeleteApiSlosOriginOrIdParams defines parameters for DeleteApiSlosOriginOrId.
 type DeleteApiSlosOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiSlosOriginOrIdParams defines parameters for GetApiSlosOriginOrId.
@@ -28846,6 +29921,9 @@ type GetApiSlosOriginOrIdParams struct {
 type PutApiSlosOriginOrIdParams struct {
 	// Dataset Target dataset. This parameter, or the `Dash0-Dataset` header when it is absent, overrides `dash0.com/dataset` in `metadata.labels`.
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation, the SLO limit and the check rule limit for its built-in check rules, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of an SLO the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // PostApiSlosOriginOrIdResetParams defines parameters for PostApiSlosOriginOrIdReset.
@@ -28866,6 +29944,9 @@ type PostApiSpamFiltersParams struct {
 // DeleteApiSpamFiltersOriginOrIdParams defines parameters for DeleteApiSpamFiltersOriginOrId.
 type DeleteApiSpamFiltersOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiSpamFiltersOriginOrIdParams defines parameters for GetApiSpamFiltersOriginOrId.
@@ -28876,6 +29957,9 @@ type GetApiSpamFiltersOriginOrIdParams struct {
 // PutApiSpamFiltersOriginOrIdParams defines parameters for PutApiSpamFiltersOriginOrId.
 type PutApiSpamFiltersOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization and validation, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a spam filter the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiSyntheticChecksParams defines parameters for GetApiSyntheticChecks.
@@ -28891,6 +29975,9 @@ type PostApiSyntheticChecksParams struct {
 // DeleteApiSyntheticChecksOriginOrIdParams defines parameters for DeleteApiSyntheticChecksOriginOrId.
 type DeleteApiSyntheticChecksOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting, unscheduling or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiSyntheticChecksOriginOrIdParams defines parameters for GetApiSyntheticChecksOriginOrId.
@@ -28901,6 +29988,9 @@ type GetApiSyntheticChecksOriginOrIdParams struct {
 // PutApiSyntheticChecksOriginOrIdParams defines parameters for PutApiSyntheticChecksOriginOrId.
 type PutApiSyntheticChecksOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation, locations and the notification channels it names, and returns the response it would return, without storing, scheduling or auditing anything. The response leaves out the ID of a synthetic check the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiTelemetryTransformationRulesParams defines parameters for GetApiTelemetryTransformationRules.
@@ -28922,6 +30012,9 @@ type DeleteApiTelemetryTransformationRulesOriginOrIdParams struct {
 
 	// UpdatedAt The rule's `dash0.com/updated-at` as last read. When given, the delete fails with error type `superseded_version` if the rule changed since. Omit it to delete unconditionally.
 	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiTelemetryTransformationRulesOriginOrIdParams defines parameters for GetApiTelemetryTransformationRulesOriginOrId.
@@ -28932,6 +30025,9 @@ type GetApiTelemetryTransformationRulesOriginOrIdParams struct {
 // PutApiTelemetryTransformationRulesOriginOrIdParams defines parameters for PutApiTelemetryTransformationRulesOriginOrId.
 type PutApiTelemetryTransformationRulesOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation, the rule policies and the `dash0.com/updated-at` check, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a telemetry transformation rule the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiTimeSeriesAggregationsParams defines parameters for GetApiTimeSeriesAggregations.
@@ -28947,6 +30043,9 @@ type PostApiTimeSeriesAggregationsParams struct {
 // DeleteApiTimeSeriesAggregationsOriginOrIdParams defines parameters for DeleteApiTimeSeriesAggregationsOriginOrId.
 type DeleteApiTimeSeriesAggregationsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiTimeSeriesAggregationsOriginOrIdParams defines parameters for GetApiTimeSeriesAggregationsOriginOrId.
@@ -28957,6 +30056,9 @@ type GetApiTimeSeriesAggregationsOriginOrIdParams struct {
 // PutApiTimeSeriesAggregationsOriginOrIdParams defines parameters for PutApiTimeSeriesAggregationsOriginOrId.
 type PutApiTimeSeriesAggregationsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation and the version check, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a time series aggregation the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiViewsParams defines parameters for GetApiViews.
@@ -29835,6 +30937,14 @@ func (a *SloAnnotations) UnmarshalJSON(b []byte) error {
 		return err
 	}
 
+	if raw, found := object["dash0.com/built-in-alert-enabled"]; found {
+		err = json.Unmarshal(raw, &a.Dash0CombuiltInAlertEnabled)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/built-in-alert-enabled': %w", err)
+		}
+		delete(object, "dash0.com/built-in-alert-enabled")
+	}
+
 	if raw, found := object["dash0.com/created-at"]; found {
 		err = json.Unmarshal(raw, &a.Dash0ComcreatedAt)
 		if err != nil {
@@ -29849,6 +30959,14 @@ func (a *SloAnnotations) UnmarshalJSON(b []byte) error {
 			return fmt.Errorf("error reading 'dash0.com/deleted-at': %w", err)
 		}
 		delete(object, "dash0.com/deleted-at")
+	}
+
+	if raw, found := object["dash0.com/enable-default-check-rules"]; found {
+		err = json.Unmarshal(raw, &a.Dash0ComenableDefaultCheckRules)
+		if err != nil {
+			return fmt.Errorf("error reading 'dash0.com/enable-default-check-rules': %w", err)
+		}
+		delete(object, "dash0.com/enable-default-check-rules")
 	}
 
 	if raw, found := object["dash0.com/enabled"]; found {
@@ -29902,6 +31020,13 @@ func (a SloAnnotations) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
+	if a.Dash0CombuiltInAlertEnabled != nil {
+		object["dash0.com/built-in-alert-enabled"], err = json.Marshal(a.Dash0CombuiltInAlertEnabled)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/built-in-alert-enabled': %w", err)
+		}
+	}
+
 	if a.Dash0ComcreatedAt != nil {
 		object["dash0.com/created-at"], err = json.Marshal(a.Dash0ComcreatedAt)
 		if err != nil {
@@ -29913,6 +31038,13 @@ func (a SloAnnotations) MarshalJSON() ([]byte, error) {
 		object["dash0.com/deleted-at"], err = json.Marshal(a.Dash0ComdeletedAt)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'dash0.com/deleted-at': %w", err)
+		}
+	}
+
+	if a.Dash0ComenableDefaultCheckRules != nil {
+		object["dash0.com/enable-default-check-rules"], err = json.Marshal(a.Dash0ComenableDefaultCheckRules)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'dash0.com/enable-default-check-rules': %w", err)
 		}
 	}
 
@@ -30798,6 +31930,32 @@ func (t *AgenticWorkflowTrigger) FromDarkplanePullRequestEvaluationAgenticWorkfl
 
 // MergeDarkplanePullRequestEvaluationAgenticWorkflowTrigger performs a merge with any union data inside the AgenticWorkflowTrigger, using the provided DarkplanePullRequestEvaluationAgenticWorkflowTrigger
 func (t *AgenticWorkflowTrigger) MergeDarkplanePullRequestEvaluationAgenticWorkflowTrigger(v DarkplanePullRequestEvaluationAgenticWorkflowTrigger) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInstrumentationCandidateFoundAgenticWorkflowTrigger returns the union data inside the AgenticWorkflowTrigger as a InstrumentationCandidateFoundAgenticWorkflowTrigger
+func (t AgenticWorkflowTrigger) AsInstrumentationCandidateFoundAgenticWorkflowTrigger() (InstrumentationCandidateFoundAgenticWorkflowTrigger, error) {
+	var body InstrumentationCandidateFoundAgenticWorkflowTrigger
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInstrumentationCandidateFoundAgenticWorkflowTrigger overwrites any union data inside the AgenticWorkflowTrigger as the provided InstrumentationCandidateFoundAgenticWorkflowTrigger
+func (t *AgenticWorkflowTrigger) FromInstrumentationCandidateFoundAgenticWorkflowTrigger(v InstrumentationCandidateFoundAgenticWorkflowTrigger) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInstrumentationCandidateFoundAgenticWorkflowTrigger performs a merge with any union data inside the AgenticWorkflowTrigger, using the provided InstrumentationCandidateFoundAgenticWorkflowTrigger
+func (t *AgenticWorkflowTrigger) MergeInstrumentationCandidateFoundAgenticWorkflowTrigger(v InstrumentationCandidateFoundAgenticWorkflowTrigger) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -31898,6 +33056,188 @@ func (t *HttpCheckAssertion) FromSslCertificateAssertion(v SslCertificateAsserti
 
 // MergeSslCertificateAssertion performs a merge with any union data inside the HttpCheckAssertion, using the provided SslCertificateAssertion
 func (t *HttpCheckAssertion) MergeSslCertificateAssertion(v SslCertificateAssertion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTlsVersionAssertion returns the union data inside the HttpCheckAssertion as a TlsVersionAssertion
+func (t HttpCheckAssertion) AsTlsVersionAssertion() (TlsVersionAssertion, error) {
+	var body TlsVersionAssertion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTlsVersionAssertion overwrites any union data inside the HttpCheckAssertion as the provided TlsVersionAssertion
+func (t *HttpCheckAssertion) FromTlsVersionAssertion(v TlsVersionAssertion) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTlsVersionAssertion performs a merge with any union data inside the HttpCheckAssertion, using the provided TlsVersionAssertion
+func (t *HttpCheckAssertion) MergeTlsVersionAssertion(v TlsVersionAssertion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTlsKeyExchangeGroupAssertion returns the union data inside the HttpCheckAssertion as a TlsKeyExchangeGroupAssertion
+func (t HttpCheckAssertion) AsTlsKeyExchangeGroupAssertion() (TlsKeyExchangeGroupAssertion, error) {
+	var body TlsKeyExchangeGroupAssertion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTlsKeyExchangeGroupAssertion overwrites any union data inside the HttpCheckAssertion as the provided TlsKeyExchangeGroupAssertion
+func (t *HttpCheckAssertion) FromTlsKeyExchangeGroupAssertion(v TlsKeyExchangeGroupAssertion) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTlsKeyExchangeGroupAssertion performs a merge with any union data inside the HttpCheckAssertion, using the provided TlsKeyExchangeGroupAssertion
+func (t *HttpCheckAssertion) MergeTlsKeyExchangeGroupAssertion(v TlsKeyExchangeGroupAssertion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTlsCipherSuiteAssertion returns the union data inside the HttpCheckAssertion as a TlsCipherSuiteAssertion
+func (t HttpCheckAssertion) AsTlsCipherSuiteAssertion() (TlsCipherSuiteAssertion, error) {
+	var body TlsCipherSuiteAssertion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTlsCipherSuiteAssertion overwrites any union data inside the HttpCheckAssertion as the provided TlsCipherSuiteAssertion
+func (t *HttpCheckAssertion) FromTlsCipherSuiteAssertion(v TlsCipherSuiteAssertion) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTlsCipherSuiteAssertion performs a merge with any union data inside the HttpCheckAssertion, using the provided TlsCipherSuiteAssertion
+func (t *HttpCheckAssertion) MergeTlsCipherSuiteAssertion(v TlsCipherSuiteAssertion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTlsCertificateKeyAssertion returns the union data inside the HttpCheckAssertion as a TlsCertificateKeyAssertion
+func (t HttpCheckAssertion) AsTlsCertificateKeyAssertion() (TlsCertificateKeyAssertion, error) {
+	var body TlsCertificateKeyAssertion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTlsCertificateKeyAssertion overwrites any union data inside the HttpCheckAssertion as the provided TlsCertificateKeyAssertion
+func (t *HttpCheckAssertion) FromTlsCertificateKeyAssertion(v TlsCertificateKeyAssertion) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTlsCertificateKeyAssertion performs a merge with any union data inside the HttpCheckAssertion, using the provided TlsCertificateKeyAssertion
+func (t *HttpCheckAssertion) MergeTlsCertificateKeyAssertion(v TlsCertificateKeyAssertion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTlsCertificateIssuerAssertion returns the union data inside the HttpCheckAssertion as a TlsCertificateIssuerAssertion
+func (t HttpCheckAssertion) AsTlsCertificateIssuerAssertion() (TlsCertificateIssuerAssertion, error) {
+	var body TlsCertificateIssuerAssertion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTlsCertificateIssuerAssertion overwrites any union data inside the HttpCheckAssertion as the provided TlsCertificateIssuerAssertion
+func (t *HttpCheckAssertion) FromTlsCertificateIssuerAssertion(v TlsCertificateIssuerAssertion) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTlsCertificateIssuerAssertion performs a merge with any union data inside the HttpCheckAssertion, using the provided TlsCertificateIssuerAssertion
+func (t *HttpCheckAssertion) MergeTlsCertificateIssuerAssertion(v TlsCertificateIssuerAssertion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTlsVersionSupportAssertion returns the union data inside the HttpCheckAssertion as a TlsVersionSupportAssertion
+func (t HttpCheckAssertion) AsTlsVersionSupportAssertion() (TlsVersionSupportAssertion, error) {
+	var body TlsVersionSupportAssertion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTlsVersionSupportAssertion overwrites any union data inside the HttpCheckAssertion as the provided TlsVersionSupportAssertion
+func (t *HttpCheckAssertion) FromTlsVersionSupportAssertion(v TlsVersionSupportAssertion) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTlsVersionSupportAssertion performs a merge with any union data inside the HttpCheckAssertion, using the provided TlsVersionSupportAssertion
+func (t *HttpCheckAssertion) MergeTlsVersionSupportAssertion(v TlsVersionSupportAssertion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTlsKeyExchangeGroupSupportAssertion returns the union data inside the HttpCheckAssertion as a TlsKeyExchangeGroupSupportAssertion
+func (t HttpCheckAssertion) AsTlsKeyExchangeGroupSupportAssertion() (TlsKeyExchangeGroupSupportAssertion, error) {
+	var body TlsKeyExchangeGroupSupportAssertion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTlsKeyExchangeGroupSupportAssertion overwrites any union data inside the HttpCheckAssertion as the provided TlsKeyExchangeGroupSupportAssertion
+func (t *HttpCheckAssertion) FromTlsKeyExchangeGroupSupportAssertion(v TlsKeyExchangeGroupSupportAssertion) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTlsKeyExchangeGroupSupportAssertion performs a merge with any union data inside the HttpCheckAssertion, using the provided TlsKeyExchangeGroupSupportAssertion
+func (t *HttpCheckAssertion) MergeTlsKeyExchangeGroupSupportAssertion(v TlsKeyExchangeGroupSupportAssertion) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -33360,6 +34700,8 @@ type ClientInterface interface {
 	//
 	// Creates a skill from its files. `spec.files` must include a `SKILL.md` whose frontmatter names the skill; a name that conflicts with an existing skill or a built-in Agent0 skill is rejected. In an organization that allows duplicate names, only a skill with the same creator conflicts; skills created with API tokens share one creator. A skill holds at most 128 files of up to 256 KiB each and 4 MiB in total, and an organization holds at most 100 skills, enabled or not. Deleting a skill frees its slot. A skill with a `dash0.com/origin` cannot carry `spec.source`, which is reserved for skills imported from a repository in Dash0; an API token without a user always creates a skill with an origin. Such a skill is never refreshed from a repository. A skill an API token creates without `spec.permissions` is readable by every organization member. An API token may send `dash0.com/enabled: "true"` but not `"false"`: to ship a skill off by default, set `defaultEnabled` on its grants.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/agent0/custom-skills (the `PostApiAgent0CustomSkills` operationId).
@@ -33369,6 +34711,8 @@ type ClientInterface interface {
 	//
 	// Creates a skill from its files. `spec.files` must include a `SKILL.md` whose frontmatter names the skill; a name that conflicts with an existing skill or a built-in Agent0 skill is rejected. In an organization that allows duplicate names, only a skill with the same creator conflicts; skills created with API tokens share one creator. A skill holds at most 128 files of up to 256 KiB each and 4 MiB in total, and an organization holds at most 100 skills, enabled or not. Deleting a skill frees its slot. A skill with a `dash0.com/origin` cannot carry `spec.source`, which is reserved for skills imported from a repository in Dash0; an API token without a user always creates a skill with an origin. Such a skill is never refreshed from a repository. A skill an API token creates without `spec.permissions` is readable by every organization member. An API token may send `dash0.com/enabled: "true"` but not `"false"`: to ship a skill off by default, set `defaultEnabled` on its grants.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/agent0/custom-skills (the `PostApiAgent0CustomSkills` operationId).
@@ -33377,6 +34721,8 @@ type ClientInterface interface {
 	// DeleteApiAgent0CustomSkillsOriginOrId Delete an Agent0 custom skill
 	//
 	// Soft-deletes the skill. Automations whose prompts name it keep running and treat the name as plain prompt text.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Corresponds with DELETE /api/agent0/custom-skills/{originOrId} (the `DeleteApiAgent0CustomSkillsOriginOrId` operationId).
 	DeleteApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -33390,6 +34736,8 @@ type ClientInterface interface {
 	//
 	// Replaces the skill's files, or creates the skill when the origin does not exist yet; a create stores `spec.permissions` exactly as sent. Use the `dash0.com/version` label for optimistic concurrency. A rename that conflicts with an existing skill is rejected rather than overwriting it, with the same duplicate-name rule as on create. The same limits apply as on create. An absent `spec.permissions` keeps the stored grants. `spec.source` cannot be added or changed. For a skill imported from a repository in Dash0, omit it or send it back unchanged; that skill's files stay read-only.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
@@ -33398,6 +34746,8 @@ type ClientInterface interface {
 	// PutApiAgent0CustomSkillsOriginOrId Update or insert an Agent0 custom skill
 	//
 	// Replaces the skill's files, or creates the skill when the origin does not exist yet; a create stores `spec.permissions` exactly as sent. Use the `dash0.com/version` label for optimistic concurrency. A rename that conflicts with an existing skill is rejected rather than overwriting it, with the same duplicate-name rule as on create. The same limits apply as on create. An absent `spec.permissions` keeps the stored grants. `spec.source` cannot be added or changed. For a skill imported from a repository in Dash0, omit it or send it back unchanged; that skill's files stay read-only.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -34646,6 +35996,8 @@ type ClientInterface interface {
 	//
 	// Sends an invitation to join the organization to the given email address.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/members (the `PostApiMembers` operationId).
@@ -34654,6 +36006,8 @@ type ClientInterface interface {
 	// PostApiMembers Invite a member to the organization
 	//
 	// Sends an invitation to join the organization to the given email address.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -34674,6 +36028,8 @@ type ClientInterface interface {
 	// Revokes an invitation to your organization that has not been accepted yet, so it can no
 	// longer be accepted. Requires the admin role.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Corresponds with DELETE /api/members/invitations/{invitationID} (the `DeleteApiMembersInvitationsInvitationID` operationId).
 	DeleteApiMembersInvitationsInvitationID(ctx context.Context, invitationID string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -34681,12 +36037,16 @@ type ClientInterface interface {
 	//
 	// Removes the given member from the organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Corresponds with DELETE /api/members/{memberID} (the `DeleteApiMembersMemberID` operationId).
 	DeleteApiMembersMemberID(ctx context.Context, memberID string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiMembersMemberIDRoleWithBody Change the organization role of a member
 	//
 	// Changes the role of a member of your organization.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -34696,6 +36056,8 @@ type ClientInterface interface {
 	// PutApiMembersMemberIDRole Change the organization role of a member
 	//
 	// Changes the role of a member of your organization.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -34713,6 +36075,8 @@ type ClientInterface interface {
 	//
 	// Create a new notification channel for your organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/notification-channels (the `PostApiNotificationChannels` operationId).
@@ -34722,6 +36086,8 @@ type ClientInterface interface {
 	//
 	// Create a new notification channel for your organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/notification-channels (the `PostApiNotificationChannels` operationId).
@@ -34730,6 +36096,8 @@ type ClientInterface interface {
 	// DeleteApiNotificationChannelsOriginOrId Delete a notification channel
 	//
 	// Deletes a specific notification channel identified by its UUID or origin.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Corresponds with DELETE /api/notification-channels/{originOrId} (the `DeleteApiNotificationChannelsOriginOrId` operationId).
 	DeleteApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiNotificationChannelsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -34745,6 +36113,8 @@ type ClientInterface interface {
 	//
 	// Updates an existing notification channel.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
@@ -34753,6 +36123,8 @@ type ClientInterface interface {
 	// PutApiNotificationChannelsOriginOrId Update a notification channel
 	//
 	// Updates an existing notification channel.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -35534,6 +36906,8 @@ type ClientInterface interface {
 	//
 	// Create a new team in the organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/teams (the `PostApiTeams` operationId).
@@ -35543,6 +36917,8 @@ type ClientInterface interface {
 	//
 	// Create a new team in the organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/teams (the `PostApiTeams` operationId).
@@ -35551,6 +36927,8 @@ type ClientInterface interface {
 	// DeleteApiTeamsOriginOrId Delete a specific team by its origin or id
 	//
 	// Delete a specific team by its **origin** or **id**.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Corresponds with DELETE /api/teams/{originOrId} (the `DeleteApiTeamsOriginOrId` operationId).
 	DeleteApiTeamsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -35568,6 +36946,8 @@ type ClientInterface interface {
 	//
 	// `spec.display` fully replaces the existing display values. `spec.members` is reconciled declaratively — the resulting membership is exactly the set given in the request body (adds and removes are computed against the current membership).
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
@@ -35579,6 +36959,8 @@ type ClientInterface interface {
 	//
 	// `spec.display` fully replaces the existing display values. `spec.members` is reconciled declaratively — the resulting membership is exactly the set given in the request body (adds and removes are computed against the current membership).
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
@@ -35587,6 +36969,8 @@ type ClientInterface interface {
 	// PutApiTeamsOriginOrIdDisplayWithBody Update a specific team display option
 	//
 	// Update the display name, description, and color of a team.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -35597,6 +36981,8 @@ type ClientInterface interface {
 	//
 	// Update the display name, description, and color of a team.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/teams/{originOrId}/display (the `PutApiTeamsOriginOrIdDisplay` operationId).
@@ -35605,6 +36991,8 @@ type ClientInterface interface {
 	// PostApiTeamsOriginOrIdMembersWithBody Add members to a team
 	//
 	// Adds the given members to the team.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -35615,6 +37003,8 @@ type ClientInterface interface {
 	//
 	// Adds the given members to the team.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/teams/{originOrId}/members (the `PostApiTeamsOriginOrIdMembers` operationId).
@@ -35623,6 +37013,8 @@ type ClientInterface interface {
 	// DeleteApiTeamsOriginOrIdMembersMemberID Remove a member from a team
 	//
 	// Removes the given member from the team.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Corresponds with DELETE /api/teams/{originOrId}/members/{memberID} (the `DeleteApiTeamsOriginOrIdMembersMemberID` operationId).
 	DeleteApiTeamsOriginOrIdMembersMemberID(ctx context.Context, originOrId string, memberID string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36071,6 +37463,8 @@ func (c *generatedClient) GetApiAgent0CustomSkills(ctx context.Context, params *
 //
 // Creates a skill from its files. `spec.files` must include a `SKILL.md` whose frontmatter names the skill; a name that conflicts with an existing skill or a built-in Agent0 skill is rejected. In an organization that allows duplicate names, only a skill with the same creator conflicts; skills created with API tokens share one creator. A skill holds at most 128 files of up to 256 KiB each and 4 MiB in total, and an organization holds at most 100 skills, enabled or not. Deleting a skill frees its slot. A skill with a `dash0.com/origin` cannot carry `spec.source`, which is reserved for skills imported from a repository in Dash0; an API token without a user always creates a skill with an origin. Such a skill is never refreshed from a repository. A skill an API token creates without `spec.permissions` is readable by every organization member. An API token may send `dash0.com/enabled: "true"` but not `"false"`: to ship a skill off by default, set `defaultEnabled` on its grants.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/agent0/custom-skills (the `PostApiAgent0CustomSkills` operationId).
@@ -36090,6 +37484,8 @@ func (c *generatedClient) PostApiAgent0CustomSkillsWithBody(ctx context.Context,
 //
 // Creates a skill from its files. `spec.files` must include a `SKILL.md` whose frontmatter names the skill; a name that conflicts with an existing skill or a built-in Agent0 skill is rejected. In an organization that allows duplicate names, only a skill with the same creator conflicts; skills created with API tokens share one creator. A skill holds at most 128 files of up to 256 KiB each and 4 MiB in total, and an organization holds at most 100 skills, enabled or not. Deleting a skill frees its slot. A skill with a `dash0.com/origin` cannot carry `spec.source`, which is reserved for skills imported from a repository in Dash0; an API token without a user always creates a skill with an origin. Such a skill is never refreshed from a repository. A skill an API token creates without `spec.permissions` is readable by every organization member. An API token may send `dash0.com/enabled: "true"` but not `"false"`: to ship a skill off by default, set `defaultEnabled` on its grants.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/agent0/custom-skills (the `PostApiAgent0CustomSkills` operationId).
@@ -36108,6 +37504,8 @@ func (c *generatedClient) PostApiAgent0CustomSkills(ctx context.Context, body Po
 // DeleteApiAgent0CustomSkillsOriginOrId Delete an Agent0 custom skill
 //
 // Soft-deletes the skill. Automations whose prompts name it keep running and treat the name as plain prompt text.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Corresponds with DELETE /api/agent0/custom-skills/{originOrId} (the `DeleteApiAgent0CustomSkillsOriginOrId` operationId).
 func (c *generatedClient) DeleteApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -36141,6 +37539,8 @@ func (c *generatedClient) GetApiAgent0CustomSkillsOriginOrId(ctx context.Context
 //
 // Replaces the skill's files, or creates the skill when the origin does not exist yet; a create stores `spec.permissions` exactly as sent. Use the `dash0.com/version` label for optimistic concurrency. A rename that conflicts with an existing skill is rejected rather than overwriting it, with the same duplicate-name rule as on create. The same limits apply as on create. An absent `spec.permissions` keeps the stored grants. `spec.source` cannot be added or changed. For a skill imported from a repository in Dash0, omit it or send it back unchanged; that skill's files stay read-only.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
@@ -36159,6 +37559,8 @@ func (c *generatedClient) PutApiAgent0CustomSkillsOriginOrIdWithBody(ctx context
 // PutApiAgent0CustomSkillsOriginOrId Update or insert an Agent0 custom skill
 //
 // Replaces the skill's files, or creates the skill when the origin does not exist yet; a create stores `spec.permissions` exactly as sent. Use the `dash0.com/version` label for optimistic concurrency. A rename that conflicts with an existing skill is rejected rather than overwriting it, with the same duplicate-name rule as on create. The same limits apply as on create. An absent `spec.permissions` keeps the stored grants. `spec.source` cannot be added or changed. For a skill imported from a repository in Dash0, omit it or send it back unchanged; that skill's files stay read-only.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -38407,6 +39809,8 @@ func (c *generatedClient) GetApiMembers(ctx context.Context, reqEditors ...Reque
 //
 // Sends an invitation to join the organization to the given email address.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/members (the `PostApiMembers` operationId).
@@ -38425,6 +39829,8 @@ func (c *generatedClient) PostApiMembersWithBody(ctx context.Context, contentTyp
 // PostApiMembers Invite a member to the organization
 //
 // Sends an invitation to join the organization to the given email address.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -38465,6 +39871,8 @@ func (c *generatedClient) GetApiMembersInvitations(ctx context.Context, reqEdito
 // Revokes an invitation to your organization that has not been accepted yet, so it can no
 // longer be accepted. Requires the admin role.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Corresponds with DELETE /api/members/invitations/{invitationID} (the `DeleteApiMembersInvitationsInvitationID` operationId).
 func (c *generatedClient) DeleteApiMembersInvitationsInvitationID(ctx context.Context, invitationID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiMembersInvitationsInvitationIDRequest(c.Server, invitationID)
@@ -38482,6 +39890,8 @@ func (c *generatedClient) DeleteApiMembersInvitationsInvitationID(ctx context.Co
 //
 // Removes the given member from the organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Corresponds with DELETE /api/members/{memberID} (the `DeleteApiMembersMemberID` operationId).
 func (c *generatedClient) DeleteApiMembersMemberID(ctx context.Context, memberID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiMembersMemberIDRequest(c.Server, memberID)
@@ -38498,6 +39908,8 @@ func (c *generatedClient) DeleteApiMembersMemberID(ctx context.Context, memberID
 // PutApiMembersMemberIDRoleWithBody Change the organization role of a member
 //
 // Changes the role of a member of your organization.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes any type of body and a specified content type.
 //
@@ -38517,6 +39929,8 @@ func (c *generatedClient) PutApiMembersMemberIDRoleWithBody(ctx context.Context,
 // PutApiMembersMemberIDRole Change the organization role of a member
 //
 // Changes the role of a member of your organization.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -38554,6 +39968,8 @@ func (c *generatedClient) GetApiNotificationChannels(ctx context.Context, reqEdi
 //
 // Create a new notification channel for your organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/notification-channels (the `PostApiNotificationChannels` operationId).
@@ -38573,6 +39989,8 @@ func (c *generatedClient) PostApiNotificationChannelsWithBody(ctx context.Contex
 //
 // Create a new notification channel for your organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/notification-channels (the `PostApiNotificationChannels` operationId).
@@ -38591,6 +40009,8 @@ func (c *generatedClient) PostApiNotificationChannels(ctx context.Context, body 
 // DeleteApiNotificationChannelsOriginOrId Delete a notification channel
 //
 // Deletes a specific notification channel identified by its UUID or origin.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Corresponds with DELETE /api/notification-channels/{originOrId} (the `DeleteApiNotificationChannelsOriginOrId` operationId).
 func (c *generatedClient) DeleteApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiNotificationChannelsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -38626,6 +40046,8 @@ func (c *generatedClient) GetApiNotificationChannelsOriginOrId(ctx context.Conte
 //
 // Updates an existing notification channel.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
@@ -38644,6 +40066,8 @@ func (c *generatedClient) PutApiNotificationChannelsOriginOrIdWithBody(ctx conte
 // PutApiNotificationChannelsOriginOrId Update a notification channel
 //
 // Updates an existing notification channel.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -40375,6 +41799,8 @@ func (c *generatedClient) GetApiTeams(ctx context.Context, reqEditors ...Request
 //
 // Create a new team in the organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/teams (the `PostApiTeams` operationId).
@@ -40394,6 +41820,8 @@ func (c *generatedClient) PostApiTeamsWithBody(ctx context.Context, contentType 
 //
 // Create a new team in the organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/teams (the `PostApiTeams` operationId).
@@ -40412,6 +41840,8 @@ func (c *generatedClient) PostApiTeams(ctx context.Context, body PostApiTeamsJSO
 // DeleteApiTeamsOriginOrId Delete a specific team by its origin or id
 //
 // Delete a specific team by its **origin** or **id**.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Corresponds with DELETE /api/teams/{originOrId} (the `DeleteApiTeamsOriginOrId` operationId).
 func (c *generatedClient) DeleteApiTeamsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -40449,6 +41879,8 @@ func (c *generatedClient) GetApiTeamsOriginOrId(ctx context.Context, originOrId 
 //
 // `spec.display` fully replaces the existing display values. `spec.members` is reconciled declaratively — the resulting membership is exactly the set given in the request body (adds and removes are computed against the current membership).
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
@@ -40470,6 +41902,8 @@ func (c *generatedClient) PutApiTeamsOriginOrIdWithBody(ctx context.Context, ori
 //
 // `spec.display` fully replaces the existing display values. `spec.members` is reconciled declaratively — the resulting membership is exactly the set given in the request body (adds and removes are computed against the current membership).
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
@@ -40488,6 +41922,8 @@ func (c *generatedClient) PutApiTeamsOriginOrId(ctx context.Context, originOrId 
 // PutApiTeamsOriginOrIdDisplayWithBody Update a specific team display option
 //
 // Update the display name, description, and color of a team.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes any type of body and a specified content type.
 //
@@ -40508,6 +41944,8 @@ func (c *generatedClient) PutApiTeamsOriginOrIdDisplayWithBody(ctx context.Conte
 //
 // Update the display name, description, and color of a team.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/teams/{originOrId}/display (the `PutApiTeamsOriginOrIdDisplay` operationId).
@@ -40526,6 +41964,8 @@ func (c *generatedClient) PutApiTeamsOriginOrIdDisplay(ctx context.Context, orig
 // PostApiTeamsOriginOrIdMembersWithBody Add members to a team
 //
 // Adds the given members to the team.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes any type of body and a specified content type.
 //
@@ -40546,6 +41986,8 @@ func (c *generatedClient) PostApiTeamsOriginOrIdMembersWithBody(ctx context.Cont
 //
 // Adds the given members to the team.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/teams/{originOrId}/members (the `PostApiTeamsOriginOrIdMembers` operationId).
@@ -40564,6 +42006,8 @@ func (c *generatedClient) PostApiTeamsOriginOrIdMembers(ctx context.Context, ori
 // DeleteApiTeamsOriginOrIdMembersMemberID Remove a member from a team
 //
 // Removes the given member from the team.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Corresponds with DELETE /api/teams/{originOrId}/members/{memberID} (the `DeleteApiTeamsOriginOrIdMembersMemberID` operationId).
 func (c *generatedClient) DeleteApiTeamsOriginOrIdMembersMemberID(ctx context.Context, originOrId string, memberID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47244,6 +48688,18 @@ func NewDeleteApiRecordingRulesOriginOrIdRequest(server string, originOrId strin
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -47368,6 +48824,18 @@ func NewPutApiRecordingRulesOriginOrIdRequestWithBody(server string, originOrId 
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -47561,6 +49029,18 @@ func NewDeleteApiSamplingRulesOriginOrIdRequest(server string, originOrId string
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -47685,6 +49165,18 @@ func NewPutApiSamplingRulesOriginOrIdRequestWithBody(server string, originOrId s
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -48790,6 +50282,18 @@ func NewDeleteApiSlosOriginOrIdRequest(server string, originOrId string, params 
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -48914,6 +50418,18 @@ func NewPutApiSlosOriginOrIdRequestWithBody(server string, originOrId string, pa
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -49168,6 +50684,18 @@ func NewDeleteApiSpamFiltersOriginOrIdRequest(server string, originOrId string, 
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -49292,6 +50820,18 @@ func NewPutApiSpamFiltersOriginOrIdRequestWithBody(server string, originOrId str
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -49672,6 +51212,18 @@ func NewDeleteApiSyntheticChecksOriginOrIdRequest(server string, originOrId stri
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -49796,6 +51348,18 @@ func NewPutApiSyntheticChecksOriginOrIdRequestWithBody(server string, originOrId
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -50330,6 +51894,18 @@ func NewDeleteApiTelemetryTransformationRulesOriginOrIdRequest(server string, or
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -50454,6 +52030,18 @@ func NewPutApiTelemetryTransformationRulesOriginOrIdRequestWithBody(server strin
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -50647,6 +52235,18 @@ func NewDeleteApiTimeSeriesAggregationsOriginOrIdRequest(server string, originOr
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -50771,6 +52371,18 @@ func NewPutApiTimeSeriesAggregationsOriginOrIdRequestWithBody(server string, ori
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -51614,6 +53226,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Creates a skill from its files. `spec.files` must include a `SKILL.md` whose frontmatter names the skill; a name that conflicts with an existing skill or a built-in Agent0 skill is rejected. In an organization that allows duplicate names, only a skill with the same creator conflicts; skills created with API tokens share one creator. A skill holds at most 128 files of up to 256 KiB each and 4 MiB in total, and an organization holds at most 100 skills, enabled or not. Deleting a skill frees its slot. A skill with a `dash0.com/origin` cannot carry `spec.source`, which is reserved for skills imported from a repository in Dash0; an API token without a user always creates a skill with an origin. Such a skill is never refreshed from a repository. A skill an API token creates without `spec.permissions` is readable by every organization member. An API token may send `dash0.com/enabled: "true"` but not `"false"`: to ship a skill off by default, set `defaultEnabled` on its grants.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/agent0/custom-skills (the `PostApiAgent0CustomSkills` operationId).
@@ -51623,6 +53237,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Creates a skill from its files. `spec.files` must include a `SKILL.md` whose frontmatter names the skill; a name that conflicts with an existing skill or a built-in Agent0 skill is rejected. In an organization that allows duplicate names, only a skill with the same creator conflicts; skills created with API tokens share one creator. A skill holds at most 128 files of up to 256 KiB each and 4 MiB in total, and an organization holds at most 100 skills, enabled or not. Deleting a skill frees its slot. A skill with a `dash0.com/origin` cannot carry `spec.source`, which is reserved for skills imported from a repository in Dash0; an API token without a user always creates a skill with an origin. Such a skill is never refreshed from a repository. A skill an API token creates without `spec.permissions` is readable by every organization member. An API token may send `dash0.com/enabled: "true"` but not `"false"`: to ship a skill off by default, set `defaultEnabled` on its grants.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/agent0/custom-skills (the `PostApiAgent0CustomSkills` operationId).
@@ -51631,6 +53247,8 @@ type ClientWithResponsesInterface interface {
 	// DeleteApiAgent0CustomSkillsOriginOrIdWithResponse Delete an Agent0 custom skill
 	//
 	// Soft-deletes the skill. Automations whose prompts name it keep running and treat the name as plain prompt text.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -51648,6 +53266,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Replaces the skill's files, or creates the skill when the origin does not exist yet; a create stores `spec.permissions` exactly as sent. Use the `dash0.com/version` label for optimistic concurrency. A rename that conflicts with an existing skill is rejected rather than overwriting it, with the same duplicate-name rule as on create. The same limits apply as on create. An absent `spec.permissions` keeps the stored grants. `spec.source` cannot be added or changed. For a skill imported from a repository in Dash0, omit it or send it back unchanged; that skill's files stay read-only.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
@@ -51656,6 +53276,8 @@ type ClientWithResponsesInterface interface {
 	// PutApiAgent0CustomSkillsOriginOrIdWithResponse Update or insert an Agent0 custom skill
 	//
 	// Replaces the skill's files, or creates the skill when the origin does not exist yet; a create stores `spec.permissions` exactly as sent. Use the `dash0.com/version` label for optimistic concurrency. A rename that conflicts with an existing skill is rejected rather than overwriting it, with the same duplicate-name rule as on create. The same limits apply as on create. An absent `spec.permissions` keeps the stored grants. `spec.source` cannot be added or changed. For a skill imported from a repository in Dash0, omit it or send it back unchanged; that skill's files stay read-only.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -52986,6 +54608,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Sends an invitation to join the organization to the given email address.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/members (the `PostApiMembers` operationId).
@@ -52994,6 +54618,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiMembersWithResponse Invite a member to the organization
 	//
 	// Sends an invitation to join the organization to the given email address.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53016,6 +54642,8 @@ type ClientWithResponsesInterface interface {
 	// Revokes an invitation to your organization that has not been accepted yet, so it can no
 	// longer be accepted. Requires the admin role.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/members/invitations/{invitationID} (the `DeleteApiMembersInvitationsInvitationID` operationId).
@@ -53024,6 +54652,8 @@ type ClientWithResponsesInterface interface {
 	// DeleteApiMembersMemberIDWithResponse Remove a member from the organization
 	//
 	// Removes the given member from the organization.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -53034,6 +54664,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Changes the role of a member of your organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/members/{memberID}/role (the `PutApiMembersMemberIDRole` operationId).
@@ -53042,6 +54674,8 @@ type ClientWithResponsesInterface interface {
 	// PutApiMembersMemberIDRoleWithResponse Change the organization role of a member
 	//
 	// Changes the role of a member of your organization.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53061,6 +54695,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a new notification channel for your organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/notification-channels (the `PostApiNotificationChannels` operationId).
@@ -53070,6 +54706,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a new notification channel for your organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/notification-channels (the `PostApiNotificationChannels` operationId).
@@ -53078,6 +54716,8 @@ type ClientWithResponsesInterface interface {
 	// DeleteApiNotificationChannelsOriginOrIdWithResponse Delete a notification channel
 	//
 	// Deletes a specific notification channel identified by its UUID or origin.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -53097,6 +54737,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Updates an existing notification channel.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
@@ -53105,6 +54747,8 @@ type ClientWithResponsesInterface interface {
 	// PutApiNotificationChannelsOriginOrIdWithResponse Update a notification channel
 	//
 	// Updates an existing notification channel.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53952,6 +55596,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a new team in the organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/teams (the `PostApiTeams` operationId).
@@ -53961,6 +55607,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a new team in the organization.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/teams (the `PostApiTeams` operationId).
@@ -53969,6 +55617,8 @@ type ClientWithResponsesInterface interface {
 	// DeleteApiTeamsOriginOrIdWithResponse Delete a specific team by its origin or id
 	//
 	// Delete a specific team by its **origin** or **id**.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -53990,6 +55640,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// `spec.display` fully replaces the existing display values. `spec.members` is reconciled declaratively — the resulting membership is exactly the set given in the request body (adds and removes are computed against the current membership).
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
@@ -54001,6 +55653,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// `spec.display` fully replaces the existing display values. `spec.members` is reconciled declaratively — the resulting membership is exactly the set given in the request body (adds and removes are computed against the current membership).
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
@@ -54009,6 +55663,8 @@ type ClientWithResponsesInterface interface {
 	// PutApiTeamsOriginOrIdDisplayWithBodyWithResponse Update a specific team display option
 	//
 	// Update the display name, description, and color of a team.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54019,6 +55675,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update the display name, description, and color of a team.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/teams/{originOrId}/display (the `PutApiTeamsOriginOrIdDisplay` operationId).
@@ -54027,6 +55685,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiTeamsOriginOrIdMembersWithBodyWithResponse Add members to a team
 	//
 	// Adds the given members to the team.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54037,6 +55697,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Adds the given members to the team.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/teams/{originOrId}/members (the `PostApiTeamsOriginOrIdMembers` operationId).
@@ -54045,6 +55707,8 @@ type ClientWithResponsesInterface interface {
 	// DeleteApiTeamsOriginOrIdMembersMemberIDWithResponse Remove a member from a team
 	//
 	// Removes the given member from the team.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -63218,6 +64882,8 @@ func (c *ClientWithResponses) GetApiAgent0CustomSkillsWithResponse(ctx context.C
 //
 // Creates a skill from its files. `spec.files` must include a `SKILL.md` whose frontmatter names the skill; a name that conflicts with an existing skill or a built-in Agent0 skill is rejected. In an organization that allows duplicate names, only a skill with the same creator conflicts; skills created with API tokens share one creator. A skill holds at most 128 files of up to 256 KiB each and 4 MiB in total, and an organization holds at most 100 skills, enabled or not. Deleting a skill frees its slot. A skill with a `dash0.com/origin` cannot carry `spec.source`, which is reserved for skills imported from a repository in Dash0; an API token without a user always creates a skill with an origin. Such a skill is never refreshed from a repository. A skill an API token creates without `spec.permissions` is readable by every organization member. An API token may send `dash0.com/enabled: "true"` but not `"false"`: to ship a skill off by default, set `defaultEnabled` on its grants.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/agent0/custom-skills (the `PostApiAgent0CustomSkills` operationId).
@@ -63233,6 +64899,8 @@ func (c *ClientWithResponses) PostApiAgent0CustomSkillsWithBodyWithResponse(ctx 
 //
 // Creates a skill from its files. `spec.files` must include a `SKILL.md` whose frontmatter names the skill; a name that conflicts with an existing skill or a built-in Agent0 skill is rejected. In an organization that allows duplicate names, only a skill with the same creator conflicts; skills created with API tokens share one creator. A skill holds at most 128 files of up to 256 KiB each and 4 MiB in total, and an organization holds at most 100 skills, enabled or not. Deleting a skill frees its slot. A skill with a `dash0.com/origin` cannot carry `spec.source`, which is reserved for skills imported from a repository in Dash0; an API token without a user always creates a skill with an origin. Such a skill is never refreshed from a repository. A skill an API token creates without `spec.permissions` is readable by every organization member. An API token may send `dash0.com/enabled: "true"` but not `"false"`: to ship a skill off by default, set `defaultEnabled` on its grants.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/agent0/custom-skills (the `PostApiAgent0CustomSkills` operationId).
@@ -63247,6 +64915,8 @@ func (c *ClientWithResponses) PostApiAgent0CustomSkillsWithResponse(ctx context.
 // DeleteApiAgent0CustomSkillsOriginOrIdWithResponse Delete an Agent0 custom skill
 //
 // Soft-deletes the skill. Automations whose prompts name it keep running and treat the name as plain prompt text.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -63276,6 +64946,8 @@ func (c *ClientWithResponses) GetApiAgent0CustomSkillsOriginOrIdWithResponse(ctx
 //
 // Replaces the skill's files, or creates the skill when the origin does not exist yet; a create stores `spec.permissions` exactly as sent. Use the `dash0.com/version` label for optimistic concurrency. A rename that conflicts with an existing skill is rejected rather than overwriting it, with the same duplicate-name rule as on create. The same limits apply as on create. An absent `spec.permissions` keeps the stored grants. `spec.source` cannot be added or changed. For a skill imported from a repository in Dash0, omit it or send it back unchanged; that skill's files stay read-only.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
@@ -63290,6 +64962,8 @@ func (c *ClientWithResponses) PutApiAgent0CustomSkillsOriginOrIdWithBodyWithResp
 // PutApiAgent0CustomSkillsOriginOrIdWithResponse Update or insert an Agent0 custom skill
 //
 // Replaces the skill's files, or creates the skill when the origin does not exist yet; a create stores `spec.permissions` exactly as sent. Use the `dash0.com/version` label for optimistic concurrency. A rename that conflicts with an existing skill is rejected rather than overwriting it, with the same duplicate-name rule as on create. The same limits apply as on create. An absent `spec.permissions` keeps the stored grants. `spec.source` cannot be added or changed. For a skill imported from a repository in Dash0, omit it or send it back unchanged; that skill's files stay read-only.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65220,6 +66894,8 @@ func (c *ClientWithResponses) GetApiMembersWithResponse(ctx context.Context, req
 //
 // Sends an invitation to join the organization to the given email address.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/members (the `PostApiMembers` operationId).
@@ -65234,6 +66910,8 @@ func (c *ClientWithResponses) PostApiMembersWithBodyWithResponse(ctx context.Con
 // PostApiMembersWithResponse Invite a member to the organization
 //
 // Sends an invitation to join the organization to the given email address.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65268,6 +66946,8 @@ func (c *ClientWithResponses) GetApiMembersInvitationsWithResponse(ctx context.C
 // Revokes an invitation to your organization that has not been accepted yet, so it can no
 // longer be accepted. Requires the admin role.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/members/invitations/{invitationID} (the `DeleteApiMembersInvitationsInvitationID` operationId).
@@ -65282,6 +66962,8 @@ func (c *ClientWithResponses) DeleteApiMembersInvitationsInvitationIDWithRespons
 // DeleteApiMembersMemberIDWithResponse Remove a member from the organization
 //
 // Removes the given member from the organization.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65298,6 +66980,8 @@ func (c *ClientWithResponses) DeleteApiMembersMemberIDWithResponse(ctx context.C
 //
 // Changes the role of a member of your organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/members/{memberID}/role (the `PutApiMembersMemberIDRole` operationId).
@@ -65312,6 +66996,8 @@ func (c *ClientWithResponses) PutApiMembersMemberIDRoleWithBodyWithResponse(ctx 
 // PutApiMembersMemberIDRoleWithResponse Change the organization role of a member
 //
 // Changes the role of a member of your organization.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65343,6 +67029,8 @@ func (c *ClientWithResponses) GetApiNotificationChannelsWithResponse(ctx context
 //
 // Create a new notification channel for your organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/notification-channels (the `PostApiNotificationChannels` operationId).
@@ -65358,6 +67046,8 @@ func (c *ClientWithResponses) PostApiNotificationChannelsWithBodyWithResponse(ct
 //
 // Create a new notification channel for your organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/notification-channels (the `PostApiNotificationChannels` operationId).
@@ -65372,6 +67062,8 @@ func (c *ClientWithResponses) PostApiNotificationChannelsWithResponse(ctx contex
 // DeleteApiNotificationChannelsOriginOrIdWithResponse Delete a notification channel
 //
 // Deletes a specific notification channel identified by its UUID or origin.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65403,6 +67095,8 @@ func (c *ClientWithResponses) GetApiNotificationChannelsOriginOrIdWithResponse(c
 //
 // Updates an existing notification channel.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/notification-channels/{originOrId} (the `PutApiNotificationChannelsOriginOrId` operationId).
@@ -65417,6 +67111,8 @@ func (c *ClientWithResponses) PutApiNotificationChannelsOriginOrIdWithBodyWithRe
 // PutApiNotificationChannelsOriginOrIdWithResponse Update a notification channel
 //
 // Updates an existing notification channel.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66834,6 +68530,8 @@ func (c *ClientWithResponses) GetApiTeamsWithResponse(ctx context.Context, reqEd
 //
 // Create a new team in the organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/teams (the `PostApiTeams` operationId).
@@ -66849,6 +68547,8 @@ func (c *ClientWithResponses) PostApiTeamsWithBodyWithResponse(ctx context.Conte
 //
 // Create a new team in the organization.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/teams (the `PostApiTeams` operationId).
@@ -66863,6 +68563,8 @@ func (c *ClientWithResponses) PostApiTeamsWithResponse(ctx context.Context, body
 // DeleteApiTeamsOriginOrIdWithResponse Delete a specific team by its origin or id
 //
 // Delete a specific team by its **origin** or **id**.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66896,6 +68598,8 @@ func (c *ClientWithResponses) GetApiTeamsOriginOrIdWithResponse(ctx context.Cont
 //
 // `spec.display` fully replaces the existing display values. `spec.members` is reconciled declaratively — the resulting membership is exactly the set given in the request body (adds and removes are computed against the current membership).
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
@@ -66913,6 +68617,8 @@ func (c *ClientWithResponses) PutApiTeamsOriginOrIdWithBodyWithResponse(ctx cont
 //
 // `spec.display` fully replaces the existing display values. `spec.members` is reconciled declaratively — the resulting membership is exactly the set given in the request body (adds and removes are computed against the current membership).
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
@@ -66927,6 +68633,8 @@ func (c *ClientWithResponses) PutApiTeamsOriginOrIdWithResponse(ctx context.Cont
 // PutApiTeamsOriginOrIdDisplayWithBodyWithResponse Update a specific team display option
 //
 // Update the display name, description, and color of a team.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66943,6 +68651,8 @@ func (c *ClientWithResponses) PutApiTeamsOriginOrIdDisplayWithBodyWithResponse(c
 //
 // Update the display name, description, and color of a team.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/teams/{originOrId}/display (the `PutApiTeamsOriginOrIdDisplay` operationId).
@@ -66957,6 +68667,8 @@ func (c *ClientWithResponses) PutApiTeamsOriginOrIdDisplayWithResponse(ctx conte
 // PostApiTeamsOriginOrIdMembersWithBodyWithResponse Add members to a team
 //
 // Adds the given members to the team.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66973,6 +68685,8 @@ func (c *ClientWithResponses) PostApiTeamsOriginOrIdMembersWithBodyWithResponse(
 //
 // Adds the given members to the team.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/teams/{originOrId}/members (the `PostApiTeamsOriginOrIdMembers` operationId).
@@ -66987,6 +68701,8 @@ func (c *ClientWithResponses) PostApiTeamsOriginOrIdMembersWithResponse(ctx cont
 // DeleteApiTeamsOriginOrIdMembersMemberIDWithResponse Remove a member from a team
 //
 // Removes the given member from the team.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
