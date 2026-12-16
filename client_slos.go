@@ -148,7 +148,8 @@ func (c *client) ListSLOsIter(ctx context.Context, dataset *string, opts ...List
 // origin in the PUT /api/slos/{originOrId} path, see [Client.UpdateSLO].
 //
 // The read-only annotations dash0.com/built-in-alert-enabled and dash0.com/window-start are removed too.
-// dash0.com/window-start has no typed field, because the published API spec does not list it, so it is removed from AdditionalProperties.
+// dash0.com/window-start has no typed field, because the published API spec hides it, so it is removed from AdditionalProperties.
+// The API's own SLO schema marks it "Set by the server; read-only", and the API ignores it in a request body.
 // dash0.com/enable-default-check-rules is kept, because the caller sets it to turn the built-in check rule on or off.
 //
 // User-defined (non-dash0.com/*) labels and annotations are preserved.
