@@ -1,6 +1,7 @@
 package dash0
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"net/http"
@@ -117,7 +118,7 @@ func (t *authTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 		closeRequestBody(req)
 		return nil, fmt.Errorf("dash0: failed to obtain an auth token: %w", err)
 	}
-	if err := validateAuthToken(authToken); err != nil {
+	if err := validateTokenFor(req, authToken); err != nil {
 		closeRequestBody(req)
 		return nil, err
 	}
@@ -128,7 +129,50 @@ func (t *authTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	if err != nil || resp.StatusCode != http.StatusUnauthorized {
 		return resp, err
 	}
-	return t.replayAfterRefresh(req, resp, authToken)
+	resp, sentToken, err := t.replayAfterRefresh(req, resp, authToken)
+	if err != nil {
+		return nil, err
+	}
+	markUnknownAuthTokenPrefix(req, resp, sentToken)
+	return resp, nil
+}
+
+// validateTokenFor checks authToken's shape and, for a Dash0 API request,
+// that the API can accept it at all. OTLP requests are told apart by the
+// context sendOTLP sets rather than by host, because both endpoints may share one.
+func validateTokenFor(req *http.Request, authToken string) error {
+	if err := validateAuthToken(authToken); err != nil {
+		return err
+	}
+	if isOTLP(req.Context()) {
+		return nil
+	}
+	return validateAPIAuthToken(authToken)
+}
+
+// markUnknownAuthTokenPrefix flags a Dash0 API 401 whose token carries no known
+// Dash0 prefix, so [newAPIErrorWithBody] can add a hint. The flag travels on
+// resp.Request because that is the only part of the response the caller's
+// error path sees besides the status, headers and body.
+func markUnknownAuthTokenPrefix(req *http.Request, resp *http.Response, authToken string) {
+	if resp.StatusCode != http.StatusUnauthorized || isOTLP(req.Context()) || hasKnownAPIAuthTokenPrefix(authToken) {
+		return
+	}
+	sent := resp.Request
+	if sent == nil {
+		sent = req
+	}
+	resp.Request = sent.WithContext(context.WithValue(sent.Context(), unknownAuthTokenPrefixKey, true))
+}
+
+// hasUnknownAuthTokenPrefix reports whether resp was flagged by
+// [markUnknownAuthTokenPrefix].
+func hasUnknownAuthTokenPrefix(resp *http.Response) bool {
+	if resp == nil || resp.Request == nil {
+		return false
+	}
+	v, ok := resp.Request.Context().Value(unknownAuthTokenPrefixKey).(bool)
+	return ok && v
 }
 
 // replayAfterRefresh handles a 401 by asking the provider for a fresh token and
@@ -145,15 +189,15 @@ func (t *authTransport) replayAfterRefresh(
 	req *http.Request,
 	unauthorized *http.Response,
 	staleToken string,
-) (*http.Response, error) {
+) (resp *http.Response, sentToken string, err error) {
 	refresher, ok := t.provider.(RefreshingAuthTokenProvider)
 	if !ok {
-		return unauthorized, nil
+		return unauthorized, staleToken, nil
 	}
 	// A replay has to re-send the body, and only GetBody can produce a second
 	// copy of it. The retry transport below lives with the same constraint.
 	if req.Body != nil && req.GetBody == nil {
-		return unauthorized, nil
+		return unauthorized, staleToken, nil
 	}
 	// Only replay requests that are safe to send twice, matching the retry
 	// transport below. A write the origin already applied before an
@@ -161,21 +205,21 @@ func (t *authTransport) replayAfterRefresh(
 	// the caller would only ever see the second response. Read-only POSTs opt in
 	// through withIdempotent, the same way they do for retries.
 	if !isIdempotentRequest(req) {
-		return unauthorized, nil
+		return unauthorized, staleToken, nil
 	}
 
 	ctx := req.Context()
 	freshToken, err := refresher.ForceRefreshAuthToken(ctx, staleToken)
 	if err != nil {
 		discardResponse(unauthorized)
-		return nil, fmt.Errorf("dash0: auth token refresh after 401 failed: %w", err)
+		return nil, "", fmt.Errorf("dash0: auth token refresh after 401 failed: %w", err)
 	}
 	if freshToken == staleToken {
-		return unauthorized, nil
+		return unauthorized, staleToken, nil
 	}
-	if err := validateAuthToken(freshToken); err != nil {
+	if err := validateTokenFor(req, freshToken); err != nil {
 		discardResponse(unauthorized)
-		return nil, err
+		return nil, "", err
 	}
 
 	replay := signed(req, freshToken)
@@ -183,14 +227,15 @@ func (t *authTransport) replayAfterRefresh(
 		body, err := req.GetBody()
 		if err != nil {
 			discardResponse(unauthorized)
-			return nil, fmt.Errorf("dash0: failed to rewind the request body for the retry after 401: %w", err)
+			return nil, "", fmt.Errorf("dash0: failed to rewind the request body for the retry after 401: %w", err)
 		}
 		replay.Body = body
 	}
 
 	// Release the connection the 401 is holding before issuing the replay.
 	discardResponse(unauthorized)
-	return t.base.RoundTrip(replay)
+	resp, err = t.base.RoundTrip(replay)
+	return resp, freshToken, err
 }
 
 // signed returns a copy of req carrying the given bearer token.

@@ -131,6 +131,24 @@ func TestAuthTransport(t *testing.T) {
 		assertEqual(t, "Authorization", base.authHeaders[0], "Bearer auth_static")
 	})
 
+	for _, authToken := range []string{"dash0_sk_AbC1234secret", "dash0_xx_AbC1234future", "no-known-prefix"} {
+		t.Run("sends a "+authToken+" token from the provider", func(t *testing.T) {
+			base := &recordingRoundTripper{}
+			transport := newTestAuthTransport(t, base, StaticAuthTokenProvider(authToken))
+
+			resp, err := transport.RoundTrip(newTestRequest(t, http.MethodGet, ""))
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			discardResponse(resp)
+
+			if len(base.authHeaders) != 1 {
+				t.Fatalf("base saw %d requests, want 1", len(base.authHeaders))
+			}
+			assertEqual(t, "Authorization", base.authHeaders[0], "Bearer "+authToken)
+		})
+	}
+
 	t.Run("asks the provider for a token on every request", func(t *testing.T) {
 		// This is the regression test for the reported bug: a client built once
 		// and used for a long paginated operation must not keep re-sending the
@@ -188,17 +206,123 @@ func TestAuthTransport(t *testing.T) {
 
 	t.Run("rejects a malformed provider token without sending a request", func(t *testing.T) {
 		base := &recordingRoundTripper{}
-		transport := newTestAuthTransport(t, base, staticOnlyProvider{token: "not-a-dash0-token"})
+		transport := newTestAuthTransport(t, base, staticOnlyProvider{token: "Bearer auth_abc123"})
 
 		_, err := transport.RoundTrip(newTestRequest(t, http.MethodGet, ""))
 		if err == nil {
 			t.Fatal("expected an error for a malformed token")
 		}
-		if !strings.Contains(err.Error(), "must start with") {
-			t.Errorf("error = %q, want it to name the prefix requirement", err)
+		if !strings.Contains(err.Error(), `"Bearer "`) {
+			t.Errorf("error = %q, want it to name the Bearer scheme", err)
 		}
 		if len(base.authHeaders) != 0 {
 			t.Errorf("base saw %d requests, want 0", len(base.authHeaders))
+		}
+	})
+
+	t.Run("rejects a public token on an API request without sending it", func(t *testing.T) {
+		base := &recordingRoundTripper{}
+		transport := newTestAuthTransport(t, base, staticOnlyProvider{token: "dash0_pk_AbC1234public"})
+
+		_, err := transport.RoundTrip(newTestRequest(t, http.MethodGet, ""))
+		if !errors.Is(err, ErrPublicAuthToken) {
+			t.Fatalf("error = %v, want ErrPublicAuthToken", err)
+		}
+		if len(base.authHeaders) != 0 {
+			t.Errorf("base saw %d requests, want 0", len(base.authHeaders))
+		}
+	})
+
+	t.Run("sends a public token on an OTLP request", func(t *testing.T) {
+		base := &recordingRoundTripper{}
+		transport := newTestAuthTransport(t, base, staticOnlyProvider{token: "dash0_pk_AbC1234public"})
+		req := newTestRequest(t, http.MethodPost, "{}")
+		req = req.WithContext(withOTLP(req.Context()))
+
+		resp, err := transport.RoundTrip(req)
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		discardResponse(resp)
+
+		if len(base.authHeaders) != 1 {
+			t.Fatalf("base saw %d requests, want 1", len(base.authHeaders))
+		}
+		assertEqual(t, "Authorization", base.authHeaders[0], "Bearer dash0_pk_AbC1234public")
+	})
+
+	t.Run("rejects a public token from a refresh on an API request", func(t *testing.T) {
+		base := &recordingRoundTripper{statuses: []int{http.StatusUnauthorized}}
+		provider := &scriptedTokenProvider{
+			tokens:      []string{"dash0_at_rejected"},
+			forcedToken: "dash0_pk_AbC1234public",
+		}
+		transport := newTestAuthTransport(t, base, provider)
+
+		_, err := transport.RoundTrip(newTestRequest(t, http.MethodGet, ""))
+		if !errors.Is(err, ErrPublicAuthToken) {
+			t.Fatalf("error = %v, want ErrPublicAuthToken", err)
+		}
+		if len(base.authHeaders) != 1 {
+			t.Errorf("base saw %d requests, want only the first attempt", len(base.authHeaders))
+		}
+	})
+}
+
+func TestAuthTransportUnknownTokenPrefixHint(t *testing.T) {
+	tests := []struct {
+		name     string
+		token    string
+		otlp     bool
+		status   int
+		wantHint bool
+	}{
+		{name: "401 with an unknown prefix", token: "dash0_xx_abc123", status: http.StatusUnauthorized, wantHint: true},
+		{name: "401 with a wrong-case prefix", token: "DASH0_SK_abc123", status: http.StatusUnauthorized, wantHint: true},
+		{name: "401 with a known prefix", token: "dash0_sk_abc123", status: http.StatusUnauthorized},
+		{name: "403 with an unknown prefix", token: "dash0_xx_abc123", status: http.StatusForbidden},
+		{name: "OTLP 401 with an unknown prefix", token: "dash0_xx_abc123", otlp: true, status: http.StatusUnauthorized},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			base := &recordingRoundTripper{statuses: []int{tc.status}}
+			transport := newTestAuthTransport(t, base, staticOnlyProvider{token: tc.token})
+			req := newTestRequest(t, http.MethodGet, "")
+			if tc.otlp {
+				req = req.WithContext(withOTLP(req.Context()))
+			}
+
+			resp, err := transport.RoundTrip(req)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			defer discardResponse(resp)
+
+			if got := hasUnknownAuthTokenPrefix(resp); got != tc.wantHint {
+				t.Errorf("hasUnknownAuthTokenPrefix = %v, want %v", got, tc.wantHint)
+			}
+		})
+	}
+
+	t.Run("judges the token of the replay after a refresh", func(t *testing.T) {
+		base := &recordingRoundTripper{statuses: []int{http.StatusUnauthorized, http.StatusUnauthorized}}
+		provider := &scriptedTokenProvider{
+			tokens:      []string{"dash0_at_rejected"},
+			forcedToken: "dash0_xx_fresh",
+		}
+		transport := newTestAuthTransport(t, base, provider)
+
+		resp, err := transport.RoundTrip(newTestRequest(t, http.MethodGet, ""))
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		defer discardResponse(resp)
+
+		if len(base.authHeaders) != 2 {
+			t.Fatalf("base saw %d requests, want 2", len(base.authHeaders))
+		}
+		if !hasUnknownAuthTokenPrefix(resp) {
+			t.Error("hasUnknownAuthTokenPrefix = false, want true for the replayed dash0_xx_ token")
 		}
 	})
 }
@@ -543,7 +667,7 @@ func TestAuthTransportClosesRequestBody(t *testing.T) {
 		req := newTestRequest(t, http.MethodPut, `{"name":"test"}`)
 		req.Body = body
 
-		transport := newTestAuthTransport(t, &recordingRoundTripper{}, staticOnlyProvider{token: "bogus"})
+		transport := newTestAuthTransport(t, &recordingRoundTripper{}, staticOnlyProvider{token: "auth_abc123\n"})
 		if _, err := transport.RoundTrip(req); err == nil {
 			t.Fatal("expected an error")
 		}

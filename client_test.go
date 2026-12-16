@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
@@ -36,17 +37,42 @@ func TestNewClient(t *testing.T) {
 		}
 	})
 
-	t.Run("auth token must start with auth_ or dash0_at_", func(t *testing.T) {
+	t.Run("rejects an auth token with a trailing newline", func(t *testing.T) {
 		_, err := NewClient(
 			WithApiUrl("https://api.example.com"),
-			WithAuthToken("invalid_token"),
+			WithAuthToken("auth_token\n"),
 		)
 
 		if err == nil {
-			t.Fatal("expected error for invalid auth token prefix")
+			t.Fatal("expected error for a token with a trailing newline")
 		}
-		if !strings.Contains(err.Error(), "must start with") {
+		if !strings.Contains(err.Error(), "whitespace") {
 			t.Errorf("unexpected error message: %v", err)
+		}
+	})
+
+	t.Run("rejects a dash0_pk_ token when the API URL is set", func(t *testing.T) {
+		_, err := NewClient(
+			WithApiUrl("https://api.example.com"),
+			WithAuthToken("dash0_pk_AbC1234public"),
+		)
+
+		if !errors.Is(err, ErrPublicAuthToken) {
+			t.Fatalf("error = %v, want ErrPublicAuthToken", err)
+		}
+	})
+
+	t.Run("accepts a dash0_pk_ token for an OTLP-only client", func(t *testing.T) {
+		client, err := NewClient(
+			WithOtlpEndpoint(OtlpEncodingJson, "https://ingress.example.com"),
+			WithAuthToken("dash0_pk_AbC1234public"),
+		)
+
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if client == nil {
+			t.Fatal("expected client to be created")
 		}
 	})
 
@@ -63,6 +89,22 @@ func TestNewClient(t *testing.T) {
 			t.Fatal("expected client to be created")
 		}
 	})
+
+	for _, authToken := range []string{"dash0_sk_AbC1234secret", "dash0_xx_AbC1234future", "invalid_token"} {
+		t.Run("accepts "+authToken+" token", func(t *testing.T) {
+			client, err := NewClient(
+				WithApiUrl("https://api.example.com"),
+				WithAuthToken(authToken),
+			)
+
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if client == nil {
+				t.Fatal("expected client to be created")
+			}
+		})
+	}
 
 	t.Run("accepts valid auth token", func(t *testing.T) {
 		client, err := NewClient(
@@ -420,4 +462,70 @@ func TestNewClient(t *testing.T) {
 			t.Error("expected raw and typed clients to share the same RoundTripper")
 		}
 	})
+}
+
+func TestClientUnauthorizedHint(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusUnauthorized)
+		_, _ = w.Write([]byte(`{"error":{"code":401,"message":"unauthorized"}}`))
+	}))
+	defer server.Close()
+
+	tests := []struct {
+		authToken string
+		wantHint  bool
+	}{
+		{authToken: "DASH0_SK_abc123", wantHint: true},
+		{authToken: "dash0_rt_abc123", wantHint: true},
+		{authToken: "dash0_xx_abc123", wantHint: true},
+		{authToken: "auth_abc123"},
+		{authToken: "dash0_sk_abc123"},
+		{authToken: "dash0_at_abc123"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.authToken, func(t *testing.T) {
+			client, err := NewClient(WithApiUrl(server.URL), WithAuthToken(tc.authToken), WithMaxRetries(0))
+			if err != nil {
+				t.Fatalf("NewClient: %v", err)
+			}
+
+			_, err = client.GetDashboard(context.Background(), "some-dashboard", nil)
+			var apiErr *APIError
+			if !errors.As(err, &apiErr) {
+				t.Fatalf("error = %v, want an *APIError", err)
+			}
+			if !IsUnauthorized(err) {
+				t.Errorf("IsUnauthorized = false for %v", err)
+			}
+			gotHint := strings.Contains(apiErr.Hint, "known Dash0 prefix")
+			if gotHint != tc.wantHint {
+				t.Errorf("Hint = %q, want hint: %v", apiErr.Hint, tc.wantHint)
+			}
+			if gotHint && !strings.Contains(err.Error(), apiErr.Hint) {
+				t.Errorf("Error() = %q, want it to include the hint", err)
+			}
+		})
+	}
+}
+
+func TestClientSendsPublicTokenToOTLP(t *testing.T) {
+	server, requests := newMockOTLPServer(t)
+	defer server.Close()
+
+	client, err := NewClient(
+		WithOtlpEndpoint(OtlpEncodingJson, server.URL),
+		WithAuthToken("dash0_pk_AbC1234public"),
+	)
+	if err != nil {
+		t.Fatalf("NewClient: %v", err)
+	}
+
+	if err := client.SendTraces(context.Background(), newTestTraces(), nil); err != nil {
+		t.Fatalf("SendTraces: %v", err)
+	}
+	if len(*requests) != 1 {
+		t.Fatalf("server saw %d requests, want 1", len(*requests))
+	}
+	assertEqual(t, "Authorization", (*requests)[0].authHeader, "Bearer dash0_pk_AbC1234public")
 }

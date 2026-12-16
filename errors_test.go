@@ -26,6 +26,25 @@ func TestAPIError_Error(t *testing.T) {
 			expected: "dash0 api error: invalid request (status: 400, trace_id: abc123)",
 		},
 		{
+			name: "with message and hint",
+			err: &APIError{
+				StatusCode: 401,
+				Status:     "401 Unauthorized",
+				Message:    "unauthorized",
+				Hint:       "check the token",
+			},
+			expected: "dash0 api error: unauthorized (status: 401); check the token",
+		},
+		{
+			name: "with status only and hint",
+			err: &APIError{
+				StatusCode: 401,
+				Status:     "401 Unauthorized",
+				Hint:       "check the token",
+			},
+			expected: "dash0 api error: 401 Unauthorized; check the token",
+		},
+		{
 			name: "with message only",
 			err: &APIError{
 				StatusCode: 400,

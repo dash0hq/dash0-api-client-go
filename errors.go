@@ -27,10 +27,22 @@ type APIError struct {
 
 	// Type is the machine-readable error type from the response, such as "superseded_version", or "" when the API sent none.
 	Type string
+
+	// Hint is a client-side suggestion for fixing the error, or "" when the
+	// client has none. It is set on a 401 whose auth token does not start with
+	// a known Dash0 prefix.
+	Hint string
 }
 
 // Error implements the error interface.
 func (e *APIError) Error() string {
+	if e.Hint != "" {
+		return e.errorWithoutHint() + "; " + e.Hint
+	}
+	return e.errorWithoutHint()
+}
+
+func (e *APIError) errorWithoutHint() string {
 	detail := e.Message
 	if detail == "" {
 		detail = e.Body
@@ -67,6 +79,9 @@ func newAPIErrorWithBody(resp *http.Response, body []byte) *APIError {
 		Status:     resp.Status,
 		TraceID:    resp.Header.Get("x-trace-id"),
 		Body:       string(body),
+	}
+	if hasUnknownAuthTokenPrefix(resp) {
+		apiErr.Hint = unknownAuthTokenPrefixHint
 	}
 
 	if len(body) > 0 {
