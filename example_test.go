@@ -3,6 +3,7 @@ package dash0_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"log/slog"
@@ -133,6 +134,18 @@ func ExampleNewClient_fromProfile() {
 		log.Fatal(err)
 	}
 	fmt.Printf("Found %d dashboards\n", len(dashboards))
+}
+
+func ExampleErrInvalidAuthToken() {
+	_, err := dash0.NewClient(
+		dash0.WithApiUrl("https://api.eu-west-1.aws.dash0.com"),
+		dash0.WithAuthToken("auth_yourtoken\n"),
+	)
+	fmt.Println(errors.Is(err, dash0.ErrInvalidAuthToken))
+	fmt.Println(err)
+	// Output:
+	// true
+	// dash0: invalid auth token: it has leading or trailing whitespace; remove it, for example a newline read from a file
 }
 
 // DatasetPtr

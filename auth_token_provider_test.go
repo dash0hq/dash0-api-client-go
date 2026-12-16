@@ -3,7 +3,10 @@ package dash0
 import (
 	"context"
 	"errors"
+	"net/http"
+	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
@@ -62,7 +65,7 @@ func TestValidateAuthToken(t *testing.T) {
 		{name: "prefix only", authToken: "auth_"},
 		{name: "future Dash0 token type", authToken: "dash0_xx_abc123"},
 		{name: "no Dash0 prefix", authToken: "abc123"},
-		{name: "empty", authToken: "", wantErr: "auth token is empty"},
+		{name: "empty", authToken: "", wantErr: "empty"},
 		{name: "leading space", authToken: " auth_abc123", wantErr: "whitespace"},
 		{name: "trailing newline", authToken: "auth_abc123\n", wantErr: "whitespace"},
 		{name: "trailing CRLF", authToken: "auth_abc123\r\n", wantErr: "whitespace"},
@@ -86,8 +89,88 @@ func TestValidateAuthToken(t *testing.T) {
 			if !strings.Contains(err.Error(), tc.wantErr) {
 				t.Errorf("error = %q, want it to contain %q", err, tc.wantErr)
 			}
+			if !errors.Is(err, ErrInvalidAuthToken) {
+				t.Errorf("error = %v, want it to match ErrInvalidAuthToken", err)
+			}
 		})
 	}
+}
+
+var malformedAuthTokens = []struct {
+	name      string
+	authToken string
+	wantErr   string
+}{
+	{name: "empty", authToken: "", wantErr: "empty"},
+	{name: "leading space", authToken: " auth_abc123", wantErr: "whitespace"},
+	{name: "trailing newline", authToken: "dash0_sk_abc123\n", wantErr: "whitespace"},
+	{name: "bearer scheme included", authToken: "Bearer auth_abc123", wantErr: `"Bearer "`},
+}
+
+func TestErrInvalidAuthToken(t *testing.T) {
+	t.Run("NewClient", func(t *testing.T) {
+		for _, tc := range malformedAuthTokens {
+			t.Run(tc.name, func(t *testing.T) {
+				_, err := NewClient(WithApiUrl("https://api.example.com"), WithAuthToken(tc.authToken))
+				if !errors.Is(err, ErrInvalidAuthToken) {
+					t.Fatalf("error = %v, want it to match ErrInvalidAuthToken", err)
+				}
+				if !strings.Contains(err.Error(), tc.wantErr) {
+					t.Errorf("error = %q, want it to contain %q", err, tc.wantErr)
+				}
+			})
+		}
+	})
+
+	t.Run("NewClient without a credential", func(t *testing.T) {
+		_, err := NewClient(WithApiUrl("https://api.example.com"))
+		if !errors.Is(err, ErrInvalidAuthToken) {
+			t.Fatalf("error = %v, want it to match ErrInvalidAuthToken", err)
+		}
+	})
+
+	t.Run("per-request token provider", func(t *testing.T) {
+		for _, tc := range malformedAuthTokens {
+			t.Run(tc.name, func(t *testing.T) {
+				var requests atomic.Int32
+				server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					requests.Add(1)
+				}))
+				defer server.Close()
+
+				client, err := NewClient(
+					WithApiUrl(server.URL),
+					WithMaxRetries(0),
+					WithAuthTokenProvider(StaticAuthTokenProvider(tc.authToken)),
+				)
+				if err != nil {
+					t.Fatalf("unexpected error: %v", err)
+				}
+				defer func() { _ = client.Close(context.Background()) }()
+
+				_, err = client.ListDashboards(context.Background(), nil)
+				if !errors.Is(err, ErrInvalidAuthToken) {
+					t.Fatalf("error = %v, want it to match ErrInvalidAuthToken", err)
+				}
+				if !strings.Contains(err.Error(), tc.wantErr) {
+					t.Errorf("error = %q, want it to contain %q", err, tc.wantErr)
+				}
+				if n := requests.Load(); n != 0 {
+					t.Errorf("server saw %d requests, want 0", n)
+				}
+			})
+		}
+	})
+
+	t.Run("a public token is not malformed", func(t *testing.T) {
+		_, err := NewClient(WithApiUrl("https://api.example.com"), WithAuthToken("dash0_pk_AbC1234public"))
+		if !errors.Is(err, ErrPublicAuthToken) {
+			t.Fatalf("error = %v, want it to match ErrPublicAuthToken", err)
+		}
+		if errors.Is(err, ErrInvalidAuthToken) {
+			t.Errorf("error = %v, want it not to match ErrInvalidAuthToken", err)
+		}
+	})
 }
 
 // TestValidateAuthTokenAcceptsNearMisses guards against reintroducing a prefix

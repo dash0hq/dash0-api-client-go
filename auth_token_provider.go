@@ -19,9 +19,10 @@ type AuthTokenProvider interface {
 	// AuthToken returns the bearer token to authenticate the next request.
 	// The client checks only the token's shape before the request leaves the
 	// process: it rejects an empty token, surrounding whitespace, and a
-	// leading "Bearer " scheme. It also rejects a public token
-	// ([AuthTokenPrefixPublic]) on Dash0 API requests, because the API never
-	// accepts one. Any other prefix is sent, and the Dash0 API decides.
+	// leading "Bearer " scheme with [ErrInvalidAuthToken]. It also rejects a
+	// public token ([AuthTokenPrefixPublic]) on Dash0 API requests with
+	// [ErrPublicAuthToken], because the API never accepts one. Any other
+	// prefix is sent, and the Dash0 API decides.
 	AuthToken(ctx context.Context) (string, error)
 }
 
@@ -92,9 +93,20 @@ const (
 	AuthTokenPrefixPublic = "dash0_pk_"
 )
 
+// ErrInvalidAuthToken is wrapped by every error for an auth token that cannot
+// be a credential: a missing or empty token, surrounding whitespace, or a
+// leading "Bearer " scheme.
+// [NewClient] returns it for a token passed with [WithAuthToken], and a request
+// returns it for a token from an [AuthTokenProvider]; match it with [errors.Is].
+// A public token is well-formed and does not match it; see [ErrPublicAuthToken].
+var ErrInvalidAuthToken = errors.New("dash0: invalid auth token")
+
 // ErrPublicAuthToken is returned when a public token ([AuthTokenPrefixPublic])
 // would be sent to the Dash0 API, by [NewClient] for a token passed with
 // [WithAuthToken] and on the request for a provider-supplied one.
+// It does not match [ErrInvalidAuthToken], because a public token is
+// well-formed and OTLP requests accept it; a caller that treats both as a
+// configuration error checks for each.
 var ErrPublicAuthToken = errors.New("dash0: public tokens (" + AuthTokenPrefixPublic +
 	") only send Web SDK data, and the Dash0 API rejects them; use a secret token (" +
 	AuthTokenPrefixSecret + " or " + AuthTokenPrefixStatic + ")")
@@ -113,13 +125,13 @@ var unknownAuthTokenPrefixHint = fmt.Sprintf(
 // client release.
 func validateAuthToken(authToken string) error {
 	if authToken == "" {
-		return fmt.Errorf("dash0: auth token is empty")
+		return fmt.Errorf("%w: it is empty", ErrInvalidAuthToken)
 	}
 	if strings.TrimSpace(authToken) != authToken {
-		return fmt.Errorf("dash0: auth token has leading or trailing whitespace; remove it, for example a newline read from a file")
+		return fmt.Errorf("%w: it has leading or trailing whitespace; remove it, for example a newline read from a file", ErrInvalidAuthToken)
 	}
 	if len(authToken) >= len("Bearer ") && strings.EqualFold(authToken[:len("Bearer ")], "Bearer ") {
-		return fmt.Errorf(`dash0: auth token starts with "Bearer "; pass the token alone, the client adds the scheme`)
+		return fmt.Errorf(`%w: it starts with "Bearer "; pass the token alone, the client adds the scheme`, ErrInvalidAuthToken)
 	}
 	return nil
 }
