@@ -7,19 +7,3 @@
 # Note: interface method additions (": added") are filtered out automatically
 # and do not need to be listed here.
 
-# https://github.com/dash0hq/dash0/pull/32955: dryRun on notification channel PUT and DELETE adds a params argument.
-(*ClientWithResponses).DeleteApiNotificationChannelsOriginOrIdWithResponse
-(*ClientWithResponses).PutApiNotificationChannelsOriginOrIdWithBodyWithResponse
-(*ClientWithResponses).PutApiNotificationChannelsOriginOrIdWithResponse
-(*generatedClient).DeleteApiNotificationChannelsOriginOrId
-(*generatedClient).PutApiNotificationChannelsOriginOrId
-(*generatedClient).PutApiNotificationChannelsOriginOrIdWithBody
-ClientInterface.DeleteApiNotificationChannelsOriginOrId
-ClientInterface.PutApiNotificationChannelsOriginOrId
-ClientInterface.PutApiNotificationChannelsOriginOrIdWithBody
-ClientWithResponsesInterface.DeleteApiNotificationChannelsOriginOrIdWithResponse
-ClientWithResponsesInterface.PutApiNotificationChannelsOriginOrIdWithBodyWithResponse
-ClientWithResponsesInterface.PutApiNotificationChannelsOriginOrIdWithResponse
-NewDeleteApiNotificationChannelsOriginOrIdRequest
-NewPutApiNotificationChannelsOriginOrIdRequest
-NewPutApiNotificationChannelsOriginOrIdRequestWithBody

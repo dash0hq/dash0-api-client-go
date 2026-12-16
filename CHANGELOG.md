@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.42.0
+
+
+### Bug Fixes
+- regenerate for dryRun on notification channel PUT and DELETE (#109)
+
+### Features
+- check token shape only, reject dash0_pk_ on the API (BPE-998) (#108)
+
+  Tokens starting with `dash0_sk_` or `dash0_pk_` are accepted alongside `auth_` and `dash0_at_`.
+
+  * feat(auth): check token shape only, reject dash0_pk_ on the API
+
+  The client rejected any token that did not start with a known prefix, so
+  every new Dash0 token type needed a client release and an upgrade of every
+  consumer (CLI, Terraform provider, Operator) before it worked, and client
+  versions already deployed would reject it for good.
+
+  The client now checks only the token's shape: it rejects an empty token,
+  leading or trailing whitespace, and a leading "Bearer " scheme. Any prefix
+  goes through, and the API decides. A public token (dash0_pk_) is rejected
+  with ErrPublicAuthToken on Dash0 API requests, and in NewClient when an API
+  URL is set, because the API never accepts one; OTLP requests still send it.
+  When the API answers 401 and the token has no known prefix (auth_,
+  dash0_sk_, dash0_at_), the APIError carries a Hint saying so.
+
+  Refs BPE-998, BPE-1039
+
+  The client no longer requires a known token prefix. It rejects only empty tokens, surrounding whitespace, a leading `Bearer `, and public tokens (`dash0_pk_`) on API requests (`ErrPublicAuthToken`). A 401 for a token without a known prefix adds a hint to `APIError.Hint`.
+
 ## v1.41.0
 
 
