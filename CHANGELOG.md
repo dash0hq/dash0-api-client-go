@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.43.0
+
+
+### Features
+- ErrInvalidAuthToken for malformed auth tokens (BPE-998) (#110)
+
+  Malformed auth tokens (empty, surrounding whitespace, leading `Bearer `) and a missing token now return errors that match `ErrInvalidAuthToken` with `errors.Is`. Error messages now start with `dash0: invalid auth token:`. `ErrPublicAuthToken` does not match it.
+
 ## v1.42.0
 
 
