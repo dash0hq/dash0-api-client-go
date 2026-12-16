@@ -47,9 +47,16 @@ func TestStripSLOServerFields(t *testing.T) {
 	slo := &SloDefinition{
 		Metadata: SloMetadata{
 			Annotations: &SloAnnotations{
-				Dash0ComcreatedAt: &createdAt,
-				Dash0ComupdatedAt: &updatedAt,
-				Dash0ComdeletedAt: &deletedAt,
+				Dash0ComcreatedAt:               &createdAt,
+				Dash0ComupdatedAt:               &updatedAt,
+				Dash0ComdeletedAt:               &deletedAt,
+				Dash0CombuiltInAlertEnabled:     Ptr("true"),
+				Dash0ComenableDefaultCheckRules: Ptr("false"),
+				AdditionalProperties: map[string]string{
+					"dash0.com/window-start": "2026-12-01T09:00:00Z",
+					"dash0.com/display-name": "Checkout availability",
+					"owner":                  "payments-oncall",
+				},
 			},
 			Labels: &SloLabels{
 				Dash0Comversion: &version,
@@ -73,6 +80,20 @@ func TestStripSLOServerFields(t *testing.T) {
 	}
 	if slo.Metadata.Annotations.Dash0ComdeletedAt != nil {
 		t.Error("Dash0ComdeletedAt should be nil")
+	}
+	if slo.Metadata.Annotations.Dash0CombuiltInAlertEnabled != nil {
+		t.Error("Dash0CombuiltInAlertEnabled should be nil")
+	}
+	if _, found := slo.Metadata.Annotations.Get("dash0.com/window-start"); found {
+		t.Error("dash0.com/window-start should be removed")
+	}
+	if got := slo.Metadata.Annotations.Dash0ComenableDefaultCheckRules; got == nil || *got != "false" {
+		t.Errorf("Dash0ComenableDefaultCheckRules = %v, want %q", got, "false")
+	}
+	for key, want := range map[string]string{"dash0.com/display-name": "Checkout availability", "owner": "payments-oncall"} {
+		if got, _ := slo.Metadata.Annotations.Get(key); got != want {
+			t.Errorf("annotation %s = %q, want %q", key, got, want)
+		}
 	}
 	if slo.Metadata.Labels.Dash0Comversion != nil {
 		t.Error("Dash0Comversion should be nil")

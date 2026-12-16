@@ -12,6 +12,8 @@ import (
 // read and written through SloAnnotations.Get/Set (AdditionalProperties).
 const sloDisplayNameAnnotation = "dash0.com/display-name"
 
+const sloWindowStartAnnotation = "dash0.com/window-start"
+
 // ListSLOs retrieves all SLOs.
 // Pass [WithOriginPrefix] to restrict the result to SLOs whose origin starts with a given prefix.
 // Any other [ListOption] filter returns an error, because the endpoint does not support it.
@@ -145,6 +147,10 @@ func (c *client) ListSLOsIter(ctx context.Context, dataset *string, opts ...List
 // ignores dash0.com/* labels in an SLO request body, so the caller passes the
 // origin in the PUT /api/slos/{originOrId} path, see [Client.UpdateSLO].
 //
+// The read-only annotations dash0.com/built-in-alert-enabled and dash0.com/window-start are removed too.
+// dash0.com/window-start has no typed field, because the published API spec does not list it, so it is removed from AdditionalProperties.
+// dash0.com/enable-default-check-rules is kept, because the caller sets it to turn the built-in check rule on or off.
+//
 // User-defined (non-dash0.com/*) labels and annotations are preserved.
 //
 // Callers that need the id must read it (via [GetSLOID]) before calling this.
@@ -156,6 +162,8 @@ func StripSLOServerFields(slo *SloDefinition) {
 		slo.Metadata.Annotations.Dash0ComcreatedAt = nil
 		slo.Metadata.Annotations.Dash0ComupdatedAt = nil
 		slo.Metadata.Annotations.Dash0ComdeletedAt = nil
+		slo.Metadata.Annotations.Dash0CombuiltInAlertEnabled = nil
+		delete(slo.Metadata.Annotations.AdditionalProperties, sloWindowStartAnnotation)
 	}
 	if slo.Metadata.Labels != nil {
 		slo.Metadata.Labels.Dash0Comid = nil
