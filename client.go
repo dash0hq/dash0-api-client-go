@@ -259,7 +259,7 @@ func NewClient(opts ...ClientOption) (Client, error) {
 		return nil, fmt.Errorf("dash0: at least one of API URL or OTLP endpoint is required (use WithApiUrl and/or WithOtlpEndpoint)")
 	}
 	if cfg.authToken == "" && cfg.authTokenProvider == nil {
-		return nil, fmt.Errorf("dash0: auth token is required (use WithAuthToken or WithAuthTokenProvider)")
+		return nil, fmt.Errorf("%w: it is empty; an auth token is required (use WithAuthToken or WithAuthTokenProvider)", ErrInvalidAuthToken)
 	}
 	if cfg.authToken != "" {
 		// Validate a caller-supplied token up front so a typo fails at

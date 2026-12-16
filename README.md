@@ -108,8 +108,8 @@ OTLP requests use the same HTTP client, retry logic, and rate limiting as the RE
 
 The client checks only the shape of an auth token, so a new Dash0 token type works without a client release:
 
-- It rejects an empty token, a token with leading or trailing whitespace (such as a newline read from a file), and a token that starts with `Bearer `.
-- It rejects a public token (`dash0_pk_`) on Dash0 API requests with `ErrPublicAuthToken`, because public tokens only send Web SDK data. `NewClient` already returns this error for a public token passed with `WithAuthToken` when `WithApiUrl` is set. OTLP requests accept public tokens.
+- It rejects an empty token, a token with leading or trailing whitespace (such as a newline read from a file), and a token that starts with `Bearer `. Each of these errors matches `ErrInvalidAuthToken` with `errors.Is`, from `NewClient` for a token passed with `WithAuthToken` (or no token at all) and from the request for a token from an `AuthTokenProvider`. Treat it as a configuration error: retrying with the same token fails the same way.
+- It rejects a public token (`dash0_pk_`) on Dash0 API requests with `ErrPublicAuthToken`, because public tokens only send Web SDK data. `NewClient` already returns this error for a public token passed with `WithAuthToken` when `WithApiUrl` is set. OTLP requests accept public tokens, so `ErrPublicAuthToken` does not match `ErrInvalidAuthToken`; a caller that treats both as configuration errors checks for each.
 - It sends any other token. When the API answers 401 and the token does not start with `auth_`, `dash0_sk_`, or `dash0_at_`, the `APIError` carries a `Hint` saying so.
 
 The `AuthTokenPrefix*` constants name the known prefixes.

@@ -94,6 +94,8 @@ func WithApiUrl(url string) ClientOption {
 
 // WithAuthToken sets the auth token for authentication.
 // Either this or [WithAuthTokenProvider] is required for all API requests.
+// [NewClient] returns an error matching [ErrInvalidAuthToken] when neither is
+// set or the token is malformed.
 //
 // The two are alternatives rather than a conflict: whichever is applied last
 // wins, so appending either to an existing option slice overrides the other.
