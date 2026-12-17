@@ -317,6 +317,9 @@ package dash0
 // The AgenticWorkflowRequiredConnector constants without a suffix, such as AgenticWorkflowRequiredConnectorGithubUser, are removed.
 // Use the Wildcard constant, such as [AgenticWorkflowRequiredConnectorGithubUserWildcard], to keep the same requirement, or the Read or Write constant.
 // There are no aliases, because the API rejects the old values.
+//
+// The generated PUT and DELETE calls of datasets, teams, Agent0 custom skills, AWS metric scrape configs and AWS log group instrumentation policies, such as [ClientWithResponses.PutApiDatasetsOriginOrIdWithResponse], take a params argument for the API's dryRun query parameter.
+// Pass nil to keep the old behavior. The methods of [Client], such as [Client.UpdateDataset], are unchanged.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //
