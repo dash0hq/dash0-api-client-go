@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.45.0
+
+
+### Bug Fixes
+- keep kind and allowedDomains when converting a response (#114)
+
 ## v1.44.0
 
 
