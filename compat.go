@@ -303,6 +303,23 @@ package dash0
 // The spec removed AgreementOutcome, PrWorkType, and AgenticWorkflowAgent.Description, with no replacement.
 //
 // There are no aliases, because the endpoints moved and the kind values changed on the wire, so code that used the old names needs review anyway.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// [SloAnnotations] gained Dash0ComenableDefaultCheckRules for dash0.com/enable-default-check-rules, which turns the built-in check rule of an SLO on or off.
+// It also gained the read-only Dash0CombuiltInAlertEnabled for dash0.com/built-in-alert-enabled.
+// A decoded SLO now carries these keys in the typed fields, not in [SloAnnotations].AdditionalProperties, so read them from the fields instead of with [SloAnnotations.Get].
+//
+// [StripSLOServerFields] now also removes dash0.com/built-in-alert-enabled and dash0.com/window-start, so read them before stripping.
+// It keeps dash0.com/enable-default-check-rules.
+//
+// Each required connector of an agentic workflow now needs an access suffix, and the API rejects a value without one.
+// The AgenticWorkflowRequiredConnector constants without a suffix, such as AgenticWorkflowRequiredConnectorGithubUser, are removed.
+// Use the Wildcard constant, such as [AgenticWorkflowRequiredConnectorGithubUserWildcard], to keep the same requirement, or the Read or Write constant.
+// There are no aliases, because the API rejects the old values.
+//
+// The generated PUT and DELETE calls of datasets, teams, Agent0 custom skills, AWS metric scrape configs and AWS log group instrumentation policies, such as [ClientWithResponses.PutApiDatasetsOriginOrIdWithResponse], take a params argument for the API's dryRun query parameter.
+// Pass nil to keep the old behavior. The methods of [Client], such as [Client.UpdateDataset], are unchanged.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //

@@ -148,3 +148,37 @@ spec:
 	require.NoError(t, err)
 	assert.JSONEq(t, want, string(got))
 }
+
+func TestUnmarshal_SLOAnnotationRoundTrip(t *testing.T) {
+	const input = `apiVersion: openslo/v1
+kind: SLO
+metadata:
+  name: checkout-availability
+  annotations:
+    dash0.com/display-name: Checkout availability
+    dash0.com/enable-default-check-rules: "false"
+    dash0.com/built-in-alert-enabled: "true"
+spec:
+  budgetingMethod: Occurrences
+  objectives:
+    - target: 0.99
+`
+	const wantAnnotations = `{
+  "dash0.com/display-name":"Checkout availability",
+  "dash0.com/enable-default-check-rules":"false",
+  "dash0.com/built-in-alert-enabled":"true"
+}`
+	var slo dash0.SloDefinition
+	require.NoError(t, Unmarshal([]byte(input), &slo))
+	require.NotNil(t, slo.Metadata.Annotations)
+	assert.Equal(t, dash0.Ptr("false"), slo.Metadata.Annotations.Dash0ComenableDefaultCheckRules)
+	assert.Equal(t, dash0.Ptr("true"), slo.Metadata.Annotations.Dash0CombuiltInAlertEnabled)
+	encoded, err := sigsyaml.Marshal(slo)
+	require.NoError(t, err)
+	var roundTrip dash0.SloDefinition
+	require.NoError(t, Unmarshal(encoded, &roundTrip))
+	assert.Equal(t, slo, roundTrip)
+	got, err := json.Marshal(roundTrip.Metadata.Annotations)
+	require.NoError(t, err)
+	assert.JSONEq(t, wantAnnotations, string(got))
+}

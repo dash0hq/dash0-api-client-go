@@ -90,7 +90,7 @@ func (c *client) UpdateCustomSkill(ctx context.Context, originOrID string, skill
 	if skill == nil {
 		return nil, fmt.Errorf("dash0: update custom skill failed: skill is nil")
 	}
-	resp, err := c.inner.PutApiAgent0CustomSkillsOriginOrIdWithResponse(ctx, originOrID, *skill)
+	resp, err := c.inner.PutApiAgent0CustomSkillsOriginOrIdWithResponse(ctx, originOrID, nil, *skill)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update custom skill failed: %w", err)
 	}
@@ -108,7 +108,7 @@ func (c *client) DeleteCustomSkill(ctx context.Context, originOrID string) error
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiAgent0CustomSkillsOriginOrIdWithResponse(ctx, originOrID)
+	resp, err := c.inner.DeleteApiAgent0CustomSkillsOriginOrIdWithResponse(ctx, originOrID, nil)
 	if err != nil {
 		return fmt.Errorf("dash0: delete custom skill failed: %w", err)
 	}

@@ -71,7 +71,7 @@ func (c *client) UpsertTeam(ctx context.Context, originOrID string, team *TeamDe
 	if team == nil {
 		return nil, fmt.Errorf("dash0: upsert team requires a non-nil team")
 	}
-	resp, err := c.inner.PutApiTeamsOriginOrIdWithResponse(ctx, originOrID, *team)
+	resp, err := c.inner.PutApiTeamsOriginOrIdWithResponse(ctx, originOrID, nil, *team)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: upsert team failed: %w", err)
 	}
@@ -130,7 +130,7 @@ func (c *client) DeleteTeam(ctx context.Context, originOrID string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiTeamsOriginOrIdWithResponse(ctx, originOrID)
+	resp, err := c.inner.DeleteApiTeamsOriginOrIdWithResponse(ctx, originOrID, nil)
 	if err != nil {
 		return fmt.Errorf("dash0: delete team failed: %w", err)
 	}
