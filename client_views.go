@@ -72,11 +72,13 @@ func (c *client) CreateView(ctx context.Context, view *ViewDefinition, dataset *
 }
 
 // UpdateView updates an existing view.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateView(ctx context.Context, originOrID string, view *ViewDefinition, dataset *string) (*ViewDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
 	}
 	params := &PutApiViewsOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.PutApiViewsOriginOrIdWithResponse(ctx, originOrID, params, *view)
@@ -90,11 +92,13 @@ func (c *client) UpdateView(ctx context.Context, originOrID string, view *ViewDe
 }
 
 // DeleteView deletes a view by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteView(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiViewsOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiViewsOriginOrIdWithResponse(ctx, originOrID, params)

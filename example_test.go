@@ -148,6 +148,53 @@ func ExampleErrInvalidAuthToken() {
 	// dash0: invalid auth token: it has leading or trailing whitespace; remove it, for example a newline read from a file
 }
 
+// Dry run
+
+func ExampleWithDryRun() {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Println(r.Method, r.URL.Path, "dryRun="+r.URL.Query().Get("dryRun"))
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"name":"high-error-rate"}`))
+	}))
+	defer server.Close()
+
+	client, err := dash0.NewClient(dash0.WithApiUrl(server.URL), dash0.WithAuthToken("auth_yourtoken"))
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	ctx := dash0.WithDryRun(context.Background())
+	if _, err := client.UpdateCheckRule(ctx, "high-error-rate", &dash0.PrometheusAlertRule{Name: "high-error-rate"}, nil); err != nil {
+		log.Fatal(err)
+	}
+	// Output:
+	// PUT /api/alerting/check-rules/high-error-rate dryRun=true
+}
+
+func ExampleIsDryRun() {
+	fmt.Println(dash0.IsDryRun(context.Background()))
+	fmt.Println(dash0.IsDryRun(dash0.WithDryRun(context.Background())))
+	// Output:
+	// false
+	// true
+}
+
+func ExampleErrDryRunNotSupported() {
+	client, err := dash0.NewClient(
+		dash0.WithApiUrl("https://api.eu-west-1.aws.dash0.com"),
+		dash0.WithAuthToken("auth_yourtoken"),
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	ctx := dash0.WithDryRun(context.Background())
+	_, err = client.CreateCheckRule(ctx, &dash0.PrometheusAlertRule{Name: "high-error-rate"}, nil)
+	fmt.Println(errors.Is(err, dash0.ErrDryRunNotSupported))
+	// Output:
+	// true
+}
+
 // DatasetPtr
 
 func ExampleDatasetPtr() {

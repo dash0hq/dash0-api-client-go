@@ -75,6 +75,7 @@ func (c *client) CreateSamplingRule(ctx context.Context, rule *SamplingDefinitio
 }
 
 // UpdateSamplingRule updates an existing sampling rule.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateSamplingRule(ctx context.Context, originOrID string, rule *SamplingDefinition, dataset *string) (*SamplingDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -83,6 +84,7 @@ func (c *client) UpdateSamplingRule(ctx context.Context, originOrID string, rule
 		return nil, fmt.Errorf("dash0: update sampling rule requires a non-nil rule")
 	}
 	params := &PutApiSamplingRulesOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.PutApiSamplingRulesOriginOrIdWithResponse(ctx, originOrID, params, *rule)
@@ -96,11 +98,13 @@ func (c *client) UpdateSamplingRule(ctx context.Context, originOrID string, rule
 }
 
 // DeleteSamplingRule deletes a sampling rule by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteSamplingRule(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiSamplingRulesOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiSamplingRulesOriginOrIdWithResponse(ctx, originOrID, params)

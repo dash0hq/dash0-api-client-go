@@ -87,6 +87,7 @@ func (c *client) CreateTelemetryTransformationRule(ctx context.Context, rule *Te
 
 // UpdateTelemetryTransformationRule replaces an existing rule without fetching or merging it.
 // Omitting examples removes stored examples; a supplied updated-at concurrency token is sent unchanged.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateTelemetryTransformationRule(ctx context.Context, originOrID string, rule *TelemetryTransformationRuleDefinition, dataset *string) (*TelemetryTransformationRuleDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -94,7 +95,7 @@ func (c *client) UpdateTelemetryTransformationRule(ctx context.Context, originOr
 	if rule == nil {
 		return nil, fmt.Errorf("dash0: update telemetry transformation rule requires a non-nil rule")
 	}
-	params := &PutApiTelemetryTransformationRulesOriginOrIdParams{Dataset: dataset}
+	params := &PutApiTelemetryTransformationRulesOriginOrIdParams{Dataset: dataset, DryRun: dryRunParam(ctx)}
 	resp, err := c.inner.PutApiTelemetryTransformationRulesOriginOrIdWithResponse(ctx, originOrID, params, withEmptyTelemetryTransformationRuleLists(rule))
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update telemetry transformation rule failed: %w", err)
@@ -111,11 +112,12 @@ func (c *client) UpdateTelemetryTransformationRule(ctx context.Context, originOr
 // DeleteTelemetryTransformationRule deletes a rule by origin or ID.
 // Pass the rule's dash0.com/updated-at as updatedAt to delete only if the rule has not changed since; a stale value fails with superseded_version.
 // A nil updatedAt deletes unconditionally.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteTelemetryTransformationRule(ctx context.Context, originOrID string, updatedAt *time.Time, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	params := &DeleteApiTelemetryTransformationRulesOriginOrIdParams{Dataset: dataset, UpdatedAt: updatedAt}
+	params := &DeleteApiTelemetryTransformationRulesOriginOrIdParams{Dataset: dataset, UpdatedAt: updatedAt, DryRun: dryRunParam(ctx)}
 	resp, err := c.inner.DeleteApiTelemetryTransformationRulesOriginOrIdWithResponse(ctx, originOrID, params)
 	if err != nil {
 		return fmt.Errorf("dash0: delete telemetry transformation rule failed: %w", err)

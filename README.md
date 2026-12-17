@@ -172,6 +172,20 @@ if err := iter.Err(); err != nil {
 }
 ```
 
+## Dry Run
+
+Wrap a context with `dash0.WithDryRun` to have writes run every server-side check, such as authorization, validation, limits and conflicts with stored assets, without storing anything:
+
+```go
+ctx := dash0.WithDryRun(context.Background())
+rule, err := client.UpdateCheckRule(ctx, "my-rule", rule, nil)
+// err is the *APIError the real update would return; rule is what it would store.
+```
+
+Reads run as usual.
+The updates and deletes of check rules, dashboards, views, synthetic checks, notification channels, signal-to-metrics rules, recording rules, SLOs, sampling rules, time series aggregations, spam filters, telemetry transformation rules, datasets, teams, Agent0 custom skills, generative AI evaluations, AWS metric scrape configs and AWS log group instrumentation policies support a dry run.
+Any other write under `WithDryRun` returns `dash0.ErrDryRunNotSupported` without being sent.
+
 ## Error Handling
 
 ### HTTP errors

@@ -78,6 +78,7 @@ func (c *client) CreateDataset(ctx context.Context, dataset *DatasetDefinition) 
 // A mistyped origin or slug therefore creates a new dataset instead of returning not found.
 // The apiVersion field is required and must be "dash0.com/v1alpha1".
 // Omitting any spec field leaves its stored value unchanged.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateDataset(ctx context.Context, originOrID string, dataset *DatasetDefinition) (*DatasetDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -85,7 +86,7 @@ func (c *client) UpdateDataset(ctx context.Context, originOrID string, dataset *
 	if dataset == nil {
 		return nil, fmt.Errorf("dash0: update dataset requires a non-nil dataset")
 	}
-	resp, err := c.inner.PutApiDatasetsOriginOrIdWithResponse(ctx, originOrID, nil, *dataset)
+	resp, err := c.inner.PutApiDatasetsOriginOrIdWithResponse(ctx, originOrID, &PutApiDatasetsOriginOrIdParams{DryRun: dryRunParam(ctx)}, *dataset)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update dataset failed: %w", err)
 	}
@@ -106,11 +107,12 @@ func (c *client) UpdateDataset(ctx context.Context, originOrID string, dataset *
 // The delete is soft: creating a dataset with the same slug within the grace period restores it.
 // The server also answers 200 for an unknown or already-deleted dataset, so a nil error does not prove the dataset existed.
 // The default dataset cannot be deleted and returns a 400 error.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteDataset(ctx context.Context, originOrID string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiDatasetsOriginOrIdWithResponse(ctx, originOrID, nil)
+	resp, err := c.inner.DeleteApiDatasetsOriginOrIdWithResponse(ctx, originOrID, &DeleteApiDatasetsOriginOrIdParams{DryRun: dryRunParam(ctx)})
 	if err != nil {
 		return fmt.Errorf("dash0: delete dataset failed: %w", err)
 	}

@@ -82,11 +82,13 @@ func (c *client) CreateRecordingRule(ctx context.Context, rule *RecordingRule, d
 }
 
 // UpdateRecordingRule updates an existing recording rule.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateRecordingRule(ctx context.Context, originOrID string, rule *RecordingRule, dataset *string) (*RecordingRule, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
 	}
 	params := &PutApiRecordingRulesOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.PutApiRecordingRulesOriginOrIdWithResponse(ctx, originOrID, params, *rule)
@@ -107,11 +109,13 @@ func (c *client) UpdateRecordingRule(ctx context.Context, originOrID string, rul
 }
 
 // DeleteRecordingRule deletes a recording rule by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteRecordingRule(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiRecordingRulesOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiRecordingRulesOriginOrIdWithResponse(ctx, originOrID, params)

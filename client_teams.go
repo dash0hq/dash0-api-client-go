@@ -64,6 +64,7 @@ func (c *client) CreateTeam(ctx context.Context, team *TeamDefinitionV1Alpha1) (
 // otherwise a new team is created with dash0.com/origin = originOrID.
 // spec.display fully replaces the existing display values; spec.members is
 // reconciled declaratively.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpsertTeam(ctx context.Context, originOrID string, team *TeamDefinitionV1Alpha1) (*TeamDefinitionV1Alpha1, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -71,7 +72,7 @@ func (c *client) UpsertTeam(ctx context.Context, originOrID string, team *TeamDe
 	if team == nil {
 		return nil, fmt.Errorf("dash0: upsert team requires a non-nil team")
 	}
-	resp, err := c.inner.PutApiTeamsOriginOrIdWithResponse(ctx, originOrID, nil, *team)
+	resp, err := c.inner.PutApiTeamsOriginOrIdWithResponse(ctx, originOrID, &PutApiTeamsOriginOrIdParams{DryRun: dryRunParam(ctx)}, *team)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: upsert team failed: %w", err)
 	}
@@ -126,11 +127,12 @@ func (c *client) GetTeamWithAssets(ctx context.Context, originOrID string) (*Get
 }
 
 // DeleteTeam deletes a team by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteTeam(ctx context.Context, originOrID string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiTeamsOriginOrIdWithResponse(ctx, originOrID, nil)
+	resp, err := c.inner.DeleteApiTeamsOriginOrIdWithResponse(ctx, originOrID, &DeleteApiTeamsOriginOrIdParams{DryRun: dryRunParam(ctx)})
 	if err != nil {
 		return fmt.Errorf("dash0: delete team failed: %w", err)
 	}

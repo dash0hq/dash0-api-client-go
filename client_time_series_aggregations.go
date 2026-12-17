@@ -75,6 +75,7 @@ func (c *client) CreateTimeSeriesAggregation(ctx context.Context, aggregation *T
 }
 
 // UpdateTimeSeriesAggregation updates an existing time series aggregation.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateTimeSeriesAggregation(ctx context.Context, originOrID string, aggregation *TimeSeriesAggregationDefinition, dataset *string) (*TimeSeriesAggregationDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -83,6 +84,7 @@ func (c *client) UpdateTimeSeriesAggregation(ctx context.Context, originOrID str
 		return nil, fmt.Errorf("dash0: update time series aggregation requires a non-nil aggregation")
 	}
 	params := &PutApiTimeSeriesAggregationsOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.PutApiTimeSeriesAggregationsOriginOrIdWithResponse(ctx, originOrID, params, *aggregation)
@@ -96,11 +98,13 @@ func (c *client) UpdateTimeSeriesAggregation(ctx context.Context, originOrID str
 }
 
 // DeleteTimeSeriesAggregation deletes a time series aggregation by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteTimeSeriesAggregation(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiTimeSeriesAggregationsOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiTimeSeriesAggregationsOriginOrIdWithResponse(ctx, originOrID, params)

@@ -72,11 +72,13 @@ func (c *client) CreateSyntheticCheck(ctx context.Context, check *SyntheticCheck
 }
 
 // UpdateSyntheticCheck updates an existing synthetic check.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateSyntheticCheck(ctx context.Context, originOrID string, check *SyntheticCheckDefinition, dataset *string) (*SyntheticCheckDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
 	}
 	params := &PutApiSyntheticChecksOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.PutApiSyntheticChecksOriginOrIdWithResponse(ctx, originOrID, params, *check)
@@ -90,11 +92,13 @@ func (c *client) UpdateSyntheticCheck(ctx context.Context, originOrID string, ch
 }
 
 // DeleteSyntheticCheck deletes a synthetic check by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteSyntheticCheck(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiSyntheticChecksOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiSyntheticChecksOriginOrIdWithResponse(ctx, originOrID, params)

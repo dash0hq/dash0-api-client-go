@@ -164,6 +164,7 @@ func (c *client) CreateSignalToMetrics(ctx context.Context, rule *SignalToMetric
 }
 
 // UpdateSignalToMetrics updates an existing signal-to-metrics rule.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateSignalToMetrics(ctx context.Context, originOrID string, rule *SignalToMetricsDefinition, dataset *string) (*SignalToMetricsDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -172,6 +173,7 @@ func (c *client) UpdateSignalToMetrics(ctx context.Context, originOrID string, r
 		return nil, fmt.Errorf("dash0: update signal-to-metrics requires a non-nil rule")
 	}
 	params := &PutApiSignalToMetricsOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.PutApiSignalToMetricsOriginOrIdWithResponse(ctx, originOrID, params, *rule)
@@ -185,11 +187,13 @@ func (c *client) UpdateSignalToMetrics(ctx context.Context, originOrID string, r
 }
 
 // DeleteSignalToMetrics deletes a signal-to-metrics rule by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteSignalToMetrics(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiSignalToMetricsOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiSignalToMetricsOriginOrIdWithResponse(ctx, originOrID, params)

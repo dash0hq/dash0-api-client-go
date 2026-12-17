@@ -369,6 +369,7 @@ func NewClient(opts ...ClientOption) (Client, error) {
 			cfg.apiUrl,
 			withGeneratedHTTPClient(httpClient),
 			WithRequestEditorFn(userAgentEditor),
+			WithRequestEditorFn(rejectUnsupportedDryRun),
 		)
 		if err != nil {
 			return nil, fmt.Errorf("dash0: failed to create client: %w", err)

@@ -83,6 +83,7 @@ func (c *client) CreateCustomSkill(ctx context.Context, skill *SkillDefinition) 
 // UpdateCustomSkill creates or replaces an Agent0 custom skill by origin or ID.
 // An unknown origin creates the skill with that origin.
 // When spec.permissions is absent, the stored grants stay unchanged.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateCustomSkill(ctx context.Context, originOrID string, skill *SkillDefinition) (*SkillDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -90,7 +91,7 @@ func (c *client) UpdateCustomSkill(ctx context.Context, originOrID string, skill
 	if skill == nil {
 		return nil, fmt.Errorf("dash0: update custom skill failed: skill is nil")
 	}
-	resp, err := c.inner.PutApiAgent0CustomSkillsOriginOrIdWithResponse(ctx, originOrID, nil, *skill)
+	resp, err := c.inner.PutApiAgent0CustomSkillsOriginOrIdWithResponse(ctx, originOrID, &PutApiAgent0CustomSkillsOriginOrIdParams{DryRun: dryRunParam(ctx)}, *skill)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update custom skill failed: %w", err)
 	}
@@ -104,11 +105,12 @@ func (c *client) UpdateCustomSkill(ctx context.Context, originOrID string, skill
 }
 
 // DeleteCustomSkill deletes an Agent0 custom skill by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteCustomSkill(ctx context.Context, originOrID string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiAgent0CustomSkillsOriginOrIdWithResponse(ctx, originOrID, nil)
+	resp, err := c.inner.DeleteApiAgent0CustomSkillsOriginOrIdWithResponse(ctx, originOrID, &DeleteApiAgent0CustomSkillsOriginOrIdParams{DryRun: dryRunParam(ctx)})
 	if err != nil {
 		return fmt.Errorf("dash0: delete custom skill failed: %w", err)
 	}

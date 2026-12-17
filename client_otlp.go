@@ -23,6 +23,9 @@ var ErrOTLPNotConfigured = errors.New("dash0: OTLP endpoint not configured (use 
 // the retry and rate-limit transport stack. The request is marked as idempotent
 // so the retry transport can retry on transient failures.
 func (c *client) sendOTLP(ctx context.Context, path string, body []byte, dataset *string) error {
+	if IsDryRun(ctx) {
+		return fmt.Errorf("%w: POST %s", ErrDryRunNotSupported, path)
+	}
 	url := strings.TrimRight(c.config.otlpEndpoint, "/") + path
 
 	req, err := http.NewRequestWithContext(

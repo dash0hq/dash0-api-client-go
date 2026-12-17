@@ -33,6 +33,7 @@ func (c *client) GetAwsMetricScrapeConfig(ctx context.Context, integrationID str
 
 // UpdateAwsMetricScrapeConfig replaces the CloudWatch metric scrape configuration of an AWS integration.
 // It returns the stored configuration.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateAwsMetricScrapeConfig(ctx context.Context, integrationID string, cfg *AwsMetricScrapeConfigDefinition) (*AwsMetricScrapeConfigDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -44,7 +45,7 @@ func (c *client) UpdateAwsMetricScrapeConfig(ctx context.Context, integrationID 
 	if err != nil {
 		return nil, err
 	}
-	resp, err := c.inner.PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx, id, nil, withEmptyAwsMetricScrapeConfigLists(cfg))
+	resp, err := c.inner.PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx, id, &PutApiAwsMetricScrapeConfigsIntegrationIdParams{DryRun: dryRunParam(ctx)}, withEmptyAwsMetricScrapeConfigLists(cfg))
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update AWS metric scrape config failed: %w", err)
 	}
@@ -59,6 +60,7 @@ func (c *client) UpdateAwsMetricScrapeConfig(ctx context.Context, integrationID 
 
 // DeleteAwsMetricScrapeConfig clears the CloudWatch metric scrape configuration of an AWS integration.
 // The integration itself is not deleted.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteAwsMetricScrapeConfig(ctx context.Context, integrationID string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
@@ -67,7 +69,7 @@ func (c *client) DeleteAwsMetricScrapeConfig(ctx context.Context, integrationID 
 	if err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx, id, nil)
+	resp, err := c.inner.DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx, id, &DeleteApiAwsMetricScrapeConfigsIntegrationIdParams{DryRun: dryRunParam(ctx)})
 	if err != nil {
 		return fmt.Errorf("dash0: delete AWS metric scrape config failed: %w", err)
 	}

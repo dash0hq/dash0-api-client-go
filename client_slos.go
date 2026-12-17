@@ -86,11 +86,13 @@ func (c *client) CreateSLO(ctx context.Context, slo *SloDefinition, dataset *str
 }
 
 // UpdateSLO updates an existing SLO (create-or-replace).
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateSLO(ctx context.Context, originOrID string, slo *SloDefinition, dataset *string) (*SloDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
 	}
 	params := &PutApiSlosOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.PutApiSlosOriginOrIdWithResponse(ctx, originOrID, params, *slo)
@@ -104,11 +106,13 @@ func (c *client) UpdateSLO(ctx context.Context, originOrID string, slo *SloDefin
 }
 
 // DeleteSLO deletes an SLO by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteSLO(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiSlosOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiSlosOriginOrIdWithResponse(ctx, originOrID, params)

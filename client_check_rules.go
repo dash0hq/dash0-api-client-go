@@ -79,12 +79,14 @@ func (c *client) CreateCheckRule(ctx context.Context, rule *PrometheusAlertRule,
 }
 
 // UpdateCheckRule updates an existing check rule.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateCheckRule(ctx context.Context, originOrID string, rule *PrometheusAlertRule, dataset *string) (*PrometheusAlertRule, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
 	}
 	params := &PutApiAlertingCheckRulesOriginOrIdParams{
 		Dataset: dataset,
+		DryRun:  dryRunParam(ctx),
 	}
 	resp, err := c.inner.PutApiAlertingCheckRulesOriginOrIdWithResponse(ctx, originOrID, params, *rule)
 	if err != nil {
@@ -97,12 +99,14 @@ func (c *client) UpdateCheckRule(ctx context.Context, originOrID string, rule *P
 }
 
 // DeleteCheckRule deletes a check rule by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteCheckRule(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiAlertingCheckRulesOriginOrIdParams{
 		Dataset: dataset,
+		DryRun:  dryRunParam(ctx),
 	}
 	resp, err := c.inner.DeleteApiAlertingCheckRulesOriginOrIdWithResponse(ctx, originOrID, params)
 	if err != nil {
