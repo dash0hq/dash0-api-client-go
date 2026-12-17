@@ -306,16 +306,16 @@ func (e AgenticWorkflowDefinitionKind) Valid() bool {
 
 // Defines values for AgenticWorkflowGitHubIdentity.
 const (
-	App   AgenticWorkflowGitHubIdentity = "app"
-	Owner AgenticWorkflowGitHubIdentity = "owner"
+	AgenticWorkflowGitHubIdentityApp   AgenticWorkflowGitHubIdentity = "app"
+	AgenticWorkflowGitHubIdentityOwner AgenticWorkflowGitHubIdentity = "owner"
 )
 
 // Valid indicates whether the value is a known member of the AgenticWorkflowGitHubIdentity enum.
 func (e AgenticWorkflowGitHubIdentity) Valid() bool {
 	switch e {
-	case App:
+	case AgenticWorkflowGitHubIdentityApp:
 		return true
-	case Owner:
+	case AgenticWorkflowGitHubIdentityOwner:
 		return true
 	default:
 		return false
@@ -810,16 +810,16 @@ func (e AuthTokenDefinitionKind) Valid() bool {
 
 // Defines values for AuthTokenKind.
 const (
-	PublicToken AuthTokenKind = "public"
-	SecretToken AuthTokenKind = "secret"
+	AuthTokenKindPublicToken AuthTokenKind = "public"
+	AuthTokenKindSecretToken AuthTokenKind = "secret"
 )
 
 // Valid indicates whether the value is a known member of the AuthTokenKind enum.
 func (e AuthTokenKind) Valid() bool {
 	switch e {
-	case PublicToken:
+	case AuthTokenKindPublicToken:
 		return true
-	case SecretToken:
+	case AuthTokenKindSecretToken:
 		return true
 	default:
 		return false
@@ -5298,19 +5298,19 @@ func (e InstrumentationCandidateMatchStrength) Valid() bool {
 
 // Defines values for InstrumentationCandidateState.
 const (
-	RepositoryOnly InstrumentationCandidateState = "repository_only"
-	Untraced       InstrumentationCandidateState = "untraced"
-	Unverified     InstrumentationCandidateState = "unverified"
+	InstrumentationCandidateStateRepositoryOnly InstrumentationCandidateState = "repository_only"
+	InstrumentationCandidateStateUntraced       InstrumentationCandidateState = "untraced"
+	InstrumentationCandidateStateUnverified     InstrumentationCandidateState = "unverified"
 )
 
 // Valid indicates whether the value is a known member of the InstrumentationCandidateState enum.
 func (e InstrumentationCandidateState) Valid() bool {
 	switch e {
-	case RepositoryOnly:
+	case InstrumentationCandidateStateRepositoryOnly:
 		return true
-	case Untraced:
+	case InstrumentationCandidateStateUntraced:
 		return true
-	case Unverified:
+	case InstrumentationCandidateStateUnverified:
 		return true
 	default:
 		return false
@@ -5319,40 +5319,40 @@ func (e InstrumentationCandidateState) Valid() bool {
 
 // Defines values for InstrumentationCandidateTriggerVariableName.
 const (
-	InstrumentationClassification InstrumentationCandidateTriggerVariableName = "instrumentation.classification"
-	InstrumentationDataset        InstrumentationCandidateTriggerVariableName = "instrumentation.dataset"
-	InstrumentationDetectionRunId InstrumentationCandidateTriggerVariableName = "instrumentation.detection_run_id"
-	InstrumentationFolder         InstrumentationCandidateTriggerVariableName = "instrumentation.folder"
-	InstrumentationMatchStrength  InstrumentationCandidateTriggerVariableName = "instrumentation.match_strength"
-	InstrumentationNamespace      InstrumentationCandidateTriggerVariableName = "instrumentation.namespace"
-	InstrumentationRepository     InstrumentationCandidateTriggerVariableName = "instrumentation.repository"
-	InstrumentationState          InstrumentationCandidateTriggerVariableName = "instrumentation.state"
-	InstrumentationWorkloadKind   InstrumentationCandidateTriggerVariableName = "instrumentation.workload_kind"
-	InstrumentationWorkloadName   InstrumentationCandidateTriggerVariableName = "instrumentation.workload_name"
+	InstrumentationCandidateTriggerVariableNameInstrumentationClassification InstrumentationCandidateTriggerVariableName = "instrumentation.classification"
+	InstrumentationCandidateTriggerVariableNameInstrumentationDataset        InstrumentationCandidateTriggerVariableName = "instrumentation.dataset"
+	InstrumentationCandidateTriggerVariableNameInstrumentationDetectionRunId InstrumentationCandidateTriggerVariableName = "instrumentation.detection_run_id"
+	InstrumentationCandidateTriggerVariableNameInstrumentationFolder         InstrumentationCandidateTriggerVariableName = "instrumentation.folder"
+	InstrumentationCandidateTriggerVariableNameInstrumentationMatchStrength  InstrumentationCandidateTriggerVariableName = "instrumentation.match_strength"
+	InstrumentationCandidateTriggerVariableNameInstrumentationNamespace      InstrumentationCandidateTriggerVariableName = "instrumentation.namespace"
+	InstrumentationCandidateTriggerVariableNameInstrumentationRepository     InstrumentationCandidateTriggerVariableName = "instrumentation.repository"
+	InstrumentationCandidateTriggerVariableNameInstrumentationState          InstrumentationCandidateTriggerVariableName = "instrumentation.state"
+	InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadKind   InstrumentationCandidateTriggerVariableName = "instrumentation.workload_kind"
+	InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadName   InstrumentationCandidateTriggerVariableName = "instrumentation.workload_name"
 )
 
 // Valid indicates whether the value is a known member of the InstrumentationCandidateTriggerVariableName enum.
 func (e InstrumentationCandidateTriggerVariableName) Valid() bool {
 	switch e {
-	case InstrumentationClassification:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationClassification:
 		return true
-	case InstrumentationDataset:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationDataset:
 		return true
-	case InstrumentationDetectionRunId:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationDetectionRunId:
 		return true
-	case InstrumentationFolder:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationFolder:
 		return true
-	case InstrumentationMatchStrength:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationMatchStrength:
 		return true
-	case InstrumentationNamespace:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationNamespace:
 		return true
-	case InstrumentationRepository:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationRepository:
 		return true
-	case InstrumentationState:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationState:
 		return true
-	case InstrumentationWorkloadKind:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadKind:
 		return true
-	case InstrumentationWorkloadName:
+	case InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadName:
 		return true
 	default:
 		return false
@@ -12132,13 +12132,13 @@ func (e SyntheticBrowserCheckTestStatus) Valid() bool {
 
 // Defines values for SyntheticBrowserCheckWarningKind.
 const (
-	RouteHidesCors SyntheticBrowserCheckWarningKind = "route_hides_cors"
+	SyntheticBrowserCheckWarningKindRouteHidesCors SyntheticBrowserCheckWarningKind = "route_hides_cors"
 )
 
 // Valid indicates whether the value is a known member of the SyntheticBrowserCheckWarningKind enum.
 func (e SyntheticBrowserCheckWarningKind) Valid() bool {
 	switch e {
-	case RouteHidesCors:
+	case SyntheticBrowserCheckWarningKindRouteHidesCors:
 		return true
 	default:
 		return false
@@ -12651,16 +12651,16 @@ func (e TimingType) Valid() bool {
 
 // Defines values for TlsCapabilityExpectation.
 const (
-	TlsAccepted TlsCapabilityExpectation = "accepted"
-	TlsRejected TlsCapabilityExpectation = "rejected"
+	TlsCapabilityExpectationTlsAccepted TlsCapabilityExpectation = "accepted"
+	TlsCapabilityExpectationTlsRejected TlsCapabilityExpectation = "rejected"
 )
 
 // Valid indicates whether the value is a known member of the TlsCapabilityExpectation enum.
 func (e TlsCapabilityExpectation) Valid() bool {
 	switch e {
-	case TlsAccepted:
+	case TlsCapabilityExpectationTlsAccepted:
 		return true
-	case TlsRejected:
+	case TlsCapabilityExpectationTlsRejected:
 		return true
 	default:
 		return false
@@ -12669,13 +12669,13 @@ func (e TlsCapabilityExpectation) Valid() bool {
 
 // Defines values for TlsCertificateIssuerAssertionKind.
 const (
-	TlsCertificateIssuer TlsCertificateIssuerAssertionKind = "tls_certificate_issuer"
+	TlsCertificateIssuerAssertionKindTlsCertificateIssuer TlsCertificateIssuerAssertionKind = "tls_certificate_issuer"
 )
 
 // Valid indicates whether the value is a known member of the TlsCertificateIssuerAssertionKind enum.
 func (e TlsCertificateIssuerAssertionKind) Valid() bool {
 	switch e {
-	case TlsCertificateIssuer:
+	case TlsCertificateIssuerAssertionKindTlsCertificateIssuer:
 		return true
 	default:
 		return false
@@ -12684,19 +12684,19 @@ func (e TlsCertificateIssuerAssertionKind) Valid() bool {
 
 // Defines values for TlsCertificateKeyAlgorithm.
 const (
-	Ecdsa   TlsCertificateKeyAlgorithm = "ecdsa"
-	Ed25519 TlsCertificateKeyAlgorithm = "ed25519"
-	Rsa     TlsCertificateKeyAlgorithm = "rsa"
+	TlsCertificateKeyAlgorithmEcdsa   TlsCertificateKeyAlgorithm = "ecdsa"
+	TlsCertificateKeyAlgorithmEd25519 TlsCertificateKeyAlgorithm = "ed25519"
+	TlsCertificateKeyAlgorithmRsa     TlsCertificateKeyAlgorithm = "rsa"
 )
 
 // Valid indicates whether the value is a known member of the TlsCertificateKeyAlgorithm enum.
 func (e TlsCertificateKeyAlgorithm) Valid() bool {
 	switch e {
-	case Ecdsa:
+	case TlsCertificateKeyAlgorithmEcdsa:
 		return true
-	case Ed25519:
+	case TlsCertificateKeyAlgorithmEd25519:
 		return true
-	case Rsa:
+	case TlsCertificateKeyAlgorithmRsa:
 		return true
 	default:
 		return false
@@ -12705,13 +12705,13 @@ func (e TlsCertificateKeyAlgorithm) Valid() bool {
 
 // Defines values for TlsCertificateKeyAssertionKind.
 const (
-	TlsCertificateKey TlsCertificateKeyAssertionKind = "tls_certificate_key"
+	TlsCertificateKeyAssertionKindTlsCertificateKey TlsCertificateKeyAssertionKind = "tls_certificate_key"
 )
 
 // Valid indicates whether the value is a known member of the TlsCertificateKeyAssertionKind enum.
 func (e TlsCertificateKeyAssertionKind) Valid() bool {
 	switch e {
-	case TlsCertificateKey:
+	case TlsCertificateKeyAssertionKindTlsCertificateKey:
 		return true
 	default:
 		return false
@@ -12720,13 +12720,13 @@ func (e TlsCertificateKeyAssertionKind) Valid() bool {
 
 // Defines values for TlsCipherSuiteAssertionKind.
 const (
-	TlsCipherSuite TlsCipherSuiteAssertionKind = "tls_cipher_suite"
+	TlsCipherSuiteAssertionKindTlsCipherSuite TlsCipherSuiteAssertionKind = "tls_cipher_suite"
 )
 
 // Valid indicates whether the value is a known member of the TlsCipherSuiteAssertionKind enum.
 func (e TlsCipherSuiteAssertionKind) Valid() bool {
 	switch e {
-	case TlsCipherSuite:
+	case TlsCipherSuiteAssertionKindTlsCipherSuite:
 		return true
 	default:
 		return false
@@ -12735,13 +12735,13 @@ func (e TlsCipherSuiteAssertionKind) Valid() bool {
 
 // Defines values for TlsKeyExchangeGroupAssertionKind.
 const (
-	TlsKeyExchangeGroup TlsKeyExchangeGroupAssertionKind = "tls_key_exchange_group"
+	TlsKeyExchangeGroupAssertionKindTlsKeyExchangeGroup TlsKeyExchangeGroupAssertionKind = "tls_key_exchange_group"
 )
 
 // Valid indicates whether the value is a known member of the TlsKeyExchangeGroupAssertionKind enum.
 func (e TlsKeyExchangeGroupAssertionKind) Valid() bool {
 	switch e {
-	case TlsKeyExchangeGroup:
+	case TlsKeyExchangeGroupAssertionKindTlsKeyExchangeGroup:
 		return true
 	default:
 		return false
@@ -12750,31 +12750,31 @@ func (e TlsKeyExchangeGroupAssertionKind) Valid() bool {
 
 // Defines values for TlsKeyExchangeGroupName.
 const (
-	SecP256r1MLKEM768  TlsKeyExchangeGroupName = "SecP256r1MLKEM768"
-	SecP384r1MLKEM1024 TlsKeyExchangeGroupName = "SecP384r1MLKEM1024"
-	Secp256r1          TlsKeyExchangeGroupName = "secp256r1"
-	Secp384r1          TlsKeyExchangeGroupName = "secp384r1"
-	Secp521r1          TlsKeyExchangeGroupName = "secp521r1"
-	X25519             TlsKeyExchangeGroupName = "x25519"
-	X25519MLKEM768     TlsKeyExchangeGroupName = "X25519MLKEM768"
+	TlsKeyExchangeGroupNameSecP256r1MLKEM768  TlsKeyExchangeGroupName = "SecP256r1MLKEM768"
+	TlsKeyExchangeGroupNameSecP384r1MLKEM1024 TlsKeyExchangeGroupName = "SecP384r1MLKEM1024"
+	TlsKeyExchangeGroupNameSecp256r1          TlsKeyExchangeGroupName = "secp256r1"
+	TlsKeyExchangeGroupNameSecp384r1          TlsKeyExchangeGroupName = "secp384r1"
+	TlsKeyExchangeGroupNameSecp521r1          TlsKeyExchangeGroupName = "secp521r1"
+	TlsKeyExchangeGroupNameX25519             TlsKeyExchangeGroupName = "x25519"
+	TlsKeyExchangeGroupNameX25519MLKEM768     TlsKeyExchangeGroupName = "X25519MLKEM768"
 )
 
 // Valid indicates whether the value is a known member of the TlsKeyExchangeGroupName enum.
 func (e TlsKeyExchangeGroupName) Valid() bool {
 	switch e {
-	case SecP256r1MLKEM768:
+	case TlsKeyExchangeGroupNameSecP256r1MLKEM768:
 		return true
-	case SecP384r1MLKEM1024:
+	case TlsKeyExchangeGroupNameSecP384r1MLKEM1024:
 		return true
-	case Secp256r1:
+	case TlsKeyExchangeGroupNameSecp256r1:
 		return true
-	case Secp384r1:
+	case TlsKeyExchangeGroupNameSecp384r1:
 		return true
-	case Secp521r1:
+	case TlsKeyExchangeGroupNameSecp521r1:
 		return true
-	case X25519:
+	case TlsKeyExchangeGroupNameX25519:
 		return true
-	case X25519MLKEM768:
+	case TlsKeyExchangeGroupNameX25519MLKEM768:
 		return true
 	default:
 		return false
@@ -12783,13 +12783,13 @@ func (e TlsKeyExchangeGroupName) Valid() bool {
 
 // Defines values for TlsKeyExchangeGroupSupportAssertionKind.
 const (
-	TlsKeyExchangeGroupSupport TlsKeyExchangeGroupSupportAssertionKind = "tls_key_exchange_group_support"
+	TlsKeyExchangeGroupSupportAssertionKindTlsKeyExchangeGroupSupport TlsKeyExchangeGroupSupportAssertionKind = "tls_key_exchange_group_support"
 )
 
 // Valid indicates whether the value is a known member of the TlsKeyExchangeGroupSupportAssertionKind enum.
 func (e TlsKeyExchangeGroupSupportAssertionKind) Valid() bool {
 	switch e {
-	case TlsKeyExchangeGroupSupport:
+	case TlsKeyExchangeGroupSupportAssertionKindTlsKeyExchangeGroupSupport:
 		return true
 	default:
 		return false
@@ -12840,13 +12840,13 @@ func (e TlsProtocolVersion) Valid() bool {
 
 // Defines values for TlsVersionAssertionKind.
 const (
-	TlsVersion TlsVersionAssertionKind = "tls_version"
+	TlsVersionAssertionKindTlsVersion TlsVersionAssertionKind = "tls_version"
 )
 
 // Valid indicates whether the value is a known member of the TlsVersionAssertionKind enum.
 func (e TlsVersionAssertionKind) Valid() bool {
 	switch e {
-	case TlsVersion:
+	case TlsVersionAssertionKindTlsVersion:
 		return true
 	default:
 		return false
@@ -12855,13 +12855,13 @@ func (e TlsVersionAssertionKind) Valid() bool {
 
 // Defines values for TlsVersionSupportAssertionKind.
 const (
-	TlsVersionSupport TlsVersionSupportAssertionKind = "tls_version_support"
+	TlsVersionSupportAssertionKindTlsVersionSupport TlsVersionSupportAssertionKind = "tls_version_support"
 )
 
 // Valid indicates whether the value is a known member of the TlsVersionSupportAssertionKind enum.
 func (e TlsVersionSupportAssertionKind) Valid() bool {
 	switch e {
-	case TlsVersionSupport:
+	case TlsVersionSupportAssertionKindTlsVersionSupport:
 		return true
 	default:
 		return false

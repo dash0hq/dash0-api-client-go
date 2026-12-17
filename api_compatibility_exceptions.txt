@@ -8,7 +8,7 @@
 # and do not need to be listed here.
 
 
-# Regenerated spec: optional dryRun query parameters on PUT and DELETE of Agent0 custom skills, AWS integration settings, datasets and teams.
+# <NEXT_RELEASE>: optional dryRun query parameters on PUT and DELETE of Agent0 custom skills, AWS integration settings, datasets and teams.
 ClientInterface.DeleteApiAgent0CustomSkillsOriginOrId
 ClientInterface.DeleteApiAwsMetricScrapeConfigsIntegrationId
 ClientInterface.DeleteApiDatasetsOriginOrId
@@ -80,5 +80,17 @@ NewPutApiDatasetsOriginOrIdRequestWithBody
 NewPutApiTeamsOriginOrIdRequest
 NewPutApiTeamsOriginOrIdRequestWithBody
 
-# Regenerated spec: AgenticWorkflowRequiredConnector became a pattern, so its enum constants are gone.
-AgenticWorkflowRequiredConnector*
+# <NEXT_RELEASE>: AgenticWorkflowRequiredConnector values need an access suffix; the unsuffixed constants are replaced by their Read, Write and Wildcard forms.
+AgenticWorkflowRequiredConnectorBitbucketUser
+AgenticWorkflowRequiredConnectorChatOrg
+AgenticWorkflowRequiredConnectorGithubOrg
+AgenticWorkflowRequiredConnectorGithubUser
+AgenticWorkflowRequiredConnectorGitlabUser
+AgenticWorkflowRequiredConnectorJiraCloudUser
+AgenticWorkflowRequiredConnectorLinearOrg
+AgenticWorkflowRequiredConnectorLinearUser
+AgenticWorkflowRequiredConnectorSlackOrg
+AgenticWorkflowRequiredConnectorVcsOrg
+AgenticWorkflowRequiredConnectorVcsUser
+AgenticWorkflowRequiredConnectorWorkOrg
+AgenticWorkflowRequiredConnectorWorkUser

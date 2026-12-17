@@ -242,3 +242,41 @@ func TestCreateSyntheticCheck_201(t *testing.T) {
 		t.Errorf("expected ID %q, got %q", "sc-123", GetSyntheticCheckID(got))
 	}
 }
+
+func TestHttpCheckAssertion_TlsKindsRoundTrip(t *testing.T) {
+	raw := `[{"kind":"tls_version","spec":{"operator":"gte","value":"1.2"}},` +
+		`{"kind":"tls_version_support","spec":{"expect":"rejected","versions":["1.0","1.1"]}}]`
+	var assertions HttpCheckAssertions
+	if err := json.Unmarshal([]byte(raw), &assertions); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+
+	version, err := assertions[0].AsTlsVersionAssertion()
+	if err != nil {
+		t.Fatalf("AsTlsVersionAssertion: %v", err)
+	}
+	if version.Kind != TlsVersionAssertionKindTlsVersion || version.Spec.Operator != NumericAssertionOperatorGte || version.Spec.Value != TlsProtocolVersionV12 {
+		t.Errorf("tls_version = %+v", version)
+	}
+
+	support, err := assertions[1].AsTlsVersionSupportAssertion()
+	if err != nil {
+		t.Fatalf("AsTlsVersionSupportAssertion: %v", err)
+	}
+	if support.Kind != TlsVersionSupportAssertionKindTlsVersionSupport || support.Spec.Expect != TlsCapabilityExpectationTlsRejected ||
+		len(support.Spec.Versions) != 2 || support.Spec.Versions[0] != TlsProbeVersionV10 || support.Spec.Versions[1] != TlsProbeVersionV11 {
+		t.Errorf("tls_version_support = %+v", support)
+	}
+
+	var rebuilt HttpCheckAssertion
+	if err := rebuilt.FromTlsVersionSupportAssertion(support); err != nil {
+		t.Fatalf("FromTlsVersionSupportAssertion: %v", err)
+	}
+	got, err := json.Marshal(HttpCheckAssertions{assertions[0], rebuilt})
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if string(got) != raw {
+		t.Errorf("round trip:\n got %s\nwant %s", got, raw)
+	}
+}

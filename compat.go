@@ -303,6 +303,16 @@ package dash0
 // The spec removed AgreementOutcome, PrWorkType, and AgenticWorkflowAgent.Description, with no replacement.
 //
 // There are no aliases, because the endpoints moved and the kind values changed on the wire, so code that used the old names needs review anyway.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// The generated PUT and DELETE methods for Agent0 custom skills, AWS log group instrumentation policies, AWS metric scrape configs, datasets, and teams take a params argument for the new dryRun query parameter, for example [ClientWithResponses.PutApiTeamsOriginOrIdWithResponse] now takes a *[PutApiTeamsOriginOrIdParams].
+// Pass an empty params value to send the same request as before.
+// The [Client] methods keep their signatures.
+//
+// [AgenticWorkflowRequiredConnector] values now need an access suffix, so each unsuffixed constant is replaced by a Read, Write, or Wildcard form.
+// For example, AgenticWorkflowRequiredConnectorVcsUser is now [AgenticWorkflowRequiredConnectorVcsUserRead], [AgenticWorkflowRequiredConnectorVcsUserWrite], or [AgenticWorkflowRequiredConnectorVcsUserWildcard].
+// There are no aliases, because the API rejects the unsuffixed values.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //
