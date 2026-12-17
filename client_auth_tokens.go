@@ -222,9 +222,11 @@ func ConvertAuthTokenResponseToDefinition(token *AuthTokenResponseDefinition) *A
 		Kind:       AuthTokenDefinitionKind(token.Kind),
 		Metadata:   token.Metadata,
 		Spec: AuthTokenSpec{
-			Actions:   token.Spec.Actions,
-			Ingestion: token.Spec.Ingestion,
-			Scope:     token.Spec.Scope,
+			Actions:        token.Spec.Actions,
+			AllowedDomains: token.Spec.AllowedDomains,
+			Ingestion:      token.Spec.Ingestion,
+			Kind:           token.Spec.Kind,
+			Scope:          token.Spec.Scope,
 		},
 	}
 }
