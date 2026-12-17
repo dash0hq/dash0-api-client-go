@@ -304,7 +304,7 @@ package dash0
 //
 // There are no aliases, because the endpoints moved and the kind values changed on the wire, so code that used the old names needs review anyway.
 //
-// # Migration guide (<NEXT_RELEASE>)
+// # Migration guide (v1.44.0)
 //
 // [SloAnnotations] gained Dash0ComenableDefaultCheckRules for dash0.com/enable-default-check-rules, which turns the built-in check rule of an SLO on or off.
 // It also gained the read-only Dash0CombuiltInAlertEnabled for dash0.com/built-in-alert-enabled.

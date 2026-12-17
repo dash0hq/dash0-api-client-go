@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.44.0
+
+
+### Features
+- add the built-in alert annotations (#112)
+
+  `SloAnnotations` has `Dash0ComenableDefaultCheckRules` to turn the built-in check rule of an SLO on or off, and the read-only `Dash0CombuiltInAlertEnabled`. `StripSLOServerFields` also removes `dash0.com/built-in-alert-enabled` and `dash0.com/window-start`. The `AgenticWorkflowRequiredConnector` constants without an access suffix, such as `AgenticWorkflowRequiredConnectorGithubUser`, are removed, because the API rejects them. Use the `Wildcard`, `Read`, or `Write` constant instead.
+
+  * docs(slos): say why Strip removes dash0.com/window-start
+
+  * chore: regenerate and pass empty params to calls that gained dryRun
+
+  * chore: allow the dryRun params in the API compatibility check
+
+  * docs: note the params argument of the calls that gained dryRun
+
 ## v1.43.0
 
 
