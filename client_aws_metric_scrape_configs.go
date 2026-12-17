@@ -44,7 +44,7 @@ func (c *client) UpdateAwsMetricScrapeConfig(ctx context.Context, integrationID 
 	if err != nil {
 		return nil, err
 	}
-	resp, err := c.inner.PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx, id, withEmptyAwsMetricScrapeConfigLists(cfg))
+	resp, err := c.inner.PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx, id, &PutApiAwsMetricScrapeConfigsIntegrationIdParams{}, withEmptyAwsMetricScrapeConfigLists(cfg))
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update AWS metric scrape config failed: %w", err)
 	}
@@ -67,7 +67,7 @@ func (c *client) DeleteAwsMetricScrapeConfig(ctx context.Context, integrationID 
 	if err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx, id)
+	resp, err := c.inner.DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx, id, &DeleteApiAwsMetricScrapeConfigsIntegrationIdParams{})
 	if err != nil {
 		return fmt.Errorf("dash0: delete AWS metric scrape config failed: %w", err)
 	}
