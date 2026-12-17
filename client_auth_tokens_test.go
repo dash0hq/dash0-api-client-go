@@ -424,6 +424,8 @@ func TestStripAuthTokenServerFields(t *testing.T) {
 func TestConvertAuthTokenResponseToDefinition(t *testing.T) {
 	resp := newTestAuthTokenResponse("ci-token", Ptr(testAuthTokenSecret))
 	resp.Spec.Scope = &AuthTokenScope{Signals: &AuthTokenSignalScope{Types: &[]SignalType{"spans"}}}
+	resp.Spec.Kind = Ptr(SecretToken)
+	resp.Spec.AllowedDomains = &AuthTokenAllowedDomains{}
 
 	got := ConvertAuthTokenResponseToDefinition(resp)
 
@@ -433,7 +435,9 @@ func TestConvertAuthTokenResponseToDefinition(t *testing.T) {
 	assertEqual(t, "origin", originOf(got.Metadata), "ci-token")
 	if got.Spec.Actions == nil || (*got.Spec.Actions)[0] != IngestLogs ||
 		got.Spec.Ingestion == nil || *got.Spec.Ingestion.DefaultDataset != "staging" ||
-		got.Spec.Scope == nil || (*got.Spec.Scope.Signals.Types)[0] != "spans" {
+		got.Spec.Scope == nil || (*got.Spec.Scope.Signals.Types)[0] != "spans" ||
+		got.Spec.Kind == nil || *got.Spec.Kind != SecretToken ||
+		got.Spec.AllowedDomains != resp.Spec.AllowedDomains {
 		t.Errorf("spec not copied: %+v", got.Spec)
 	}
 	data, err := json.Marshal(got)
