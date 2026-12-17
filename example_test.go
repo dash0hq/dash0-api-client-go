@@ -2906,7 +2906,7 @@ func ExampleAuthTokenResponseSpec_Format() {
 	fmt.Printf("%v\n", token.Spec)
 	fmt.Println(strings.Contains(fmt.Sprintf("%v %+v %#v", token, &token.Spec, token), "auth_secret"))
 	// Output:
-	// {<nil> <nil> <nil> [REDACTED]}
+	// {<nil> <nil> <nil> <nil> <nil> [REDACTED]}
 	// false
 }
 

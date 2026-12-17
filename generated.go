@@ -808,6 +808,24 @@ func (e AuthTokenDefinitionKind) Valid() bool {
 	}
 }
 
+// Defines values for AuthTokenKind.
+const (
+	PublicToken AuthTokenKind = "public"
+	SecretToken AuthTokenKind = "secret"
+)
+
+// Valid indicates whether the value is a known member of the AuthTokenKind enum.
+func (e AuthTokenKind) Valid() bool {
+	switch e {
+	case PublicToken:
+		return true
+	case SecretToken:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AuthTokenResponseDefinitionKind.
 const (
 	AuthTokenResponseDefinitionKindDash0AuthToken AuthTokenResponseDefinitionKind = "Dash0AuthToken"
@@ -3958,6 +3976,8 @@ const (
 	GithubCommentBody              GitHubTriggerVariableName = "github.comment.body"
 	GithubDeploymentEnvironment    GitHubTriggerVariableName = "github.deployment.environment"
 	GithubDeploymentId             GitHubTriggerVariableName = "github.deployment.id"
+	GithubDeploymentRef            GitHubTriggerVariableName = "github.deployment.ref"
+	GithubDeploymentSha            GitHubTriggerVariableName = "github.deployment.sha"
 	GithubDeploymentStatusState    GitHubTriggerVariableName = "github.deployment_status.state"
 	GithubInstallationId           GitHubTriggerVariableName = "github.installation.id"
 	GithubPullRequestMerged        GitHubTriggerVariableName = "github.pull_request.merged"
@@ -4020,6 +4040,10 @@ func (e GitHubTriggerVariableName) Valid() bool {
 	case GithubDeploymentEnvironment:
 		return true
 	case GithubDeploymentId:
+		return true
+	case GithubDeploymentRef:
+		return true
+	case GithubDeploymentSha:
 		return true
 	case GithubDeploymentStatusState:
 		return true
@@ -14446,6 +14470,19 @@ type AttributeFilterStringValue = string
 // - `collector-fleet:connect`: connect collectors to fleet management over OpAMP.
 type AuthTokenAction string
 
+// AuthTokenAllowedDomain An exact host (`app.example.com`), a leading wildcard (`*.example.com`, which matches
+// `example.com` and every subdomain of it), or `*` for every host. No scheme,
+// port, path or trailing dot. Upper case is stored as lower case. An internationalized domain
+// name must be written in its ASCII (punycode) form, such as `xn--bcher-kva.example`.
+type AuthTokenAllowedDomain = string
+
+// AuthTokenAllowedDomains The hosts a public token may be used from in a browser. The collector compares the host of a
+// request's `Origin` header with this list, ignoring scheme and port, and rejects a request
+// whose host is not on it. When the list has entries, `*` included, a request without `Origin`
+// is rejected too, so the token works only from a browser. `Origin: null` matches only `*`. An
+// empty list allows every website and requests without `Origin`.
+type AuthTokenAllowedDomains = []AuthTokenAllowedDomain
+
 // AuthTokenAnnotations defines model for AuthTokenAnnotations.
 type AuthTokenAnnotations struct {
 	Dash0ComcreatedAt *time.Time `json:"dash0.com/created-at,omitempty"`
@@ -14472,9 +14509,9 @@ type AuthTokenDefinition struct {
 	Kind       AuthTokenDefinitionKind `json:"kind"`
 	Metadata   AuthTokenMetadata       `json:"metadata"`
 
-	// Spec A field omitted on create takes its default, except `actions`, which create requires. A field
-	// omitted on update keeps its stored value. Clients must accept enum values they do not
-	// recognize.
+	// Spec A field omitted on create takes its default, except `actions`, which create requires for a
+	// secret token. A field omitted on update keeps its stored value. Clients must accept enum
+	// values they do not recognize.
 	Spec AuthTokenSpec `json:"spec"`
 }
 
@@ -14487,6 +14524,15 @@ type AuthTokenIngestion struct {
 	// on create, it is `default`.
 	DefaultDataset *Dataset `json:"defaultDataset,omitempty"`
 }
+
+// AuthTokenKind Where an auth token may be used. `public` tokens start with `dash0_pk_` and are the only
+// tokens a website may use, with the Dash0 Web SDK or OpenTelemetry JS: they can only send
+// browser data (logs, client and internal spans, web events, session replays and browser
+// profiles, never metrics; without an `Origin` header only Dash0 Web SDK data), every API
+// rejects them, and their scope is fixed.
+// `secret` tokens are for everything else and never belong in a web page. Clients must accept
+// values they do not recognize.
+type AuthTokenKind string
 
 // AuthTokenLabels defines model for AuthTokenLabels.
 type AuthTokenLabels struct {
@@ -14550,8 +14596,21 @@ type AuthTokenResponseSpec struct {
 	// per-signal actions, or `ingest:*` with `scope.signals`. For the matching permissions in
 	// the Dash0 UI, see
 	// [Auth tokens](https://www.dash0.com/docs/dash0/miscellaneous/glossary/auth-tokens).
-	Actions   *[]AuthTokenAction  `json:"actions,omitempty"`
-	Ingestion *AuthTokenIngestion `json:"ingestion,omitempty"`
+	Actions *[]AuthTokenAction `json:"actions,omitempty"`
+
+	// AllowedDomains Only for a `public` token: the websites that may use it from a browser. Omitted on
+	// create, or empty, every website may. Omitted on update, the stored list stays; send an
+	// empty list to allow every website again. A `secret` token rejects the field with 400, as
+	// does an invalid entry.
+	AllowedDomains *AuthTokenAllowedDomains `json:"allowedDomains,omitempty"`
+	Ingestion      *AuthTokenIngestion      `json:"ingestion,omitempty"`
+
+	// Kind Set on create and never changed: a value in an update is ignored. Omitted on create, it is
+	// `secret`. A `public` token has a fixed scope: the actions `ingest:logs`, `ingest:spans` and
+	// `ingest:profiles`, and the signal types `webEvents`, `sessionReplays` and `profiles`. Create
+	// it with `actions` and `scope.signals` omitted or set to exactly that scope; any other scope,
+	// on create or update, returns 400. Its dataset scope works as for any other token.
+	Kind *AuthTokenKind `json:"kind,omitempty"`
 
 	// Scope What data the token can reach.
 	Scope *AuthTokenScope `json:"scope,omitempty"`
@@ -14577,16 +14636,29 @@ type AuthTokenSignalScope struct {
 	Types *[]SignalType `json:"types,omitempty"`
 }
 
-// AuthTokenSpec A field omitted on create takes its default, except `actions`, which create requires. A field
-// omitted on update keeps its stored value. Clients must accept enum values they do not
-// recognize.
+// AuthTokenSpec A field omitted on create takes its default, except `actions`, which create requires for a
+// secret token. A field omitted on update keeps its stored value. Clients must accept enum
+// values they do not recognize.
 type AuthTokenSpec struct {
 	// Actions The actions this token can perform. To limit the signals a token can send, use the
 	// per-signal actions, or `ingest:*` with `scope.signals`. For the matching permissions in
 	// the Dash0 UI, see
 	// [Auth tokens](https://www.dash0.com/docs/dash0/miscellaneous/glossary/auth-tokens).
-	Actions   *[]AuthTokenAction  `json:"actions,omitempty"`
-	Ingestion *AuthTokenIngestion `json:"ingestion,omitempty"`
+	Actions *[]AuthTokenAction `json:"actions,omitempty"`
+
+	// AllowedDomains Only for a `public` token: the websites that may use it from a browser. Omitted on
+	// create, or empty, every website may. Omitted on update, the stored list stays; send an
+	// empty list to allow every website again. A `secret` token rejects the field with 400, as
+	// does an invalid entry.
+	AllowedDomains *AuthTokenAllowedDomains `json:"allowedDomains,omitempty"`
+	Ingestion      *AuthTokenIngestion      `json:"ingestion,omitempty"`
+
+	// Kind Set on create and never changed: a value in an update is ignored. Omitted on create, it is
+	// `secret`. A `public` token has a fixed scope: the actions `ingest:logs`, `ingest:spans` and
+	// `ingest:profiles`, and the signal types `webEvents`, `sessionReplays` and `profiles`. Create
+	// it with `actions` and `scope.signals` omitted or set to exactly that scope; any other scope,
+	// on create or update, returns 400. Its dataset scope works as for any other token.
+	Kind *AuthTokenKind `json:"kind,omitempty"`
 
 	// Scope What data the token can reach.
 	Scope *AuthTokenScope `json:"scope,omitempty"`
@@ -16571,6 +16643,15 @@ type FailedCheckAgenticWorkflowTriggerSpec struct {
 	// trigger this automation (AND semantics). Each criterion specifies a label key
 	// and a matching operator (e.g., is, contains, starts_with, matches).
 	LabelFilters *FilterCriteria `json:"labelFilters,omitempty"`
+
+	// NotificationChannelIDs Optional list of notification channel IDs, each a lowercase hyphenated UUID;
+	// other values are rejected. When specified, only failed checks
+	// whose alert is routed to at least one of the listed channels trigger the
+	// automation. Routing is resolved when the check fails, from the channels added
+	// to the check rule and the channels whose routing matches its labels, so check
+	// rules routed to a listed channel later are covered too. A failed check whose
+	// routing is unknown does not match.
+	NotificationChannelIDs *[]string `json:"notificationChannelIDs,omitempty"`
 
 	// Silenced Optional filter on whether a silence covers the failed check when it fires. `true`
 	// matches only silenced failed checks, `false` only unsilenced ones. When omitted,
@@ -18780,6 +18861,10 @@ type GitHubReleaseAgenticWorkflowTriggerKind string
 //     pull-request trigger for a merged pull request; GitHub reports a merge as the action `closed`.
 //   - `github.deployment.id`: The deployment id. Present on deployment and deployment-status
 //     triggers; routes "continue" triggers back to the agent thread owning the deployment.
+//   - `github.deployment.sha`: The commit the deployment was created for. Present on deployment
+//     and deployment-status triggers.
+//   - `github.deployment.ref`: The ref the deployment was created for: a branch, a tag or a
+//     commit sha. Present on deployment and deployment-status triggers.
 //   - `github.deployment.environment`: The deployment environment (e.g., `production`). Present
 //     on deployment and deployment-status triggers.
 //   - `github.deployment_status.state`: The deployment status state (e.g., `success`, `failure`,
@@ -26322,7 +26407,7 @@ type SloAnnotations struct {
 	// Dash0ComdeletedAt Soft-delete timestamp. Present when the SLO has been deleted but not yet purged. Set by the server; read-only.
 	Dash0ComdeletedAt *time.Time `json:"dash0.com/deleted-at,omitempty"`
 
-	// Dash0ComenableDefaultCheckRules Whether Dash0 creates the built-in burn-rate check rule for this SLO: 'true' or 'false'. The check rule takes its name and labels from the SLO, and its thresholds are fixed: slow burn reports the SLO as degraded, and fast burn reports it as critical. Without this annotation, a new SLO gets the check rule and an update keeps the current state. SLOs that existed before built-in check rules were available in the organization keep the check rule off until this annotation is set to 'true'. An empty value counts as absent; any other value is rejected. Client-settable, and stored and returned exactly as sent: the current state is in `dash0.com/built-in-alert-enabled`. Dash0 does not create the check rule yet. Ignored unless built-in check rules are available in the organization.
+	// Dash0ComenableDefaultCheckRules Whether Dash0 creates the built-in burn-rate check rule for this SLO: 'true' or 'false'. The check rule takes its name and labels from the SLO, and its thresholds are fixed: slow burn reports the SLO as degraded, and fast burn reports it as critical. Without this annotation, a new SLO gets the check rule and an update keeps the current state. SLOs that existed before built-in check rules were available in the organization keep the check rule off until this annotation is set to 'true'. An empty value counts as absent; any other value is rejected. Client-settable, and stored and returned exactly as sent: the current state is in `dash0.com/built-in-alert-enabled`. Ignored unless built-in check rules are available in the organization.
 	Dash0ComenableDefaultCheckRules *string `json:"dash0.com/enable-default-check-rules,omitempty"`
 
 	// Dash0Comenabled Whether the SLO is actively tracked. Dash0 extension. Client-settable. Stored as a string; valid values are 'true' and 'false'. Defaults to 'true'.
@@ -29222,6 +29307,18 @@ type GetApiAgent0CustomSkillsParams struct {
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 }
 
+// DeleteApiAgent0CustomSkillsOriginOrIdParams defines parameters for DeleteApiAgent0CustomSkillsOriginOrId.
+type DeleteApiAgent0CustomSkillsOriginOrIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
+// PutApiAgent0CustomSkillsOriginOrIdParams defines parameters for PutApiAgent0CustomSkillsOriginOrId.
+type PutApiAgent0CustomSkillsOriginOrIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, validation and the version check, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a custom skill the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
 // GetApiAgenticWorkflowsParams defines parameters for GetApiAgenticWorkflows.
 type GetApiAgenticWorkflowsParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
@@ -29301,6 +29398,27 @@ type PutApiAlertingCheckRulesOriginOrIdParams struct {
 type DeleteApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams struct {
 	Disposition      AwsLogGroupPolicyDisposition `form:"disposition" json:"disposition"`
 	ExpectedRevision *int64                       `form:"expectedRevision,omitempty" json:"expectedRevision,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization and the version check, and returns the response it would return, without deleting anything or starting reconciliation.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
+// PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams defines parameters for PutApiAwsLogGroupInstrumentationPoliciesIntegrationId.
+type PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, validation, the version check and the origin check, and returns the response it would return, without storing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
+// DeleteApiAwsMetricScrapeConfigsIntegrationIdParams defines parameters for DeleteApiAwsMetricScrapeConfigsIntegrationId.
+type DeleteApiAwsMetricScrapeConfigsIntegrationIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without clearing or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
+// PutApiAwsMetricScrapeConfigsIntegrationIdParams defines parameters for PutApiAwsMetricScrapeConfigsIntegrationId.
+type PutApiAwsMetricScrapeConfigsIntegrationIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, validation and the integration's metrics-pull schedule check, and returns the response it would return, without storing, scheduling or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiBillingForecastParams defines parameters for GetApiBillingForecast.
@@ -29504,6 +29622,18 @@ type PutApiDashboardsOriginOrIdParams struct {
 	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
+// DeleteApiDatasetsOriginOrIdParams defines parameters for DeleteApiDatasetsOriginOrId.
+type DeleteApiDatasetsOriginOrIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
+// PutApiDatasetsOriginOrIdParams defines parameters for PutApiDatasetsOriginOrId.
+type PutApiDatasetsOriginOrIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, validation and the version check, and returns the response it would return, without storing or auditing anything. The response leaves out an origin the write would generate for a dataset it creates.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
 // GetApiEdgeSettingsParams defines parameters for GetApiEdgeSettings.
 type GetApiEdgeSettingsParams struct {
 	// IfNoneMatch The `ETag` of an earlier response. When it still matches the current settings, the response is a `304` without a body.
@@ -29528,6 +29658,9 @@ type PostApiGenerativeAiEvaluationsParams struct {
 // DeleteApiGenerativeAiEvaluationsOriginOrIdParams defines parameters for DeleteApiGenerativeAiEvaluationsOriginOrId.
 type DeleteApiGenerativeAiEvaluationsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // GetApiGenerativeAiEvaluationsOriginOrIdParams defines parameters for GetApiGenerativeAiEvaluationsOriginOrId.
@@ -29538,6 +29671,9 @@ type GetApiGenerativeAiEvaluationsOriginOrIdParams struct {
 // PutApiGenerativeAiEvaluationsOriginOrIdParams defines parameters for PutApiGenerativeAiEvaluationsOriginOrId.
 type PutApiGenerativeAiEvaluationsOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
+
+	// DryRun When true, runs every check the request runs, including authorization, validation and the version check, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a generative AI evaluation the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
 // PostApiImportCheckRuleParams defines parameters for PostApiImportCheckRule.
@@ -29990,6 +30126,18 @@ type PutApiSyntheticChecksOriginOrIdParams struct {
 	Dataset *Dataset `form:"dataset,omitempty" json:"dataset,omitempty"`
 
 	// DryRun When true, runs every check the request runs, including authorization, validation, locations and the notification channels it names, and returns the response it would return, without storing, scheduling or auditing anything. The response leaves out the ID of a synthetic check the write would create by origin.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
+// DeleteApiTeamsOriginOrIdParams defines parameters for DeleteApiTeamsOriginOrId.
+type DeleteApiTeamsOriginOrIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, and returns the response it would return, without deleting or auditing anything.
+	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
+}
+
+// PutApiTeamsOriginOrIdParams defines parameters for PutApiTeamsOriginOrId.
+type PutApiTeamsOriginOrIdParams struct {
+	// DryRun When true, runs every check the request runs, including authorization, validation and the member references, and returns the response it would return, without storing or auditing anything. The response leaves out the ID of a team the write would create.
 	DryRun *bool `form:"dryRun,omitempty" json:"dryRun,omitempty"`
 }
 
@@ -34725,7 +34873,7 @@ type ClientInterface interface {
 	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Corresponds with DELETE /api/agent0/custom-skills/{originOrId} (the `DeleteApiAgent0CustomSkillsOriginOrId` operationId).
-	DeleteApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiAgent0CustomSkillsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiAgent0CustomSkillsOriginOrId Retrieve an Agent0 custom skill
 	//
@@ -34741,7 +34889,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
-	PutApiAgent0CustomSkillsOriginOrIdWithBody(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiAgent0CustomSkillsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiAgent0CustomSkillsOriginOrId Update or insert an Agent0 custom skill
 	//
@@ -34752,7 +34900,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
-	PutApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiAgenticWorkflows List all automations for the organization
 	//
@@ -34813,10 +34961,14 @@ type ClientInterface interface {
 
 	// GetApiAlertingCheckRules Retrieve a list of check rule ids
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/alerting/check-rules (the `GetApiAlertingCheckRules` operationId).
 	GetApiAlertingCheckRules(ctx context.Context, params *GetApiAlertingCheckRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiAlertingCheckRulesWithBody Create a new check rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -34824,6 +34976,8 @@ type ClientInterface interface {
 	PostApiAlertingCheckRulesWithBody(ctx context.Context, params *PostApiAlertingCheckRulesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiAlertingCheckRules Create a new check rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -34851,6 +35005,8 @@ type ClientInterface interface {
 	// for other endpoints) to accommodate batched payloads of up to 1000
 	// rules per request.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/alerting/check-rules/bulk (the `PostApiAlertingCheckRulesBulk` operationId).
@@ -34877,6 +35033,8 @@ type ClientInterface interface {
 	// for other endpoints) to accommodate batched payloads of up to 1000
 	// rules per request.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/alerting/check-rules/bulk (the `PostApiAlertingCheckRulesBulk` operationId).
@@ -34884,15 +35042,21 @@ type ClientInterface interface {
 
 	// DeleteApiAlertingCheckRulesOriginOrId Delete a specific check rule (Prometheus alert rule) by origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with DELETE /api/alerting/check-rules/{originOrId} (the `DeleteApiAlertingCheckRulesOriginOrId` operationId).
 	DeleteApiAlertingCheckRulesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiAlertingCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiAlertingCheckRulesOriginOrId Retrieve a specific check rule (Prometheus alert rule) by its origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/alerting/check-rules/{originOrId} (the `GetApiAlertingCheckRulesOriginOrId` operationId).
 	GetApiAlertingCheckRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiAlertingCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiAlertingCheckRulesOriginOrIdWithBody Update or insert a specific check rule (Prometheus alert rule) by origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -34900,6 +35064,8 @@ type ClientInterface interface {
 	PutApiAlertingCheckRulesOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiAlertingCheckRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiAlertingCheckRulesOriginOrId Update or insert a specific check rule (Prometheus alert rule) by origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -35022,7 +35188,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/aws-log-group-instrumentation-policies/{integrationId} (the `PutApiAwsLogGroupInstrumentationPoliciesIntegrationId` operationId).
-	PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBody(ctx context.Context, integrationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBody(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiAwsLogGroupInstrumentationPoliciesIntegrationId Replace an AWS log-group instrumentation policy
 	//
@@ -35038,7 +35204,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/aws-log-group-instrumentation-policies/{integrationId} (the `PutApiAwsLogGroupInstrumentationPoliciesIntegrationId` operationId).
-	PutApiAwsLogGroupInstrumentationPoliciesIntegrationId(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiAwsLogGroupInstrumentationPoliciesIntegrationId(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApiAwsMetricScrapeConfigsIntegrationId Clear the CloudWatch metric scrape config of an AWS integration
 	//
@@ -35050,7 +35216,7 @@ type ClientInterface interface {
 	// Restricted to organization administrators and API tokens, like every integration write.
 	//
 	// Corresponds with DELETE /api/aws-metric-scrape-configs/{integrationId} (the `DeleteApiAwsMetricScrapeConfigsIntegrationId` operationId).
-	DeleteApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, params *DeleteApiAwsMetricScrapeConfigsIntegrationIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiAwsMetricScrapeConfigsIntegrationId Get the CloudWatch metric scrape config of an AWS integration
 	//
@@ -35098,7 +35264,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
-	PutApiAwsMetricScrapeConfigsIntegrationIdWithBody(ctx context.Context, integrationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiAwsMetricScrapeConfigsIntegrationIdWithBody(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiAwsMetricScrapeConfigsIntegrationId Replace the CloudWatch metric scrape config of an AWS integration
 	//
@@ -35129,7 +35295,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
-	PutApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiBillingForecast Project the usage and cost of the organization's Dash0 bill for a full billing cycle
 	//
@@ -35204,6 +35370,8 @@ type ClientInterface interface {
 	//
 	// Lists the check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
 	GetApiCheckRules(ctx context.Context, params *GetApiCheckRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -35213,6 +35381,8 @@ type ClientInterface interface {
 	// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
 	// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
 	// Check Detector annotations.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -35226,6 +35396,8 @@ type ClientInterface interface {
 	// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
 	// Check Detector annotations.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
@@ -35233,10 +35405,14 @@ type ClientInterface interface {
 
 	// DeleteApiCheckRulesOriginOrId Delete a specific check rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with DELETE /api/check-rules/{originOrId} (the `DeleteApiCheckRulesOriginOrId` operationId).
 	DeleteApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiCheckRulesOriginOrId Retrieve the latest version of a specific check rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Corresponds with GET /api/check-rules/{originOrId} (the `GetApiCheckRulesOriginOrId` operationId).
 	GetApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -35244,6 +35420,8 @@ type ClientInterface interface {
 	// PutApiCheckRulesOriginOrIdWithBody Update or insert a specific check rule
 	//
 	// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -35253,6 +35431,8 @@ type ClientInterface interface {
 	// PutApiCheckRulesOriginOrId Update or insert a specific check rule
 	//
 	// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -35479,7 +35659,9 @@ type ClientInterface interface {
 
 	// GetApiDashboards Receive a list of dashboards
 	//
-	// Receive a list of your organization dashboards.
+	// Receive a list of your organization dashboards
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Corresponds with GET /api/dashboards (the `GetApiDashboards` operationId).
 	GetApiDashboards(ctx context.Context, params *GetApiDashboardsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -35487,6 +35669,8 @@ type ClientInterface interface {
 	// PostApiDashboardsWithBody Create a dashboard
 	//
 	// Create a dashboard.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -35497,6 +35681,8 @@ type ClientInterface interface {
 	//
 	// Create a dashboard.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/dashboards (the `PostApiDashboards` operationId).
@@ -35506,6 +35692,8 @@ type ClientInterface interface {
 	//
 	// Delete a specific dashboard by its **origin** or **id**.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with DELETE /api/dashboards/{originOrId} (the `DeleteApiDashboardsOriginOrId` operationId).
 	DeleteApiDashboardsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiDashboardsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -35513,12 +35701,16 @@ type ClientInterface interface {
 	//
 	// Receive a specific dashboard by its **origin** or **id**.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/dashboards/{originOrId} (the `GetApiDashboardsOriginOrId` operationId).
 	GetApiDashboardsOriginOrId(ctx context.Context, originOrId string, params *GetApiDashboardsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiDashboardsOriginOrIdWithBody Update or insert a specific dashboard by its origin or id
 	//
 	// Update or insert a specific dashboard by its **origin** or **id**. In case a dashboard with the given **origin** or **id** is found it will be updated. If there is no dashboard found a new dashboard will be created and the given `originOrId` is used as **origin**.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -35528,6 +35720,8 @@ type ClientInterface interface {
 	// PutApiDashboardsOriginOrId Update or insert a specific dashboard by its origin or id
 	//
 	// Update or insert a specific dashboard by its **origin** or **id**. In case a dashboard with the given **origin** or **id** is found it will be updated. If there is no dashboard found a new dashboard will be created and the given `originOrId` is used as **origin**.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -35593,7 +35787,7 @@ type ClientInterface interface {
 	// origin under another slug returns `400`.
 	//
 	// Corresponds with DELETE /api/datasets/{originOrId} (the `DeleteApiDatasetsOriginOrId` operationId).
-	DeleteApiDatasetsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteApiDatasetsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiDatasetsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiDatasetsOriginOrId Retrieve a specific dataset
 	//
@@ -35612,7 +35806,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/datasets/{originOrId} (the `PutApiDatasetsOriginOrId` operationId).
-	PutApiDatasetsOriginOrIdWithBody(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiDatasetsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiDatasetsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiDatasetsOriginOrId Update a specific dataset
 	//
@@ -35626,7 +35820,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/datasets/{originOrId} (the `PutApiDatasetsOriginOrId` operationId).
-	PutApiDatasetsOriginOrId(ctx context.Context, originOrId string, body PutApiDatasetsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiDatasetsOriginOrId(ctx context.Context, originOrId string, params *PutApiDatasetsOriginOrIdParams, body PutApiDatasetsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiEdgeSettings Retrieve settings for the organization identified by the provided Dash0 auth token
 	//
@@ -36068,6 +36262,8 @@ type ClientInterface interface {
 	//
 	// Returns all notification channels configured for your organization as CRD-enveloped resources.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Corresponds with GET /api/notification-channels (the `GetApiNotificationChannels` operationId).
 	GetApiNotificationChannels(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -36105,6 +36301,8 @@ type ClientInterface interface {
 	// GetApiNotificationChannelsOriginOrId Get a specific notification channel
 	//
 	// Returns a specific notification channel identified by its UUID or origin.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Corresponds with GET /api/notification-channels/{originOrId} (the `GetApiNotificationChannelsOriginOrId` operationId).
 	GetApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36325,10 +36523,14 @@ type ClientInterface interface {
 
 	// GetApiRecordingRules Retrieve a list of recording rules
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/recording-rules (the `GetApiRecordingRules` operationId).
 	GetApiRecordingRules(ctx context.Context, params *GetApiRecordingRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiRecordingRulesWithBody Create a recording rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36337,6 +36539,8 @@ type ClientInterface interface {
 
 	// PostApiRecordingRules Create a recording rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/recording-rules (the `PostApiRecordingRules` operationId).
@@ -36344,15 +36548,21 @@ type ClientInterface interface {
 
 	// DeleteApiRecordingRulesOriginOrId Delete a specific recording rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with DELETE /api/recording-rules/{originOrId} (the `DeleteApiRecordingRulesOriginOrId` operationId).
 	DeleteApiRecordingRulesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiRecordingRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiRecordingRulesOriginOrId Retrieve the latest version of a specific recording rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/recording-rules/{originOrId} (the `GetApiRecordingRulesOriginOrId` operationId).
 	GetApiRecordingRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiRecordingRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiRecordingRulesOriginOrIdWithBody Update a specific recording rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36360,6 +36570,8 @@ type ClientInterface interface {
 	PutApiRecordingRulesOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiRecordingRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiRecordingRulesOriginOrId Update a specific recording rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -36435,12 +36647,16 @@ type ClientInterface interface {
 	//
 	// Returns one page of the Scheduled Silences of the dataset that are not deleted, newest first. A Scheduled Silence whose series ended stays in the list until it is deleted. `status` keeps only the Scheduled Silences in that state at the time of the request. `total` counts every match, and `hasMore` tells if a next page exists.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/scheduled-silences (the `GetApiScheduledSilences` operationId).
 	GetApiScheduledSilences(ctx context.Context, params *GetApiScheduledSilencesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiScheduledSilencesWithBody Create a Scheduled Silence
 	//
 	// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36451,6 +36667,8 @@ type ClientInterface interface {
 	//
 	// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
@@ -36459,6 +36677,8 @@ type ClientInterface interface {
 	// PostApiScheduledSilencesPreviewWithBody Preview the occurrences of an unsaved schedule
 	//
 	// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36469,12 +36689,16 @@ type ClientInterface interface {
 	//
 	// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
 	PostApiScheduledSilencesPreview(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, body PostApiScheduledSilencesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApiScheduledSilencesOriginOrId Delete a Scheduled Silence
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Corresponds with DELETE /api/scheduled-silences/{originOrId} (the `DeleteApiScheduledSilencesOriginOrId` operationId).
 	DeleteApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36483,12 +36707,16 @@ type ClientInterface interface {
 	//
 	// A deleted Scheduled Silence returns 200 with the `dash0.com/deleted-at` annotation until it is purged.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/scheduled-silences/{originOrId} (the `GetApiScheduledSilencesOriginOrId` operationId).
 	GetApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *GetApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiScheduledSilencesOriginOrIdWithBody Create or update a Scheduled Silence
 	//
 	// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36498,6 +36726,8 @@ type ClientInterface interface {
 	// PutApiScheduledSilencesOriginOrId Create or update a Scheduled Silence
 	//
 	// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -36589,10 +36819,14 @@ type ClientInterface interface {
 
 	// GetApiSlos Retrieve a list of SLOs
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/slos (the `GetApiSlos` operationId).
 	GetApiSlos(ctx context.Context, params *GetApiSlosParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiSlosWithBody Create an SLO
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36601,6 +36835,8 @@ type ClientInterface interface {
 
 	// PostApiSlos Create an SLO
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/slos (the `PostApiSlos` operationId).
@@ -36608,15 +36844,21 @@ type ClientInterface interface {
 
 	// DeleteApiSlosOriginOrId Delete a specific SLO
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with DELETE /api/slos/{originOrId} (the `DeleteApiSlosOriginOrId` operationId).
 	DeleteApiSlosOriginOrId(ctx context.Context, originOrId string, params *DeleteApiSlosOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiSlosOriginOrId Retrieve the latest version of a specific SLO
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/slos/{originOrId} (the `GetApiSlosOriginOrId` operationId).
 	GetApiSlosOriginOrId(ctx context.Context, originOrId string, params *GetApiSlosOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiSlosOriginOrIdWithBody Update a specific SLO
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36624,6 +36866,8 @@ type ClientInterface interface {
 	PutApiSlosOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiSlosOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiSlosOriginOrId Update a specific SLO
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -36639,6 +36883,8 @@ type ClientInterface interface {
 	// The SLO records a new series from this point on, so the budget reported right after a reset
 	// covers only the elapsed part of the time window and widens as the window fills up again.
 	// Data recorded by the previous series is kept.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Corresponds with POST /api/slos/{originOrId}/reset (the `PostApiSlosOriginOrIdReset` operationId).
 	PostApiSlosOriginOrIdReset(ctx context.Context, originOrId string, params *PostApiSlosOriginOrIdResetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36796,7 +37042,9 @@ type ClientInterface interface {
 
 	// GetApiSyntheticChecks Receive a list of synthetic checks
 	//
-	// Receive a list of your organization synthetic checks.
+	// Receive a list of your organization synthetic checks
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Corresponds with GET /api/synthetic-checks (the `GetApiSyntheticChecks` operationId).
 	GetApiSyntheticChecks(ctx context.Context, params *GetApiSyntheticChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36804,6 +37052,8 @@ type ClientInterface interface {
 	// PostApiSyntheticChecksWithBody Create a synthetic check
 	//
 	// Create a synthetic check.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36813,6 +37063,8 @@ type ClientInterface interface {
 	// PostApiSyntheticChecks Create a synthetic check
 	//
 	// Create a synthetic check.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -36835,6 +37087,8 @@ type ClientInterface interface {
 	// Private locations carry `health`, derived from the workers currently connected to them.
 	// `health.status` is `unknown` when Dash0 cannot determine the connection state; that is
 	// distinct from `offline`, which reports that no worker is connected.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Corresponds with GET /api/synthetic-checks/locations (the `GetApiSyntheticChecksLocations` operationId).
 	GetApiSyntheticChecksLocations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36873,15 +37127,21 @@ type ClientInterface interface {
 
 	// DeleteApiSyntheticChecksOriginOrId Delete a specific synthetic check by origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with DELETE /api/synthetic-checks/{originOrId} (the `DeleteApiSyntheticChecksOriginOrId` operationId).
 	DeleteApiSyntheticChecksOriginOrId(ctx context.Context, originOrId string, params *DeleteApiSyntheticChecksOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiSyntheticChecksOriginOrId Receive a specific synthetic check by its origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/synthetic-checks/{originOrId} (the `GetApiSyntheticChecksOriginOrId` operationId).
 	GetApiSyntheticChecksOriginOrId(ctx context.Context, originOrId string, params *GetApiSyntheticChecksOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiSyntheticChecksOriginOrIdWithBody Update or insert a specific synthetic check by its origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36889,6 +37149,8 @@ type ClientInterface interface {
 	PutApiSyntheticChecksOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiSyntheticChecksOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiSyntheticChecksOriginOrId Update or insert a specific synthetic check by its origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -36931,7 +37193,7 @@ type ClientInterface interface {
 	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Corresponds with DELETE /api/teams/{originOrId} (the `DeleteApiTeamsOriginOrId` operationId).
-	DeleteApiTeamsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteApiTeamsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiTeamsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiTeamsOriginOrId Receive a specific team by its origin or id
 	//
@@ -36951,7 +37213,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
-	PutApiTeamsOriginOrIdWithBody(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiTeamsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiTeamsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiTeamsOriginOrId Update or insert a specific team by its origin or id
 	//
@@ -36964,7 +37226,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
-	PutApiTeamsOriginOrId(ctx context.Context, originOrId string, body PutApiTeamsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiTeamsOriginOrId(ctx context.Context, originOrId string, params *PutApiTeamsOriginOrIdParams, body PutApiTeamsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiTeamsOriginOrIdDisplayWithBody Update a specific team display option
 	//
@@ -37233,7 +37495,9 @@ type ClientInterface interface {
 
 	// GetApiViews Receive a list of views
 	//
-	// Receive a list of your organization views.
+	// Receive a list of your organization views
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Corresponds with GET /api/views (the `GetApiViews` operationId).
 	GetApiViews(ctx context.Context, params *GetApiViewsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -37241,6 +37505,8 @@ type ClientInterface interface {
 	// PostApiViewsWithBody Create a view
 	//
 	// Create a view.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -37251,6 +37517,8 @@ type ClientInterface interface {
 	//
 	// Create a view.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/views (the `PostApiViews` operationId).
@@ -37258,15 +37526,21 @@ type ClientInterface interface {
 
 	// DeleteApiViewsOriginOrId Delete a specific view by origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with DELETE /api/views/{originOrId} (the `DeleteApiViewsOriginOrId` operationId).
 	DeleteApiViewsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiViewsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiViewsOriginOrId Receive a specific view by its origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Corresponds with GET /api/views/{originOrId} (the `GetApiViewsOriginOrId` operationId).
 	GetApiViewsOriginOrId(ctx context.Context, originOrId string, params *GetApiViewsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiViewsOriginOrIdWithBody Update or insert a specific view by its origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -37274,6 +37548,8 @@ type ClientInterface interface {
 	PutApiViewsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiViewsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutApiViewsOriginOrId Update or insert a specific view by its origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -37508,8 +37784,8 @@ func (c *generatedClient) PostApiAgent0CustomSkills(ctx context.Context, body Po
 // Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Corresponds with DELETE /api/agent0/custom-skills/{originOrId} (the `DeleteApiAgent0CustomSkillsOriginOrId` operationId).
-func (c *generatedClient) DeleteApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteApiAgent0CustomSkillsOriginOrIdRequest(c.Server, originOrId)
+func (c *generatedClient) DeleteApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiAgent0CustomSkillsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiAgent0CustomSkillsOriginOrIdRequest(c.Server, originOrId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -37544,8 +37820,8 @@ func (c *generatedClient) GetApiAgent0CustomSkillsOriginOrId(ctx context.Context
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
-func (c *generatedClient) PutApiAgent0CustomSkillsOriginOrIdWithBody(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiAgent0CustomSkillsOriginOrIdRequestWithBody(c.Server, originOrId, contentType, body)
+func (c *generatedClient) PutApiAgent0CustomSkillsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiAgent0CustomSkillsOriginOrIdRequestWithBody(c.Server, originOrId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -37565,8 +37841,8 @@ func (c *generatedClient) PutApiAgent0CustomSkillsOriginOrIdWithBody(ctx context
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
-func (c *generatedClient) PutApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiAgent0CustomSkillsOriginOrIdRequest(c.Server, originOrId, body)
+func (c *generatedClient) PutApiAgent0CustomSkillsOriginOrId(ctx context.Context, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiAgent0CustomSkillsOriginOrIdRequest(c.Server, originOrId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -37706,6 +37982,8 @@ func (c *generatedClient) PutApiAgenticWorkflowsOriginOrId(ctx context.Context, 
 
 // GetApiAlertingCheckRules Retrieve a list of check rule ids
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/alerting/check-rules (the `GetApiAlertingCheckRules` operationId).
 func (c *generatedClient) GetApiAlertingCheckRules(ctx context.Context, params *GetApiAlertingCheckRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiAlertingCheckRulesRequest(c.Server, params)
@@ -37720,6 +37998,8 @@ func (c *generatedClient) GetApiAlertingCheckRules(ctx context.Context, params *
 }
 
 // PostApiAlertingCheckRulesWithBody Create a new check rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -37737,6 +38017,8 @@ func (c *generatedClient) PostApiAlertingCheckRulesWithBody(ctx context.Context,
 }
 
 // PostApiAlertingCheckRules Create a new check rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -37774,6 +38056,8 @@ func (c *generatedClient) PostApiAlertingCheckRules(ctx context.Context, params 
 // for other endpoints) to accommodate batched payloads of up to 1000
 // rules per request.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/alerting/check-rules/bulk (the `PostApiAlertingCheckRulesBulk` operationId).
@@ -37810,6 +38094,8 @@ func (c *generatedClient) PostApiAlertingCheckRulesBulkWithBody(ctx context.Cont
 // for other endpoints) to accommodate batched payloads of up to 1000
 // rules per request.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/alerting/check-rules/bulk (the `PostApiAlertingCheckRulesBulk` operationId).
@@ -37827,6 +38113,8 @@ func (c *generatedClient) PostApiAlertingCheckRulesBulk(ctx context.Context, par
 
 // DeleteApiAlertingCheckRulesOriginOrId Delete a specific check rule (Prometheus alert rule) by origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with DELETE /api/alerting/check-rules/{originOrId} (the `DeleteApiAlertingCheckRulesOriginOrId` operationId).
 func (c *generatedClient) DeleteApiAlertingCheckRulesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiAlertingCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiAlertingCheckRulesOriginOrIdRequest(c.Server, originOrId, params)
@@ -37842,6 +38130,8 @@ func (c *generatedClient) DeleteApiAlertingCheckRulesOriginOrId(ctx context.Cont
 
 // GetApiAlertingCheckRulesOriginOrId Retrieve a specific check rule (Prometheus alert rule) by its origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/alerting/check-rules/{originOrId} (the `GetApiAlertingCheckRulesOriginOrId` operationId).
 func (c *generatedClient) GetApiAlertingCheckRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiAlertingCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiAlertingCheckRulesOriginOrIdRequest(c.Server, originOrId, params)
@@ -37856,6 +38146,8 @@ func (c *generatedClient) GetApiAlertingCheckRulesOriginOrId(ctx context.Context
 }
 
 // PutApiAlertingCheckRulesOriginOrIdWithBody Update or insert a specific check rule (Prometheus alert rule) by origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -37873,6 +38165,8 @@ func (c *generatedClient) PutApiAlertingCheckRulesOriginOrIdWithBody(ctx context
 }
 
 // PutApiAlertingCheckRulesOriginOrId Update or insert a specific check rule (Prometheus alert rule) by origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -38095,8 +38389,8 @@ func (c *generatedClient) GetApiAwsLogGroupInstrumentationPoliciesIntegrationId(
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/aws-log-group-instrumentation-policies/{integrationId} (the `PutApiAwsLogGroupInstrumentationPoliciesIntegrationId` operationId).
-func (c *generatedClient) PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBody(ctx context.Context, integrationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody(c.Server, integrationId, contentType, body)
+func (c *generatedClient) PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBody(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody(c.Server, integrationId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -38121,8 +38415,8 @@ func (c *generatedClient) PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdW
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/aws-log-group-instrumentation-policies/{integrationId} (the `PutApiAwsLogGroupInstrumentationPoliciesIntegrationId` operationId).
-func (c *generatedClient) PutApiAwsLogGroupInstrumentationPoliciesIntegrationId(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequest(c.Server, integrationId, body)
+func (c *generatedClient) PutApiAwsLogGroupInstrumentationPoliciesIntegrationId(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequest(c.Server, integrationId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -38143,8 +38437,8 @@ func (c *generatedClient) PutApiAwsLogGroupInstrumentationPoliciesIntegrationId(
 // Restricted to organization administrators and API tokens, like every integration write.
 //
 // Corresponds with DELETE /api/aws-metric-scrape-configs/{integrationId} (the `DeleteApiAwsMetricScrapeConfigsIntegrationId` operationId).
-func (c *generatedClient) DeleteApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteApiAwsMetricScrapeConfigsIntegrationIdRequest(c.Server, integrationId)
+func (c *generatedClient) DeleteApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, params *DeleteApiAwsMetricScrapeConfigsIntegrationIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiAwsMetricScrapeConfigsIntegrationIdRequest(c.Server, integrationId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -38211,8 +38505,8 @@ func (c *generatedClient) GetApiAwsMetricScrapeConfigsIntegrationId(ctx context.
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
-func (c *generatedClient) PutApiAwsMetricScrapeConfigsIntegrationIdWithBody(ctx context.Context, integrationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody(c.Server, integrationId, contentType, body)
+func (c *generatedClient) PutApiAwsMetricScrapeConfigsIntegrationIdWithBody(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody(c.Server, integrationId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -38252,8 +38546,8 @@ func (c *generatedClient) PutApiAwsMetricScrapeConfigsIntegrationIdWithBody(ctx 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
-func (c *generatedClient) PutApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiAwsMetricScrapeConfigsIntegrationIdRequest(c.Server, integrationId, body)
+func (c *generatedClient) PutApiAwsMetricScrapeConfigsIntegrationId(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiAwsMetricScrapeConfigsIntegrationIdRequest(c.Server, integrationId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -38367,6 +38661,8 @@ func (c *generatedClient) GetApiBillingUsage(ctx context.Context, params *GetApi
 //
 // Lists the check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
 func (c *generatedClient) GetApiCheckRules(ctx context.Context, params *GetApiCheckRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiCheckRulesRequest(c.Server, params)
@@ -38386,6 +38682,8 @@ func (c *generatedClient) GetApiCheckRules(ctx context.Context, params *GetApiCh
 // The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
 // `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
 // Check Detector annotations.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -38409,6 +38707,8 @@ func (c *generatedClient) PostApiCheckRulesWithBody(ctx context.Context, params 
 // `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
 // Check Detector annotations.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
@@ -38426,6 +38726,8 @@ func (c *generatedClient) PostApiCheckRules(ctx context.Context, params *PostApi
 
 // DeleteApiCheckRulesOriginOrId Delete a specific check rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with DELETE /api/check-rules/{originOrId} (the `DeleteApiCheckRulesOriginOrId` operationId).
 func (c *generatedClient) DeleteApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiCheckRulesOriginOrIdRequest(c.Server, originOrId, params)
@@ -38440,6 +38742,8 @@ func (c *generatedClient) DeleteApiCheckRulesOriginOrId(ctx context.Context, ori
 }
 
 // GetApiCheckRulesOriginOrId Retrieve the latest version of a specific check rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Corresponds with GET /api/check-rules/{originOrId} (the `GetApiCheckRulesOriginOrId` operationId).
 func (c *generatedClient) GetApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -38457,6 +38761,8 @@ func (c *generatedClient) GetApiCheckRulesOriginOrId(ctx context.Context, origin
 // PutApiCheckRulesOriginOrIdWithBody Update or insert a specific check rule
 //
 // Takes the same `PrometheusRule` as `POST /api/check-rules`.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -38476,6 +38782,8 @@ func (c *generatedClient) PutApiCheckRulesOriginOrIdWithBody(ctx context.Context
 // PutApiCheckRulesOriginOrId Update or insert a specific check rule
 //
 // Takes the same `PrometheusRule` as `POST /api/check-rules`.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -38902,7 +39210,9 @@ func (c *generatedClient) GetApiDarkplaneTestsTestIdResultsResultId(ctx context.
 
 // GetApiDashboards Receive a list of dashboards
 //
-// Receive a list of your organization dashboards.
+// # Receive a list of your organization dashboards
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Corresponds with GET /api/dashboards (the `GetApiDashboards` operationId).
 func (c *generatedClient) GetApiDashboards(ctx context.Context, params *GetApiDashboardsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -38920,6 +39230,8 @@ func (c *generatedClient) GetApiDashboards(ctx context.Context, params *GetApiDa
 // PostApiDashboardsWithBody Create a dashboard
 //
 // Create a dashboard.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -38940,6 +39252,8 @@ func (c *generatedClient) PostApiDashboardsWithBody(ctx context.Context, params 
 //
 // Create a dashboard.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/dashboards (the `PostApiDashboards` operationId).
@@ -38959,6 +39273,8 @@ func (c *generatedClient) PostApiDashboards(ctx context.Context, params *PostApi
 //
 // Delete a specific dashboard by its **origin** or **id**.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with DELETE /api/dashboards/{originOrId} (the `DeleteApiDashboardsOriginOrId` operationId).
 func (c *generatedClient) DeleteApiDashboardsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiDashboardsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiDashboardsOriginOrIdRequest(c.Server, originOrId, params)
@@ -38976,6 +39292,8 @@ func (c *generatedClient) DeleteApiDashboardsOriginOrId(ctx context.Context, ori
 //
 // Receive a specific dashboard by its **origin** or **id**.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/dashboards/{originOrId} (the `GetApiDashboardsOriginOrId` operationId).
 func (c *generatedClient) GetApiDashboardsOriginOrId(ctx context.Context, originOrId string, params *GetApiDashboardsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiDashboardsOriginOrIdRequest(c.Server, originOrId, params)
@@ -38992,6 +39310,8 @@ func (c *generatedClient) GetApiDashboardsOriginOrId(ctx context.Context, origin
 // PutApiDashboardsOriginOrIdWithBody Update or insert a specific dashboard by its origin or id
 //
 // Update or insert a specific dashboard by its **origin** or **id**. In case a dashboard with the given **origin** or **id** is found it will be updated. If there is no dashboard found a new dashboard will be created and the given `originOrId` is used as **origin**.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -39011,6 +39331,8 @@ func (c *generatedClient) PutApiDashboardsOriginOrIdWithBody(ctx context.Context
 // PutApiDashboardsOriginOrId Update or insert a specific dashboard by its origin or id
 //
 // Update or insert a specific dashboard by its **origin** or **id**. In case a dashboard with the given **origin** or **id** is found it will be updated. If there is no dashboard found a new dashboard will be created and the given `originOrId` is used as **origin**.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -39116,8 +39438,8 @@ func (c *generatedClient) PostApiDatasets(ctx context.Context, body PostApiDatas
 // origin under another slug returns `400`.
 //
 // Corresponds with DELETE /api/datasets/{originOrId} (the `DeleteApiDatasetsOriginOrId` operationId).
-func (c *generatedClient) DeleteApiDatasetsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteApiDatasetsOriginOrIdRequest(c.Server, originOrId)
+func (c *generatedClient) DeleteApiDatasetsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiDatasetsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiDatasetsOriginOrIdRequest(c.Server, originOrId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -39155,8 +39477,8 @@ func (c *generatedClient) GetApiDatasetsOriginOrId(ctx context.Context, originOr
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/datasets/{originOrId} (the `PutApiDatasetsOriginOrId` operationId).
-func (c *generatedClient) PutApiDatasetsOriginOrIdWithBody(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiDatasetsOriginOrIdRequestWithBody(c.Server, originOrId, contentType, body)
+func (c *generatedClient) PutApiDatasetsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiDatasetsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiDatasetsOriginOrIdRequestWithBody(c.Server, originOrId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -39179,8 +39501,8 @@ func (c *generatedClient) PutApiDatasetsOriginOrIdWithBody(ctx context.Context, 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/datasets/{originOrId} (the `PutApiDatasetsOriginOrId` operationId).
-func (c *generatedClient) PutApiDatasetsOriginOrId(ctx context.Context, originOrId string, body PutApiDatasetsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiDatasetsOriginOrIdRequest(c.Server, originOrId, body)
+func (c *generatedClient) PutApiDatasetsOriginOrId(ctx context.Context, originOrId string, params *PutApiDatasetsOriginOrIdParams, body PutApiDatasetsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiDatasetsOriginOrIdRequest(c.Server, originOrId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -39951,6 +40273,8 @@ func (c *generatedClient) PutApiMembersMemberIDRole(ctx context.Context, memberI
 //
 // Returns all notification channels configured for your organization as CRD-enveloped resources.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Corresponds with GET /api/notification-channels (the `GetApiNotificationChannels` operationId).
 func (c *generatedClient) GetApiNotificationChannels(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiNotificationChannelsRequest(c.Server)
@@ -40028,6 +40352,8 @@ func (c *generatedClient) DeleteApiNotificationChannelsOriginOrId(ctx context.Co
 // GetApiNotificationChannelsOriginOrId Get a specific notification channel
 //
 // Returns a specific notification channel identified by its UUID or origin.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Corresponds with GET /api/notification-channels/{originOrId} (the `GetApiNotificationChannelsOriginOrId` operationId).
 func (c *generatedClient) GetApiNotificationChannelsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -40578,6 +40904,8 @@ func (c *generatedClient) GetApiPrometheusApiV1StatusRuntimeinfo(ctx context.Con
 
 // GetApiRecordingRules Retrieve a list of recording rules
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/recording-rules (the `GetApiRecordingRules` operationId).
 func (c *generatedClient) GetApiRecordingRules(ctx context.Context, params *GetApiRecordingRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiRecordingRulesRequest(c.Server, params)
@@ -40592,6 +40920,8 @@ func (c *generatedClient) GetApiRecordingRules(ctx context.Context, params *GetA
 }
 
 // PostApiRecordingRulesWithBody Create a recording rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -40610,6 +40940,8 @@ func (c *generatedClient) PostApiRecordingRulesWithBody(ctx context.Context, par
 
 // PostApiRecordingRules Create a recording rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/recording-rules (the `PostApiRecordingRules` operationId).
@@ -40627,6 +40959,8 @@ func (c *generatedClient) PostApiRecordingRules(ctx context.Context, params *Pos
 
 // DeleteApiRecordingRulesOriginOrId Delete a specific recording rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with DELETE /api/recording-rules/{originOrId} (the `DeleteApiRecordingRulesOriginOrId` operationId).
 func (c *generatedClient) DeleteApiRecordingRulesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiRecordingRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiRecordingRulesOriginOrIdRequest(c.Server, originOrId, params)
@@ -40642,6 +40976,8 @@ func (c *generatedClient) DeleteApiRecordingRulesOriginOrId(ctx context.Context,
 
 // GetApiRecordingRulesOriginOrId Retrieve the latest version of a specific recording rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/recording-rules/{originOrId} (the `GetApiRecordingRulesOriginOrId` operationId).
 func (c *generatedClient) GetApiRecordingRulesOriginOrId(ctx context.Context, originOrId string, params *GetApiRecordingRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiRecordingRulesOriginOrIdRequest(c.Server, originOrId, params)
@@ -40656,6 +40992,8 @@ func (c *generatedClient) GetApiRecordingRulesOriginOrId(ctx context.Context, or
 }
 
 // PutApiRecordingRulesOriginOrIdWithBody Update a specific recording rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -40673,6 +41011,8 @@ func (c *generatedClient) PutApiRecordingRulesOriginOrIdWithBody(ctx context.Con
 }
 
 // PutApiRecordingRulesOriginOrId Update a specific recording rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -40828,6 +41168,8 @@ func (c *generatedClient) PutApiSamplingRulesOriginOrId(ctx context.Context, ori
 //
 // Returns one page of the Scheduled Silences of the dataset that are not deleted, newest first. A Scheduled Silence whose series ended stays in the list until it is deleted. `status` keeps only the Scheduled Silences in that state at the time of the request. `total` counts every match, and `hasMore` tells if a next page exists.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/scheduled-silences (the `GetApiScheduledSilences` operationId).
 func (c *generatedClient) GetApiScheduledSilences(ctx context.Context, params *GetApiScheduledSilencesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiScheduledSilencesRequest(c.Server, params)
@@ -40844,6 +41186,8 @@ func (c *generatedClient) GetApiScheduledSilences(ctx context.Context, params *G
 // PostApiScheduledSilencesWithBody Create a Scheduled Silence
 //
 // Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -40864,6 +41208,8 @@ func (c *generatedClient) PostApiScheduledSilencesWithBody(ctx context.Context, 
 //
 // Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
@@ -40882,6 +41228,8 @@ func (c *generatedClient) PostApiScheduledSilences(ctx context.Context, params *
 // PostApiScheduledSilencesPreviewWithBody Preview the occurrences of an unsaved schedule
 //
 // Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -40902,6 +41250,8 @@ func (c *generatedClient) PostApiScheduledSilencesPreviewWithBody(ctx context.Co
 //
 // Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
@@ -40918,6 +41268,8 @@ func (c *generatedClient) PostApiScheduledSilencesPreview(ctx context.Context, p
 }
 
 // DeleteApiScheduledSilencesOriginOrId Delete a Scheduled Silence
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Corresponds with DELETE /api/scheduled-silences/{originOrId} (the `DeleteApiScheduledSilencesOriginOrId` operationId).
 func (c *generatedClient) DeleteApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *DeleteApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -40936,6 +41288,8 @@ func (c *generatedClient) DeleteApiScheduledSilencesOriginOrId(ctx context.Conte
 //
 // A deleted Scheduled Silence returns 200 with the `dash0.com/deleted-at` annotation until it is purged.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/scheduled-silences/{originOrId} (the `GetApiScheduledSilencesOriginOrId` operationId).
 func (c *generatedClient) GetApiScheduledSilencesOriginOrId(ctx context.Context, originOrId string, params *GetApiScheduledSilencesOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiScheduledSilencesOriginOrIdRequest(c.Server, originOrId, params)
@@ -40952,6 +41306,8 @@ func (c *generatedClient) GetApiScheduledSilencesOriginOrId(ctx context.Context,
 // PutApiScheduledSilencesOriginOrIdWithBody Create or update a Scheduled Silence
 //
 // An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -40971,6 +41327,8 @@ func (c *generatedClient) PutApiScheduledSilencesOriginOrIdWithBody(ctx context.
 // PutApiScheduledSilencesOriginOrId Create or update a Scheduled Silence
 //
 // An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -41162,6 +41520,8 @@ func (c *generatedClient) PutApiSignalToMetricsOriginOrId(ctx context.Context, o
 
 // GetApiSlos Retrieve a list of SLOs
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/slos (the `GetApiSlos` operationId).
 func (c *generatedClient) GetApiSlos(ctx context.Context, params *GetApiSlosParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiSlosRequest(c.Server, params)
@@ -41176,6 +41536,8 @@ func (c *generatedClient) GetApiSlos(ctx context.Context, params *GetApiSlosPara
 }
 
 // PostApiSlosWithBody Create an SLO
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -41194,6 +41556,8 @@ func (c *generatedClient) PostApiSlosWithBody(ctx context.Context, params *PostA
 
 // PostApiSlos Create an SLO
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/slos (the `PostApiSlos` operationId).
@@ -41211,6 +41575,8 @@ func (c *generatedClient) PostApiSlos(ctx context.Context, params *PostApiSlosPa
 
 // DeleteApiSlosOriginOrId Delete a specific SLO
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with DELETE /api/slos/{originOrId} (the `DeleteApiSlosOriginOrId` operationId).
 func (c *generatedClient) DeleteApiSlosOriginOrId(ctx context.Context, originOrId string, params *DeleteApiSlosOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiSlosOriginOrIdRequest(c.Server, originOrId, params)
@@ -41226,6 +41592,8 @@ func (c *generatedClient) DeleteApiSlosOriginOrId(ctx context.Context, originOrI
 
 // GetApiSlosOriginOrId Retrieve the latest version of a specific SLO
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/slos/{originOrId} (the `GetApiSlosOriginOrId` operationId).
 func (c *generatedClient) GetApiSlosOriginOrId(ctx context.Context, originOrId string, params *GetApiSlosOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiSlosOriginOrIdRequest(c.Server, originOrId, params)
@@ -41240,6 +41608,8 @@ func (c *generatedClient) GetApiSlosOriginOrId(ctx context.Context, originOrId s
 }
 
 // PutApiSlosOriginOrIdWithBody Update a specific SLO
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -41257,6 +41627,8 @@ func (c *generatedClient) PutApiSlosOriginOrIdWithBody(ctx context.Context, orig
 }
 
 // PutApiSlosOriginOrId Update a specific SLO
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -41282,6 +41654,8 @@ func (c *generatedClient) PutApiSlosOriginOrId(ctx context.Context, originOrId s
 // The SLO records a new series from this point on, so the budget reported right after a reset
 // covers only the elapsed part of the time window and widens as the window fills up again.
 // Data recorded by the previous series is kept.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Corresponds with POST /api/slos/{originOrId}/reset (the `PostApiSlosOriginOrIdReset` operationId).
 func (c *generatedClient) PostApiSlosOriginOrIdReset(ctx context.Context, originOrId string, params *PostApiSlosOriginOrIdResetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41579,7 +41953,9 @@ func (c *generatedClient) PostApiSql(ctx context.Context, body PostApiSqlJSONReq
 
 // GetApiSyntheticChecks Receive a list of synthetic checks
 //
-// Receive a list of your organization synthetic checks.
+// # Receive a list of your organization synthetic checks
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Corresponds with GET /api/synthetic-checks (the `GetApiSyntheticChecks` operationId).
 func (c *generatedClient) GetApiSyntheticChecks(ctx context.Context, params *GetApiSyntheticChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41597,6 +41973,8 @@ func (c *generatedClient) GetApiSyntheticChecks(ctx context.Context, params *Get
 // PostApiSyntheticChecksWithBody Create a synthetic check
 //
 // Create a synthetic check.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -41616,6 +41994,8 @@ func (c *generatedClient) PostApiSyntheticChecksWithBody(ctx context.Context, pa
 // PostApiSyntheticChecks Create a synthetic check
 //
 // Create a synthetic check.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -41648,6 +42028,8 @@ func (c *generatedClient) PostApiSyntheticChecks(ctx context.Context, params *Po
 // Private locations carry `health`, derived from the workers currently connected to them.
 // `health.status` is `unknown` when Dash0 cannot determine the connection state; that is
 // distinct from `offline`, which reports that no worker is connected.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Corresponds with GET /api/synthetic-checks/locations (the `GetApiSyntheticChecksLocations` operationId).
 func (c *generatedClient) GetApiSyntheticChecksLocations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -41716,6 +42098,8 @@ func (c *generatedClient) PostApiSyntheticChecksTest(ctx context.Context, body P
 
 // DeleteApiSyntheticChecksOriginOrId Delete a specific synthetic check by origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with DELETE /api/synthetic-checks/{originOrId} (the `DeleteApiSyntheticChecksOriginOrId` operationId).
 func (c *generatedClient) DeleteApiSyntheticChecksOriginOrId(ctx context.Context, originOrId string, params *DeleteApiSyntheticChecksOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiSyntheticChecksOriginOrIdRequest(c.Server, originOrId, params)
@@ -41731,6 +42115,8 @@ func (c *generatedClient) DeleteApiSyntheticChecksOriginOrId(ctx context.Context
 
 // GetApiSyntheticChecksOriginOrId Receive a specific synthetic check by its origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/synthetic-checks/{originOrId} (the `GetApiSyntheticChecksOriginOrId` operationId).
 func (c *generatedClient) GetApiSyntheticChecksOriginOrId(ctx context.Context, originOrId string, params *GetApiSyntheticChecksOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiSyntheticChecksOriginOrIdRequest(c.Server, originOrId, params)
@@ -41745,6 +42131,8 @@ func (c *generatedClient) GetApiSyntheticChecksOriginOrId(ctx context.Context, o
 }
 
 // PutApiSyntheticChecksOriginOrIdWithBody Update or insert a specific synthetic check by its origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -41762,6 +42150,8 @@ func (c *generatedClient) PutApiSyntheticChecksOriginOrIdWithBody(ctx context.Co
 }
 
 // PutApiSyntheticChecksOriginOrId Update or insert a specific synthetic check by its origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -41844,8 +42234,8 @@ func (c *generatedClient) PostApiTeams(ctx context.Context, body PostApiTeamsJSO
 // Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Corresponds with DELETE /api/teams/{originOrId} (the `DeleteApiTeamsOriginOrId` operationId).
-func (c *generatedClient) DeleteApiTeamsOriginOrId(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteApiTeamsOriginOrIdRequest(c.Server, originOrId)
+func (c *generatedClient) DeleteApiTeamsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiTeamsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiTeamsOriginOrIdRequest(c.Server, originOrId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -41884,8 +42274,8 @@ func (c *generatedClient) GetApiTeamsOriginOrId(ctx context.Context, originOrId 
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
-func (c *generatedClient) PutApiTeamsOriginOrIdWithBody(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiTeamsOriginOrIdRequestWithBody(c.Server, originOrId, contentType, body)
+func (c *generatedClient) PutApiTeamsOriginOrIdWithBody(ctx context.Context, originOrId string, params *PutApiTeamsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiTeamsOriginOrIdRequestWithBody(c.Server, originOrId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -41907,8 +42297,8 @@ func (c *generatedClient) PutApiTeamsOriginOrIdWithBody(ctx context.Context, ori
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
-func (c *generatedClient) PutApiTeamsOriginOrId(ctx context.Context, originOrId string, body PutApiTeamsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiTeamsOriginOrIdRequest(c.Server, originOrId, body)
+func (c *generatedClient) PutApiTeamsOriginOrId(ctx context.Context, originOrId string, params *PutApiTeamsOriginOrIdParams, body PutApiTeamsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiTeamsOriginOrIdRequest(c.Server, originOrId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -42436,7 +42826,9 @@ func (c *generatedClient) PostApiTraceIds(ctx context.Context, body PostApiTrace
 
 // GetApiViews Receive a list of views
 //
-// Receive a list of your organization views.
+// # Receive a list of your organization views
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Corresponds with GET /api/views (the `GetApiViews` operationId).
 func (c *generatedClient) GetApiViews(ctx context.Context, params *GetApiViewsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -42454,6 +42846,8 @@ func (c *generatedClient) GetApiViews(ctx context.Context, params *GetApiViewsPa
 // PostApiViewsWithBody Create a view
 //
 // Create a view.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -42474,6 +42868,8 @@ func (c *generatedClient) PostApiViewsWithBody(ctx context.Context, params *Post
 //
 // Create a view.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/views (the `PostApiViews` operationId).
@@ -42491,6 +42887,8 @@ func (c *generatedClient) PostApiViews(ctx context.Context, params *PostApiViews
 
 // DeleteApiViewsOriginOrId Delete a specific view by origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with DELETE /api/views/{originOrId} (the `DeleteApiViewsOriginOrId` operationId).
 func (c *generatedClient) DeleteApiViewsOriginOrId(ctx context.Context, originOrId string, params *DeleteApiViewsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiViewsOriginOrIdRequest(c.Server, originOrId, params)
@@ -42506,6 +42904,8 @@ func (c *generatedClient) DeleteApiViewsOriginOrId(ctx context.Context, originOr
 
 // GetApiViewsOriginOrId Receive a specific view by its origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Corresponds with GET /api/views/{originOrId} (the `GetApiViewsOriginOrId` operationId).
 func (c *generatedClient) GetApiViewsOriginOrId(ctx context.Context, originOrId string, params *GetApiViewsOriginOrIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiViewsOriginOrIdRequest(c.Server, originOrId, params)
@@ -42520,6 +42920,8 @@ func (c *generatedClient) GetApiViewsOriginOrId(ctx context.Context, originOrId 
 }
 
 // PutApiViewsOriginOrIdWithBody Update or insert a specific view by its origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type.
 //
@@ -42537,6 +42939,8 @@ func (c *generatedClient) PutApiViewsOriginOrIdWithBody(ctx context.Context, ori
 }
 
 // PutApiViewsOriginOrId Update or insert a specific view by its origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -42939,7 +43343,7 @@ func NewPostApiAgent0CustomSkillsRequestWithBody(server string, contentType stri
 }
 
 // NewDeleteApiAgent0CustomSkillsOriginOrIdRequest constructs an http.Request for the DeleteApiAgent0CustomSkillsOriginOrId method
-func NewDeleteApiAgent0CustomSkillsOriginOrIdRequest(server string, originOrId string) (*http.Request, error) {
+func NewDeleteApiAgent0CustomSkillsOriginOrIdRequest(server string, originOrId string, params *DeleteApiAgent0CustomSkillsOriginOrIdParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -42962,6 +43366,33 @@ func NewDeleteApiAgent0CustomSkillsOriginOrIdRequest(server string, originOrId s
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -43007,18 +43438,18 @@ func NewGetApiAgent0CustomSkillsOriginOrIdRequest(server string, originOrId stri
 }
 
 // NewPutApiAgent0CustomSkillsOriginOrIdRequest calls the generic PutApiAgent0CustomSkillsOriginOrId builder with application/json body
-func NewPutApiAgent0CustomSkillsOriginOrIdRequest(server string, originOrId string, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody) (*http.Request, error) {
+func NewPutApiAgent0CustomSkillsOriginOrIdRequest(server string, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutApiAgent0CustomSkillsOriginOrIdRequestWithBody(server, originOrId, "application/json", bodyReader)
+	return NewPutApiAgent0CustomSkillsOriginOrIdRequestWithBody(server, originOrId, params, "application/json", bodyReader)
 }
 
 // NewPutApiAgent0CustomSkillsOriginOrIdRequestWithBody constructs an http.Request for the PutApiAgent0CustomSkillsOriginOrId method, with any body, and a specified content type
-func NewPutApiAgent0CustomSkillsOriginOrIdRequestWithBody(server string, originOrId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutApiAgent0CustomSkillsOriginOrIdRequestWithBody(server string, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -43041,6 +43472,33 @@ func NewPutApiAgent0CustomSkillsOriginOrIdRequestWithBody(server string, originO
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -44047,6 +44505,18 @@ func NewDeleteApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequest(server s
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -44096,18 +44566,18 @@ func NewGetApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequest(server stri
 }
 
 // NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequest calls the generic PutApiAwsLogGroupInstrumentationPoliciesIntegrationId builder with application/json body
-func NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequest(server string, integrationId openapi_types.UUID, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody) (*http.Request, error) {
+func NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequest(server string, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody(server, integrationId, "application/json", bodyReader)
+	return NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody(server, integrationId, params, "application/json", bodyReader)
 }
 
 // NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody constructs an http.Request for the PutApiAwsLogGroupInstrumentationPoliciesIntegrationId method, with any body, and a specified content type
-func NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody(server string, integrationId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody(server string, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -44132,6 +44602,33 @@ func NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody(ser
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
@@ -44143,7 +44640,7 @@ func NewPutApiAwsLogGroupInstrumentationPoliciesIntegrationIdRequestWithBody(ser
 }
 
 // NewDeleteApiAwsMetricScrapeConfigsIntegrationIdRequest constructs an http.Request for the DeleteApiAwsMetricScrapeConfigsIntegrationId method
-func NewDeleteApiAwsMetricScrapeConfigsIntegrationIdRequest(server string, integrationId openapi_types.UUID) (*http.Request, error) {
+func NewDeleteApiAwsMetricScrapeConfigsIntegrationIdRequest(server string, integrationId openapi_types.UUID, params *DeleteApiAwsMetricScrapeConfigsIntegrationIdParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -44166,6 +44663,33 @@ func NewDeleteApiAwsMetricScrapeConfigsIntegrationIdRequest(server string, integ
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -44211,18 +44735,18 @@ func NewGetApiAwsMetricScrapeConfigsIntegrationIdRequest(server string, integrat
 }
 
 // NewPutApiAwsMetricScrapeConfigsIntegrationIdRequest calls the generic PutApiAwsMetricScrapeConfigsIntegrationId builder with application/json body
-func NewPutApiAwsMetricScrapeConfigsIntegrationIdRequest(server string, integrationId openapi_types.UUID, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody) (*http.Request, error) {
+func NewPutApiAwsMetricScrapeConfigsIntegrationIdRequest(server string, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody(server, integrationId, "application/json", bodyReader)
+	return NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody(server, integrationId, params, "application/json", bodyReader)
 }
 
 // NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody constructs an http.Request for the PutApiAwsMetricScrapeConfigsIntegrationId method, with any body, and a specified content type
-func NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody(server string, integrationId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody(server string, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -44245,6 +44769,33 @@ func NewPutApiAwsMetricScrapeConfigsIntegrationIdRequestWithBody(server string, 
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -45989,7 +46540,7 @@ func NewPostApiDatasetsRequestWithBody(server string, contentType string, body i
 }
 
 // NewDeleteApiDatasetsOriginOrIdRequest constructs an http.Request for the DeleteApiDatasetsOriginOrId method
-func NewDeleteApiDatasetsOriginOrIdRequest(server string, originOrId string) (*http.Request, error) {
+func NewDeleteApiDatasetsOriginOrIdRequest(server string, originOrId string, params *DeleteApiDatasetsOriginOrIdParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -46012,6 +46563,33 @@ func NewDeleteApiDatasetsOriginOrIdRequest(server string, originOrId string) (*h
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -46057,18 +46635,18 @@ func NewGetApiDatasetsOriginOrIdRequest(server string, originOrId string) (*http
 }
 
 // NewPutApiDatasetsOriginOrIdRequest calls the generic PutApiDatasetsOriginOrId builder with application/json body
-func NewPutApiDatasetsOriginOrIdRequest(server string, originOrId string, body PutApiDatasetsOriginOrIdJSONRequestBody) (*http.Request, error) {
+func NewPutApiDatasetsOriginOrIdRequest(server string, originOrId string, params *PutApiDatasetsOriginOrIdParams, body PutApiDatasetsOriginOrIdJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutApiDatasetsOriginOrIdRequestWithBody(server, originOrId, "application/json", bodyReader)
+	return NewPutApiDatasetsOriginOrIdRequestWithBody(server, originOrId, params, "application/json", bodyReader)
 }
 
 // NewPutApiDatasetsOriginOrIdRequestWithBody constructs an http.Request for the PutApiDatasetsOriginOrId method, with any body, and a specified content type
-func NewPutApiDatasetsOriginOrIdRequestWithBody(server string, originOrId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutApiDatasetsOriginOrIdRequestWithBody(server string, originOrId string, params *PutApiDatasetsOriginOrIdParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -46091,6 +46669,33 @@ func NewPutApiDatasetsOriginOrIdRequestWithBody(server string, originOrId string
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -46325,6 +46930,18 @@ func NewDeleteApiGenerativeAiEvaluationsOriginOrIdRequest(server string, originO
 
 		}
 
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -46449,6 +47066,18 @@ func NewPutApiGenerativeAiEvaluationsOriginOrIdRequestWithBody(server string, or
 		if params.Dataset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset", *params.Dataset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -51453,7 +52082,7 @@ func NewPostApiTeamsRequestWithBody(server string, contentType string, body io.R
 }
 
 // NewDeleteApiTeamsOriginOrIdRequest constructs an http.Request for the DeleteApiTeamsOriginOrId method
-func NewDeleteApiTeamsOriginOrIdRequest(server string, originOrId string) (*http.Request, error) {
+func NewDeleteApiTeamsOriginOrIdRequest(server string, originOrId string, params *DeleteApiTeamsOriginOrIdParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51476,6 +52105,33 @@ func NewDeleteApiTeamsOriginOrIdRequest(server string, originOrId string) (*http
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -51521,18 +52177,18 @@ func NewGetApiTeamsOriginOrIdRequest(server string, originOrId string) (*http.Re
 }
 
 // NewPutApiTeamsOriginOrIdRequest calls the generic PutApiTeamsOriginOrId builder with application/json body
-func NewPutApiTeamsOriginOrIdRequest(server string, originOrId string, body PutApiTeamsOriginOrIdJSONRequestBody) (*http.Request, error) {
+func NewPutApiTeamsOriginOrIdRequest(server string, originOrId string, params *PutApiTeamsOriginOrIdParams, body PutApiTeamsOriginOrIdJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutApiTeamsOriginOrIdRequestWithBody(server, originOrId, "application/json", bodyReader)
+	return NewPutApiTeamsOriginOrIdRequestWithBody(server, originOrId, params, "application/json", bodyReader)
 }
 
 // NewPutApiTeamsOriginOrIdRequestWithBody constructs an http.Request for the PutApiTeamsOriginOrId method, with any body, and a specified content type
-func NewPutApiTeamsOriginOrIdRequestWithBody(server string, originOrId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutApiTeamsOriginOrIdRequestWithBody(server string, originOrId string, params *PutApiTeamsOriginOrIdParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51555,6 +52211,33 @@ func NewPutApiTeamsOriginOrIdRequestWithBody(server string, originOrId string, c
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dryRun", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -53253,7 +53936,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/agent0/custom-skills/{originOrId} (the `DeleteApiAgent0CustomSkillsOriginOrId` operationId).
-	DeleteApiAgent0CustomSkillsOriginOrIdWithResponse(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*DeleteApiAgent0CustomSkillsOriginOrIdResponse, error)
+	DeleteApiAgent0CustomSkillsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiAgent0CustomSkillsOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiAgent0CustomSkillsOriginOrIdResponse, error)
 
 	// GetApiAgent0CustomSkillsOriginOrIdWithResponse Retrieve an Agent0 custom skill
 	//
@@ -53271,7 +53954,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
-	PutApiAgent0CustomSkillsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAgent0CustomSkillsOriginOrIdResponse, error)
+	PutApiAgent0CustomSkillsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAgent0CustomSkillsOriginOrIdResponse, error)
 
 	// PutApiAgent0CustomSkillsOriginOrIdWithResponse Update or insert an Agent0 custom skill
 	//
@@ -53282,7 +53965,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
-	PutApiAgent0CustomSkillsOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAgent0CustomSkillsOriginOrIdResponse, error)
+	PutApiAgent0CustomSkillsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAgent0CustomSkillsOriginOrIdResponse, error)
 
 	// GetApiAgenticWorkflowsWithResponse List all automations for the organization
 	//
@@ -53349,6 +54032,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiAlertingCheckRulesWithResponse Retrieve a list of check rule ids
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/alerting/check-rules (the `GetApiAlertingCheckRules` operationId).
@@ -53356,12 +54041,16 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiAlertingCheckRulesWithBodyWithResponse Create a new check rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/alerting/check-rules (the `PostApiAlertingCheckRules` operationId).
 	PostApiAlertingCheckRulesWithBodyWithResponse(ctx context.Context, params *PostApiAlertingCheckRulesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiAlertingCheckRulesResponse, error)
 
 	// PostApiAlertingCheckRulesWithResponse Create a new check rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53389,6 +54078,8 @@ type ClientWithResponsesInterface interface {
 	// for other endpoints) to accommodate batched payloads of up to 1000
 	// rules per request.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/alerting/check-rules/bulk (the `PostApiAlertingCheckRulesBulk` operationId).
@@ -53415,12 +54106,16 @@ type ClientWithResponsesInterface interface {
 	// for other endpoints) to accommodate batched payloads of up to 1000
 	// rules per request.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/alerting/check-rules/bulk (the `PostApiAlertingCheckRulesBulk` operationId).
 	PostApiAlertingCheckRulesBulkWithResponse(ctx context.Context, params *PostApiAlertingCheckRulesBulkParams, body PostApiAlertingCheckRulesBulkJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiAlertingCheckRulesBulkResponse, error)
 
 	// DeleteApiAlertingCheckRulesOriginOrIdWithResponse Delete a specific check rule (Prometheus alert rule) by origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -53429,6 +54124,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiAlertingCheckRulesOriginOrIdWithResponse Retrieve a specific check rule (Prometheus alert rule) by its origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/alerting/check-rules/{originOrId} (the `GetApiAlertingCheckRulesOriginOrId` operationId).
@@ -53436,12 +54133,16 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiAlertingCheckRulesOriginOrIdWithBodyWithResponse Update or insert a specific check rule (Prometheus alert rule) by origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/alerting/check-rules/{originOrId} (the `PutApiAlertingCheckRulesOriginOrId` operationId).
 	PutApiAlertingCheckRulesOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiAlertingCheckRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAlertingCheckRulesOriginOrIdResponse, error)
 
 	// PutApiAlertingCheckRulesOriginOrIdWithResponse Update or insert a specific check rule (Prometheus alert rule) by origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53574,7 +54275,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/aws-log-group-instrumentation-policies/{integrationId} (the `PutApiAwsLogGroupInstrumentationPoliciesIntegrationId` operationId).
-	PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBodyWithResponse(ctx context.Context, integrationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdResponse, error)
+	PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBodyWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdResponse, error)
 
 	// PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse Replace an AWS log-group instrumentation policy
 	//
@@ -53590,7 +54291,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/aws-log-group-instrumentation-policies/{integrationId} (the `PutApiAwsLogGroupInstrumentationPoliciesIntegrationId` operationId).
-	PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdResponse, error)
+	PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdResponse, error)
 
 	// DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse Clear the CloudWatch metric scrape config of an AWS integration
 	//
@@ -53604,7 +54305,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/aws-metric-scrape-configs/{integrationId} (the `DeleteApiAwsMetricScrapeConfigsIntegrationId` operationId).
-	DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteApiAwsMetricScrapeConfigsIntegrationIdResponse, error)
+	DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *DeleteApiAwsMetricScrapeConfigsIntegrationIdParams, reqEditors ...RequestEditorFn) (*DeleteApiAwsMetricScrapeConfigsIntegrationIdResponse, error)
 
 	// GetApiAwsMetricScrapeConfigsIntegrationIdWithResponse Get the CloudWatch metric scrape config of an AWS integration
 	//
@@ -53654,7 +54355,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
-	PutApiAwsMetricScrapeConfigsIntegrationIdWithBodyWithResponse(ctx context.Context, integrationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error)
+	PutApiAwsMetricScrapeConfigsIntegrationIdWithBodyWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error)
 
 	// PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse Replace the CloudWatch metric scrape config of an AWS integration
 	//
@@ -53685,7 +54386,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
-	PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error)
+	PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error)
 
 	// GetApiBillingForecastWithResponse Project the usage and cost of the organization's Dash0 bill for a full billing cycle
 	//
@@ -53766,6 +54467,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Lists the check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
@@ -53777,6 +54480,8 @@ type ClientWithResponsesInterface interface {
 	// The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
 	// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
 	// Check Detector annotations.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53790,6 +54495,8 @@ type ClientWithResponsesInterface interface {
 	// `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
 	// Check Detector annotations.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
@@ -53797,12 +54504,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiCheckRulesOriginOrIdWithResponse Delete a specific check rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/check-rules/{originOrId} (the `DeleteApiCheckRulesOriginOrId` operationId).
 	DeleteApiCheckRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiCheckRulesOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiCheckRulesOriginOrIdResponse, error)
 
 	// GetApiCheckRulesOriginOrIdWithResponse Retrieve the latest version of a specific check rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -53813,6 +54524,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Takes the same `PrometheusRule` as `POST /api/check-rules`.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
@@ -53821,6 +54534,8 @@ type ClientWithResponsesInterface interface {
 	// PutApiCheckRulesOriginOrIdWithResponse Update or insert a specific check rule
 	//
 	// Takes the same `PrometheusRule` as `POST /api/check-rules`.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54069,7 +54784,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiDashboardsWithResponse Receive a list of dashboards
 	//
-	// Receive a list of your organization dashboards.
+	// Receive a list of your organization dashboards
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -54080,6 +54797,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a dashboard.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/dashboards (the `PostApiDashboards` operationId).
@@ -54088,6 +54807,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiDashboardsWithResponse Create a dashboard
 	//
 	// Create a dashboard.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54098,6 +54819,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Delete a specific dashboard by its **origin** or **id**.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/dashboards/{originOrId} (the `DeleteApiDashboardsOriginOrId` operationId).
@@ -54106,6 +54829,8 @@ type ClientWithResponsesInterface interface {
 	// GetApiDashboardsOriginOrIdWithResponse Receive a specific dashboard by its origin or id
 	//
 	// Receive a specific dashboard by its **origin** or **id**.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -54116,6 +54841,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update or insert a specific dashboard by its **origin** or **id**. In case a dashboard with the given **origin** or **id** is found it will be updated. If there is no dashboard found a new dashboard will be created and the given `originOrId` is used as **origin**.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/dashboards/{originOrId} (the `PutApiDashboardsOriginOrId` operationId).
@@ -54124,6 +54851,8 @@ type ClientWithResponsesInterface interface {
 	// PutApiDashboardsOriginOrIdWithResponse Update or insert a specific dashboard by its origin or id
 	//
 	// Update or insert a specific dashboard by its **origin** or **id**. In case a dashboard with the given **origin** or **id** is found it will be updated. If there is no dashboard found a new dashboard will be created and the given `originOrId` is used as **origin**.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54193,7 +54922,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/datasets/{originOrId} (the `DeleteApiDatasetsOriginOrId` operationId).
-	DeleteApiDatasetsOriginOrIdWithResponse(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*DeleteApiDatasetsOriginOrIdResponse, error)
+	DeleteApiDatasetsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiDatasetsOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiDatasetsOriginOrIdResponse, error)
 
 	// GetApiDatasetsOriginOrIdWithResponse Retrieve a specific dataset
 	//
@@ -54214,7 +54943,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/datasets/{originOrId} (the `PutApiDatasetsOriginOrId` operationId).
-	PutApiDatasetsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiDatasetsOriginOrIdResponse, error)
+	PutApiDatasetsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiDatasetsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiDatasetsOriginOrIdResponse, error)
 
 	// PutApiDatasetsOriginOrIdWithResponse Update a specific dataset
 	//
@@ -54228,7 +54957,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/datasets/{originOrId} (the `PutApiDatasetsOriginOrId` operationId).
-	PutApiDatasetsOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiDatasetsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiDatasetsOriginOrIdResponse, error)
+	PutApiDatasetsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiDatasetsOriginOrIdParams, body PutApiDatasetsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiDatasetsOriginOrIdResponse, error)
 
 	// GetApiEdgeSettingsWithResponse Retrieve settings for the organization identified by the provided Dash0 auth token
 	//
@@ -54686,6 +55415,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns all notification channels configured for your organization as CRD-enveloped resources.
 	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/notification-channels (the `GetApiNotificationChannels` operationId).
@@ -54727,6 +55458,8 @@ type ClientWithResponsesInterface interface {
 	// GetApiNotificationChannelsOriginOrIdWithResponse Get a specific notification channel
 	//
 	// Returns a specific notification channel identified by its UUID or origin.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -54967,12 +55700,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiRecordingRulesWithResponse Retrieve a list of recording rules
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/recording-rules (the `GetApiRecordingRules` operationId).
 	GetApiRecordingRulesWithResponse(ctx context.Context, params *GetApiRecordingRulesParams, reqEditors ...RequestEditorFn) (*GetApiRecordingRulesResponse, error)
 
 	// PostApiRecordingRulesWithBodyWithResponse Create a recording rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54981,12 +55718,16 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiRecordingRulesWithResponse Create a recording rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/recording-rules (the `PostApiRecordingRules` operationId).
 	PostApiRecordingRulesWithResponse(ctx context.Context, params *PostApiRecordingRulesParams, body PostApiRecordingRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiRecordingRulesResponse, error)
 
 	// DeleteApiRecordingRulesOriginOrIdWithResponse Delete a specific recording rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -54995,6 +55736,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiRecordingRulesOriginOrIdWithResponse Retrieve the latest version of a specific recording rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/recording-rules/{originOrId} (the `GetApiRecordingRulesOriginOrId` operationId).
@@ -55002,12 +55745,16 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiRecordingRulesOriginOrIdWithBodyWithResponse Update a specific recording rule
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/recording-rules/{originOrId} (the `PutApiRecordingRulesOriginOrId` operationId).
 	PutApiRecordingRulesOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiRecordingRulesOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiRecordingRulesOriginOrIdResponse, error)
 
 	// PutApiRecordingRulesOriginOrIdWithResponse Update a specific recording rule
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55089,6 +55836,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns one page of the Scheduled Silences of the dataset that are not deleted, newest first. A Scheduled Silence whose series ended stays in the list until it is deleted. `status` keeps only the Scheduled Silences in that state at the time of the request. `total` counts every match, and `hasMore` tells if a next page exists.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/scheduled-silences (the `GetApiScheduledSilences` operationId).
@@ -55097,6 +55846,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiScheduledSilencesWithBodyWithResponse Create a Scheduled Silence
 	//
 	// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55107,6 +55858,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
@@ -55115,6 +55868,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiScheduledSilencesPreviewWithBodyWithResponse Preview the occurrences of an unsaved schedule
 	//
 	// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55125,12 +55880,16 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
 	PostApiScheduledSilencesPreviewWithResponse(ctx context.Context, params *PostApiScheduledSilencesPreviewParams, body PostApiScheduledSilencesPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiScheduledSilencesPreviewResponse, error)
 
 	// DeleteApiScheduledSilencesOriginOrIdWithResponse Delete a Scheduled Silence
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55141,6 +55900,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// A deleted Scheduled Silence returns 200 with the `dash0.com/deleted-at` annotation until it is purged.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/scheduled-silences/{originOrId} (the `GetApiScheduledSilencesOriginOrId` operationId).
@@ -55150,6 +55911,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
@@ -55158,6 +55921,8 @@ type ClientWithResponsesInterface interface {
 	// PutApiScheduledSilencesOriginOrIdWithResponse Create or update a Scheduled Silence
 	//
 	// An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55255,12 +56020,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiSlosWithResponse Retrieve a list of SLOs
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/slos (the `GetApiSlos` operationId).
 	GetApiSlosWithResponse(ctx context.Context, params *GetApiSlosParams, reqEditors ...RequestEditorFn) (*GetApiSlosResponse, error)
 
 	// PostApiSlosWithBodyWithResponse Create an SLO
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55269,12 +56038,16 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiSlosWithResponse Create an SLO
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/slos (the `PostApiSlos` operationId).
 	PostApiSlosWithResponse(ctx context.Context, params *PostApiSlosParams, body PostApiSlosJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiSlosResponse, error)
 
 	// DeleteApiSlosOriginOrIdWithResponse Delete a specific SLO
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55283,6 +56056,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiSlosOriginOrIdWithResponse Retrieve the latest version of a specific SLO
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/slos/{originOrId} (the `GetApiSlosOriginOrId` operationId).
@@ -55290,12 +56065,16 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiSlosOriginOrIdWithBodyWithResponse Update a specific SLO
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/slos/{originOrId} (the `PutApiSlosOriginOrId` operationId).
 	PutApiSlosOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiSlosOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiSlosOriginOrIdResponse, error)
 
 	// PutApiSlosOriginOrIdWithResponse Update a specific SLO
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55311,6 +56090,8 @@ type ClientWithResponsesInterface interface {
 	// The SLO records a new series from this point on, so the budget reported right after a reset
 	// covers only the elapsed part of the time window and widens as the window fills up again.
 	// Data recorded by the previous series is kept.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55476,7 +56257,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiSyntheticChecksWithResponse Receive a list of synthetic checks
 	//
-	// Receive a list of your organization synthetic checks.
+	// Receive a list of your organization synthetic checks
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55487,6 +56270,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a synthetic check.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/synthetic-checks (the `PostApiSyntheticChecks` operationId).
@@ -55495,6 +56280,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiSyntheticChecksWithResponse Create a synthetic check
 	//
 	// Create a synthetic check.
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55517,6 +56304,8 @@ type ClientWithResponsesInterface interface {
 	// Private locations carry `health`, derived from the workers currently connected to them.
 	// `health.status` is `unknown` when Dash0 cannot determine the connection state; that is
 	// distinct from `offline`, which reports that no worker is connected.
+	//
+	// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55557,12 +56346,16 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiSyntheticChecksOriginOrIdWithResponse Delete a specific synthetic check by origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/synthetic-checks/{originOrId} (the `DeleteApiSyntheticChecksOriginOrId` operationId).
 	DeleteApiSyntheticChecksOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiSyntheticChecksOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiSyntheticChecksOriginOrIdResponse, error)
 
 	// GetApiSyntheticChecksOriginOrIdWithResponse Receive a specific synthetic check by its origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55571,12 +56364,16 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiSyntheticChecksOriginOrIdWithBodyWithResponse Update or insert a specific synthetic check by its origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/synthetic-checks/{originOrId} (the `PutApiSyntheticChecksOriginOrId` operationId).
 	PutApiSyntheticChecksOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiSyntheticChecksOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiSyntheticChecksOriginOrIdResponse, error)
 
 	// PutApiSyntheticChecksOriginOrIdWithResponse Update or insert a specific synthetic check by its origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55623,7 +56420,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/teams/{originOrId} (the `DeleteApiTeamsOriginOrId` operationId).
-	DeleteApiTeamsOriginOrIdWithResponse(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*DeleteApiTeamsOriginOrIdResponse, error)
+	DeleteApiTeamsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiTeamsOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiTeamsOriginOrIdResponse, error)
 
 	// GetApiTeamsOriginOrIdWithResponse Receive a specific team by its origin or id
 	//
@@ -55645,7 +56442,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
-	PutApiTeamsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiTeamsOriginOrIdResponse, error)
+	PutApiTeamsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiTeamsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiTeamsOriginOrIdResponse, error)
 
 	// PutApiTeamsOriginOrIdWithResponse Update or insert a specific team by its origin or id
 	//
@@ -55658,7 +56455,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
-	PutApiTeamsOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiTeamsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiTeamsOriginOrIdResponse, error)
+	PutApiTeamsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiTeamsOriginOrIdParams, body PutApiTeamsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiTeamsOriginOrIdResponse, error)
 
 	// PutApiTeamsOriginOrIdDisplayWithBodyWithResponse Update a specific team display option
 	//
@@ -55941,7 +56738,9 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiViewsWithResponse Receive a list of views
 	//
-	// Receive a list of your organization views.
+	// Receive a list of your organization views
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55952,6 +56751,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a view.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/views (the `PostApiViews` operationId).
@@ -55961,12 +56762,16 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a view.
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/views (the `PostApiViews` operationId).
 	PostApiViewsWithResponse(ctx context.Context, params *PostApiViewsParams, body PostApiViewsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiViewsResponse, error)
 
 	// DeleteApiViewsOriginOrIdWithResponse Delete a specific view by origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55975,6 +56780,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiViewsOriginOrIdWithResponse Receive a specific view by its origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/views/{originOrId} (the `GetApiViewsOriginOrId` operationId).
@@ -55982,12 +56789,16 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiViewsOriginOrIdWithBodyWithResponse Update or insert a specific view by its origin or id
 	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/views/{originOrId} (the `PutApiViewsOriginOrId` operationId).
 	PutApiViewsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiViewsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiViewsOriginOrIdResponse, error)
 
 	// PutApiViewsOriginOrIdWithResponse Update or insert a specific view by its origin or id
+	//
+	// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -64921,8 +65732,8 @@ func (c *ClientWithResponses) PostApiAgent0CustomSkillsWithResponse(ctx context.
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/agent0/custom-skills/{originOrId} (the `DeleteApiAgent0CustomSkillsOriginOrId` operationId).
-func (c *ClientWithResponses) DeleteApiAgent0CustomSkillsOriginOrIdWithResponse(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*DeleteApiAgent0CustomSkillsOriginOrIdResponse, error) {
-	rsp, err := c.DeleteApiAgent0CustomSkillsOriginOrId(ctx, originOrId, reqEditors...)
+func (c *ClientWithResponses) DeleteApiAgent0CustomSkillsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiAgent0CustomSkillsOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiAgent0CustomSkillsOriginOrIdResponse, error) {
+	rsp, err := c.DeleteApiAgent0CustomSkillsOriginOrId(ctx, originOrId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -64951,8 +65762,8 @@ func (c *ClientWithResponses) GetApiAgent0CustomSkillsOriginOrIdWithResponse(ctx
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
-func (c *ClientWithResponses) PutApiAgent0CustomSkillsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAgent0CustomSkillsOriginOrIdResponse, error) {
-	rsp, err := c.PutApiAgent0CustomSkillsOriginOrIdWithBody(ctx, originOrId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutApiAgent0CustomSkillsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAgent0CustomSkillsOriginOrIdResponse, error) {
+	rsp, err := c.PutApiAgent0CustomSkillsOriginOrIdWithBody(ctx, originOrId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -64968,8 +65779,8 @@ func (c *ClientWithResponses) PutApiAgent0CustomSkillsOriginOrIdWithBodyWithResp
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/agent0/custom-skills/{originOrId} (the `PutApiAgent0CustomSkillsOriginOrId` operationId).
-func (c *ClientWithResponses) PutApiAgent0CustomSkillsOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAgent0CustomSkillsOriginOrIdResponse, error) {
-	rsp, err := c.PutApiAgent0CustomSkillsOriginOrId(ctx, originOrId, body, reqEditors...)
+func (c *ClientWithResponses) PutApiAgent0CustomSkillsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiAgent0CustomSkillsOriginOrIdParams, body PutApiAgent0CustomSkillsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAgent0CustomSkillsOriginOrIdResponse, error) {
+	rsp, err := c.PutApiAgent0CustomSkillsOriginOrId(ctx, originOrId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -65083,6 +65894,8 @@ func (c *ClientWithResponses) PutApiAgenticWorkflowsOriginOrIdWithResponse(ctx c
 
 // GetApiAlertingCheckRulesWithResponse Retrieve a list of check rule ids
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/alerting/check-rules (the `GetApiAlertingCheckRules` operationId).
@@ -65096,6 +65909,8 @@ func (c *ClientWithResponses) GetApiAlertingCheckRulesWithResponse(ctx context.C
 
 // PostApiAlertingCheckRulesWithBodyWithResponse Create a new check rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/alerting/check-rules (the `PostApiAlertingCheckRules` operationId).
@@ -65108,6 +65923,8 @@ func (c *ClientWithResponses) PostApiAlertingCheckRulesWithBodyWithResponse(ctx 
 }
 
 // PostApiAlertingCheckRulesWithResponse Create a new check rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65141,6 +65958,8 @@ func (c *ClientWithResponses) PostApiAlertingCheckRulesWithResponse(ctx context.
 // for other endpoints) to accommodate batched payloads of up to 1000
 // rules per request.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/alerting/check-rules/bulk (the `PostApiAlertingCheckRulesBulk` operationId).
@@ -65173,6 +65992,8 @@ func (c *ClientWithResponses) PostApiAlertingCheckRulesBulkWithBodyWithResponse(
 // for other endpoints) to accommodate batched payloads of up to 1000
 // rules per request.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/alerting/check-rules/bulk (the `PostApiAlertingCheckRulesBulk` operationId).
@@ -65185,6 +66006,8 @@ func (c *ClientWithResponses) PostApiAlertingCheckRulesBulkWithResponse(ctx cont
 }
 
 // DeleteApiAlertingCheckRulesOriginOrIdWithResponse Delete a specific check rule (Prometheus alert rule) by origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65199,6 +66022,8 @@ func (c *ClientWithResponses) DeleteApiAlertingCheckRulesOriginOrIdWithResponse(
 
 // GetApiAlertingCheckRulesOriginOrIdWithResponse Retrieve a specific check rule (Prometheus alert rule) by its origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/alerting/check-rules/{originOrId} (the `GetApiAlertingCheckRulesOriginOrId` operationId).
@@ -65212,6 +66037,8 @@ func (c *ClientWithResponses) GetApiAlertingCheckRulesOriginOrIdWithResponse(ctx
 
 // PutApiAlertingCheckRulesOriginOrIdWithBodyWithResponse Update or insert a specific check rule (Prometheus alert rule) by origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/alerting/check-rules/{originOrId} (the `PutApiAlertingCheckRulesOriginOrId` operationId).
@@ -65224,6 +66051,8 @@ func (c *ClientWithResponses) PutApiAlertingCheckRulesOriginOrIdWithBodyWithResp
 }
 
 // PutApiAlertingCheckRulesOriginOrIdWithResponse Update or insert a specific check rule (Prometheus alert rule) by origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65416,8 +66245,8 @@ func (c *ClientWithResponses) GetApiAwsLogGroupInstrumentationPoliciesIntegratio
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/aws-log-group-instrumentation-policies/{integrationId} (the `PutApiAwsLogGroupInstrumentationPoliciesIntegrationId` operationId).
-func (c *ClientWithResponses) PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBodyWithResponse(ctx context.Context, integrationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdResponse, error) {
-	rsp, err := c.PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBody(ctx, integrationId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBodyWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdResponse, error) {
+	rsp, err := c.PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithBody(ctx, integrationId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -65438,8 +66267,8 @@ func (c *ClientWithResponses) PutApiAwsLogGroupInstrumentationPoliciesIntegratio
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/aws-log-group-instrumentation-policies/{integrationId} (the `PutApiAwsLogGroupInstrumentationPoliciesIntegrationId` operationId).
-func (c *ClientWithResponses) PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdResponse, error) {
-	rsp, err := c.PutApiAwsLogGroupInstrumentationPoliciesIntegrationId(ctx, integrationId, body, reqEditors...)
+func (c *ClientWithResponses) PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams, body PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdResponse, error) {
+	rsp, err := c.PutApiAwsLogGroupInstrumentationPoliciesIntegrationId(ctx, integrationId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -65458,8 +66287,8 @@ func (c *ClientWithResponses) PutApiAwsLogGroupInstrumentationPoliciesIntegratio
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/aws-metric-scrape-configs/{integrationId} (the `DeleteApiAwsMetricScrapeConfigsIntegrationId` operationId).
-func (c *ClientWithResponses) DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteApiAwsMetricScrapeConfigsIntegrationIdResponse, error) {
-	rsp, err := c.DeleteApiAwsMetricScrapeConfigsIntegrationId(ctx, integrationId, reqEditors...)
+func (c *ClientWithResponses) DeleteApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *DeleteApiAwsMetricScrapeConfigsIntegrationIdParams, reqEditors ...RequestEditorFn) (*DeleteApiAwsMetricScrapeConfigsIntegrationIdResponse, error) {
+	rsp, err := c.DeleteApiAwsMetricScrapeConfigsIntegrationId(ctx, integrationId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -65520,8 +66349,8 @@ func (c *ClientWithResponses) GetApiAwsMetricScrapeConfigsIntegrationIdWithRespo
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
-func (c *ClientWithResponses) PutApiAwsMetricScrapeConfigsIntegrationIdWithBodyWithResponse(ctx context.Context, integrationId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error) {
-	rsp, err := c.PutApiAwsMetricScrapeConfigsIntegrationIdWithBody(ctx, integrationId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutApiAwsMetricScrapeConfigsIntegrationIdWithBodyWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error) {
+	rsp, err := c.PutApiAwsMetricScrapeConfigsIntegrationIdWithBody(ctx, integrationId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -65557,8 +66386,8 @@ func (c *ClientWithResponses) PutApiAwsMetricScrapeConfigsIntegrationIdWithBodyW
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/aws-metric-scrape-configs/{integrationId} (the `PutApiAwsMetricScrapeConfigsIntegrationId` operationId).
-func (c *ClientWithResponses) PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error) {
-	rsp, err := c.PutApiAwsMetricScrapeConfigsIntegrationId(ctx, integrationId, body, reqEditors...)
+func (c *ClientWithResponses) PutApiAwsMetricScrapeConfigsIntegrationIdWithResponse(ctx context.Context, integrationId openapi_types.UUID, params *PutApiAwsMetricScrapeConfigsIntegrationIdParams, body PutApiAwsMetricScrapeConfigsIntegrationIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiAwsMetricScrapeConfigsIntegrationIdResponse, error) {
+	rsp, err := c.PutApiAwsMetricScrapeConfigsIntegrationId(ctx, integrationId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -65662,6 +66491,8 @@ func (c *ClientWithResponses) GetApiBillingUsageWithResponse(ctx context.Context
 //
 // Lists the check rules in a dataset, with the same items as `GET /api/alerting/check-rules`.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/check-rules (the `GetApiCheckRules` operationId).
@@ -65679,6 +66510,8 @@ func (c *ClientWithResponses) GetApiCheckRulesWithResponse(ctx context.Context, 
 // The check rule is named `<group name> - <alert>`. Dash0 settings are annotations on the alerting rule:
 // `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
 // Check Detector annotations.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65698,6 +66531,8 @@ func (c *ClientWithResponses) PostApiCheckRulesWithBodyWithResponse(ctx context.
 // `dash0-threshold-critical`, `dash0-threshold-degraded`, `dash0-enabled`, `dash0.com/on-no-data` and the
 // Check Detector annotations.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/check-rules (the `PostApiCheckRules` operationId).
@@ -65711,6 +66546,8 @@ func (c *ClientWithResponses) PostApiCheckRulesWithResponse(ctx context.Context,
 
 // DeleteApiCheckRulesOriginOrIdWithResponse Delete a specific check rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/check-rules/{originOrId} (the `DeleteApiCheckRulesOriginOrId` operationId).
@@ -65723,6 +66560,8 @@ func (c *ClientWithResponses) DeleteApiCheckRulesOriginOrIdWithResponse(ctx cont
 }
 
 // GetApiCheckRulesOriginOrIdWithResponse Retrieve the latest version of a specific check rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65739,6 +66578,8 @@ func (c *ClientWithResponses) GetApiCheckRulesOriginOrIdWithResponse(ctx context
 //
 // Takes the same `PrometheusRule` as `POST /api/check-rules`.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
@@ -65753,6 +66594,8 @@ func (c *ClientWithResponses) PutApiCheckRulesOriginOrIdWithBodyWithResponse(ctx
 // PutApiCheckRulesOriginOrIdWithResponse Update or insert a specific check rule
 //
 // Takes the same `PrometheusRule` as `POST /api/check-rules`.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66121,7 +66964,9 @@ func (c *ClientWithResponses) GetApiDarkplaneTestsTestIdResultsResultIdWithRespo
 
 // GetApiDashboardsWithResponse Receive a list of dashboards
 //
-// Receive a list of your organization dashboards.
+// # Receive a list of your organization dashboards
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66138,6 +66983,8 @@ func (c *ClientWithResponses) GetApiDashboardsWithResponse(ctx context.Context, 
 //
 // Create a dashboard.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/dashboards (the `PostApiDashboards` operationId).
@@ -66152,6 +66999,8 @@ func (c *ClientWithResponses) PostApiDashboardsWithBodyWithResponse(ctx context.
 // PostApiDashboardsWithResponse Create a dashboard
 //
 // Create a dashboard.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66168,6 +67017,8 @@ func (c *ClientWithResponses) PostApiDashboardsWithResponse(ctx context.Context,
 //
 // Delete a specific dashboard by its **origin** or **id**.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/dashboards/{originOrId} (the `DeleteApiDashboardsOriginOrId` operationId).
@@ -66182,6 +67033,8 @@ func (c *ClientWithResponses) DeleteApiDashboardsOriginOrIdWithResponse(ctx cont
 // GetApiDashboardsOriginOrIdWithResponse Receive a specific dashboard by its origin or id
 //
 // Receive a specific dashboard by its **origin** or **id**.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66198,6 +67051,8 @@ func (c *ClientWithResponses) GetApiDashboardsOriginOrIdWithResponse(ctx context
 //
 // Update or insert a specific dashboard by its **origin** or **id**. In case a dashboard with the given **origin** or **id** is found it will be updated. If there is no dashboard found a new dashboard will be created and the given `originOrId` is used as **origin**.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/dashboards/{originOrId} (the `PutApiDashboardsOriginOrId` operationId).
@@ -66212,6 +67067,8 @@ func (c *ClientWithResponses) PutApiDashboardsOriginOrIdWithBodyWithResponse(ctx
 // PutApiDashboardsOriginOrIdWithResponse Update or insert a specific dashboard by its origin or id
 //
 // Update or insert a specific dashboard by its **origin** or **id**. In case a dashboard with the given **origin** or **id** is found it will be updated. If there is no dashboard found a new dashboard will be created and the given `originOrId` is used as **origin**.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66305,8 +67162,8 @@ func (c *ClientWithResponses) PostApiDatasetsWithResponse(ctx context.Context, b
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/datasets/{originOrId} (the `DeleteApiDatasetsOriginOrId` operationId).
-func (c *ClientWithResponses) DeleteApiDatasetsOriginOrIdWithResponse(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*DeleteApiDatasetsOriginOrIdResponse, error) {
-	rsp, err := c.DeleteApiDatasetsOriginOrId(ctx, originOrId, reqEditors...)
+func (c *ClientWithResponses) DeleteApiDatasetsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiDatasetsOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiDatasetsOriginOrIdResponse, error) {
+	rsp, err := c.DeleteApiDatasetsOriginOrId(ctx, originOrId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -66338,8 +67195,8 @@ func (c *ClientWithResponses) GetApiDatasetsOriginOrIdWithResponse(ctx context.C
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/datasets/{originOrId} (the `PutApiDatasetsOriginOrId` operationId).
-func (c *ClientWithResponses) PutApiDatasetsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiDatasetsOriginOrIdResponse, error) {
-	rsp, err := c.PutApiDatasetsOriginOrIdWithBody(ctx, originOrId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutApiDatasetsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiDatasetsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiDatasetsOriginOrIdResponse, error) {
+	rsp, err := c.PutApiDatasetsOriginOrIdWithBody(ctx, originOrId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -66358,8 +67215,8 @@ func (c *ClientWithResponses) PutApiDatasetsOriginOrIdWithBodyWithResponse(ctx c
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/datasets/{originOrId} (the `PutApiDatasetsOriginOrId` operationId).
-func (c *ClientWithResponses) PutApiDatasetsOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiDatasetsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiDatasetsOriginOrIdResponse, error) {
-	rsp, err := c.PutApiDatasetsOriginOrId(ctx, originOrId, body, reqEditors...)
+func (c *ClientWithResponses) PutApiDatasetsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiDatasetsOriginOrIdParams, body PutApiDatasetsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiDatasetsOriginOrIdResponse, error) {
+	rsp, err := c.PutApiDatasetsOriginOrId(ctx, originOrId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -67014,6 +67871,8 @@ func (c *ClientWithResponses) PutApiMembersMemberIDRoleWithResponse(ctx context.
 //
 // Returns all notification channels configured for your organization as CRD-enveloped resources.
 //
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/notification-channels (the `GetApiNotificationChannels` operationId).
@@ -67079,6 +67938,8 @@ func (c *ClientWithResponses) DeleteApiNotificationChannelsOriginOrIdWithRespons
 // GetApiNotificationChannelsOriginOrIdWithResponse Get a specific notification channel
 //
 // Returns a specific notification channel identified by its UUID or origin.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67517,6 +68378,8 @@ func (c *ClientWithResponses) GetApiPrometheusApiV1StatusRuntimeinfoWithResponse
 
 // GetApiRecordingRulesWithResponse Retrieve a list of recording rules
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/recording-rules (the `GetApiRecordingRules` operationId).
@@ -67529,6 +68392,8 @@ func (c *ClientWithResponses) GetApiRecordingRulesWithResponse(ctx context.Conte
 }
 
 // PostApiRecordingRulesWithBodyWithResponse Create a recording rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67543,6 +68408,8 @@ func (c *ClientWithResponses) PostApiRecordingRulesWithBodyWithResponse(ctx cont
 
 // PostApiRecordingRulesWithResponse Create a recording rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/recording-rules (the `PostApiRecordingRules` operationId).
@@ -67555,6 +68422,8 @@ func (c *ClientWithResponses) PostApiRecordingRulesWithResponse(ctx context.Cont
 }
 
 // DeleteApiRecordingRulesOriginOrIdWithResponse Delete a specific recording rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67569,6 +68438,8 @@ func (c *ClientWithResponses) DeleteApiRecordingRulesOriginOrIdWithResponse(ctx 
 
 // GetApiRecordingRulesOriginOrIdWithResponse Retrieve the latest version of a specific recording rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/recording-rules/{originOrId} (the `GetApiRecordingRulesOriginOrId` operationId).
@@ -67582,6 +68453,8 @@ func (c *ClientWithResponses) GetApiRecordingRulesOriginOrIdWithResponse(ctx con
 
 // PutApiRecordingRulesOriginOrIdWithBodyWithResponse Update a specific recording rule
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/recording-rules/{originOrId} (the `PutApiRecordingRulesOriginOrId` operationId).
@@ -67594,6 +68467,8 @@ func (c *ClientWithResponses) PutApiRecordingRulesOriginOrIdWithBodyWithResponse
 }
 
 // PutApiRecordingRulesOriginOrIdWithResponse Update a specific recording rule
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67723,6 +68598,8 @@ func (c *ClientWithResponses) PutApiSamplingRulesOriginOrIdWithResponse(ctx cont
 //
 // Returns one page of the Scheduled Silences of the dataset that are not deleted, newest first. A Scheduled Silence whose series ended stays in the list until it is deleted. `status` keeps only the Scheduled Silences in that state at the time of the request. `total` counts every match, and `hasMore` tells if a next page exists.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/scheduled-silences (the `GetApiScheduledSilences` operationId).
@@ -67737,6 +68614,8 @@ func (c *ClientWithResponses) GetApiScheduledSilencesWithResponse(ctx context.Co
 // PostApiScheduledSilencesWithBodyWithResponse Create a Scheduled Silence
 //
 // Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67753,6 +68632,8 @@ func (c *ClientWithResponses) PostApiScheduledSilencesWithBodyWithResponse(ctx c
 //
 // Creates a Scheduled Silence. A request that carries `dash0.com/id` is rejected. A create above the cap on live Scheduled Silences of an organization returns 409. A Scheduled Silence whose series ended does not count.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/scheduled-silences (the `PostApiScheduledSilences` operationId).
@@ -67767,6 +68648,8 @@ func (c *ClientWithResponses) PostApiScheduledSilencesWithResponse(ctx context.C
 // PostApiScheduledSilencesPreviewWithBodyWithResponse Preview the occurrences of an unsaved schedule
 //
 // Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67783,6 +68666,8 @@ func (c *ClientWithResponses) PostApiScheduledSilencesPreviewWithBodyWithRespons
 //
 // Returns the occurrences of a schedule that overlap a window from now, with skipped dates marked. The window is 30 days by default. The request writes nothing and needs the same permission as a read. It checks only the schedule rules, so a form can preview before it has a name, a reason or a filter.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/scheduled-silences/preview (the `PostApiScheduledSilencesPreview` operationId).
@@ -67795,6 +68680,8 @@ func (c *ClientWithResponses) PostApiScheduledSilencesPreviewWithResponse(ctx co
 }
 
 // DeleteApiScheduledSilencesOriginOrIdWithResponse Delete a Scheduled Silence
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67811,6 +68698,8 @@ func (c *ClientWithResponses) DeleteApiScheduledSilencesOriginOrIdWithResponse(c
 //
 // A deleted Scheduled Silence returns 200 with the `dash0.com/deleted-at` annotation until it is purged.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/scheduled-silences/{originOrId} (the `GetApiScheduledSilencesOriginOrId` operationId).
@@ -67826,6 +68715,8 @@ func (c *ClientWithResponses) GetApiScheduledSilencesOriginOrIdWithResponse(ctx 
 //
 // An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/scheduled-silences/{originOrId} (the `PutApiScheduledSilencesOriginOrId` operationId).
@@ -67840,6 +68731,8 @@ func (c *ClientWithResponses) PutApiScheduledSilencesOriginOrIdWithBodyWithRespo
 // PutApiScheduledSilencesOriginOrIdWithResponse Create or update a Scheduled Silence
 //
 // An unknown origin creates the Scheduled Silence. A deleted one is restored and updated. The `dash0.com/display-name` annotation, the filter, the schedule and the reason can change. `metadata.name`, the origin and the dataset cannot. A sent `dash0.com/version` must be the latest version. An unchanged request writes no version.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67997,6 +68890,8 @@ func (c *ClientWithResponses) PutApiSignalToMetricsOriginOrIdWithResponse(ctx co
 
 // GetApiSlosWithResponse Retrieve a list of SLOs
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/slos (the `GetApiSlos` operationId).
@@ -68009,6 +68904,8 @@ func (c *ClientWithResponses) GetApiSlosWithResponse(ctx context.Context, params
 }
 
 // PostApiSlosWithBodyWithResponse Create an SLO
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68023,6 +68920,8 @@ func (c *ClientWithResponses) PostApiSlosWithBodyWithResponse(ctx context.Contex
 
 // PostApiSlosWithResponse Create an SLO
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/slos (the `PostApiSlos` operationId).
@@ -68035,6 +68934,8 @@ func (c *ClientWithResponses) PostApiSlosWithResponse(ctx context.Context, param
 }
 
 // DeleteApiSlosOriginOrIdWithResponse Delete a specific SLO
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68049,6 +68950,8 @@ func (c *ClientWithResponses) DeleteApiSlosOriginOrIdWithResponse(ctx context.Co
 
 // GetApiSlosOriginOrIdWithResponse Retrieve the latest version of a specific SLO
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/slos/{originOrId} (the `GetApiSlosOriginOrId` operationId).
@@ -68062,6 +68965,8 @@ func (c *ClientWithResponses) GetApiSlosOriginOrIdWithResponse(ctx context.Conte
 
 // PutApiSlosOriginOrIdWithBodyWithResponse Update a specific SLO
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/slos/{originOrId} (the `PutApiSlosOriginOrId` operationId).
@@ -68074,6 +68979,8 @@ func (c *ClientWithResponses) PutApiSlosOriginOrIdWithBodyWithResponse(ctx conte
 }
 
 // PutApiSlosOriginOrIdWithResponse Update a specific SLO
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68095,6 +69002,8 @@ func (c *ClientWithResponses) PutApiSlosOriginOrIdWithResponse(ctx context.Conte
 // The SLO records a new series from this point on, so the budget reported right after a reset
 // covers only the elapsed part of the time window and widens as the window fills up again.
 // Data recorded by the previous series is kept.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68344,7 +69253,9 @@ func (c *ClientWithResponses) PostApiSqlWithResponse(ctx context.Context, body P
 
 // GetApiSyntheticChecksWithResponse Receive a list of synthetic checks
 //
-// Receive a list of your organization synthetic checks.
+// # Receive a list of your organization synthetic checks
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68361,6 +69272,8 @@ func (c *ClientWithResponses) GetApiSyntheticChecksWithResponse(ctx context.Cont
 //
 // Create a synthetic check.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/synthetic-checks (the `PostApiSyntheticChecks` operationId).
@@ -68375,6 +69288,8 @@ func (c *ClientWithResponses) PostApiSyntheticChecksWithBodyWithResponse(ctx con
 // PostApiSyntheticChecksWithResponse Create a synthetic check
 //
 // Create a synthetic check.
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68403,6 +69318,8 @@ func (c *ClientWithResponses) PostApiSyntheticChecksWithResponse(ctx context.Con
 // Private locations carry `health`, derived from the workers currently connected to them.
 // `health.status` is `unknown` when Dash0 cannot determine the connection state; that is
 // distinct from `offline`, which reports that no worker is connected.
+//
+// Resource level: organization. Changing organization-level resources requires an admin user or an auth token with no dataset restriction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68461,6 +69378,8 @@ func (c *ClientWithResponses) PostApiSyntheticChecksTestWithResponse(ctx context
 
 // DeleteApiSyntheticChecksOriginOrIdWithResponse Delete a specific synthetic check by origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/synthetic-checks/{originOrId} (the `DeleteApiSyntheticChecksOriginOrId` operationId).
@@ -68473,6 +69392,8 @@ func (c *ClientWithResponses) DeleteApiSyntheticChecksOriginOrIdWithResponse(ctx
 }
 
 // GetApiSyntheticChecksOriginOrIdWithResponse Receive a specific synthetic check by its origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68487,6 +69408,8 @@ func (c *ClientWithResponses) GetApiSyntheticChecksOriginOrIdWithResponse(ctx co
 
 // PutApiSyntheticChecksOriginOrIdWithBodyWithResponse Update or insert a specific synthetic check by its origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/synthetic-checks/{originOrId} (the `PutApiSyntheticChecksOriginOrId` operationId).
@@ -68499,6 +69422,8 @@ func (c *ClientWithResponses) PutApiSyntheticChecksOriginOrIdWithBodyWithRespons
 }
 
 // PutApiSyntheticChecksOriginOrIdWithResponse Update or insert a specific synthetic check by its origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68569,8 +69494,8 @@ func (c *ClientWithResponses) PostApiTeamsWithResponse(ctx context.Context, body
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/teams/{originOrId} (the `DeleteApiTeamsOriginOrId` operationId).
-func (c *ClientWithResponses) DeleteApiTeamsOriginOrIdWithResponse(ctx context.Context, originOrId string, reqEditors ...RequestEditorFn) (*DeleteApiTeamsOriginOrIdResponse, error) {
-	rsp, err := c.DeleteApiTeamsOriginOrId(ctx, originOrId, reqEditors...)
+func (c *ClientWithResponses) DeleteApiTeamsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *DeleteApiTeamsOriginOrIdParams, reqEditors ...RequestEditorFn) (*DeleteApiTeamsOriginOrIdResponse, error) {
+	rsp, err := c.DeleteApiTeamsOriginOrId(ctx, originOrId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -68603,8 +69528,8 @@ func (c *ClientWithResponses) GetApiTeamsOriginOrIdWithResponse(ctx context.Cont
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
-func (c *ClientWithResponses) PutApiTeamsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiTeamsOriginOrIdResponse, error) {
-	rsp, err := c.PutApiTeamsOriginOrIdWithBody(ctx, originOrId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutApiTeamsOriginOrIdWithBodyWithResponse(ctx context.Context, originOrId string, params *PutApiTeamsOriginOrIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiTeamsOriginOrIdResponse, error) {
+	rsp, err := c.PutApiTeamsOriginOrIdWithBody(ctx, originOrId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -68622,8 +69547,8 @@ func (c *ClientWithResponses) PutApiTeamsOriginOrIdWithBodyWithResponse(ctx cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/teams/{originOrId} (the `PutApiTeamsOriginOrId` operationId).
-func (c *ClientWithResponses) PutApiTeamsOriginOrIdWithResponse(ctx context.Context, originOrId string, body PutApiTeamsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiTeamsOriginOrIdResponse, error) {
-	rsp, err := c.PutApiTeamsOriginOrId(ctx, originOrId, body, reqEditors...)
+func (c *ClientWithResponses) PutApiTeamsOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiTeamsOriginOrIdParams, body PutApiTeamsOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiTeamsOriginOrIdResponse, error) {
+	rsp, err := c.PutApiTeamsOriginOrId(ctx, originOrId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -69061,7 +69986,9 @@ func (c *ClientWithResponses) PostApiTraceIdsWithResponse(ctx context.Context, b
 
 // GetApiViewsWithResponse Receive a list of views
 //
-// Receive a list of your organization views.
+// # Receive a list of your organization views
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69078,6 +70005,8 @@ func (c *ClientWithResponses) GetApiViewsWithResponse(ctx context.Context, param
 //
 // Create a view.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/views (the `PostApiViews` operationId).
@@ -69093,6 +70022,8 @@ func (c *ClientWithResponses) PostApiViewsWithBodyWithResponse(ctx context.Conte
 //
 // Create a view.
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/views (the `PostApiViews` operationId).
@@ -69105,6 +70036,8 @@ func (c *ClientWithResponses) PostApiViewsWithResponse(ctx context.Context, para
 }
 
 // DeleteApiViewsOriginOrIdWithResponse Delete a specific view by origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69119,6 +70052,8 @@ func (c *ClientWithResponses) DeleteApiViewsOriginOrIdWithResponse(ctx context.C
 
 // GetApiViewsOriginOrIdWithResponse Receive a specific view by its origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/views/{originOrId} (the `GetApiViewsOriginOrId` operationId).
@@ -69132,6 +70067,8 @@ func (c *ClientWithResponses) GetApiViewsOriginOrIdWithResponse(ctx context.Cont
 
 // PutApiViewsOriginOrIdWithBodyWithResponse Update or insert a specific view by its origin or id
 //
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/views/{originOrId} (the `PutApiViewsOriginOrId` operationId).
@@ -69144,6 +70081,8 @@ func (c *ClientWithResponses) PutApiViewsOriginOrIdWithBodyWithResponse(ctx cont
 }
 
 // PutApiViewsOriginOrIdWithResponse Update or insert a specific view by its origin or id
+//
+// Resource level: dataset. The operation acts on the dataset the request selects. A write that targets the whole organization instead, such as a platform variable with `spec.owner: organization`, still needs a token without dataset restrictions.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
