@@ -272,6 +272,26 @@ var typedConstRenames = map[string]map[string]string{
 	"TlsVersionSupportAssertionKind": {
 		"TlsVersionSupport": "TlsVersionSupportAssertionKindTlsVersionSupport",
 	},
+	// New enum constants prefixed only because another enum shares their value.
+	// Pinned so the names stay if the collision goes away before their first release.
+	"InstrumentationCandidateFoundTriggerDelivery": {
+		"Spawn": "InstrumentationCandidateFoundTriggerDeliverySpawn",
+	},
+	"InstrumentationCandidateMatchStrength": {
+		"Medium": "InstrumentationCandidateMatchStrengthMedium",
+		"Strong": "InstrumentationCandidateMatchStrengthStrong",
+		"Weak":   "InstrumentationCandidateMatchStrengthWeak",
+	},
+	"TlsProbeVersion": {
+		"V10": "TlsProbeVersionV10",
+		"V11": "TlsProbeVersionV11",
+		"V12": "TlsProbeVersionV12",
+		"V13": "TlsProbeVersionV13",
+	},
+	"TlsProtocolVersion": {
+		"V12": "TlsProtocolVersionV12",
+		"V13": "TlsProtocolVersionV13",
+	},
 	// New enums share these values, which prefixed the released bare names.
 	// Keep the released names.
 	"OrderingDirection": {
