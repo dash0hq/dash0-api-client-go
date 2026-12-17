@@ -47,7 +47,7 @@ func (c *client) UpdateAwsLogGroupInstrumentationPolicy(ctx context.Context, int
 	if err != nil {
 		return nil, err
 	}
-	resp, err := c.inner.PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx, id, withEmptyAwsLogGroupPolicyLists(policy))
+	resp, err := c.inner.PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx, id, &PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams{}, withEmptyAwsLogGroupPolicyLists(policy))
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update AWS log-group instrumentation policy failed: %w", err)
 	}

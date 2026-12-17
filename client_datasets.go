@@ -85,7 +85,7 @@ func (c *client) UpdateDataset(ctx context.Context, originOrID string, dataset *
 	if dataset == nil {
 		return nil, fmt.Errorf("dash0: update dataset requires a non-nil dataset")
 	}
-	resp, err := c.inner.PutApiDatasetsOriginOrIdWithResponse(ctx, originOrID, *dataset)
+	resp, err := c.inner.PutApiDatasetsOriginOrIdWithResponse(ctx, originOrID, &PutApiDatasetsOriginOrIdParams{}, *dataset)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update dataset failed: %w", err)
 	}
@@ -110,7 +110,7 @@ func (c *client) DeleteDataset(ctx context.Context, originOrID string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiDatasetsOriginOrIdWithResponse(ctx, originOrID)
+	resp, err := c.inner.DeleteApiDatasetsOriginOrIdWithResponse(ctx, originOrID, &DeleteApiDatasetsOriginOrIdParams{})
 	if err != nil {
 		return fmt.Errorf("dash0: delete dataset failed: %w", err)
 	}

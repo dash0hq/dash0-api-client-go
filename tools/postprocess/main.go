@@ -203,6 +203,95 @@ var typedConstRenames = map[string]map[string]string{
 	"RepositoryListOrder": {
 		"Status": "RepositoryListOrderStatus",
 	},
+	// Enum constants new in the TLS assertions regeneration with bare names.
+	// Pinned to prefixed names before their first release.
+	"AgenticWorkflowGitHubIdentity": {
+		"App":   "AgenticWorkflowGitHubIdentityApp",
+		"Owner": "AgenticWorkflowGitHubIdentityOwner",
+	},
+	"AuthTokenKind": {
+		"PublicToken": "AuthTokenKindPublicToken",
+		"SecretToken": "AuthTokenKindSecretToken",
+	},
+	"InstrumentationCandidateState": {
+		"RepositoryOnly": "InstrumentationCandidateStateRepositoryOnly",
+		"Untraced":       "InstrumentationCandidateStateUntraced",
+		"Unverified":     "InstrumentationCandidateStateUnverified",
+	},
+	"InstrumentationCandidateTriggerVariableName": {
+		"InstrumentationClassification": "InstrumentationCandidateTriggerVariableNameInstrumentationClassification",
+		"InstrumentationDataset":        "InstrumentationCandidateTriggerVariableNameInstrumentationDataset",
+		"InstrumentationDetectionRunId": "InstrumentationCandidateTriggerVariableNameInstrumentationDetectionRunId",
+		"InstrumentationFolder":         "InstrumentationCandidateTriggerVariableNameInstrumentationFolder",
+		"InstrumentationMatchStrength":  "InstrumentationCandidateTriggerVariableNameInstrumentationMatchStrength",
+		"InstrumentationNamespace":      "InstrumentationCandidateTriggerVariableNameInstrumentationNamespace",
+		"InstrumentationRepository":     "InstrumentationCandidateTriggerVariableNameInstrumentationRepository",
+		"InstrumentationState":          "InstrumentationCandidateTriggerVariableNameInstrumentationState",
+		"InstrumentationWorkloadKind":   "InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadKind",
+		"InstrumentationWorkloadName":   "InstrumentationCandidateTriggerVariableNameInstrumentationWorkloadName",
+	},
+	"SyntheticBrowserCheckWarningKind": {
+		"RouteHidesCors": "SyntheticBrowserCheckWarningKindRouteHidesCors",
+	},
+	"TlsCapabilityExpectation": {
+		"TlsAccepted": "TlsCapabilityExpectationTlsAccepted",
+		"TlsRejected": "TlsCapabilityExpectationTlsRejected",
+	},
+	"TlsCertificateIssuerAssertionKind": {
+		"TlsCertificateIssuer": "TlsCertificateIssuerAssertionKindTlsCertificateIssuer",
+	},
+	"TlsCertificateKeyAlgorithm": {
+		"Ecdsa":   "TlsCertificateKeyAlgorithmEcdsa",
+		"Ed25519": "TlsCertificateKeyAlgorithmEd25519",
+		"Rsa":     "TlsCertificateKeyAlgorithmRsa",
+	},
+	"TlsCertificateKeyAssertionKind": {
+		"TlsCertificateKey": "TlsCertificateKeyAssertionKindTlsCertificateKey",
+	},
+	"TlsCipherSuiteAssertionKind": {
+		"TlsCipherSuite": "TlsCipherSuiteAssertionKindTlsCipherSuite",
+	},
+	"TlsKeyExchangeGroupAssertionKind": {
+		"TlsKeyExchangeGroup": "TlsKeyExchangeGroupAssertionKindTlsKeyExchangeGroup",
+	},
+	"TlsKeyExchangeGroupName": {
+		"SecP256r1MLKEM768":  "TlsKeyExchangeGroupNameSecP256r1MLKEM768",
+		"SecP384r1MLKEM1024": "TlsKeyExchangeGroupNameSecP384r1MLKEM1024",
+		"Secp256r1":          "TlsKeyExchangeGroupNameSecp256r1",
+		"Secp384r1":          "TlsKeyExchangeGroupNameSecp384r1",
+		"Secp521r1":          "TlsKeyExchangeGroupNameSecp521r1",
+		"X25519":             "TlsKeyExchangeGroupNameX25519",
+		"X25519MLKEM768":     "TlsKeyExchangeGroupNameX25519MLKEM768",
+	},
+	"TlsKeyExchangeGroupSupportAssertionKind": {
+		"TlsKeyExchangeGroupSupport": "TlsKeyExchangeGroupSupportAssertionKindTlsKeyExchangeGroupSupport",
+	},
+	"TlsVersionAssertionKind": {
+		"TlsVersion": "TlsVersionAssertionKindTlsVersion",
+	},
+	"TlsVersionSupportAssertionKind": {
+		"TlsVersionSupport": "TlsVersionSupportAssertionKindTlsVersionSupport",
+	},
+	// New enum constants prefixed only because another enum shares their value.
+	// Pinned so the names stay if the collision goes away before their first release.
+	"InstrumentationCandidateFoundTriggerDelivery": {
+		"Spawn": "InstrumentationCandidateFoundTriggerDeliverySpawn",
+	},
+	"InstrumentationCandidateMatchStrength": {
+		"Medium": "InstrumentationCandidateMatchStrengthMedium",
+		"Strong": "InstrumentationCandidateMatchStrengthStrong",
+		"Weak":   "InstrumentationCandidateMatchStrengthWeak",
+	},
+	"TlsProbeVersion": {
+		"V10": "TlsProbeVersionV10",
+		"V11": "TlsProbeVersionV11",
+		"V12": "TlsProbeVersionV12",
+		"V13": "TlsProbeVersionV13",
+	},
+	"TlsProtocolVersion": {
+		"V12": "TlsProtocolVersionV12",
+		"V13": "TlsProtocolVersionV13",
+	},
 	// New enums share these values, which prefixed the released bare names.
 	// Keep the released names.
 	"OrderingDirection": {
