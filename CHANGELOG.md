@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.46.0
+
+
+### Features
+- add WithDryRun for a server-side dry run of asset updates and deletes (#111)
+
+  `dash0.WithDryRun(ctx)` has every supported update and delete run its server-side checks without storing anything. Other writes under it fail with `ErrDryRunNotSupported` without being sent.
+
 ## v1.45.0
 
 
