@@ -93,6 +93,7 @@ func (c *client) CreateGenerativeAiEvaluation(ctx context.Context, evaluation *G
 // When the dash0.com/version label is set, the server rejects the write if the evaluation changed since that version.
 // Without it, the write overwrites unconditionally.
 // The server rejects a change to metadata.name or to the judge's output kind.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateGenerativeAiEvaluation(ctx context.Context, originOrID string, evaluation *GenerativeAiEvaluationDefinition, dataset *string) (*GenerativeAiEvaluationDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -102,6 +103,7 @@ func (c *client) UpdateGenerativeAiEvaluation(ctx context.Context, originOrID st
 	}
 	params := &PutApiGenerativeAiEvaluationsOriginOrIdParams{
 		Dataset: dataset,
+		DryRun:  dryRunParam(ctx),
 	}
 	resp, err := c.inner.PutApiGenerativeAiEvaluationsOriginOrIdWithResponse(ctx, originOrID, params, *evaluation)
 	if err != nil {
@@ -118,12 +120,14 @@ func (c *client) UpdateGenerativeAiEvaluation(ctx context.Context, originOrID st
 
 // DeleteGenerativeAiEvaluation deletes a generative AI evaluation by origin or ID.
 // Deleting an evaluation that is already deleted returns a not-found error.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteGenerativeAiEvaluation(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiGenerativeAiEvaluationsOriginOrIdParams{
 		Dataset: dataset,
+		DryRun:  dryRunParam(ctx),
 	}
 	resp, err := c.inner.DeleteApiGenerativeAiEvaluationsOriginOrIdWithResponse(ctx, originOrID, params)
 	if err != nil {

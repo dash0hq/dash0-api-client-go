@@ -63,11 +63,12 @@ func (c *client) CreateNotificationChannel(ctx context.Context, channel *Notific
 }
 
 // UpdateNotificationChannel updates an existing notification channel.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateNotificationChannel(ctx context.Context, originOrID string, channel *NotificationChannelDefinition) (*NotificationChannelDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
 	}
-	resp, err := c.inner.PutApiNotificationChannelsOriginOrIdWithResponse(ctx, originOrID, &PutApiNotificationChannelsOriginOrIdParams{}, *channel)
+	resp, err := c.inner.PutApiNotificationChannelsOriginOrIdWithResponse(ctx, originOrID, &PutApiNotificationChannelsOriginOrIdParams{DryRun: dryRunParam(ctx)}, *channel)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update notification channel failed: %w", err)
 	}
@@ -78,11 +79,12 @@ func (c *client) UpdateNotificationChannel(ctx context.Context, originOrID strin
 }
 
 // DeleteNotificationChannel deletes a notification channel by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteNotificationChannel(ctx context.Context, originOrID string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
-	resp, err := c.inner.DeleteApiNotificationChannelsOriginOrIdWithResponse(ctx, originOrID, &DeleteApiNotificationChannelsOriginOrIdParams{})
+	resp, err := c.inner.DeleteApiNotificationChannelsOriginOrIdWithResponse(ctx, originOrID, &DeleteApiNotificationChannelsOriginOrIdParams{DryRun: dryRunParam(ctx)})
 	if err != nil {
 		return fmt.Errorf("dash0: delete notification channel failed: %w", err)
 	}

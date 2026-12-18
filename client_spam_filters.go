@@ -143,6 +143,7 @@ func (c *client) CreateSpamFilter(ctx context.Context, filter *SpamFilter, datas
 }
 
 // UpdateSpamFilter updates an existing spam filter.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateSpamFilter(ctx context.Context, originOrID string, filter *SpamFilter, dataset *string) (*SpamFilter, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -151,6 +152,7 @@ func (c *client) UpdateSpamFilter(ctx context.Context, originOrID string, filter
 		return nil, fmt.Errorf("dash0: update spam filter requires a non-nil filter")
 	}
 	params := &PutApiSpamFiltersOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	var reqBody SpamFilterResponse
@@ -266,6 +268,7 @@ func (c *client) CreateSpamFilterV1Alpha2(ctx context.Context, filter *SpamFilte
 // body in the v1alpha2 shape (spec.context as a scalar). The response is decoded
 // as v1alpha2; a response carrying a different apiVersion is reported as an
 // error.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateSpamFilterV1Alpha2(ctx context.Context, originOrID string, filter *SpamFilterV1Alpha2, dataset *string) (*SpamFilterV1Alpha2, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -274,6 +277,7 @@ func (c *client) UpdateSpamFilterV1Alpha2(ctx context.Context, originOrID string
 		return nil, fmt.Errorf("dash0: update spam filter requires a non-nil filter")
 	}
 	params := &PutApiSpamFiltersOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	var reqBody SpamFilterResponse
@@ -291,11 +295,13 @@ func (c *client) UpdateSpamFilterV1Alpha2(ctx context.Context, originOrID string
 }
 
 // DeleteSpamFilter deletes a spam filter by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteSpamFilter(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiSpamFiltersOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiSpamFiltersOriginOrIdWithResponse(ctx, originOrID, params)

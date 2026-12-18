@@ -72,11 +72,13 @@ func (c *client) CreateDashboard(ctx context.Context, dashboard *DashboardDefini
 }
 
 // UpdateDashboard updates an existing dashboard.
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateDashboard(ctx context.Context, originOrID string, dashboard *DashboardDefinition, dataset *string) (*DashboardDefinition, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
 	}
 	params := &PutApiDashboardsOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.PutApiDashboardsOriginOrIdWithResponse(ctx, originOrID, params, *dashboard)
@@ -90,11 +92,13 @@ func (c *client) UpdateDashboard(ctx context.Context, originOrID string, dashboa
 }
 
 // DeleteDashboard deletes a dashboard by origin or ID.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteDashboard(ctx context.Context, originOrID string, dataset *string) error {
 	if err := c.requireAPI(); err != nil {
 		return err
 	}
 	params := &DeleteApiDashboardsOriginOrIdParams{
+		DryRun:  dryRunParam(ctx),
 		Dataset: dataset,
 	}
 	resp, err := c.inner.DeleteApiDashboardsOriginOrIdWithResponse(ctx, originOrID, params)

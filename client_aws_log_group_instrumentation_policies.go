@@ -36,6 +36,7 @@ func (c *client) GetAwsLogGroupInstrumentationPolicy(ctx context.Context, integr
 // When the dash0.com/version label is set, the API rejects the write if the policy changed since that revision; check with [IsSupersededVersion].
 // Without the label, the write replaces whatever is stored.
 // Writing a dash0.com/origin that differs from the one stored on an existing policy returns a conflict [APIError].
+// Under [WithDryRun] it runs every check of the update and stores nothing.
 func (c *client) UpdateAwsLogGroupInstrumentationPolicy(ctx context.Context, integrationID string, policy *AwsLogGroupInstrumentationPolicy) (*AwsLogGroupInstrumentationPolicy, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -47,7 +48,7 @@ func (c *client) UpdateAwsLogGroupInstrumentationPolicy(ctx context.Context, int
 	if err != nil {
 		return nil, err
 	}
-	resp, err := c.inner.PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx, id, nil, withEmptyAwsLogGroupPolicyLists(policy))
+	resp, err := c.inner.PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx, id, &PutApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams{DryRun: dryRunParam(ctx)}, withEmptyAwsLogGroupPolicyLists(policy))
 	if err != nil {
 		return nil, fmt.Errorf("dash0: update AWS log-group instrumentation policy failed: %w", err)
 	}
@@ -70,6 +71,7 @@ func (c *client) UpdateAwsLogGroupInstrumentationPolicy(ctx context.Context, int
 // Read the policy, and if it is still deleted with the same disposition, repeat the delete with its current revision.
 // The client retries a server error once by default, and a repeated delete with the same disposition is accepted, so without expectedRevision that retry usually recovers on its own.
 // With expectedRevision, the retry instead fails with [IsSupersededVersion], because the saved deletion advanced the revision; read the policy to tell the two cases apart.
+// Under [WithDryRun] it runs every check of the delete and deletes nothing.
 func (c *client) DeleteAwsLogGroupInstrumentationPolicy(ctx context.Context, integrationID string, disposition AwsLogGroupPolicyDisposition, expectedRevision *int64) (*AwsLogGroupInstrumentationPolicy, error) {
 	if err := c.requireAPI(); err != nil {
 		return nil, err
@@ -81,7 +83,7 @@ func (c *client) DeleteAwsLogGroupInstrumentationPolicy(ctx context.Context, int
 	if err != nil {
 		return nil, err
 	}
-	params := &DeleteApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams{Disposition: disposition, ExpectedRevision: expectedRevision}
+	params := &DeleteApiAwsLogGroupInstrumentationPoliciesIntegrationIdParams{Disposition: disposition, DryRun: dryRunParam(ctx), ExpectedRevision: expectedRevision}
 	resp, err := c.inner.DeleteApiAwsLogGroupInstrumentationPoliciesIntegrationIdWithResponse(ctx, id, params)
 	if err != nil {
 		return nil, fmt.Errorf("dash0: delete AWS log-group instrumentation policy failed: %w", err)
