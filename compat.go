@@ -320,6 +320,45 @@ package dash0
 //
 // The generated PUT and DELETE calls of datasets, teams, Agent0 custom skills, AWS metric scrape configs and AWS log group instrumentation policies, such as [ClientWithResponses.PutApiDatasetsOriginOrIdWithResponse], take a params argument for the API's dryRun query parameter.
 // Pass nil to keep the old behavior. The methods of [Client], such as [Client.UpdateDataset], are unchanged.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// [Client.GetCheckRule], [Client.CreateCheckRule], [Client.UpdateCheckRule], and [Client.DeleteCheckRule] use /api/check-rules instead of /api/alerting/check-rules.
+// The new endpoint takes and returns a check rule as a monitoring.coreos.com/v1 PrometheusRule with exactly one group that holds exactly one alerting rule, the new [CheckRuleDefinition].
+// /api/alerting/check-rules is unchanged, so older client releases keep working.
+//
+// [Client.GetCheckRule], [Client.CreateCheckRule], and [Client.UpdateCheckRule] take and return *[CheckRuleDefinition] instead of *[PrometheusAlertRule].
+// [Client.ListCheckRules] and [Client.DeleteCheckRule] keep their signatures, and the list still uses /api/alerting/check-rules.
+// Custom [Client] implementations and wrappers must change the three signatures.
+// The dash0test.MockClient GetCheckRuleFunc, CreateCheckRuleFunc, and UpdateCheckRuleFunc fields change the same way.
+//
+// /api/check-rules also serves SQL check rules, which a [CheckRuleDefinition] cannot hold.
+// [Client.ListCheckRules] leaves them out, [Client.GetCheckRule] returns an error for one, and a create or update with the origin or ID of one returns a conflict error ([IsConflict]).
+// [Client.DeleteCheckRule] deletes a SQL check rule, where /api/alerting/check-rules returned a not-found error.
+//
+// The API reads a check rule's settings from the PrometheusRule itself.
+// The name is "<group name> - <alert>", or "<alert>" when both are the same; [GetCheckRuleName] returns it.
+// Thresholds, the enabled flag, and detectors are the [AnnotationThresholdCritical], [AnnotationThresholdDegraded], [AnnotationPrometheusRuleEnabled], and detector annotations on the alerting rule.
+// The API merges metadata.annotations into the rule's annotations, with the rule's keys winning, and returns the merged keys on the rule.
+// It stores the group name, metadata.name, and apiVersion, so a read returns them as written, but it returns durations in Go form, such as "5m0s" for "5m".
+// It rejects the dash0.com/enabled metadata annotation and a group's query_offset with 400.
+//
+// The check rule helpers take *[CheckRuleDefinition] and work on its metadata labels:
+// [GetCheckRuleID], [SetCheckRuleID], [SetCheckRuleIDIfAbsent], and [ClearCheckRuleID] use the dash0.com/id label, which holds the ID the server assigned,
+// and [GetCheckRuleDataset] and [SetCheckRuleDataset] use the dash0.com/dataset label.
+// A [PrometheusAlertRule]'s Id held the check rule's origin; a [CheckRuleDefinition] keeps the origin in its dash0.com/origin label, which GetOrigin returns.
+// [PrometheusAlertRuleApiListItem].Id still holds the origin of a check rule that has one.
+// [CheckRuleDefinition] UpsertKeys returns (true, true), so an upsert goes to the origin when there is one.
+//
+// [StripCheckRuleServerFields] removes the dash0.com/id, dash0.com/dataset, dash0.com/version, and dash0.com/source labels and the dash0.com/created-at, dash0.com/updated-at, and dash0.com/deleted-at annotations, and keeps dash0.com/origin, dash0.com/folder-path, and dash0.com/sharing.
+// Strip a check rule read from the API before creating it elsewhere: [Client.CreateCheckRule] returns 400 when the dash0.com/id label is set.
+// It still removes dash0.com/origin from the alerting rule's labels, which are Prometheus alert labels.
+//
+// [ConvertPrometheusAlertRuleToCheckRuleDefinition] converts a flat check rule, such as a CheckRule document older dash0-cli releases export, to a [CheckRuleDefinition].
+// yaml.ParseAsCheckRuleDefinitions parses a CheckRule or a PrometheusRule CRD into one [CheckRuleDefinition] per alerting rule.
+// The flat conversions are deprecated, because the API now does them: [ConvertPrometheusRuleToPrometheusAlertRule], yaml.UnmarshalPrometheusRule, yaml.MarshalPrometheusRule, and yaml.ParseAsPrometheusAlertRules.
+// Unmarshal a PrometheusRule document into a [CheckRuleDefinition] with yaml.Unmarshal, and marshal one with sigs.k8s.io/yaml.
+// [Client.ImportCheckRule] still takes a [PrometheusAlertRule].
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //

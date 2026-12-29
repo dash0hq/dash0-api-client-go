@@ -91,7 +91,15 @@ func TestLiveAPI(t *testing.T) {
 		})
 
 		for _, origin := range []string{checkOrigin, otherCheckOrigin} {
-			rule := &PrometheusAlertRule{Name: "IAC26LiveTest", Expression: "vector(0) > 1"}
+			rule := &CheckRuleDefinition{
+				ApiVersion: MonitoringCoreosComv1,
+				Kind:       PrometheusRuleKindPrometheusRule,
+				Metadata:   PrometheusRuleMetadata{Name: "iac-26-live-test"},
+				Spec: PrometheusRuleSpec{Groups: []PrometheusRuleGroup{{
+					Name:  "IAC26LiveTest",
+					Rules: []PrometheusRuleDefinition{{Alert: Ptr("IAC26LiveTest"), Expr: "vector(0) > 1"}},
+				}}},
+			}
 			if _, err := client.UpdateCheckRule(ctx, origin, rule, dataset); err != nil {
 				t.Fatalf("UpdateCheckRule(%s) as upsert failed: %v", origin, err)
 			}

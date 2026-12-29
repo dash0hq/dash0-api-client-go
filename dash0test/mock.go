@@ -38,9 +38,9 @@ type MockClient struct {
 
 	// Check Rules
 	ListCheckRulesFunc     func(ctx context.Context, dataset *string) ([]*dash0.PrometheusAlertRuleApiListItem, error)
-	GetCheckRuleFunc       func(ctx context.Context, originOrID string, dataset *string) (*dash0.PrometheusAlertRule, error)
-	CreateCheckRuleFunc    func(ctx context.Context, rule *dash0.PrometheusAlertRule, dataset *string) (*dash0.PrometheusAlertRule, error)
-	UpdateCheckRuleFunc    func(ctx context.Context, originOrID string, rule *dash0.PrometheusAlertRule, dataset *string) (*dash0.PrometheusAlertRule, error)
+	GetCheckRuleFunc       func(ctx context.Context, originOrID string, dataset *string) (*dash0.CheckRuleDefinition, error)
+	CreateCheckRuleFunc    func(ctx context.Context, rule *dash0.CheckRuleDefinition, dataset *string) (*dash0.CheckRuleDefinition, error)
+	UpdateCheckRuleFunc    func(ctx context.Context, originOrID string, rule *dash0.CheckRuleDefinition, dataset *string) (*dash0.CheckRuleDefinition, error)
 	DeleteCheckRuleFunc    func(ctx context.Context, originOrID string, dataset *string) error
 	ListCheckRulesIterFunc func(ctx context.Context, dataset *string) *dash0.Iter[dash0.PrometheusAlertRuleApiListItem]
 
@@ -279,21 +279,21 @@ func (m *MockClient) ListCheckRules(ctx context.Context, dataset *string, _ ...d
 	return nil, nil
 }
 
-func (m *MockClient) GetCheckRule(ctx context.Context, originOrID string, dataset *string) (*dash0.PrometheusAlertRule, error) {
+func (m *MockClient) GetCheckRule(ctx context.Context, originOrID string, dataset *string) (*dash0.CheckRuleDefinition, error) {
 	if m.GetCheckRuleFunc != nil {
 		return m.GetCheckRuleFunc(ctx, originOrID, dataset)
 	}
 	return nil, nil
 }
 
-func (m *MockClient) CreateCheckRule(ctx context.Context, rule *dash0.PrometheusAlertRule, dataset *string) (*dash0.PrometheusAlertRule, error) {
+func (m *MockClient) CreateCheckRule(ctx context.Context, rule *dash0.CheckRuleDefinition, dataset *string) (*dash0.CheckRuleDefinition, error) {
 	if m.CreateCheckRuleFunc != nil {
 		return m.CreateCheckRuleFunc(ctx, rule, dataset)
 	}
 	return nil, nil
 }
 
-func (m *MockClient) UpdateCheckRule(ctx context.Context, originOrID string, rule *dash0.PrometheusAlertRule, dataset *string) (*dash0.PrometheusAlertRule, error) {
+func (m *MockClient) UpdateCheckRule(ctx context.Context, originOrID string, rule *dash0.CheckRuleDefinition, dataset *string) (*dash0.CheckRuleDefinition, error) {
 	if m.UpdateCheckRuleFunc != nil {
 		return m.UpdateCheckRuleFunc(ctx, originOrID, rule, dataset)
 	}

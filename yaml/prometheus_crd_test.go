@@ -858,3 +858,87 @@ spec:
 		t.Errorf("labels = %v, want y: a", rule.Labels)
 	}
 }
+
+func TestParseAsCheckRuleDefinitions_PrometheusRule(t *testing.T) {
+	data := []byte(`apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: checkout
+  labels:
+    dash0.com/origin: checkout-rules
+  annotations:
+    team: payments
+spec:
+  groups:
+    - name: errors
+      interval: 2m
+      labels:
+        tier: web
+      rules:
+        - record: job:errors:rate5m
+          expr: rate(errors[5m])
+        - alert: HighErrorRate
+          expr: job:errors:rate5m > 10
+          for: 5m
+    - name: latency
+      rules:
+        - alert: SlowCheckout
+          expr: histogram_quantile(0.99, rate(latency_bucket[5m])) > 2
+          annotations:
+            dash0-threshold-critical: "2"
+`)
+	definitions, err := ParseAsCheckRuleDefinitions(data)
+	require.NoError(t, err)
+	require.Len(t, definitions, 2)
+
+	names := []string{dash0.GetCheckRuleName(definitions[0]), dash0.GetCheckRuleName(definitions[1])}
+	assert.Equal(t, []string{"errors - HighErrorRate", "latency - SlowCheckout"}, names)
+	for _, definition := range definitions {
+		assert.Equal(t, "checkout", definition.Metadata.Name)
+		assert.Equal(t, "checkout-rules", definition.GetOrigin())
+		assert.Equal(t, "payments", (*definition.Metadata.Annotations)["team"])
+		require.Len(t, definition.Spec.Groups, 1)
+		require.Len(t, definition.Spec.Groups[0].Rules, 1)
+	}
+	assertPtrEqual(t, "first interval", definitions[0].Spec.Groups[0].Interval, "2m")
+	assertEqual(t, "first group label", (*definitions[0].Spec.Groups[0].Labels)["tier"], "web")
+	assertPtrEqual(t, "first for", definitions[0].Spec.Groups[0].Rules[0].For, "5m")
+	assertEqual(t, "second threshold", (*definitions[1].Spec.Groups[0].Rules[0].Annotations)[dash0.AnnotationThresholdCritical], "2")
+
+	// A caller gives each alert its own origin, which must not leak into the other definition.
+	(*definitions[0].Metadata.Labels)[dash0.LabelOrigin] = "checkout-rules-errors"
+	assertEqual(t, "second origin", definitions[1].GetOrigin(), "checkout-rules")
+}
+
+func TestParseAsCheckRuleDefinitions_FlatCheckRule(t *testing.T) {
+	data := []byte(`id: terraform-checkout
+name: checkout - HighErrorRate
+expression: rate(errors[5m]) > $__threshold
+dataset: production
+thresholds:
+  failed: 10
+`)
+	definitions, err := ParseAsCheckRuleDefinitions(data)
+	require.NoError(t, err)
+	require.Len(t, definitions, 1)
+	assertEqual(t, "origin", definitions[0].GetOrigin(), "terraform-checkout")
+	assertEqual(t, "dataset", dash0.GetCheckRuleDataset(definitions[0]), "production")
+	assertEqual(t, "name", dash0.GetCheckRuleName(definitions[0]), "checkout - HighErrorRate")
+	assertEqual(t, "threshold", (*definitions[0].Spec.Groups[0].Rules[0].Annotations)[dash0.AnnotationThresholdCritical], "10")
+}
+
+func TestParseAsCheckRuleDefinitions_NoAlerts(t *testing.T) {
+	data := []byte(`apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: recording-only
+spec:
+  groups:
+    - name: g
+      rules:
+        - record: job:up:sum
+          expr: sum(up)
+`)
+	_, err := ParseAsCheckRuleDefinitions(data)
+	require.Error(t, err)
+}

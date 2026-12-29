@@ -7,3 +7,21 @@
 # Note: interface method additions (": added") are filtered out automatically
 # and do not need to be listed here.
 
+# <NEXT_RELEASE>: check rules moved to /api/check-rules, which takes and returns a PrometheusRule (CheckRuleDefinition).
+Client.GetCheckRule
+Client.CreateCheckRule
+Client.UpdateCheckRule
+(*MockClient).GetCheckRule
+(*MockClient).CreateCheckRule
+(*MockClient).UpdateCheckRule
+MockClient.GetCheckRuleFunc
+MockClient.CreateCheckRuleFunc
+MockClient.UpdateCheckRuleFunc
+StripCheckRuleServerFields
+ClearCheckRuleID
+GetCheckRuleDataset
+SetCheckRuleDataset
+GetCheckRuleID
+GetCheckRuleName
+SetCheckRuleID
+SetCheckRuleIDIfAbsent

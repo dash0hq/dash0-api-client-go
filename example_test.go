@@ -154,7 +154,7 @@ func ExampleWithDryRun() {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		fmt.Println(r.Method, r.URL.Path, "dryRun="+r.URL.Query().Get("dryRun"))
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"name":"high-error-rate"}`))
+		_, _ = w.Write([]byte(`{"kind":"PrometheusRule","metadata":{"name":"high-error-rate"}}`))
 	}))
 	defer server.Close()
 
@@ -164,11 +164,11 @@ func ExampleWithDryRun() {
 	}
 
 	ctx := dash0.WithDryRun(context.Background())
-	if _, err := client.UpdateCheckRule(ctx, "high-error-rate", &dash0.PrometheusAlertRule{Name: "high-error-rate"}, nil); err != nil {
+	if _, err := client.UpdateCheckRule(ctx, "high-error-rate", checkRule(), nil); err != nil {
 		log.Fatal(err)
 	}
 	// Output:
-	// PUT /api/alerting/check-rules/high-error-rate dryRun=true
+	// PUT /api/check-rules/high-error-rate dryRun=true
 }
 
 func ExampleIsDryRun() {
@@ -189,7 +189,7 @@ func ExampleErrDryRunNotSupported() {
 	}
 
 	ctx := dash0.WithDryRun(context.Background())
-	_, err = client.CreateCheckRule(ctx, &dash0.PrometheusAlertRule{Name: "high-error-rate"}, nil)
+	_, err = client.CreateCheckRule(ctx, checkRule(), nil)
 	fmt.Println(errors.Is(err, dash0.ErrDryRunNotSupported))
 	// Output:
 	// true
@@ -251,7 +251,7 @@ func ExampleClient_ImportCheckRule() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(dash0.GetCheckRuleID(imported))
+	fmt.Println(imported.GetID())
 }
 
 func ExampleClient_ImportSignalToMetrics() {
@@ -406,60 +406,103 @@ func ExampleClearDashboardID() {
 
 // Check rule helpers
 
+// checkRule returns a check rule as GetCheckRule returns it.
+func checkRule() *dash0.CheckRuleDefinition {
+	return &dash0.CheckRuleDefinition{
+		ApiVersion: dash0.MonitoringCoreosComv1,
+		Kind:       dash0.PrometheusRuleKindPrometheusRule,
+		Metadata: dash0.PrometheusRuleMetadata{
+			Name: "checkout-errors",
+			Labels: &map[string]string{
+				dash0.LabelID:      "4b7e2c1a-0000-4000-8000-000000000001",
+				dash0.LabelOrigin:  "terraform-checkout",
+				dash0.LabelDataset: "production",
+				dash0.LabelVersion: "3",
+			},
+		},
+		Spec: dash0.PrometheusRuleSpec{Groups: []dash0.PrometheusRuleGroup{{
+			Name: "checkout",
+			Rules: []dash0.PrometheusRuleDefinition{{
+				Alert: dash0.Ptr("HighErrorRate"),
+				Expr:  "sum(rate(http_errors_total[5m])) > $__threshold",
+				Annotations: &map[string]string{
+					dash0.AnnotationThresholdCritical: "0.1",
+				},
+			}},
+		}}},
+	}
+}
+
 func ExampleGetCheckRuleName() {
-	rule := &dash0.PrometheusAlertRule{Name: "HighErrorRate"}
-	fmt.Println(dash0.GetCheckRuleName(rule))
-	// Output: HighErrorRate
+	fmt.Println(dash0.GetCheckRuleName(checkRule()))
+	// Output: checkout - HighErrorRate
 }
 
 func ExampleGetCheckRuleID() {
-	rule := &dash0.PrometheusAlertRule{Id: dash0.Ptr("cr-42")}
+	rule := checkRule()
 	fmt.Println(dash0.GetCheckRuleID(rule))
-	// Output: cr-42
+	fmt.Println(rule.GetOrigin())
+	// Output:
+	// 4b7e2c1a-0000-4000-8000-000000000001
+	// terraform-checkout
 }
 
 func ExampleGetCheckRuleDataset() {
-	rule := &dash0.PrometheusAlertRule{Dataset: dash0.Ptr("production")}
-	fmt.Println(dash0.GetCheckRuleDataset(rule))
+	fmt.Println(dash0.GetCheckRuleDataset(checkRule()))
 	// Output: production
 }
 
 func ExampleSetCheckRuleDataset() {
-	rule := &dash0.PrometheusAlertRule{Name: "HighErrorRate"}
-	dash0.SetCheckRuleDataset(rule, "production")
-	fmt.Println(dash0.StringValue(rule.Dataset))
-	// Output: production
+	rule := checkRule()
+	dash0.SetCheckRuleDataset(rule, "staging")
+	fmt.Println(dash0.GetCheckRuleDataset(rule))
+	// Output: staging
 }
 
 func ExampleSetCheckRuleID() {
-	rule := &dash0.PrometheusAlertRule{Name: "HighErrorRate"}
+	rule := checkRule()
 	dash0.SetCheckRuleID(rule, "cr-42")
-	fmt.Println(*rule.Id)
+	fmt.Println(dash0.GetCheckRuleID(rule))
 	// Output: cr-42
 }
 
 func ExampleSetCheckRuleIDIfAbsent() {
-	rule := &dash0.PrometheusAlertRule{Id: dash0.Ptr("existing")}
+	rule := checkRule()
 	dash0.SetCheckRuleIDIfAbsent(rule, "new-id")
-	fmt.Println(*rule.Id)
-	// Output: existing
+	fmt.Println(dash0.GetCheckRuleID(rule))
+	// Output: 4b7e2c1a-0000-4000-8000-000000000001
 }
 
 func ExampleStripCheckRuleServerFields() {
-	rule := &dash0.PrometheusAlertRule{
-		Name:    "HighErrorRate",
-		Dataset: dash0.Ptr("prod"),
-	}
+	rule := checkRule()
 	dash0.StripCheckRuleServerFields(rule)
-	fmt.Println(rule.Dataset == nil)
-	// Output: true
+	fmt.Println(*rule.Metadata.Labels)
+	// Output: map[dash0.com/origin:terraform-checkout]
 }
 
 func ExampleClearCheckRuleID() {
-	rule := &dash0.PrometheusAlertRule{Id: dash0.Ptr("cr-42")}
+	rule := checkRule()
 	dash0.ClearCheckRuleID(rule)
-	fmt.Println(rule.Id == nil)
+	fmt.Println(dash0.GetCheckRuleID(rule) == "")
 	// Output: true
+}
+
+func ExampleConvertPrometheusAlertRuleToCheckRuleDefinition() {
+	flat := &dash0.PrometheusAlertRule{
+		Id:         dash0.Ptr("terraform-checkout"),
+		Name:       "checkout - HighErrorRate",
+		Expression: "sum(rate(http_errors_total[5m])) > $__threshold",
+		Enabled:    dash0.Ptr(false),
+		Thresholds: &dash0.CheckThresholds{Failed: dash0.Ptr(0.1)},
+	}
+	rule := dash0.ConvertPrometheusAlertRuleToCheckRuleDefinition(flat)
+	fmt.Println(rule.GetOrigin())
+	fmt.Println(rule.Spec.Groups[0].Name, "/", *rule.Spec.Groups[0].Rules[0].Alert)
+	fmt.Println(*rule.Spec.Groups[0].Rules[0].Annotations)
+	// Output:
+	// terraform-checkout
+	// checkout / HighErrorRate
+	// map[dash0-enabled:false dash0-threshold-critical:0.1]
 }
 
 // View helpers
