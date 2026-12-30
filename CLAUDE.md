@@ -79,7 +79,7 @@ Keep helpers co-located with their domain's CRUD methods.
 | `client.go` | `Client` interface + `NewClient` factory |
 | `client_*.go` | Domain-specific CRUD methods and helpers (dashboards, check rules, views, etc.) |
 | `asset_metadata.go` | `AssetMetadata` interface; each type implements it in the file with its other helpers |
-| `list_options.go` | `ListOption`, `WithOriginPrefix`, and the signal-to-metrics filters (`WithSignalToMetricsName`, `WithSignal`, `WithEnabled`) for List* methods whose endpoint supports filters |
+| `list_options.go` | `ListOption`, `WithOriginPrefix`, `WithScheduledSilenceState`, and the signal-to-metrics filters (`WithSignalToMetricsName`, `WithSignal`, `WithEnabled`) for List* methods whose endpoint supports filters |
 | `generated.go` | oapi-codegen generated client (do not edit manually) |
 | `tools/postprocess/` | AST-based post-processing of `generated.go` |
 | `transport.go` | HTTP middleware: rate limiting, retry with backoff |

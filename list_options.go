@@ -28,6 +28,10 @@ type ListOptions struct {
 	// Enabled restricts results to assets with the given enabled state.
 	// Nil means no filter.
 	Enabled *bool
+
+	// ScheduledSilenceState restricts results to scheduled silences in the given state.
+	// Nil means no filter.
+	ScheduledSilenceState *ScheduledSilenceState
 }
 
 // WithOriginPrefix restricts a list call to assets whose dash0.com/origin starts with prefix.
@@ -83,6 +87,19 @@ func WithEnabled(enabled bool) ListOption {
 	}
 }
 
+// WithScheduledSilenceState restricts a list call to scheduled silences whose status.state is state at the time of the request.
+// An empty state leaves the filter unset.
+// Supported by [Client.ListScheduledSilences] and [Client.ListScheduledSilencesIter].
+func WithScheduledSilenceState(state ScheduledSilenceState) ListOption {
+	return func(o *ListOptions) {
+		if state == "" {
+			o.ScheduledSilenceState = nil
+			return
+		}
+		o.ScheduledSilenceState = &state
+	}
+}
+
 // NewListOptions applies opts in order and returns the resolved filters.
 // Nil options are skipped.
 // It is exported so that mock implementations of [Client] can inspect the options a caller passed.
@@ -102,6 +119,7 @@ type listFilter int
 const (
 	filterOriginPrefix listFilter = iota
 	filterEnabled
+	filterScheduledSilenceState
 )
 
 func (f listFilter) String() string {
@@ -110,6 +128,8 @@ func (f listFilter) String() string {
 		return "origin prefix"
 	case filterEnabled:
 		return "enabled"
+	case filterScheduledSilenceState:
+		return "scheduled silence state"
 	default:
 		return fmt.Sprintf("listFilter(%d)", int(f))
 	}
@@ -128,6 +148,8 @@ func (o ListOptions) requireOnly(operation string, allowed ...listFilter) error 
 			kept.OriginPrefix = o.OriginPrefix
 		case filterEnabled:
 			kept.Enabled = o.Enabled
+		case filterScheduledSilenceState:
+			kept.ScheduledSilenceState = o.ScheduledSilenceState
 		}
 		names = append(names, filter.String())
 	}

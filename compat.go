@@ -320,6 +320,11 @@ package dash0
 //
 // The generated PUT and DELETE calls of datasets, teams, Agent0 custom skills, AWS metric scrape configs and AWS log group instrumentation policies, such as [ClientWithResponses.PutApiDatasetsOriginOrIdWithResponse], take a params argument for the API's dryRun query parameter.
 // Pass nil to keep the old behavior. The methods of [Client], such as [Client.UpdateDataset], are unchanged.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// [Client] gained [Client.ListScheduledSilences], [Client.GetScheduledSilence], [Client.CreateScheduledSilence], [Client.UpdateScheduledSilence], [Client.DeleteScheduledSilence], [Client.ListScheduledSilencesIter], and [Client.PreviewScheduledSilence].
+// Custom [Client] implementations must add them.
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //

@@ -67,22 +67,6 @@ func newTestTelemetryTransformationRule(t *testing.T) *TelemetryTransformationRu
 	return &rule
 }
 
-func assertTelemetryTransformationRuleJSON(t *testing.T, got []byte, want string) {
-	t.Helper()
-	var gotJSON, wantJSON any
-	if err := json.Unmarshal(got, &gotJSON); err != nil {
-		t.Errorf("invalid JSON response or request: %v", err)
-		return
-	}
-	if err := json.Unmarshal([]byte(want), &wantJSON); err != nil {
-		t.Errorf("invalid expected JSON: %v", err)
-		return
-	}
-	if diff := cmp.Diff(wantJSON, gotJSON); diff != "" {
-		t.Errorf("JSON mismatch (-want +got):\n%s", diff)
-	}
-}
-
 func TestTelemetryTransformationRules_Create(t *testing.T) {
 	rule := newTestTelemetryTransformationRule(t)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -95,7 +79,7 @@ func TestTelemetryTransformationRules_Create(t *testing.T) {
 			t.Errorf("read request: %v", err)
 			return
 		}
-		assertTelemetryTransformationRuleJSON(t, body, telemetryTransformationRuleJSON)
+		assertJSONEqual(t, body, telemetryTransformationRuleJSON)
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 		_, _ = io.WriteString(w, telemetryTransformationRuleJSON)
@@ -110,7 +94,7 @@ func TestTelemetryTransformationRules_Create(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertTelemetryTransformationRuleJSON(t, body, telemetryTransformationRuleJSON)
+	assertJSONEqual(t, body, telemetryTransformationRuleJSON)
 }
 
 func TestTelemetryTransformationRules_ReadModifyWrite(t *testing.T) {
@@ -130,7 +114,7 @@ func TestTelemetryTransformationRules_ReadModifyWrite(t *testing.T) {
 				t.Errorf("read update: %v", err)
 				return
 			}
-			assertTelemetryTransformationRuleJSON(t, body, updatedJSON)
+			assertJSONEqual(t, body, updatedJSON)
 			_, _ = io.WriteString(w, updatedJSON)
 		default:
 			t.Errorf("unexpected method %s", r.Method)
@@ -153,7 +137,7 @@ func TestTelemetryTransformationRules_ReadModifyWrite(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertTelemetryTransformationRuleJSON(t, body, updatedJSON)
+	assertJSONEqual(t, body, updatedJSON)
 	if diff := cmp.Diff([]string{http.MethodGet, http.MethodPut}, methods); diff != "" {
 		t.Errorf("HTTP methods (-want +got):\n%s", diff)
 	}
@@ -325,7 +309,7 @@ func TestTelemetryTransformationRules_APIError(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			assertTelemetryTransformationRuleJSON(t, body, telemetryTransformationRuleJSON)
+			assertJSONEqual(t, body, telemetryTransformationRuleJSON)
 		})
 	}
 }
@@ -490,14 +474,14 @@ func TestTelemetryTransformationRules_StripServerFields(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertTelemetryTransformationRuleJSON(t, body, want)
+	assertJSONEqual(t, body, want)
 	ClearTelemetryTransformationRuleID(rule)
 	want = strings.Replace(want, `"dash0.com/id": "rule-71",`, "", 1)
 	body, err = json.Marshal(rule)
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertTelemetryTransformationRuleJSON(t, body, want)
+	assertJSONEqual(t, body, want)
 }
 
 func TestTelemetryTransformationRules_UnparsedSuccess(t *testing.T) {

@@ -49,6 +49,7 @@ func TestAssetMetadata(t *testing.T) {
 		{&AwsLogGroupInstrumentationPolicy{}, "test-origin", false, true},
 		{&TelemetryTransformationRuleDefinition{}, "test-origin", true, true},
 		{&SamplingDefinition{}, "test-origin", true, true},
+		{&ScheduledSilenceDefinition{}, "test-origin", true, true},
 	}
 	for _, nilAsset := range []AssetMetadata{
 		(*DashboardDefinition)(nil),
