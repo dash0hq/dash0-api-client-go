@@ -5,6 +5,7 @@ import (
 	"maps"
 	"math"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -80,11 +81,127 @@ func SetPrometheusRuleIDIfAbsent(rule *PrometheusRules, id string) {
 	}
 }
 
+// ConvertPrometheusAlertRuleToCheckRuleDefinition converts a flat check rule, such as a CheckRule document exported by an older dash0-cli, to the PrometheusRule that [Client.CreateCheckRule] and [Client.UpdateCheckRule] take.
+//
+// The name splits at its first " - " into the group name and the alert, and a name without " - " becomes both.
+// The id becomes the dash0.com/origin label, because the flat API stores it as the origin; without an id, a dash0.com/origin alert label becomes it.
+// The dataset becomes the dash0.com/dataset label, and the folder path and sharing become metadata annotations.
+// Thresholds, detectors, and a disabled flag become the rule annotations the API lifts back into them, and replace any matching annotation.
+// It returns nil for a nil rule.
+func ConvertPrometheusAlertRuleToCheckRuleDefinition(rule *PrometheusAlertRule) *CheckRuleDefinition {
+	if rule == nil {
+		return nil
+	}
+	group, alert, found := strings.Cut(rule.Name, " - ")
+	if !found {
+		group, alert = rule.Name, rule.Name
+	}
+
+	alertLabels := map[string]string{}
+	if rule.Labels != nil {
+		alertLabels = maps.Clone(*rule.Labels)
+	}
+	origin := alertLabels[LabelOrigin]
+	delete(alertLabels, LabelOrigin)
+	if rule.Id != nil && *rule.Id != "" {
+		origin = *rule.Id
+	}
+	labels := map[string]string{}
+	if origin != "" {
+		labels[LabelOrigin] = origin
+	}
+	if rule.Dataset != nil && *rule.Dataset != "" {
+		labels[LabelDataset] = *rule.Dataset
+	}
+
+	metadataAnnotations := map[string]string{}
+	annotations := map[string]string{}
+	if a := rule.Annotations; a != nil {
+		maps.Copy(annotations, a.AdditionalProperties)
+		setIfPresent(annotations, "summary", a.Summary)
+		setIfPresent(annotations, "description", a.Description)
+		setIfPresent(metadataAnnotations, AnnotationFolderPath, a.FolderPath)
+		setIfPresent(metadataAnnotations, AnnotationSharing, a.Sharing)
+	}
+	if rule.Enabled != nil {
+		delete(annotations, AnnotationPrometheusRuleEnabled)
+		if !*rule.Enabled {
+			annotations[AnnotationPrometheusRuleEnabled] = "false"
+		}
+	}
+	if t := rule.Thresholds; t != nil {
+		formatFloat := func(f float64) string { return strconv.FormatFloat(f, 'f', -1, 64) }
+		if t.Failed != nil {
+			delete(annotations, AnnotationThresholdCriticalLegacy)
+			annotations[AnnotationThresholdCritical] = formatFloat(*t.Failed)
+		}
+		if t.Degraded != nil {
+			delete(annotations, AnnotationThresholdDegradedLegacy)
+			annotations[AnnotationThresholdDegraded] = formatFloat(*t.Degraded)
+		}
+		if t.Baseline != nil || t.ChangeGate != nil {
+			for _, key := range []string{AnnotationBaselineDirection, AnnotationBaselineSpreadFloor, AnnotationVolumeFloor, AnnotationChangeGateComparison, AnnotationChangeGateValue, AnnotationChangeGateBaselineWindow} {
+				delete(annotations, key)
+			}
+		}
+		if b := t.Baseline; b != nil {
+			annotations[AnnotationBaselineDirection] = string(b.Direction)
+			if b.SpreadFloor != nil {
+				annotations[AnnotationBaselineSpreadFloor] = formatFloat(*b.SpreadFloor)
+			}
+			if b.VolumeFloor != nil {
+				annotations[AnnotationVolumeFloor] = formatFloat(*b.VolumeFloor)
+			}
+		}
+		if g := t.ChangeGate; g != nil {
+			annotations[AnnotationChangeGateComparison] = string(g.Comparison)
+			annotations[AnnotationChangeGateValue] = formatFloat(g.Value)
+			annotations[AnnotationChangeGateBaselineWindow] = string(g.BaselineWindow)
+			if g.VolumeFloor != nil {
+				annotations[AnnotationVolumeFloor] = formatFloat(*g.VolumeFloor)
+			}
+		}
+	}
+
+	definition := &CheckRuleDefinition{
+		ApiVersion: MonitoringCoreosComv1,
+		Kind:       PrometheusRuleKindPrometheusRule,
+		Spec: PrometheusRuleSpec{Groups: []PrometheusRuleGroup{{
+			Name:     group,
+			Interval: rule.Interval,
+			Rules: []PrometheusRuleDefinition{{
+				Alert:         &alert,
+				Expr:          rule.Expression,
+				For:           rule.For,
+				KeepFiringFor: rule.KeepFiringFor,
+				Labels:        &alertLabels,
+				Annotations:   &annotations,
+			}},
+		}}},
+	}
+	if len(labels) > 0 {
+		definition.Metadata.Labels = &labels
+	}
+	if len(metadataAnnotations) > 0 {
+		definition.Metadata.Annotations = &metadataAnnotations
+	}
+	return definition
+}
+
+func setIfPresent(m map[string]string, key string, value *string) {
+	if value != nil && *value != "" {
+		m[key] = *value
+	}
+}
+
 // ConvertPrometheusRuleToPrometheusAlertRule converts a Prometheus alerting rule
 // to a Dash0 CheckRule.
 // It extracts Dash0-specific annotations (thresholds, enabled flag) from the
 // rule annotations and maps them to dedicated fields on the returned rule.
 // It returns an error for non-numeric thresholds or malformed detector annotations.
+//
+// Deprecated: since <NEXT_RELEASE>. [Client.CreateCheckRule] and [Client.UpdateCheckRule] take a [CheckRuleDefinition], and the API reads the annotations itself.
+// Put the alerting rule in a [CheckRuleDefinition] instead.
 func ConvertPrometheusRuleToPrometheusAlertRule(rule *PrometheusRule, groupInterval time.Duration, ruleID string) (*PrometheusAlertRule, error) {
 	checkRule := &PrometheusAlertRule{
 		Name:       rule.Alert,
@@ -294,6 +411,34 @@ func extractDetectorFromAnnotations(annotations map[string]string, thresholds *C
 	}
 	return true, nil
 }
+
+var _ AssetMetadata = (*PrometheusAlertRule)(nil)
+
+// GetOrigin returns the dash0.com/origin label of a flat check rule.
+func (rule *PrometheusAlertRule) GetOrigin() string {
+	if rule == nil || rule.Labels == nil {
+		return ""
+	}
+	return (*rule.Labels)[LabelOrigin]
+}
+
+// GetID returns the id of a flat check rule, which the flat API sets to the check rule's origin.
+func (rule *PrometheusAlertRule) GetID() string {
+	if rule == nil || rule.Id == nil {
+		return ""
+	}
+	return *rule.Id
+}
+
+// GetName returns the name of a flat check rule.
+func (rule *PrometheusAlertRule) GetName() string {
+	if rule == nil {
+		return ""
+	}
+	return rule.Name
+}
+
+func (*PrometheusAlertRule) UpsertKeys() (byOrigin, byID bool) { return false, true }
 
 var _ AssetMetadata = (*PrometheusRules)(nil)
 

@@ -30,9 +30,9 @@ type Client interface {
 
 	// Check Rules
 	ListCheckRules(ctx context.Context, dataset *string, opts ...ListOption) ([]*PrometheusAlertRuleApiListItem, error)
-	GetCheckRule(ctx context.Context, originOrID string, dataset *string) (*PrometheusAlertRule, error)
-	CreateCheckRule(ctx context.Context, rule *PrometheusAlertRule, dataset *string) (*PrometheusAlertRule, error)
-	UpdateCheckRule(ctx context.Context, originOrID string, rule *PrometheusAlertRule, dataset *string) (*PrometheusAlertRule, error)
+	GetCheckRule(ctx context.Context, originOrID string, dataset *string) (*CheckRuleDefinition, error)
+	CreateCheckRule(ctx context.Context, rule *CheckRuleDefinition, dataset *string) (*CheckRuleDefinition, error)
+	UpdateCheckRule(ctx context.Context, originOrID string, rule *CheckRuleDefinition, dataset *string) (*CheckRuleDefinition, error)
 	DeleteCheckRule(ctx context.Context, originOrID string, dataset *string) error
 	ListCheckRulesIter(ctx context.Context, dataset *string, opts ...ListOption) *Iter[PrometheusAlertRuleApiListItem]
 

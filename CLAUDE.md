@@ -89,7 +89,7 @@ Keep helpers co-located with their domain's CRUD methods.
 | `context.go` | Context helpers (idempotent POST marking) |
 | `errors.go` | `APIError` type and helpers (`IsNotFound`, `IsUnauthorized`, etc.) |
 | `prometheus_types.go` | Prometheus CRD types (`PrometheusRules`, `PrometheusRule`, `PromDuration`) and `FormatDuration` |
-| `prometheus_alert_rules.go` | Prometheus rule helpers (`Get*`/`Set*`/`Clear*`, `ConvertPrometheusRuleToPrometheusAlertRule`) |
+| `prometheus_alert_rules.go` | Prometheus rule helpers (`Get*`/`Set*`/`Clear*`, `ConvertPrometheusAlertRuleToCheckRuleDefinition`) |
 | `perses_types.go` | Perses CRD types (`PersesDashboard`, `PersesDashboardMetadata`) |
 | `perses_dashboards.go` | Perses dashboard helpers (`Get*`/`Set*`/`Clear*`, `ConvertPersesDashboardToDashboard`) |
 | `dataset.go` | `DatasetPtr` helper |
@@ -113,7 +113,7 @@ All struct tags use `json:` only (no `yaml:` tags), because `sigs.k8s.io/yaml` u
 
 | File | Purpose |
 |------|---------|
-| `yaml/prometheus_crd.go` | `MarshalPrometheusRule`, `UnmarshalPrometheusRule`, `ParseAsPrometheusAlertRules` |
+| `yaml/prometheus_crd.go` | `ParseAsCheckRuleDefinitions`, `MergeAnnotations`, and the deprecated flat check rule conversions |
 | `yaml/prometheus_wire.go` | `prometheusDuration` wire type and domain/wire converters |
 | `yaml/dashboards_crd.go` | `ParseAsDashboard` |
 | `yaml/kind.go` | `DetectKind` -- sniffs asset kind from raw YAML/JSON bytes |

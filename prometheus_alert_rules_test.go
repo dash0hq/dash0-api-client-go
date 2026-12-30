@@ -1,6 +1,7 @@
 package dash0
 
 import (
+	"encoding/json"
 	"testing"
 	"time"
 
@@ -391,5 +392,65 @@ func TestConvertRejectsMalformedDetectorAnnotations(t *testing.T) {
 	} {
 		_, err := ConvertPrometheusRuleToPrometheusAlertRule(&PrometheusRule{Alert: "rule", Expr: "observed", Annotations: annotations}, time.Minute, "")
 		require.Error(t, err)
+	}
+}
+
+func TestConvertPrometheusAlertRuleToCheckRuleDefinition(t *testing.T) {
+	flat := &PrometheusAlertRule{
+		Id:            Ptr("terraform-checkout"),
+		Name:          "checkout - High error rate - EU",
+		Expression:    "rate(errors[5m]) > $__threshold",
+		Dataset:       Ptr("production"),
+		Interval:      Ptr("2m"),
+		For:           Ptr("5m"),
+		KeepFiringFor: Ptr("1m"),
+		Enabled:       Ptr(true),
+		Labels:        &map[string]string{"severity": "critical", LabelOrigin: "stale-origin"},
+		Annotations: &PrometheusAlertRule_Annotations{
+			Summary:    Ptr("Errors are high"),
+			FolderPath: Ptr("/payments"),
+			Sharing:    Ptr("team:payments"),
+			AdditionalProperties: map[string]string{
+				"runbook":                         "https://runbooks/checkout",
+				AnnotationPrometheusRuleEnabled:   "false",
+				AnnotationThresholdCriticalLegacy: "99",
+				AnnotationThresholdDegraded:       "98",
+				AnnotationBaselineDirection:       "below",
+			},
+		},
+		Thresholds: &CheckThresholds{
+			Failed:     Ptr(10.5),
+			Degraded:   Ptr(0.0),
+			ChangeGate: &CheckThresholdChangeGate{Comparison: RelativeFactor, Value: 2, BaselineWindow: "1h", VolumeFloor: Ptr(0.25)},
+		},
+	}
+
+	got, err := json.Marshal(ConvertPrometheusAlertRuleToCheckRuleDefinition(flat))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := `{"apiVersion":"monitoring.coreos.com/v1","kind":"PrometheusRule",` +
+		`"metadata":{"annotations":{"dash0.com/folder-path":"/payments","dash0.com/sharing":"team:payments"},"labels":{"dash0.com/dataset":"production","dash0.com/origin":"terraform-checkout"},"name":""},` +
+		`"spec":{"groups":[{"interval":"2m","name":"checkout","rules":[{"alert":"High error rate - EU",` +
+		`"annotations":{"dash0-threshold-critical":"10.5","dash0-threshold-degraded":"0","dash0.com/change-gate-baseline-window":"1h","dash0.com/change-gate-comparison":"relative_factor","dash0.com/change-gate-value":"2","dash0.com/volume-floor":"0.25","runbook":"https://runbooks/checkout","summary":"Errors are high"},` +
+		`"expr":"rate(errors[5m]) \u003e $__threshold","for":"5m","keep_firing_for":"1m","labels":{"severity":"critical"}}]}]}}`
+	assertEqual(t, "definition", string(got), want)
+	assertEqual(t, "input origin label", (*flat.Labels)[LabelOrigin], "stale-origin")
+}
+
+func TestConvertPrometheusAlertRuleToCheckRuleDefinition_OriginFromLabels(t *testing.T) {
+	rule := ConvertPrometheusAlertRuleToCheckRuleDefinition(&PrometheusAlertRule{
+		Name:    "Disk full",
+		Labels:  &map[string]string{LabelOrigin: "operator-disk"},
+		Enabled: Ptr(false),
+	})
+	assertEqual(t, "origin", rule.GetOrigin(), "operator-disk")
+	assertEqual(t, "name", GetCheckRuleName(rule), "Disk full")
+	assertEqual(t, "enabled annotation", (*rule.Spec.Groups[0].Rules[0].Annotations)[AnnotationPrometheusRuleEnabled], "false")
+	if len(*rule.Spec.Groups[0].Rules[0].Labels) != 0 {
+		t.Errorf("alert labels = %v, want none", *rule.Spec.Groups[0].Rules[0].Labels)
+	}
+	if ConvertPrometheusAlertRuleToCheckRuleDefinition(nil) != nil {
+		t.Error("nil rule should convert to nil")
 	}
 }

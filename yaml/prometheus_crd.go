@@ -2,6 +2,7 @@ package yaml
 
 import (
 	"fmt"
+	"maps"
 	"strconv"
 	"strings"
 	"time"
@@ -17,13 +18,14 @@ import (
 // mergeAnnotations).
 // Nil-safe: either or both inputs may be nil.
 //
-// UnmarshalPrometheusRule and ParseAsPrometheusAlertRules already apply this
-// on the write path, so callers converting a document for the API do not need
-// to. It is exported for downstream IaC tools that must model the same merge
-// elsewhere: the Terraform provider, for example, compares a user's config
-// against an API response that already reflects the merge, and so has to
-// apply it to its comparison copy. Sharing the precedence rule keeps those
-// consumers from drifting from the client.
+// The check rule API applies the same merge when it stores a
+// [dash0.CheckRuleDefinition], so callers do not need to before a write.
+// A read then returns the merged keys in the rule's annotations, not in
+// metadata.annotations. It is exported for downstream IaC tools that must
+// model the same merge elsewhere: the Terraform provider, for example,
+// compares a user's config against an API response that already reflects the
+// merge, and so has to apply it to its comparison copy. Sharing the
+// precedence rule keeps those consumers from drifting from the API.
 func MergeAnnotations(metadataAnnotations, ruleAnnotations map[string]string) map[string]string {
 	if len(metadataAnnotations) == 0 {
 		return ruleAnnotations
@@ -47,6 +49,9 @@ func MergeAnnotations(metadataAnnotations, ruleAnnotations map[string]string) ma
 // The document's top-level metadata.annotations are merged into the rule's
 // own annotations before conversion, with rule-level annotations winning on
 // key conflict.
+//
+// Deprecated: since <NEXT_RELEASE>. [dash0.Client.CreateCheckRule] and [dash0.Client.UpdateCheckRule] take the PrometheusRule itself.
+// Unmarshal the document into a [dash0.CheckRuleDefinition] with [Unmarshal], or use [ParseAsCheckRuleDefinitions].
 func UnmarshalPrometheusRule(data []byte) (*dash0.PrometheusAlertRule, error) {
 	var wire prometheusRulesWire
 	if err := Unmarshal(data, &wire); err != nil {
@@ -85,6 +90,9 @@ func UnmarshalPrometheusRule(data []byte) (*dash0.PrometheusAlertRule, error) {
 // MarshalPrometheusRule converts a PrometheusAlertRule (Dash0 API format)
 // back to a Prometheus rule YAML document.
 // Detector volume floors must already be compiled into the expression by the backend.
+//
+// Deprecated: since <NEXT_RELEASE>. [dash0.Client.GetCheckRule] returns the PrometheusRule itself.
+// Marshal the [dash0.CheckRuleDefinition] with sigs.k8s.io/yaml, or convert a flat rule with [dash0.ConvertPrometheusAlertRuleToCheckRuleDefinition] first.
 func MarshalPrometheusRule(rule *dash0.PrometheusAlertRule) ([]byte, error) {
 	if rule.Thresholds != nil {
 		if rule.Thresholds.Baseline != nil && rule.Thresholds.ChangeGate != nil {
@@ -236,6 +244,9 @@ func MarshalPrometheusRule(rule *dash0.PrometheusAlertRule) ([]byte, error) {
 // For a PrometheusRule CRD, the document's top-level metadata.annotations are
 // merged into each rule's own annotations before conversion, with rule-level
 // annotations winning on key conflict.
+//
+// Deprecated: since <NEXT_RELEASE>. The check rule methods of [dash0.Client] take a [dash0.CheckRuleDefinition].
+// Use [ParseAsCheckRuleDefinitions] instead.
 func ParseAsPrometheusAlertRules(data []byte) ([]*dash0.PrometheusAlertRule, error) {
 	detectedKind, err := DetectKind(data)
 	if err != nil {
@@ -282,4 +293,66 @@ func ParseAsPrometheusAlertRules(data []byte) ([]*dash0.PrometheusAlertRule, err
 		return nil, fmt.Errorf("failed to parse check rule definition: %w", err)
 	}
 	return []*dash0.PrometheusAlertRule{&rule}, nil
+}
+
+// ParseAsCheckRuleDefinitions detects whether data is a CheckRule or a
+// PrometheusRule CRD and returns one check rule per alerting rule, ready for
+// [dash0.Client.CreateCheckRule] and [dash0.Client.UpdateCheckRule].
+//
+// A CheckRule, the flat document older dash0-cli releases export, returns a
+// slice of length 1, converted with
+// [dash0.ConvertPrometheusAlertRuleToCheckRuleDefinition].
+//
+// A PrometheusRule CRD returns one definition per alerting rule, in document
+// order, and skips recording rules.
+// Each definition holds the CRD's metadata and one group with the alerting
+// rule's group settings and that rule alone.
+// The definitions of a CRD with several alerting rules share its
+// dash0.com/origin and dash0.com/id labels, so give each its own before
+// writing them, or each write replaces the one before.
+func ParseAsCheckRuleDefinitions(data []byte) ([]*dash0.CheckRuleDefinition, error) {
+	kind, err := DetectKind(data)
+	if err != nil {
+		return nil, err
+	}
+	if !strings.EqualFold(kind, "PrometheusRule") {
+		var rule dash0.PrometheusAlertRule
+		if err := Unmarshal(data, &rule); err != nil {
+			return nil, fmt.Errorf("failed to parse check rule definition: %w", err)
+		}
+		return []*dash0.CheckRuleDefinition{dash0.ConvertPrometheusAlertRuleToCheckRuleDefinition(&rule)}, nil
+	}
+
+	var crd dash0.CheckRuleDefinition
+	if err := Unmarshal(data, &crd); err != nil {
+		return nil, fmt.Errorf("failed to parse PrometheusRule definition: %w", err)
+	}
+	var definitions []*dash0.CheckRuleDefinition
+	for _, group := range crd.Spec.Groups {
+		for _, rule := range group.Rules {
+			if rule.Alert == nil || *rule.Alert == "" {
+				continue
+			}
+			single := group
+			single.Labels = clonePtrMap(group.Labels)
+			single.Rules = []dash0.PrometheusRuleDefinition{rule}
+			definition := crd
+			definition.Metadata.Labels = clonePtrMap(crd.Metadata.Labels)
+			definition.Metadata.Annotations = clonePtrMap(crd.Metadata.Annotations)
+			definition.Spec.Groups = []dash0.PrometheusRuleGroup{single}
+			definitions = append(definitions, &definition)
+		}
+	}
+	if len(definitions) == 0 {
+		return nil, fmt.Errorf("no alerting rules found in PrometheusRule (recording rules are not supported)")
+	}
+	return definitions, nil
+}
+
+func clonePtrMap(m *map[string]string) *map[string]string {
+	if m == nil {
+		return nil
+	}
+	clone := maps.Clone(*m)
+	return &clone
 }

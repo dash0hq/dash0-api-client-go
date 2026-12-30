@@ -36,7 +36,7 @@ func newDryRunTestClient(t *testing.T) (Client, func() []recordedRequest) {
 		case r.URL.Path == "/api/spans":
 			_, _ = w.Write([]byte(`{"resourceSpans":[]}`))
 		default:
-			_, _ = w.Write([]byte(`{"name":"rule"}`))
+			_, _ = w.Write([]byte(`{"name":"rule","kind":"PrometheusRule"}`))
 		}
 	}))
 	t.Cleanup(server.Close)
@@ -55,7 +55,7 @@ func newDryRunTestClient(t *testing.T) (Client, func() []recordedRequest) {
 func TestWithDryRun_SupportedWritesSendDryRun(t *testing.T) {
 	writes := map[string]func(ctx context.Context, c Client) error{
 		"UpdateCheckRule": func(ctx context.Context, c Client) error {
-			_, err := c.UpdateCheckRule(ctx, "a", &PrometheusAlertRule{Name: "rule"}, nil)
+			_, err := c.UpdateCheckRule(ctx, "a", newCheckRuleDefinition(), nil)
 			return err
 		},
 		"DeleteCheckRule": func(ctx context.Context, c Client) error { return c.DeleteCheckRule(ctx, "a", nil) },
@@ -177,7 +177,7 @@ func TestWithDryRun_SupportedWritesSendDryRun(t *testing.T) {
 func TestWithDryRun_WithoutDryRunSendsNoParameter(t *testing.T) {
 	client, requests := newDryRunTestClient(t)
 
-	if _, err := client.UpdateCheckRule(context.Background(), "my-rule", &PrometheusAlertRule{Name: "rule"}, nil); err != nil {
+	if _, err := client.UpdateCheckRule(context.Background(), "my-rule", newCheckRuleDefinition(), nil); err != nil {
 		t.Fatalf("UpdateCheckRule: %v", err)
 	}
 
@@ -191,7 +191,7 @@ func TestWithDryRun_UnsupportedWriteIsNotSent(t *testing.T) {
 	client, requests := newDryRunTestClient(t)
 	ctx := WithDryRun(context.Background())
 
-	_, err := client.CreateCheckRule(ctx, &PrometheusAlertRule{Name: "rule"}, nil)
+	_, err := client.CreateCheckRule(ctx, newCheckRuleDefinition(), nil)
 	if !errors.Is(err, ErrDryRunNotSupported) {
 		t.Fatalf("CreateCheckRule error = %v, want ErrDryRunNotSupported", err)
 	}

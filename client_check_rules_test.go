@@ -3,209 +3,242 @@ package dash0
 import (
 	"context"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"strings"
 	"testing"
-	"time"
 )
 
-func TestStripCheckRuleServerFields(t *testing.T) {
-	dataset := "ds"
-	labels := map[string]string{
-		"severity":         "critical",
-		"dash0.com/origin": "terraform",
-	}
-	r := &PrometheusAlertRule{
-		Name:    "test",
-		Dataset: &dataset,
-		Labels:  &labels,
-	}
-
-	StripCheckRuleServerFields(r)
-
-	if r.Dataset != nil {
-		t.Error("Dataset should be nil")
-	}
-	if _, ok := (*r.Labels)["dash0.com/origin"]; ok {
-		t.Error("dash0.com/origin label should be removed")
-	}
-	if (*r.Labels)["severity"] != "critical" {
-		t.Error("other labels should be preserved")
+// newCheckRuleDefinition returns a check rule as the API returns it, with every server-set label and annotation.
+func newCheckRuleDefinition() *CheckRuleDefinition {
+	return &CheckRuleDefinition{
+		ApiVersion: MonitoringCoreosComv1,
+		Kind:       PrometheusRuleKindPrometheusRule,
+		Metadata: PrometheusRuleMetadata{
+			Name: "checkout-errors",
+			Labels: &map[string]string{
+				LabelID:      "4b7e2c1a-0000-4000-8000-000000000001",
+				LabelOrigin:  "terraform-checkout",
+				LabelDataset: "production",
+				LabelVersion: "3",
+				LabelSource:  "terraform",
+			},
+			Annotations: &map[string]string{
+				AnnotationFolderPath:   "/payments",
+				AnnotationSharing:      "team:payments",
+				"dash0.com/created-at": "2026-01-02T03:04:05Z",
+				"dash0.com/updated-at": "2026-01-02T03:04:05Z",
+				"dash0.com/deleted-at": "2026-01-02T03:04:05Z",
+			},
+		},
+		Spec: PrometheusRuleSpec{Groups: []PrometheusRuleGroup{{
+			Name: "checkout",
+			Rules: []PrometheusRuleDefinition{{
+				Alert:       Ptr("High error rate"),
+				Expr:        "rate(errors[5m]) > $__threshold",
+				Labels:      &map[string]string{"severity": "critical", LabelOrigin: "terraform-checkout"},
+				Annotations: &map[string]string{AnnotationThresholdCritical: "10"},
+			}},
+		}}},
 	}
 }
 
-func TestStripCheckRuleServerFields_NilLabels(t *testing.T) {
-	r := &PrometheusAlertRule{Name: "test"}
-	StripCheckRuleServerFields(r) // should not panic
+func TestStripCheckRuleServerFields(t *testing.T) {
+	rule := newCheckRuleDefinition()
+	StripCheckRuleServerFields(rule)
+
+	got, err := json.Marshal(rule.Metadata)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := `{"annotations":{"dash0.com/folder-path":"/payments","dash0.com/sharing":"team:payments"},"labels":{"dash0.com/origin":"terraform-checkout"},"name":"checkout-errors"}`
+	assertEqual(t, "metadata", string(got), want)
+
+	alertLabels := *rule.Spec.Groups[0].Rules[0].Labels
+	if _, ok := alertLabels[LabelOrigin]; ok {
+		t.Error("dash0.com/origin should be removed from the alert labels")
+	}
+	assertEqual(t, "severity alert label", alertLabels["severity"], "critical")
+	assertEqual(t, "threshold annotation", (*rule.Spec.Groups[0].Rules[0].Annotations)[AnnotationThresholdCritical], "10")
+}
+
+func TestStripCheckRuleServerFields_EmptiesToNil(t *testing.T) {
+	rule := &CheckRuleDefinition{Metadata: PrometheusRuleMetadata{
+		Labels:      &map[string]string{LabelID: "id", LabelSource: "api"},
+		Annotations: &map[string]string{"dash0.com/deleted-at": "2026-01-02T03:04:05Z"},
+	}}
+	StripCheckRuleServerFields(rule)
+	if rule.Metadata.Labels != nil || rule.Metadata.Annotations != nil {
+		t.Errorf("metadata = %+v, want nil labels and annotations", rule.Metadata)
+	}
 }
 
 func TestStripCheckRuleServerFields_Nil(t *testing.T) {
 	StripCheckRuleServerFields(nil)
+	StripCheckRuleServerFields(&CheckRuleDefinition{})
 }
 
-func TestStripCheckRuleServerFields_Metadata(t *testing.T) {
-	deletedAt := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
-	source := CrdSource("terraform")
-	tests := []struct {
-		name     string
-		metadata *PrometheusAlertRuleMetadata
-		want     string
-	}{
-		{
-			name: "deleted-at only",
-			metadata: &PrometheusAlertRuleMetadata{
-				Annotations: &PrometheusAlertRuleMetadataAnnotations{Dash0ComdeletedAt: &deletedAt},
-			},
-			want: `null`,
-		},
-		{
-			name: "deleted-at and source label",
-			metadata: &PrometheusAlertRuleMetadata{
-				Annotations: &PrometheusAlertRuleMetadataAnnotations{Dash0ComdeletedAt: &deletedAt},
-				Labels:      &PrometheusAlertRuleMetadataLabels{Dash0Comsource: &source},
-			},
-			want: `{"labels":{"dash0.com/source":"terraform"}}`,
-		},
-		{
-			name: "source label only",
-			metadata: &PrometheusAlertRuleMetadata{
-				Labels: &PrometheusAlertRuleMetadataLabels{Dash0Comsource: &source},
-			},
-			want: `{"labels":{"dash0.com/source":"terraform"}}`,
-		},
-		{
-			name:     "empty annotations",
-			metadata: &PrometheusAlertRuleMetadata{Annotations: &PrometheusAlertRuleMetadataAnnotations{}},
-			want:     `null`,
-		},
-		{
-			name:     "no metadata",
-			metadata: nil,
-			want:     `null`,
-		},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			r := &PrometheusAlertRule{Name: "test", Metadata: tt.metadata}
+func TestCheckRuleIDHelpers(t *testing.T) {
+	rule := newCheckRuleDefinition()
+	assertEqual(t, "GetCheckRuleID", GetCheckRuleID(rule), "4b7e2c1a-0000-4000-8000-000000000001")
+	assertEqual(t, "GetOrigin", rule.GetOrigin(), "terraform-checkout")
 
-			StripCheckRuleServerFields(r)
-
-			got, err := json.Marshal(r.Metadata)
-			if err != nil {
-				t.Fatalf("json.Marshal() error = %v", err)
-			}
-			if string(got) != tt.want {
-				t.Errorf("Metadata = %s, want %s", got, tt.want)
-			}
-		})
+	SetCheckRuleIDIfAbsent(rule, "other")
+	assertEqual(t, "after SetCheckRuleIDIfAbsent", GetCheckRuleID(rule), "4b7e2c1a-0000-4000-8000-000000000001")
+	SetCheckRuleID(rule, "other")
+	assertEqual(t, "after SetCheckRuleID", GetCheckRuleID(rule), "other")
+	ClearCheckRuleID(rule)
+	if _, ok := (*rule.Metadata.Labels)[LabelID]; ok {
+		t.Error("ClearCheckRuleID should remove the dash0.com/id label")
 	}
+	assertEqual(t, "origin after ClearCheckRuleID", rule.GetOrigin(), "terraform-checkout")
+
+	empty := &CheckRuleDefinition{}
+	SetCheckRuleIDIfAbsent(empty, "new-id")
+	assertEqual(t, "SetCheckRuleIDIfAbsent on empty labels", GetCheckRuleID(empty), "new-id")
 }
 
-func TestClearCheckRuleID(t *testing.T) {
-	r := &PrometheusAlertRule{Id: Ptr("abc")}
-	ClearCheckRuleID(r)
-	if r.Id != nil {
-		t.Error("Id should be nil")
-	}
+func TestCheckRuleIDHelpers_Nil(t *testing.T) {
+	assertEqual(t, "GetCheckRuleID", GetCheckRuleID(nil), "")
+	SetCheckRuleID(nil, "id")
+	SetCheckRuleIDIfAbsent(nil, "id")
+	ClearCheckRuleID(nil)
+	ClearCheckRuleID(&CheckRuleDefinition{})
 }
 
-func TestClearCheckRuleID_AlreadyNil(t *testing.T) {
-	r := &PrometheusAlertRule{}
-	ClearCheckRuleID(r) // should not panic
-}
-
-func TestGetCheckRuleDataset(t *testing.T) {
-	tests := []struct {
-		name string
-		rule *PrometheusAlertRule
-		want string
-	}{
-		{"nil rule", nil, ""},
-		{"nil dataset", &PrometheusAlertRule{}, ""},
-		{"with dataset", &PrometheusAlertRule{Dataset: Ptr("production")}, "production"},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if got := GetCheckRuleDataset(tt.rule); got != tt.want {
-				t.Errorf("GetCheckRuleDataset() = %q, want %q", got, tt.want)
-			}
-		})
-	}
-}
-
-func TestSetCheckRuleDataset(t *testing.T) {
-	rule := &PrometheusAlertRule{Name: "test"}
-	SetCheckRuleDataset(rule, "production")
-	if rule.Dataset == nil || *rule.Dataset != "production" {
-		t.Error("expected dataset to be set to production")
-	}
-}
-
-func TestSetCheckRuleDataset_Nil(t *testing.T) {
-	SetCheckRuleDataset(nil, "production") // should not panic
-}
-
-func TestGetCheckRuleID(t *testing.T) {
-	tests := []struct {
-		name string
-		rule *PrometheusAlertRule
-		want string
-	}{
-		{"with ID", &PrometheusAlertRule{Id: Ptr("abc")}, "abc"},
-		{"nil ID", &PrometheusAlertRule{}, ""},
-		{"nil rule", nil, ""},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if got := GetCheckRuleID(tt.rule); got != tt.want {
-				t.Errorf("GetCheckRuleID() = %q, want %q", got, tt.want)
-			}
-		})
-	}
-}
-
-func TestSetCheckRuleID(t *testing.T) {
-	r := &PrometheusAlertRule{Name: "test"}
-	SetCheckRuleID(r, "new-id")
-	if r.Id == nil || *r.Id != "new-id" {
-		t.Error("expected ID to be set to new-id")
-	}
-}
-
-func TestSetCheckRuleID_Overwrites(t *testing.T) {
-	r := &PrometheusAlertRule{Id: Ptr("existing-id")}
-	SetCheckRuleID(r, "new-id")
-	if *r.Id != "new-id" {
-		t.Errorf("ID = %q, want %q", *r.Id, "new-id")
-	}
-}
-
-func TestSetCheckRuleIDIfAbsent(t *testing.T) {
-	r := &PrometheusAlertRule{Name: "test"}
-	SetCheckRuleIDIfAbsent(r, "new-id")
-	if r.Id == nil || *r.Id != "new-id" {
-		t.Error("expected ID to be set to new-id")
-	}
-}
-
-func TestSetCheckRuleIDIfAbsent_NoOpWhenAlreadySet(t *testing.T) {
-	r := &PrometheusAlertRule{Id: Ptr("existing-id")}
-	SetCheckRuleIDIfAbsent(r, "new-id")
-	if *r.Id != "existing-id" {
-		t.Errorf("ID = %q, want %q (should not overwrite)", *r.Id, "existing-id")
-	}
+func TestCheckRuleDatasetHelpers(t *testing.T) {
+	assertEqual(t, "GetCheckRuleDataset", GetCheckRuleDataset(newCheckRuleDefinition()), "production")
+	rule := &CheckRuleDefinition{}
+	SetCheckRuleDataset(rule, "staging")
+	assertEqual(t, "after SetCheckRuleDataset", GetCheckRuleDataset(rule), "staging")
+	assertEqual(t, "GetCheckRuleDataset(nil)", GetCheckRuleDataset(nil), "")
+	SetCheckRuleDataset(nil, "staging")
 }
 
 func TestGetCheckRuleName(t *testing.T) {
-	if got := GetCheckRuleName(&PrometheusAlertRule{Name: "my-rule"}); got != "my-rule" {
-		t.Errorf("got %q, want %q", got, "my-rule")
+	withGroup := func(group, alert string) *CheckRuleDefinition {
+		return &CheckRuleDefinition{
+			Metadata: PrometheusRuleMetadata{Name: "resource-name"},
+			Spec:     PrometheusRuleSpec{Groups: []PrometheusRuleGroup{{Name: group, Rules: []PrometheusRuleDefinition{{Alert: Ptr(alert)}}}}},
+		}
 	}
-	if got := GetCheckRuleName(&PrometheusAlertRule{}); got != "" {
-		t.Errorf("got %q, want empty", got)
+	tests := []struct {
+		name string
+		rule *CheckRuleDefinition
+		want string
+	}{
+		{"group and alert", withGroup("checkout", "High error rate"), "checkout - High error rate"},
+		{"group equals alert", withGroup("High error rate", "High error rate"), "High error rate"},
+		{"no group falls back to metadata.name", &CheckRuleDefinition{Metadata: PrometheusRuleMetadata{Name: "resource-name"}}, "resource-name"},
+		{"nil", nil, ""},
 	}
-	if got := GetCheckRuleName(nil); got != "" {
-		t.Errorf("got %q, want empty for nil", got)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assertEqual(t, "GetCheckRuleName", GetCheckRuleName(tt.rule), tt.want)
+		})
+	}
+}
+
+// TestCheckRuleCRUD checks the endpoint of every check rule method, and that a PrometheusRule is sent and returned as is.
+// The list stays on /api/alerting/check-rules.
+func TestCheckRuleCRUD(t *testing.T) {
+	stored := newCheckRuleDefinition()
+	storedJSON, err := json.Marshal(stored)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var requests []string
+	var bodies [][]byte
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests = append(requests, r.Method+" "+r.URL.Path+"?"+r.URL.RawQuery)
+		body, _ := io.ReadAll(r.Body)
+		bodies = append(bodies, body)
+		w.Header().Set("Content-Type", "application/json")
+		switch {
+		case r.Method == http.MethodGet && r.URL.Path == "/api/alerting/check-rules":
+			_, _ = w.Write([]byte(`[{"dataset":"production","id":"terraform-checkout","name":"checkout - High error rate","origin":"terraform-checkout"}]`))
+		case r.Method == http.MethodDelete:
+			w.WriteHeader(http.StatusOK)
+		default:
+			_, _ = w.Write(storedJSON)
+		}
+	}))
+	defer server.Close()
+	c := newTestClient(t, server.URL)
+	ctx := context.Background()
+	dataset := Ptr("production")
+
+	items, err := c.ListCheckRules(ctx, dataset)
+	if err != nil {
+		t.Fatalf("ListCheckRules: %v", err)
+	}
+	if len(items) != 1 || items[0].Id != "terraform-checkout" {
+		t.Errorf("ListCheckRules = %+v", items)
+	}
+	got, err := c.GetCheckRule(ctx, "terraform-checkout", dataset)
+	if err != nil {
+		t.Fatalf("GetCheckRule: %v", err)
+	}
+	assertEqual(t, "GetCheckRule name", GetCheckRuleName(got), "checkout - High error rate")
+	assertEqual(t, "GetCheckRule id", GetCheckRuleID(got), "4b7e2c1a-0000-4000-8000-000000000001")
+
+	toCreate := newCheckRuleDefinition()
+	StripCheckRuleServerFields(toCreate)
+	if _, err := c.CreateCheckRule(ctx, toCreate, dataset); err != nil {
+		t.Fatalf("CreateCheckRule: %v", err)
+	}
+	updated, err := c.UpdateCheckRule(ctx, "terraform-checkout", toCreate, dataset)
+	if err != nil {
+		t.Fatalf("UpdateCheckRule: %v", err)
+	}
+	assertEqual(t, "UpdateCheckRule origin", updated.GetOrigin(), "terraform-checkout")
+	if err := c.DeleteCheckRule(ctx, "terraform-checkout", dataset); err != nil {
+		t.Fatalf("DeleteCheckRule: %v", err)
+	}
+
+	wantRequests := []string{
+		"GET /api/alerting/check-rules?dataset=production",
+		"GET /api/check-rules/terraform-checkout?dataset=production",
+		"POST /api/check-rules?dataset=production",
+		"PUT /api/check-rules/terraform-checkout?dataset=production",
+		"DELETE /api/check-rules/terraform-checkout?dataset=production",
+	}
+	if strings.Join(requests, "\n") != strings.Join(wantRequests, "\n") {
+		t.Errorf("requests =\n%s\nwant\n%s", strings.Join(requests, "\n"), strings.Join(wantRequests, "\n"))
+	}
+	wantBody, err := json.Marshal(toCreate)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, method := range map[int]string{2: "POST", 3: "PUT"} {
+		if i < len(bodies) && string(bodies[i]) != string(wantBody) {
+			t.Errorf("%s body = %s, want %s", method, bodies[i], wantBody)
+		}
+	}
+}
+
+func TestGetCheckRule_RejectsSQLCheckRule(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"apiVersion":"dash0.com/v1alpha1","kind":"Dash0SQLCheckRule","metadata":{"name":"slow"},"spec":{"expression":"SELECT 1 AS value","comparator":">","thresholds":{"critical":1}}}`))
+	}))
+	defer server.Close()
+	rule, err := newTestClient(t, server.URL).GetCheckRule(context.Background(), "sql-rule", nil)
+	if err == nil || !strings.Contains(err.Error(), "Dash0SQLCheckRule") {
+		t.Errorf("GetCheckRule = %+v, %v, want an error that names the kind", rule, err)
+	}
+}
+
+func TestUpdateCheckRule_SQLConflict(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		writeAPIError(w, http.StatusConflict, "the origin belongs to a SQL check rule")
+	}))
+	defer server.Close()
+	_, err := newTestClient(t, server.URL).UpdateCheckRule(context.Background(), "sql-rule", newCheckRuleDefinition(), nil)
+	if !IsConflict(err) {
+		t.Errorf("UpdateCheckRule error = %v, want a conflict", err)
 	}
 }
 
@@ -316,40 +349,19 @@ func TestDeleteCheckRule_NestedAPIError(t *testing.T) {
 }
 
 func TestCreateCheckRule_201(t *testing.T) {
-	rule := PrometheusAlertRule{
-		Name: "test-rule",
-		Id:   Ptr("cr-123"),
-	}
+	rule := newCheckRuleDefinition()
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			t.Errorf("unexpected method: %s", r.Method)
-		}
-
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusCreated)
 		_ = json.NewEncoder(w).Encode(rule)
 	}))
 	defer server.Close()
 
-	client, err := NewClient(
-		WithApiUrl(server.URL),
-		WithAuthToken("auth_test123"),
-	)
-	if err != nil {
-		t.Fatalf("failed to create client: %v", err)
-	}
-
-	got, err := client.CreateCheckRule(context.Background(), &rule, nil)
+	got, err := newTestClient(t, server.URL).CreateCheckRule(context.Background(), rule, nil)
 	if err != nil {
 		t.Fatalf("CreateCheckRule failed: %v", err)
 	}
-
-	if got.Name != "test-rule" {
-		t.Errorf("expected name %q, got %q", "test-rule", got.Name)
-	}
-	if GetCheckRuleID(got) != "cr-123" {
-		t.Errorf("expected ID %q, got %q", "cr-123", GetCheckRuleID(got))
-	}
+	assertEqual(t, "id", GetCheckRuleID(got), "4b7e2c1a-0000-4000-8000-000000000001")
 }
 
 func TestListCheckRules_OriginPrefix(t *testing.T) {

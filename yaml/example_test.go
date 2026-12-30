@@ -336,3 +336,30 @@ func ExampleWithAnnotationsUnfiltered() {
 	fmt.Println(equivalent)
 	// Output: false
 }
+
+func ExampleParseAsCheckRuleDefinitions() {
+	// A PrometheusRule with several alerting rules returns one check rule per alert.
+	data := []byte(`apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: checkout
+spec:
+  groups:
+    - name: checkout
+      rules:
+        - alert: HighErrorRate
+          expr: rate(errors[5m]) > 10
+        - alert: SlowCheckout
+          expr: histogram_quantile(0.99, rate(latency_bucket[5m])) > 2
+`)
+	definitions, err := dash0yaml.ParseAsCheckRuleDefinitions(data)
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, definition := range definitions {
+		fmt.Println(dash0.GetCheckRuleName(definition))
+	}
+	// Output:
+	// checkout - HighErrorRate
+	// checkout - SlowCheckout
+}
