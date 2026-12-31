@@ -320,6 +320,15 @@ package dash0
 //
 // The generated PUT and DELETE calls of datasets, teams, Agent0 custom skills, AWS metric scrape configs and AWS log group instrumentation policies, such as [ClientWithResponses.PutApiDatasetsOriginOrIdWithResponse], take a params argument for the API's dryRun query parameter.
 // Pass nil to keep the old behavior. The methods of [Client], such as [Client.UpdateDataset], are unchanged.
+//
+// # Migration guide (<NEXT_RELEASE>)
+//
+// [Client] gained [Client.TriggerAutoMergeEvaluation] and [Client.GetAutoMergeEvaluation].
+// Custom [Client] implementations and wrappers must add both methods.
+// dash0test.MockClient implements them through new TriggerAutoMergeEvaluationFunc and GetAutoMergeEvaluationFunc fields.
+//
+// [RepositorySettingsSpec] gained RevertAgeWindowMinutes and FastTrackHumanApprovedReverts.
+// Earlier versions drop both settings when they read repository settings and write them back with [Client.UpdateDarkplaneRepositorySettings].
 
 // ListRepositorySettingsVersionsResponse is a deprecated alias for [DarkplaneListRepositorySettingsVersionsResponse].
 //

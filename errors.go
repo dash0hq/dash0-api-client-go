@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strconv"
+	"time"
 )
 
 // APIError represents an error response from the Dash0 API.
@@ -32,6 +34,10 @@ type APIError struct {
 	// client has none. It is set on a 401 whose auth token does not start with
 	// a known Dash0 prefix.
 	Hint string
+
+	// RetryAfter is how long the API asked the caller to wait before trying again, from a Retry-After header given in seconds, or 0 when the response had none.
+	// A 429 from [Client.TriggerAutoMergeEvaluation] sets it.
+	RetryAfter time.Duration
 }
 
 // Error implements the error interface.
@@ -79,6 +85,9 @@ func newAPIErrorWithBody(resp *http.Response, body []byte) *APIError {
 		Status:     resp.Status,
 		TraceID:    resp.Header.Get("x-trace-id"),
 		Body:       string(body),
+	}
+	if seconds, err := strconv.Atoi(resp.Header.Get("Retry-After")); err == nil && seconds > 0 {
+		apiErr.RetryAfter = time.Duration(seconds) * time.Second
 	}
 	if hasUnknownAuthTokenPrefix(resp) {
 		apiErr.Hint = unknownAuthTokenPrefixHint
@@ -182,6 +191,13 @@ func IsBadRequest(err error) bool {
 func IsSupersededVersion(err error) bool {
 	var apiErr *APIError
 	return errors.As(err, &apiErr) && apiErr.Type == "superseded_version"
+}
+
+// IsAutoMergeDisabled returns true if the API refused to start an AutoMerge evaluation because AutoMerge is turned off for the organization.
+// [IsConflict] also reports true for it.
+func IsAutoMergeDisabled(err error) bool {
+	var apiErr *APIError
+	return errors.As(err, &apiErr) && apiErr.Type == "automerge_disabled"
 }
 
 // IsConflict returns true if the error is a 409 Conflict.

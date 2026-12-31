@@ -3270,6 +3270,71 @@ func ExampleClient_ListDarkplaneRepositorySettingsVersions() {
 	// Output: 2
 }
 
+func ExampleClient_TriggerAutoMergeEvaluation() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusAccepted)
+		_, _ = w.Write([]byte(`{"status":"accepted","evaluationId":"eval-1"}`))
+	})
+	defer done()
+
+	accepted, err := client.TriggerAutoMergeEvaluation(context.Background(), "repo-123", 42)
+	var apiErr *dash0.APIError
+	switch {
+	case dash0.IsRateLimited(err) && errors.As(err, &apiErr):
+		log.Fatalf("too many manual evaluations, try again in %s", apiErr.RetryAfter)
+	case dash0.IsAutoMergeDisabled(err):
+		log.Fatal("AutoMerge is turned off for the organization")
+	case err != nil:
+		log.Fatal(err)
+	}
+	// Poll client.GetAutoMergeEvaluation with this ID until its status is no longer running.
+	fmt.Println(accepted.EvaluationId)
+	// Output: eval-1
+}
+
+func ExampleClient_GetAutoMergeEvaluation() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"evaluation":{"apiVersion":"dash0.com/v1alpha1","kind":"DarkplaneEvaluation",` +
+			`"metadata":{"name":"eval-1","labels":{},"annotations":{}},` +
+			`"spec":{"pullRequestId":"pr-42","commitSha":"9fceb02","mode":"dry_run","status":"completed","outcome":"approved",` +
+			`"score":81.5,"threshold":75,"criteria":[],"startedAt":"2026-12-30T10:00:00Z","finishedAt":"2026-12-30T10:01:30Z",` +
+			`"durationMs":90000,"providerAction":"none","actionWithheldReason":"report_only_mode"}},` +
+			`"feedback":{"positive":0,"negative":0,"entries":[]}}`))
+	})
+	defer done()
+
+	result, err := client.GetAutoMergeEvaluation(context.Background(), "eval-1")
+	if err != nil {
+		log.Fatal(err)
+	}
+	spec := result.Evaluation.Spec
+	if spec.Status == dash0.AutoMergeEvaluationStatusRunning {
+		return
+	}
+	fmt.Println(*spec.CommitSha, *spec.Outcome, spec.ProviderAction)
+	if spec.ActionWithheldReason != nil {
+		fmt.Println("withheld:", *spec.ActionWithheldReason)
+	}
+	// Output:
+	// 9fceb02 approved none
+	// withheld: report_only_mode
+}
+
+func ExampleIsAutoMergeDisabled() {
+	client, done := newDarkplaneExampleClient(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusConflict)
+		_, _ = w.Write([]byte(`{"error":{"code":409,"type":"automerge_disabled","message":"AutoMerge is turned off for your organization."}}`))
+	})
+	defer done()
+
+	_, err := client.TriggerAutoMergeEvaluation(context.Background(), "repo-123", 42)
+	fmt.Println(dash0.IsConflict(err), dash0.IsAutoMergeDisabled(err))
+	// Output: true true
+}
+
 func ExampleGetDarkplaneRepositorySlug() {
 	var repository dash0.RepositoryDefinition
 	_ = json.Unmarshal([]byte(darkplaneRepositoryExampleBody), &repository)

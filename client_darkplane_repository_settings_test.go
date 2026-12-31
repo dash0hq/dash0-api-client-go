@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 )
@@ -178,6 +179,70 @@ func TestUpdateDarkplaneRepositorySettings(t *testing.T) {
 			assertEqual(t, "apiVersion", gotAPIVersion, tt.wantAPIVersion)
 		})
 	}
+}
+
+// TestDarkplaneRepositorySettings_RevertSettingsRoundTrip reads settings and writes them back
+// unchanged, and checks the PUT carries each revert setting exactly as the GET returned it.
+// An absent fastTrackHumanApprovedReverts must stay absent rather than become false, and an
+// absent revertAgeWindowMinutes must stay absent rather than become 0, which the server rejects.
+func TestDarkplaneRepositorySettings_RevertSettingsRoundTrip(t *testing.T) {
+	tests := []struct {
+		name               string
+		stored             string // JSON members added to the stored spec
+		wantRevertAge      string // raw JSON of spec.revertAgeWindowMinutes in the PUT, "" when absent
+		wantFastTrackHuman string // raw JSON of spec.fastTrackHumanApprovedReverts in the PUT, "" when absent
+	}{
+		{name: "both absent", stored: `,"fastTrackReverts":false`},
+		{name: "human-approved fast track false", stored: `,"fastTrackReverts":true,"fastTrackHumanApprovedReverts":false`, wantFastTrackHuman: "false"},
+		{name: "human-approved fast track true", stored: `,"fastTrackReverts":true,"fastTrackHumanApprovedReverts":true`, wantFastTrackHuman: "true"},
+		{name: "revert age window at its maximum", stored: `,"revertAgeWindowMinutes":1440`, wantRevertAge: "1440"},
+		{name: "revert age window at its minimum, with the fast track", stored: `,"revertAgeWindowMinutes":1,"fastTrackHumanApprovedReverts":true`, wantRevertAge: "1", wantFastTrackHuman: "true"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			stored := strings.Replace(repositorySettingsJSON, `,"fastTrackReverts":false`, tt.stored, 1)
+			var put struct {
+				Spec map[string]json.RawMessage `json:"spec"`
+			}
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.Method == http.MethodPut {
+					if err := json.NewDecoder(r.Body).Decode(&put); err != nil {
+						t.Errorf("decode request: %v", err)
+						return
+					}
+				}
+				w.Header().Set("Content-Type", "application/json")
+				_, _ = io.WriteString(w, stored)
+			}))
+			t.Cleanup(server.Close)
+			c := newTestClient(t, server.URL)
+
+			settings, err := c.GetDarkplaneRepositorySettings(context.Background(), testRepositoryID)
+			if err != nil {
+				t.Fatalf("GetDarkplaneRepositorySettings failed: %v", err)
+			}
+			if _, err := c.UpdateDarkplaneRepositorySettings(context.Background(), testRepositoryID, settings); err != nil {
+				t.Fatalf("UpdateDarkplaneRepositorySettings failed: %v", err)
+			}
+			assertEqual(t, "revertAgeWindowMinutes", string(put.Spec["revertAgeWindowMinutes"]), tt.wantRevertAge)
+			assertEqual(t, "fastTrackHumanApprovedReverts", string(put.Spec["fastTrackHumanApprovedReverts"]), tt.wantFastTrackHuman)
+		})
+	}
+}
+
+func TestDarkplaneRepositorySettings_DecodesRevertSettings(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, strings.Replace(repositorySettingsJSON, `"fastTrackReverts":false`, `"fastTrackReverts":true,"revertAgeWindowMinutes":90,"fastTrackHumanApprovedReverts":true`, 1))
+	}))
+	t.Cleanup(server.Close)
+
+	got, err := newTestClient(t, server.URL).GetDarkplaneRepositorySettings(context.Background(), testRepositoryID)
+	if err != nil {
+		t.Fatalf("GetDarkplaneRepositorySettings failed: %v", err)
+	}
+	assertPtrEqual(t, "revertAgeWindowMinutes", got.Spec.RevertAgeWindowMinutes, int32(90))
+	assertPtrEqual(t, "fastTrackHumanApprovedReverts", got.Spec.FastTrackHumanApprovedReverts, true)
 }
 
 func TestUpdateDarkplaneRepositorySettings_ReturnsAPIError(t *testing.T) {

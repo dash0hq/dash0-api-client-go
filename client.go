@@ -81,6 +81,10 @@ type Client interface {
 	DeleteDarkplaneRepositorySettings(ctx context.Context, repositoryID string) error
 	ListDarkplaneRepositorySettingsVersions(ctx context.Context, repositoryID string) ([]RepositorySettingsDefinition, error)
 
+	// AutoMerge evaluations
+	TriggerAutoMergeEvaluation(ctx context.Context, repositoryID string, pullRequestNumber int32) (*TriggerAutoMergeEvaluationResponse, error)
+	GetAutoMergeEvaluation(ctx context.Context, evaluationID string) (*GetAutoMergeEvaluationResponse, error)
+
 	// AWS log-group instrumentation policies
 	GetAwsLogGroupInstrumentationPolicy(ctx context.Context, integrationID string) (*AwsLogGroupInstrumentationPolicy, error)
 	UpdateAwsLogGroupInstrumentationPolicy(ctx context.Context, integrationID string, policy *AwsLogGroupInstrumentationPolicy) (*AwsLogGroupInstrumentationPolicy, error)
