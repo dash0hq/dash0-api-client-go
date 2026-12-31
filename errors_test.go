@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestAPIError_Error(t *testing.T) {
@@ -273,6 +274,25 @@ func TestNewAPIError(t *testing.T) {
 
 		if apiErr.StatusCode != 500 {
 			t.Errorf("StatusCode = %d, want 500", apiErr.StatusCode)
+		}
+	})
+
+	t.Run("reads Retry-After only when it is a positive number of seconds", func(t *testing.T) {
+		for header, want := range map[string]time.Duration{
+			"90":                            90 * time.Second,
+			"":                              0,
+			"0":                             0,
+			"-5":                            0,
+			"Wed, 21 Oct 2026 07:28:00 GMT": 0,
+		} {
+			resp := &http.Response{
+				StatusCode: 429,
+				Status:     "429 Too Many Requests",
+				Header:     http.Header{"Retry-After": []string{header}},
+			}
+			if got := NewAPIError(resp).RetryAfter; got != want {
+				t.Errorf("Retry-After %q: RetryAfter = %v, want %v", header, got, want)
+			}
 		}
 	})
 }

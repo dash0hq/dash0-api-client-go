@@ -88,6 +88,10 @@ type MockClient struct {
 	DeleteDarkplaneRepositorySettingsFunc       func(ctx context.Context, repositoryID string) error
 	ListDarkplaneRepositorySettingsVersionsFunc func(ctx context.Context, repositoryID string) ([]dash0.RepositorySettingsDefinition, error)
 
+	// AutoMerge evaluations
+	TriggerAutoMergeEvaluationFunc func(ctx context.Context, repositoryID string, pullRequestNumber int32) (*dash0.TriggerAutoMergeEvaluationResponse, error)
+	GetAutoMergeEvaluationFunc     func(ctx context.Context, evaluationID string) (*dash0.GetAutoMergeEvaluationResponse, error)
+
 	// AWS log-group instrumentation policies
 	GetAwsLogGroupInstrumentationPolicyFunc    func(ctx context.Context, integrationID string) (*dash0.AwsLogGroupInstrumentationPolicy, error)
 	UpdateAwsLogGroupInstrumentationPolicyFunc func(ctx context.Context, integrationID string, policy *dash0.AwsLogGroupInstrumentationPolicy) (*dash0.AwsLogGroupInstrumentationPolicy, error)
@@ -509,6 +513,22 @@ func (m *MockClient) DeleteDarkplaneRepositorySettings(ctx context.Context, repo
 func (m *MockClient) ListDarkplaneRepositorySettingsVersions(ctx context.Context, repositoryID string) ([]dash0.RepositorySettingsDefinition, error) {
 	if m.ListDarkplaneRepositorySettingsVersionsFunc != nil {
 		return m.ListDarkplaneRepositorySettingsVersionsFunc(ctx, repositoryID)
+	}
+	return nil, nil
+}
+
+// AutoMerge evaluations
+
+func (m *MockClient) TriggerAutoMergeEvaluation(ctx context.Context, repositoryID string, pullRequestNumber int32) (*dash0.TriggerAutoMergeEvaluationResponse, error) {
+	if m.TriggerAutoMergeEvaluationFunc != nil {
+		return m.TriggerAutoMergeEvaluationFunc(ctx, repositoryID, pullRequestNumber)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) GetAutoMergeEvaluation(ctx context.Context, evaluationID string) (*dash0.GetAutoMergeEvaluationResponse, error) {
+	if m.GetAutoMergeEvaluationFunc != nil {
+		return m.GetAutoMergeEvaluationFunc(ctx, evaluationID)
 	}
 	return nil, nil
 }

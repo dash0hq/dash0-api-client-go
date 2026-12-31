@@ -841,6 +841,159 @@ func (e AuthTokenResponseDefinitionKind) Valid() bool {
 	}
 }
 
+// Defines values for AutoMergeEvaluationKind.
+const (
+	AutoMergeEvaluationKindDarkplaneEvaluation AutoMergeEvaluationKind = "DarkplaneEvaluation"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeEvaluationKind enum.
+func (e AutoMergeEvaluationKind) Valid() bool {
+	switch e {
+	case AutoMergeEvaluationKindDarkplaneEvaluation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeEvaluationActionWithheldReason.
+const (
+	AutoMergeEvaluationActionWithheldReasonChecksFailing        AutoMergeEvaluationActionWithheldReason = "checks_failing"
+	AutoMergeEvaluationActionWithheldReasonChecksPending        AutoMergeEvaluationActionWithheldReason = "checks_pending"
+	AutoMergeEvaluationActionWithheldReasonChecksUnverifiable   AutoMergeEvaluationActionWithheldReason = "checks_unverifiable"
+	AutoMergeEvaluationActionWithheldReasonPathRule             AutoMergeEvaluationActionWithheldReason = "path_rule"
+	AutoMergeEvaluationActionWithheldReasonPreviousAction       AutoMergeEvaluationActionWithheldReason = "previous_action"
+	AutoMergeEvaluationActionWithheldReasonPreviouslyRejected   AutoMergeEvaluationActionWithheldReason = "previously_rejected"
+	AutoMergeEvaluationActionWithheldReasonProviderUnsupported  AutoMergeEvaluationActionWithheldReason = "provider_unsupported"
+	AutoMergeEvaluationActionWithheldReasonPullRequestChanged   AutoMergeEvaluationActionWithheldReason = "pull_request_changed"
+	AutoMergeEvaluationActionWithheldReasonPullRequestClosed    AutoMergeEvaluationActionWithheldReason = "pull_request_closed"
+	AutoMergeEvaluationActionWithheldReasonReportOnlyMode       AutoMergeEvaluationActionWithheldReason = "report_only_mode"
+	AutoMergeEvaluationActionWithheldReasonReviewerNotSatisfied AutoMergeEvaluationActionWithheldReason = "reviewer_not_satisfied"
+	AutoMergeEvaluationActionWithheldReasonSafetyHold           AutoMergeEvaluationActionWithheldReason = "safety_hold"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeEvaluationActionWithheldReason enum.
+func (e AutoMergeEvaluationActionWithheldReason) Valid() bool {
+	switch e {
+	case AutoMergeEvaluationActionWithheldReasonChecksFailing:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonChecksPending:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonChecksUnverifiable:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonPathRule:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonPreviousAction:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonPreviouslyRejected:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonProviderUnsupported:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonPullRequestChanged:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonPullRequestClosed:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonReportOnlyMode:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonReviewerNotSatisfied:
+		return true
+	case AutoMergeEvaluationActionWithheldReasonSafetyHold:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeEvaluationApiVersion.
+const (
+	AutoMergeEvaluationApiVersionDash0Comv1alpha1 AutoMergeEvaluationApiVersion = "dash0.com/v1alpha1"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeEvaluationApiVersion enum.
+func (e AutoMergeEvaluationApiVersion) Valid() bool {
+	switch e {
+	case AutoMergeEvaluationApiVersionDash0Comv1alpha1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeEvaluationMode.
+const (
+	AutoMergeEvaluationModeAutoApprove AutoMergeEvaluationMode = "auto_approve"
+	AutoMergeEvaluationModeAutoMerge   AutoMergeEvaluationMode = "auto_merge"
+	AutoMergeEvaluationModeDryRun      AutoMergeEvaluationMode = "dry_run"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeEvaluationMode enum.
+func (e AutoMergeEvaluationMode) Valid() bool {
+	switch e {
+	case AutoMergeEvaluationModeAutoApprove:
+		return true
+	case AutoMergeEvaluationModeAutoMerge:
+		return true
+	case AutoMergeEvaluationModeDryRun:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeEvaluationProviderAction.
+const (
+	AutoMergeEvaluationProviderActionApprovalDismissed AutoMergeEvaluationProviderAction = "approval_dismissed"
+	AutoMergeEvaluationProviderActionApproved          AutoMergeEvaluationProviderAction = "approved"
+	AutoMergeEvaluationProviderActionInProgress        AutoMergeEvaluationProviderAction = "in_progress"
+	AutoMergeEvaluationProviderActionNone              AutoMergeEvaluationProviderAction = "none"
+	AutoMergeEvaluationProviderActionOutcomeUnknown    AutoMergeEvaluationProviderAction = "outcome_unknown"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeEvaluationProviderAction enum.
+func (e AutoMergeEvaluationProviderAction) Valid() bool {
+	switch e {
+	case AutoMergeEvaluationProviderActionApprovalDismissed:
+		return true
+	case AutoMergeEvaluationProviderActionApproved:
+		return true
+	case AutoMergeEvaluationProviderActionInProgress:
+		return true
+	case AutoMergeEvaluationProviderActionNone:
+		return true
+	case AutoMergeEvaluationProviderActionOutcomeUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutoMergeEvaluationStatus.
+const (
+	AutoMergeEvaluationStatusBudgetRefusal AutoMergeEvaluationStatus = "budget_refusal"
+	AutoMergeEvaluationStatusCancelled     AutoMergeEvaluationStatus = "cancelled"
+	AutoMergeEvaluationStatusCompleted     AutoMergeEvaluationStatus = "completed"
+	AutoMergeEvaluationStatusFailed        AutoMergeEvaluationStatus = "failed"
+	AutoMergeEvaluationStatusRunning       AutoMergeEvaluationStatus = "running"
+)
+
+// Valid indicates whether the value is a known member of the AutoMergeEvaluationStatus enum.
+func (e AutoMergeEvaluationStatus) Valid() bool {
+	switch e {
+	case AutoMergeEvaluationStatusBudgetRefusal:
+		return true
+	case AutoMergeEvaluationStatusCancelled:
+		return true
+	case AutoMergeEvaluationStatusCompleted:
+		return true
+	case AutoMergeEvaluationStatusFailed:
+		return true
+	case AutoMergeEvaluationStatusRunning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AutoMergeTestApiVersion.
 const (
 	AutoMergeTestApiVersionDash0Comv1alpha1 AutoMergeTestApiVersion = "dash0.com/v1alpha1"
@@ -12949,6 +13102,21 @@ func (e TracesSamplingFloorMode) Valid() bool {
 	}
 }
 
+// Defines values for TriggerAutoMergeEvaluationStatus.
+const (
+	TriggerAutoMergeEvaluationStatusAccepted TriggerAutoMergeEvaluationStatus = "accepted"
+)
+
+// Valid indicates whether the value is a known member of the TriggerAutoMergeEvaluationStatus enum.
+func (e TriggerAutoMergeEvaluationStatus) Valid() bool {
+	switch e {
+	case TriggerAutoMergeEvaluationStatusAccepted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TriggerMode.
 const (
 	TriggerModeAuto   TriggerMode = "auto"
@@ -14666,6 +14834,203 @@ type AuthTokenSpec struct {
 
 // AuthTokenUpdateRequest defines model for AuthTokenUpdateRequest.
 type AuthTokenUpdateRequest = AuthTokenDefinition
+
+// AutoMergeCriteriaSetScore One criteria set's own score, when a pull request touched two or more sets.
+type AutoMergeCriteriaSetScore struct {
+	// CriterionIndexes Indexes into the evaluation's `criteria` that make up this set.
+	CriterionIndexes []int `json:"criterionIndexes"`
+
+	// Multipliers This set's own multiplier for each criterion in `criterionIndexes`, in
+	// the same order. A criterion two sets share is listed in `criteria`
+	// once, with the first set's multiplier; this is the one the set scored
+	// with. Absent on results written before the field existed.
+	Multipliers *[]float32 `json:"multipliers,omitempty"`
+
+	// Name The path rule's name, or its first pattern when it has none.
+	// `null` for the repository's own criteria.
+	Name *string `json:"name"`
+
+	// Outcome The decision a completed evaluation reached.
+	// - `approved`: The score met the repository's soft threshold and no hard gate tripped.
+	// - `rejected`: The score fell below the threshold, or a hard gate (e.g. a protected path) tripped.
+	Outcome EvaluationOutcome `json:"outcome"`
+
+	// Paths The path rule's patterns. Empty for the repository's own criteria,
+	// which cover every path no rule's criteria do. Absent on results
+	// written before the field existed.
+	Paths *[]string `json:"paths,omitempty"`
+
+	// Score The multiplier-weighted score of this set alone, on the 0-100 scale.
+	Score float32 `json:"score"`
+
+	// UnidentifiedAuthorPaths On the repository's own criteria only: the patterns of path rules
+	// whose paths these criteria also scored, because the author could not
+	// be identified against the rule's authors. Absent otherwise.
+	UnidentifiedAuthorPaths *[]string `json:"unidentifiedAuthorPaths,omitempty"`
+}
+
+// AutoMergeEvaluation A single auto-approval evaluation run on a pull request, in the CRD envelope.
+type AutoMergeEvaluation struct {
+	// ApiVersion The version of the evaluation document's shape. `dash0.com/v1alpha1` is the
+	// only version, and every read returns it.
+	ApiVersion AutoMergeEvaluationApiVersion `json:"apiVersion"`
+	Kind       AutoMergeEvaluationKind       `json:"kind"`
+
+	// Metadata Identity for an evaluation. `name` is the evaluation's internal id;
+	// `labels."dash0.com/id"` carries the same id.
+	Metadata AutoMergeEvaluationMetadata `json:"metadata"`
+
+	// Spec A single auto-approval evaluation run on a pull request: when it ran, the
+	// mode it ran under, the decision it reached, and (when it completed) the
+	// full per-criterion score breakdown.
+	Spec AutoMergeEvaluationSpec `json:"spec"`
+}
+
+// AutoMergeEvaluationKind defines model for AutoMergeEvaluation.Kind.
+type AutoMergeEvaluationKind string
+
+// AutoMergeEvaluationActionWithheldReason Why an approving evaluation took no action on the pull request. New values can be added.
+//   - `report_only_mode`: The repository runs in `dry_run` mode.
+//   - `path_rule`: A path rule holds the changed paths at `dry_run`.
+//   - `previously_rejected`: An earlier evaluation in an acting mode rejected this commit. A new
+//     evaluation of the same commit only reports, and its check does not pass. Push a new commit
+//     to evaluate again.
+//   - `previous_action`: An earlier evaluation already acted on this commit, or its action has an
+//     unknown outcome.
+//   - `checks_failing`: The commit's CI checks are failing.
+//   - `checks_pending`: The commit's CI checks have not finished. A later evaluation can apply the
+//     approval once they pass.
+//   - `checks_unverifiable`: The commit's CI checks could not be read.
+//   - `pull_request_changed`: The head commit or the base branch changed after the evaluation started.
+//   - `pull_request_closed`: The pull request was closed or merged.
+//   - `reviewer_not_satisfied`: A required code review did not permit the approval.
+//   - `provider_unsupported`: AutoMerge only reports on this Git provider.
+//   - `safety_hold`: An earlier approval, cleanup or connection on this pull request is unresolved,
+//     so AutoMerge does not act until it is.
+type AutoMergeEvaluationActionWithheldReason string
+
+// AutoMergeEvaluationApiVersion The version of the evaluation document's shape. `dash0.com/v1alpha1` is the
+// only version, and every read returns it.
+type AutoMergeEvaluationApiVersion string
+
+// AutoMergeEvaluationMetadata Identity for an evaluation. `name` is the evaluation's internal id;
+// `labels."dash0.com/id"` carries the same id.
+type AutoMergeEvaluationMetadata struct {
+	// Annotations `dash0.com/created-by` names the member who started a manual evaluation. It is
+	// absent on an automatic evaluation and on one started with a machine token.
+	Annotations ResourceAnnotations `json:"annotations"`
+
+	// Labels Identity labels shared by every AI SDLC CRD resource.
+	Labels ResourceLabels `json:"labels"`
+
+	// Name The evaluation's internal id.
+	Name string `json:"name"`
+}
+
+// AutoMergeEvaluationMode The bot mode an evaluation ran under. Mirrors `BotMode` minus `off`,
+// since `off` never produces an evaluation.
+// - `dry_run`: Evaluated and recorded a decision; never wrote back to the provider.
+// - `auto_approve`: May have posted an approving review on a passing pull request.
+// - `auto_merge`: May have approved and merged a passing pull request.
+type AutoMergeEvaluationMode string
+
+// AutoMergeEvaluationProviderAction What the evaluation did on the pull request at the Git provider.
+//   - `none`: Nothing was written to the provider, apart from the result comment and check.
+//   - `in_progress`: The evaluation is writing its approval now.
+//   - `approved`: The approval was posted. In `auto_merge` mode the merge or auto-merge
+//     request follows it.
+//   - `approval_dismissed`: The approval was posted and later dismissed, for example
+//     because a new commit was pushed.
+//   - `outcome_unknown`: The approval was sent, but the provider did not confirm whether it
+//     landed. Check the pull request. Later evaluations of this commit only report.
+type AutoMergeEvaluationProviderAction string
+
+// AutoMergeEvaluationSpec A single auto-approval evaluation run on a pull request: when it ran, the
+// mode it ran under, the decision it reached, and (when it completed) the
+// full per-criterion score breakdown.
+type AutoMergeEvaluationSpec struct {
+	// ActionWithheldReason Why an approving evaluation took no action on the pull request, or `null` when it
+	// acted, did not approve, or has not finished.
+	ActionWithheldReason *AutoMergeEvaluationActionWithheldReason `json:"actionWithheldReason"`
+
+	// CommitSha The head commit the evaluation scored, or `null` when not recorded.
+	CommitSha *string `json:"commitSha"`
+
+	// Criteria The per-criterion score breakdown; empty until the run completes.
+	Criteria []CriterionScore `json:"criteria"`
+
+	// CriteriaSets Present only when the pull request touched two or more criteria
+	// sets (see `RepositoryPathRule.softRiskCriteria`). Each set was
+	// scored on its own against `threshold`, and the evaluation was
+	// approved only when every set was. `score` is then the lowest set's
+	// score, and `criteria` lists every criterion scored, once each, with
+	// the multiplier of the first set that named it. Absent when one set
+	// was scored, which keeps such results identical to those written
+	// before per-path criteria existed.
+	CriteriaSets *[]AutoMergeCriteriaSetScore `json:"criteriaSets,omitempty"`
+
+	// DurationMs The measured wall-clock duration in milliseconds, or `null` while still running.
+	DurationMs *int `json:"durationMs"`
+
+	// FailureMessage A safe, plain-text explanation and recovery guidance for a failed run.
+	// Present only when a failure reason was recorded. Older failures may omit it.
+	// Does not contain raw provider responses or internal diagnostics.
+	FailureMessage *string `json:"failureMessage,omitempty"`
+
+	// FinishedAt When the evaluation finished, or `null` while still running.
+	FinishedAt *time.Time `json:"finishedAt"`
+
+	// Mode The bot mode an evaluation ran under. Mirrors `BotMode` minus `off`,
+	// since `off` never produces an evaluation.
+	// - `dry_run`: Evaluated and recorded a decision; never wrote back to the provider.
+	// - `auto_approve`: May have posted an approving review on a passing pull request.
+	// - `auto_merge`: May have approved and merged a passing pull request.
+	Mode AutoMergeEvaluationMode `json:"mode"`
+
+	// Outcome The decision, or `null` while running or after a failure.
+	Outcome *EvaluationOutcome `json:"outcome"`
+
+	// ProviderAction What the evaluation did on the pull request at the Git provider.
+	// - `none`: Nothing was written to the provider, apart from the result comment and check.
+	// - `in_progress`: The evaluation is writing its approval now.
+	// - `approved`: The approval was posted. In `auto_merge` mode the merge or auto-merge
+	//   request follows it.
+	// - `approval_dismissed`: The approval was posted and later dismissed, for example
+	//   because a new commit was pushed.
+	// - `outcome_unknown`: The approval was sent, but the provider did not confirm whether it
+	//   landed. Check the pull request. Later evaluations of this commit only report.
+	ProviderAction AutoMergeEvaluationProviderAction `json:"providerAction"`
+
+	// PullRequestId The id of the pull request this evaluation ran on.
+	PullRequestId string `json:"pullRequestId"`
+
+	// Score The multiplier-weighted sum across all criteria, or `null` when not yet computed.
+	Score *float32 `json:"score"`
+
+	// StartedAt When the evaluation started.
+	StartedAt time.Time `json:"startedAt"`
+
+	// Status The operational state of an evaluation run, distinct from its decision.
+	// - `running`: The run is in progress; `outcome` is `null`.
+	// - `completed`: The run finished and reached a decision (`outcome` is set).
+	// - `failed`: The run could not finish evaluation or applying its decision (`outcome` is `null`).
+	// - `cancelled`: The run was aborted during service shutdown (`outcome` is `null`).
+	// - `budget_refusal`: The run was not started because the organization has used up its
+	//   Agent0 budget for the billing period (`outcome` is `null`).
+	Status AutoMergeEvaluationStatus `json:"status"`
+
+	// Threshold The repository's soft threshold the score was compared against, or `null` when not computed.
+	Threshold *float32 `json:"threshold"`
+}
+
+// AutoMergeEvaluationStatus The operational state of an evaluation run, distinct from its decision.
+//   - `running`: The run is in progress; `outcome` is `null`.
+//   - `completed`: The run finished and reached a decision (`outcome` is set).
+//   - `failed`: The run could not finish evaluation or applying its decision (`outcome` is `null`).
+//   - `cancelled`: The run was aborted during service shutdown (`outcome` is `null`).
+//   - `budget_refusal`: The run was not started because the organization has used up its
+//     Agent0 budget for the billing period (`outcome` is `null`).
+type AutoMergeEvaluationStatus string
 
 // AutoMergeTest An AutoMerge test. It is a run, not configuration.
 type AutoMergeTest struct {
@@ -17152,6 +17517,17 @@ type GeoLocationStorageStrategy string
 // GetAgenticWorkflowsResponse defines model for GetAgenticWorkflowsResponse.
 type GetAgenticWorkflowsResponse struct {
 	AgenticWorkflows []AgenticWorkflowDefinition `json:"agenticWorkflows"`
+}
+
+// GetAutoMergeEvaluationResponse defines model for GetAutoMergeEvaluationResponse.
+type GetAutoMergeEvaluationResponse struct {
+	// Evaluation A single auto-approval evaluation run on a pull request, in the CRD envelope.
+	Evaluation AutoMergeEvaluation `json:"evaluation"`
+
+	// Feedback Aggregated human feedback on a pull request's latest auto-approval
+	// evaluation. Present with zero counts when the bot ran but nobody has
+	// given feedback yet.
+	Feedback PullRequestFeedback `json:"feedback"`
 }
 
 // GetAutoMergeTestResponse defines model for GetAutoMergeTestResponse.
@@ -24489,10 +24865,24 @@ type RepositorySettingsSpec struct {
 	// BotMode Defaults to `off` until a human enables the bot.
 	BotMode BotMode `json:"botMode"`
 
+	// FastTrackHumanApprovedReverts When `true` together with `fastTrackReverts`, the revert check also
+	// approves an exact revert of a pull request the bot did not approve, if
+	// a person with write access other than its author approved its merged
+	// head before it merged and no such person's latest review requests
+	// changes. The revert's author must also have write access, and an
+	// original that is itself a revert never qualifies. A machine user with
+	// write access counts as a person, a GitHub App does not. GitHub only: GitLab and Bitbucket do not record which commit
+	// an approval was given on, so there an exact revert is evaluated
+	// normally. `revertAgeWindowMinutes`, path rules and CI requirements
+	// apply as for any fast-tracked revert. Defaults to `false`.
+	FastTrackHumanApprovedReverts *bool `json:"fastTrackHumanApprovedReverts,omitempty"`
+
 	// FastTrackReverts When `true`, a pull request that exactly reverts a pull request the
-	// bot approved is approved by a deterministic revert check instead of
-	// LLM scoring. Anything that is not a verified exact revert is evaluated
-	// normally. When `false` or omitted, revert markers are ignored.
+	// bot approved, merged within `revertAgeWindowMinutes`, is approved by a
+	// deterministic revert check instead of LLM scoring. Anything else is
+	// evaluated normally, unless `fastTrackHumanApprovedReverts` applies.
+	// When `false` or omitted, an exact revert is scored
+	// like any other pull request; `revertAgeWindowMinutes` applies either way.
 	// Defaults to `false`.
 	FastTrackReverts *bool `json:"fastTrackReverts,omitempty"`
 
@@ -24560,6 +24950,18 @@ type RepositorySettingsSpec struct {
 	// RepositoryKnowledge Operator-authored, trusted Markdown describing the repository for the
 	// scoring and classification agents. Empty by default.
 	RepositoryKnowledge *string `json:"repositoryKnowledge,omitempty"`
+
+	// RevertAgeWindowMinutes How long after the original pull request merged the bot may still approve
+	// or merge an exact revert of it, in whole minutes. Measured from the original
+	// merge to the moment the bot acts. At or beyond the window, or when the
+	// original merge time is unknown, the revert is held for human review whatever
+	// its score, Ginmi evidence or `fastTrackReverts`. Applies to every exact
+	// revert, and to a revert of a merged pull request whose diff could not be
+	// proven exact, whether or not the bot approved the original. In Auto-merge mode
+	// on GitHub and GitLab, the bot merges an exact revert only when the provider
+	// merges it at once; it turns armed auto-merge off again rather than leave
+	// it on. Defaults to 60.
+	RevertAgeWindowMinutes *int32 `json:"revertAgeWindowMinutes,omitempty"`
 
 	// Reviewer Repository-level controls for the Darkplane code reviewer. Independent of
 	// `botMode`: enabling reviews does not grant permission to approve or merge.
@@ -28942,6 +29344,21 @@ type TracingSettings struct {
 	AddTracingHeaders bool `json:"addTracingHeaders"`
 }
 
+// TriggerAutoMergeEvaluationResponse Acknowledges that an evaluation run was claimed and dispatched.
+type TriggerAutoMergeEvaluationResponse struct {
+	// EvaluationId The id of the claimed evaluation run. Poll
+	// `GET /api/darkplane/evaluations/{evaluationId}` to observe its
+	// progress and result.
+	EvaluationId string `json:"evaluationId"`
+
+	// Status Always `accepted` — the evaluation run was dispatched.
+	Status TriggerAutoMergeEvaluationStatus `json:"status"`
+}
+
+// TriggerAutoMergeEvaluationStatus Outcome of a manual evaluation trigger request.
+// - `accepted`: An evaluation run was claimed and dispatched.
+type TriggerAutoMergeEvaluationStatus string
+
 // TriggerMode When the bot evaluates a pull request. Orthogonal to the bot mode: the
 // trigger decides *when* an evaluation runs, the bot mode decides *what*
 // the bot may do with the result.
@@ -29285,6 +29702,9 @@ type AutoMergeTestId = string
 
 // AutoMergeTestResultId defines model for AutoMergeTestResultId.
 type AutoMergeTestResultId = string
+
+// EvaluationId defines model for EvaluationId.
+type EvaluationId = string
 
 // Limit defines model for Limit.
 type Limit = int
@@ -35439,12 +35859,57 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
 	PutApiCheckRulesOriginOrId(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, body PutApiCheckRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiDarkplaneEvaluationsEvaluationId Get an AutoMerge evaluation
+	//
+	// The evaluation's state and result: the commit it evaluated (`spec.commitSha`),
+	// whether it is still running (`spec.status`), its decision (`spec.outcome`), the
+	// mode it ran in after path rules (`spec.mode`), what it did on the pull request
+	// (`spec.providerAction`) and, when it approved but did not act, why
+	// (`spec.actionWithheldReason`). The feedback recorded against it comes with it.
+	//
+	// An evaluation in a repository the caller cannot read answers `404`.
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Corresponds with GET /api/darkplane/evaluations/{evaluationId} (the `GetApiDarkplaneEvaluationsEvaluationId` operationId).
+	GetApiDarkplaneEvaluationsEvaluationId(ctx context.Context, evaluationId EvaluationId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiDarkplaneRepositories List the repositories Darkplane observes for the caller's organization
 	//
 	// Needs a token with the `*` or `*:read` permission.
 	//
 	// Corresponds with GET /api/darkplane/repositories (the `GetApiDarkplaneRepositories` operationId).
 	GetApiDarkplaneRepositories(ctx context.Context, params *GetApiDarkplaneRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations Start an AutoMerge evaluation of a pull request
+	//
+	// Starts an AutoMerge evaluation of the pull request's current head commit and
+	// returns its id at once. Poll `GET /api/darkplane/evaluations/{evaluationId}`
+	// until its `status` is no longer `running`.
+	//
+	// The evaluation follows the repository's settings, as one started by a webhook
+	// does: its mode, path rules, criteria and CI checks decide whether it approves or
+	// merges. Only an open pull request that is not a draft can be evaluated. A pull
+	// request Dash0 has not seen yet, for example because a webhook was missed, is read
+	// from the Git provider first.
+	//
+	// A second evaluation of the head commit does not start while one is running: the
+	// response names the running evaluation, or answers `409`. Each commit allows a
+	// limited number of evaluations, and a commit that an earlier evaluation rejected
+	// is evaluated in report-only mode: the result never approves it and its check
+	// does not pass.
+	//
+	// Manual evaluations of one repository, from the Dash0 UI, the API and the Dash0 CLI
+	// together, are limited to 10 per minute. Automatic evaluations do not count. Over the
+	// limit the response is `429` with a `Retry-After` header.
+	//
+	// A repository the caller cannot read answers `404`, which is also what an unknown
+	// pull request answers, so the pair cannot be probed for existence.
+	//
+	// Needs a token with the `*` permission. A read-only (`*:read`) token gets a `403`.
+	//
+	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/pull-requests/{number}/evaluations (the `PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations` operationId).
+	PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations(ctx context.Context, repositoryId RepositoryId, number int32, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiDarkplaneRepositoriesRepositoryIdSamples List saved pull request samples for a repository
 	//
@@ -38800,6 +39265,31 @@ func (c *generatedClient) PutApiCheckRulesOriginOrId(ctx context.Context, origin
 	return c.Client.Do(req)
 }
 
+// GetApiDarkplaneEvaluationsEvaluationId Get an AutoMerge evaluation
+//
+// The evaluation's state and result: the commit it evaluated (`spec.commitSha`),
+// whether it is still running (`spec.status`), its decision (`spec.outcome`), the
+// mode it ran in after path rules (`spec.mode`), what it did on the pull request
+// (`spec.providerAction`) and, when it approved but did not act, why
+// (`spec.actionWithheldReason`). The feedback recorded against it comes with it.
+//
+// An evaluation in a repository the caller cannot read answers `404`.
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Corresponds with GET /api/darkplane/evaluations/{evaluationId} (the `GetApiDarkplaneEvaluationsEvaluationId` operationId).
+func (c *generatedClient) GetApiDarkplaneEvaluationsEvaluationId(ctx context.Context, evaluationId EvaluationId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiDarkplaneEvaluationsEvaluationIdRequest(c.Server, evaluationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiDarkplaneRepositories List the repositories Darkplane observes for the caller's organization
 //
 // Needs a token with the `*` or `*:read` permission.
@@ -38807,6 +39297,46 @@ func (c *generatedClient) PutApiCheckRulesOriginOrId(ctx context.Context, origin
 // Corresponds with GET /api/darkplane/repositories (the `GetApiDarkplaneRepositories` operationId).
 func (c *generatedClient) GetApiDarkplaneRepositories(ctx context.Context, params *GetApiDarkplaneRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiDarkplaneRepositoriesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations Start an AutoMerge evaluation of a pull request
+//
+// Starts an AutoMerge evaluation of the pull request's current head commit and
+// returns its id at once. Poll `GET /api/darkplane/evaluations/{evaluationId}`
+// until its `status` is no longer `running`.
+//
+// The evaluation follows the repository's settings, as one started by a webhook
+// does: its mode, path rules, criteria and CI checks decide whether it approves or
+// merges. Only an open pull request that is not a draft can be evaluated. A pull
+// request Dash0 has not seen yet, for example because a webhook was missed, is read
+// from the Git provider first.
+//
+// A second evaluation of the head commit does not start while one is running: the
+// response names the running evaluation, or answers `409`. Each commit allows a
+// limited number of evaluations, and a commit that an earlier evaluation rejected
+// is evaluated in report-only mode: the result never approves it and its check
+// does not pass.
+//
+// Manual evaluations of one repository, from the Dash0 UI, the API and the Dash0 CLI
+// together, are limited to 10 per minute. Automatic evaluations do not count. Over the
+// limit the response is `429` with a `Retry-After` header.
+//
+// A repository the caller cannot read answers `404`, which is also what an unknown
+// pull request answers, so the pair cannot be probed for existence.
+//
+// Needs a token with the `*` permission. A read-only (`*:read`) token gets a `403`.
+//
+// Corresponds with POST /api/darkplane/repositories/{repositoryId}/pull-requests/{number}/evaluations (the `PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations` operationId).
+func (c *generatedClient) PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations(ctx context.Context, repositoryId RepositoryId, number int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsRequest(c.Server, repositoryId, number)
 	if err != nil {
 		return nil, err
 	}
@@ -45380,6 +45910,40 @@ func NewPutApiCheckRulesOriginOrIdRequestWithBody(server string, originOrId stri
 	return req, nil
 }
 
+// NewGetApiDarkplaneEvaluationsEvaluationIdRequest constructs an http.Request for the GetApiDarkplaneEvaluationsEvaluationId method
+func NewGetApiDarkplaneEvaluationsEvaluationIdRequest(server string, evaluationId EvaluationId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "evaluationId", evaluationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/darkplane/evaluations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiDarkplaneRepositoriesRequest constructs an http.Request for the GetApiDarkplaneRepositories method
 func NewGetApiDarkplaneRepositoriesRequest(server string, params *GetApiDarkplaneRepositoriesParams) (*http.Request, error) {
 	var err error
@@ -45511,6 +46075,47 @@ func NewGetApiDarkplaneRepositoriesRequest(server string, params *GetApiDarkplan
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsRequest constructs an http.Request for the PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations method
+func NewPostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsRequest(server string, repositoryId RepositoryId, number int32) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "repositoryId", repositoryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "number", number, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int32"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/darkplane/repositories/%s/pull-requests/%s/evaluations", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -54542,6 +55147,23 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/check-rules/{originOrId} (the `PutApiCheckRulesOriginOrId` operationId).
 	PutApiCheckRulesOriginOrIdWithResponse(ctx context.Context, originOrId string, params *PutApiCheckRulesOriginOrIdParams, body PutApiCheckRulesOriginOrIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiCheckRulesOriginOrIdResponse, error)
 
+	// GetApiDarkplaneEvaluationsEvaluationIdWithResponse Get an AutoMerge evaluation
+	//
+	// The evaluation's state and result: the commit it evaluated (`spec.commitSha`),
+	// whether it is still running (`spec.status`), its decision (`spec.outcome`), the
+	// mode it ran in after path rules (`spec.mode`), what it did on the pull request
+	// (`spec.providerAction`) and, when it approved but did not act, why
+	// (`spec.actionWithheldReason`). The feedback recorded against it comes with it.
+	//
+	// An evaluation in a repository the caller cannot read answers `404`.
+	//
+	// Needs a token with the `*` or `*:read` permission.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/darkplane/evaluations/{evaluationId} (the `GetApiDarkplaneEvaluationsEvaluationId` operationId).
+	GetApiDarkplaneEvaluationsEvaluationIdWithResponse(ctx context.Context, evaluationId EvaluationId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneEvaluationsEvaluationIdResponse, error)
+
 	// GetApiDarkplaneRepositoriesWithResponse List the repositories Darkplane observes for the caller's organization
 	//
 	// Needs a token with the `*` or `*:read` permission.
@@ -54550,6 +55172,38 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/darkplane/repositories (the `GetApiDarkplaneRepositories` operationId).
 	GetApiDarkplaneRepositoriesWithResponse(ctx context.Context, params *GetApiDarkplaneRepositoriesParams, reqEditors ...RequestEditorFn) (*GetApiDarkplaneRepositoriesResponse, error)
+
+	// PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsWithResponse Start an AutoMerge evaluation of a pull request
+	//
+	// Starts an AutoMerge evaluation of the pull request's current head commit and
+	// returns its id at once. Poll `GET /api/darkplane/evaluations/{evaluationId}`
+	// until its `status` is no longer `running`.
+	//
+	// The evaluation follows the repository's settings, as one started by a webhook
+	// does: its mode, path rules, criteria and CI checks decide whether it approves or
+	// merges. Only an open pull request that is not a draft can be evaluated. A pull
+	// request Dash0 has not seen yet, for example because a webhook was missed, is read
+	// from the Git provider first.
+	//
+	// A second evaluation of the head commit does not start while one is running: the
+	// response names the running evaluation, or answers `409`. Each commit allows a
+	// limited number of evaluations, and a commit that an earlier evaluation rejected
+	// is evaluated in report-only mode: the result never approves it and its check
+	// does not pass.
+	//
+	// Manual evaluations of one repository, from the Dash0 UI, the API and the Dash0 CLI
+	// together, are limited to 10 per minute. Automatic evaluations do not count. Over the
+	// limit the response is `429` with a `Retry-After` header.
+	//
+	// A repository the caller cannot read answers `404`, which is also what an unknown
+	// pull request answers, so the pair cannot be probed for existence.
+	//
+	// Needs a token with the `*` permission. A read-only (`*:read`) token gets a `403`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/darkplane/repositories/{repositoryId}/pull-requests/{number}/evaluations (the `PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations` operationId).
+	PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsWithResponse(ctx context.Context, repositoryId RepositoryId, number int32, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse, error)
 
 	// GetApiDarkplaneRepositoriesRepositoryIdSamplesWithResponse List saved pull request samples for a repository
 	//
@@ -58784,6 +59438,61 @@ func (r PutApiCheckRulesOriginOrIdResponse) ContentType() string {
 	return ""
 }
 
+type GetApiDarkplaneEvaluationsEvaluationIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetAutoMergeEvaluationResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiDarkplaneEvaluationsEvaluationIdResponse) GetJSON200() *GetAutoMergeEvaluationResponse {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetApiDarkplaneEvaluationsEvaluationIdResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiDarkplaneEvaluationsEvaluationIdResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiDarkplaneEvaluationsEvaluationIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiDarkplaneEvaluationsEvaluationIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiDarkplaneEvaluationsEvaluationIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiDarkplaneEvaluationsEvaluationIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiDarkplaneRepositoriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -58826,6 +59535,96 @@ func (r GetApiDarkplaneRepositoriesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetApiDarkplaneRepositoriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse429Headers the declared response headers of an HTTP 429 response for PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations
+type PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse429Headers struct {
+	RetryAfter *int
+}
+
+type PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *TriggerAutoMergeEvaluationResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorResponse
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse429Headers
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) GetJSON202() *TriggerAutoMergeEvaluationResponse {
+	return r.JSON202
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) GetJSON503() *ErrorResponse {
+	return r.JSON503
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -66608,6 +67407,29 @@ func (c *ClientWithResponses) PutApiCheckRulesOriginOrIdWithResponse(ctx context
 	return ParsePutApiCheckRulesOriginOrIdResponse(rsp)
 }
 
+// GetApiDarkplaneEvaluationsEvaluationIdWithResponse Get an AutoMerge evaluation
+//
+// The evaluation's state and result: the commit it evaluated (`spec.commitSha`),
+// whether it is still running (`spec.status`), its decision (`spec.outcome`), the
+// mode it ran in after path rules (`spec.mode`), what it did on the pull request
+// (`spec.providerAction`) and, when it approved but did not act, why
+// (`spec.actionWithheldReason`). The feedback recorded against it comes with it.
+//
+// An evaluation in a repository the caller cannot read answers `404`.
+//
+// Needs a token with the `*` or `*:read` permission.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/darkplane/evaluations/{evaluationId} (the `GetApiDarkplaneEvaluationsEvaluationId` operationId).
+func (c *ClientWithResponses) GetApiDarkplaneEvaluationsEvaluationIdWithResponse(ctx context.Context, evaluationId EvaluationId, reqEditors ...RequestEditorFn) (*GetApiDarkplaneEvaluationsEvaluationIdResponse, error) {
+	rsp, err := c.GetApiDarkplaneEvaluationsEvaluationId(ctx, evaluationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiDarkplaneEvaluationsEvaluationIdResponse(rsp)
+}
+
 // GetApiDarkplaneRepositoriesWithResponse List the repositories Darkplane observes for the caller's organization
 //
 // Needs a token with the `*` or `*:read` permission.
@@ -66621,6 +67443,44 @@ func (c *ClientWithResponses) GetApiDarkplaneRepositoriesWithResponse(ctx contex
 		return nil, err
 	}
 	return ParseGetApiDarkplaneRepositoriesResponse(rsp)
+}
+
+// PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsWithResponse Start an AutoMerge evaluation of a pull request
+//
+// Starts an AutoMerge evaluation of the pull request's current head commit and
+// returns its id at once. Poll `GET /api/darkplane/evaluations/{evaluationId}`
+// until its `status` is no longer `running`.
+//
+// The evaluation follows the repository's settings, as one started by a webhook
+// does: its mode, path rules, criteria and CI checks decide whether it approves or
+// merges. Only an open pull request that is not a draft can be evaluated. A pull
+// request Dash0 has not seen yet, for example because a webhook was missed, is read
+// from the Git provider first.
+//
+// A second evaluation of the head commit does not start while one is running: the
+// response names the running evaluation, or answers `409`. Each commit allows a
+// limited number of evaluations, and a commit that an earlier evaluation rejected
+// is evaluated in report-only mode: the result never approves it and its check
+// does not pass.
+//
+// Manual evaluations of one repository, from the Dash0 UI, the API and the Dash0 CLI
+// together, are limited to 10 per minute. Automatic evaluations do not count. Over the
+// limit the response is `429` with a `Retry-After` header.
+//
+// A repository the caller cannot read answers `404`, which is also what an unknown
+// pull request answers, so the pair cannot be probed for existence.
+//
+// Needs a token with the `*` permission. A read-only (`*:read`) token gets a `403`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/darkplane/repositories/{repositoryId}/pull-requests/{number}/evaluations (the `PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations` operationId).
+func (c *ClientWithResponses) PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsWithResponse(ctx context.Context, repositoryId RepositoryId, number int32, reqEditors ...RequestEditorFn) (*PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse, error) {
+	rsp, err := c.PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluations(ctx, repositoryId, number, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse(rsp)
 }
 
 // GetApiDarkplaneRepositoriesRepositoryIdSamplesWithResponse List saved pull request samples for a repository
@@ -71590,6 +72450,46 @@ func ParsePutApiCheckRulesOriginOrIdResponse(rsp *http.Response) (*PutApiCheckRu
 	return response, nil
 }
 
+// ParseGetApiDarkplaneEvaluationsEvaluationIdResponse parses an HTTP response from a GetApiDarkplaneEvaluationsEvaluationIdWithResponse call
+func ParseGetApiDarkplaneEvaluationsEvaluationIdResponse(rsp *http.Response) (*GetApiDarkplaneEvaluationsEvaluationIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiDarkplaneEvaluationsEvaluationIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetAutoMergeEvaluationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiDarkplaneRepositoriesResponse parses an HTTP response from a GetApiDarkplaneRepositoriesWithResponse call
 func ParseGetApiDarkplaneRepositoriesResponse(rsp *http.Response) (*GetApiDarkplaneRepositoriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -71618,6 +72518,87 @@ func ParseGetApiDarkplaneRepositoriesResponse(rsp *http.Response) (*GetApiDarkpl
 		}
 		response.JSONDefault = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParsePostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse parses an HTTP response from a PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsWithResponse call
+func ParsePostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse(rsp *http.Response) (*PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest TriggerAutoMergeEvaluationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers PostApiDarkplaneRepositoriesRepositoryIdPullRequestsNumberEvaluationsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil

@@ -264,6 +264,25 @@ var typedConstRenames = map[string]map[string]string{
 	"TlsVersionSupportAssertionKind": {
 		"TlsVersionSupport": "TlsVersionSupportAssertionKindTlsVersionSupport",
 	},
+	// Enum constants new since v1.46.0 with bare names. Pinned to prefixed
+	// names before their first release.
+	"AutoMergeEvaluationActionWithheldReason": {
+		"ChecksFailing":        "AutoMergeEvaluationActionWithheldReasonChecksFailing",
+		"ChecksPending":        "AutoMergeEvaluationActionWithheldReasonChecksPending",
+		"ChecksUnverifiable":   "AutoMergeEvaluationActionWithheldReasonChecksUnverifiable",
+		"PathRule":             "AutoMergeEvaluationActionWithheldReasonPathRule",
+		"PreviousAction":       "AutoMergeEvaluationActionWithheldReasonPreviousAction",
+		"PreviouslyRejected":   "AutoMergeEvaluationActionWithheldReasonPreviouslyRejected",
+		"ProviderUnsupported":  "AutoMergeEvaluationActionWithheldReasonProviderUnsupported",
+		"PullRequestChanged":   "AutoMergeEvaluationActionWithheldReasonPullRequestChanged",
+		"PullRequestClosed":    "AutoMergeEvaluationActionWithheldReasonPullRequestClosed",
+		"ReportOnlyMode":       "AutoMergeEvaluationActionWithheldReasonReportOnlyMode",
+		"ReviewerNotSatisfied": "AutoMergeEvaluationActionWithheldReasonReviewerNotSatisfied",
+		"SafetyHold":           "AutoMergeEvaluationActionWithheldReasonSafetyHold",
+	},
+	"AutoMergeEvaluationKind": {
+		"DarkplaneEvaluation": "AutoMergeEvaluationKindDarkplaneEvaluation",
+	},
 	// New enums share these values, which prefixed the released bare names.
 	// Keep the released names.
 	"OrderingDirection": {
