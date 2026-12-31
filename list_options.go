@@ -89,6 +89,7 @@ func WithEnabled(enabled bool) ListOption {
 
 // WithScheduledSilenceState restricts a list call to scheduled silences whose status.state is state at the time of the request.
 // An empty state leaves the filter unset.
+// Results over 200 are fetched in several requests, so a scheduled silence that changes state in between can cause another to be missed or repeated.
 // Supported by [Client.ListScheduledSilences] and [Client.ListScheduledSilencesIter].
 func WithScheduledSilenceState(state ScheduledSilenceState) ListOption {
 	return func(o *ListOptions) {
