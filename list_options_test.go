@@ -47,13 +47,17 @@ func TestNewListOptions_SignalToMetricsFilters(t *testing.T) {
 		assertPtrEqual(t, "Enabled", got.Enabled, false)
 	})
 
-	t.Run("empty values clear an earlier name and signal", func(t *testing.T) {
-		got := NewListOptions(WithSignalToMetricsName("checkout"), WithSignal(SignalToMetricsSignalTypeLogs), WithSignalToMetricsName(""), WithSignal(""))
+	t.Run("empty values clear an earlier name, signal, and scheduled silence state", func(t *testing.T) {
+		got := NewListOptions(WithSignalToMetricsName("checkout"), WithSignal(SignalToMetricsSignalTypeLogs), WithSignalToMetricsName(""), WithSignal(""),
+			WithScheduledSilenceState(ScheduledSilenceStateActive), WithScheduledSilenceState(""))
 		if got.SignalToMetricsName != nil {
 			t.Errorf("SignalToMetricsName = %q, want nil", *got.SignalToMetricsName)
 		}
 		if got.Signal != nil {
 			t.Errorf("Signal = %q, want nil", *got.Signal)
+		}
+		if got.ScheduledSilenceState != nil {
+			t.Errorf("ScheduledSilenceState = %q, want nil", *got.ScheduledSilenceState)
 		}
 	})
 

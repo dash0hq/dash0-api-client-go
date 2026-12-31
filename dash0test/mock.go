@@ -26,7 +26,7 @@ import (
 // [dash0.ListOption] before calling their *Func field, so those fields cannot observe
 // [dash0.WithOriginPrefix].
 // Their signatures predate list options and are kept so existing mocks still compile.
-// ListSignalToMetricsFunc, ListSignalToMetricsIterFunc, CountSignalToMetricsFunc, ListCustomSkillsFunc, ListCustomSkillsIterFunc, ListGenerativeAiEvaluationsFunc, and ListGenerativeAiEvaluationsIterFunc do receive the options.
+// ListSignalToMetricsFunc, ListSignalToMetricsIterFunc, CountSignalToMetricsFunc, ListCustomSkillsFunc, ListCustomSkillsIterFunc, ListGenerativeAiEvaluationsFunc, ListGenerativeAiEvaluationsIterFunc, ListScheduledSilencesFunc, and ListScheduledSilencesIterFunc do receive the options.
 type MockClient struct {
 	// Dashboards
 	ListDashboardsFunc     func(ctx context.Context, dataset *string) ([]*dash0.DashboardApiListItem, error)
@@ -59,6 +59,15 @@ type MockClient struct {
 	UpdateSLOFunc    func(ctx context.Context, originOrID string, slo *dash0.SloDefinition, dataset *string) (*dash0.SloDefinition, error)
 	DeleteSLOFunc    func(ctx context.Context, originOrID string, dataset *string) error
 	ListSLOsIterFunc func(ctx context.Context, dataset *string) *dash0.Iter[dash0.SloDefinition]
+
+	// Scheduled Silences
+	ListScheduledSilencesFunc     func(ctx context.Context, dataset *string, opts ...dash0.ListOption) ([]*dash0.ScheduledSilenceDefinition, error)
+	GetScheduledSilenceFunc       func(ctx context.Context, originOrID string, dataset *string) (*dash0.ScheduledSilenceDefinition, error)
+	CreateScheduledSilenceFunc    func(ctx context.Context, silence *dash0.ScheduledSilenceDefinition, dataset *string) (*dash0.ScheduledSilenceDefinition, error)
+	UpdateScheduledSilenceFunc    func(ctx context.Context, originOrID string, silence *dash0.ScheduledSilenceDefinition, dataset *string) (*dash0.ScheduledSilenceDefinition, error)
+	DeleteScheduledSilenceFunc    func(ctx context.Context, originOrID string, dataset *string) error
+	ListScheduledSilencesIterFunc func(ctx context.Context, dataset *string, opts ...dash0.ListOption) *dash0.Iter[dash0.ScheduledSilenceDefinition]
+	PreviewScheduledSilenceFunc   func(ctx context.Context, request *dash0.ScheduledSilencePreviewRequest, dataset *string) (*dash0.ScheduledSilencePreviewResponse, error)
 
 	// Datasets
 	ListDatasetsFunc     func(ctx context.Context) ([]*dash0.DatasetDefinition, error)
@@ -400,6 +409,57 @@ func (m *MockClient) ListSLOsIter(ctx context.Context, dataset *string, _ ...das
 		return m.ListSLOsIterFunc(ctx, dataset)
 	}
 	return nil
+}
+
+// Scheduled Silences
+
+func (m *MockClient) ListScheduledSilences(ctx context.Context, dataset *string, opts ...dash0.ListOption) ([]*dash0.ScheduledSilenceDefinition, error) {
+	if m.ListScheduledSilencesFunc != nil {
+		return m.ListScheduledSilencesFunc(ctx, dataset, opts...)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) GetScheduledSilence(ctx context.Context, originOrID string, dataset *string) (*dash0.ScheduledSilenceDefinition, error) {
+	if m.GetScheduledSilenceFunc != nil {
+		return m.GetScheduledSilenceFunc(ctx, originOrID, dataset)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) CreateScheduledSilence(ctx context.Context, silence *dash0.ScheduledSilenceDefinition, dataset *string) (*dash0.ScheduledSilenceDefinition, error) {
+	if m.CreateScheduledSilenceFunc != nil {
+		return m.CreateScheduledSilenceFunc(ctx, silence, dataset)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) UpdateScheduledSilence(ctx context.Context, originOrID string, silence *dash0.ScheduledSilenceDefinition, dataset *string) (*dash0.ScheduledSilenceDefinition, error) {
+	if m.UpdateScheduledSilenceFunc != nil {
+		return m.UpdateScheduledSilenceFunc(ctx, originOrID, silence, dataset)
+	}
+	return nil, nil
+}
+
+func (m *MockClient) DeleteScheduledSilence(ctx context.Context, originOrID string, dataset *string) error {
+	if m.DeleteScheduledSilenceFunc != nil {
+		return m.DeleteScheduledSilenceFunc(ctx, originOrID, dataset)
+	}
+	return nil
+}
+
+func (m *MockClient) ListScheduledSilencesIter(ctx context.Context, dataset *string, opts ...dash0.ListOption) *dash0.Iter[dash0.ScheduledSilenceDefinition] {
+	if m.ListScheduledSilencesIterFunc != nil {
+		return m.ListScheduledSilencesIterFunc(ctx, dataset, opts...)
+	}
+	return nil
+}
+
+func (m *MockClient) PreviewScheduledSilence(ctx context.Context, request *dash0.ScheduledSilencePreviewRequest, dataset *string) (*dash0.ScheduledSilencePreviewResponse, error) {
+	if m.PreviewScheduledSilenceFunc != nil {
+		return m.PreviewScheduledSilenceFunc(ctx, request, dataset)
+	}
+	return nil, nil
 }
 
 // Datasets

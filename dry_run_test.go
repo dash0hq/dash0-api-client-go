@@ -195,6 +195,15 @@ func TestWithDryRun_UnsupportedWriteIsNotSent(t *testing.T) {
 	if !errors.Is(err, ErrDryRunNotSupported) {
 		t.Fatalf("CreateCheckRule error = %v, want ErrDryRunNotSupported", err)
 	}
+	if _, err := client.CreateScheduledSilence(ctx, &ScheduledSilenceDefinition{}, nil); !errors.Is(err, ErrDryRunNotSupported) {
+		t.Fatalf("CreateScheduledSilence error = %v, want ErrDryRunNotSupported", err)
+	}
+	if _, err := client.UpdateScheduledSilence(ctx, "my-silence", &ScheduledSilenceDefinition{}, nil); !errors.Is(err, ErrDryRunNotSupported) {
+		t.Fatalf("UpdateScheduledSilence error = %v, want ErrDryRunNotSupported", err)
+	}
+	if err := client.DeleteScheduledSilence(ctx, "my-silence", nil); !errors.Is(err, ErrDryRunNotSupported) {
+		t.Fatalf("DeleteScheduledSilence error = %v, want ErrDryRunNotSupported", err)
+	}
 	if err := client.DeleteDarkplaneRepositorySettings(ctx, "my-repository"); !errors.Is(err, ErrDryRunNotSupported) {
 		t.Fatalf("DeleteDarkplaneRepositorySettings error = %v, want ErrDryRunNotSupported", err)
 	}
@@ -232,10 +241,13 @@ func TestWithDryRun_ReadsAreSent(t *testing.T) {
 	if _, err := client.GetSpans(ctx, &GetSpansRequest{}); err != nil {
 		t.Fatalf("GetSpans: %v", err)
 	}
+	if _, err := client.PreviewScheduledSilence(ctx, &ScheduledSilencePreviewRequest{}, nil); err != nil {
+		t.Fatalf("PreviewScheduledSilence: %v", err)
+	}
 
 	got := requests()
-	if len(got) != 2 {
-		t.Fatalf("got %d requests, want 2: %+v", len(got), got)
+	if len(got) != 3 {
+		t.Fatalf("got %d requests, want 3: %+v", len(got), got)
 	}
 }
 

@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
 )
 
 func assertEqual(t *testing.T, field, got, want string) {
@@ -21,6 +23,22 @@ func assertPtrEqual[T comparable](t *testing.T, field string, got *T, want T) {
 	}
 	if *got != want {
 		t.Errorf("%s = %v, want %v", field, *got, want)
+	}
+}
+
+func assertJSONEqual(t *testing.T, got []byte, want string) {
+	t.Helper()
+	var gotJSON, wantJSON any
+	if err := json.Unmarshal(got, &gotJSON); err != nil {
+		t.Errorf("invalid JSON response or request: %v", err)
+		return
+	}
+	if err := json.Unmarshal([]byte(want), &wantJSON); err != nil {
+		t.Errorf("invalid expected JSON: %v", err)
+		return
+	}
+	if diff := cmp.Diff(wantJSON, gotJSON); diff != "" {
+		t.Errorf("JSON mismatch (-want +got):\n%s", diff)
 	}
 }
 

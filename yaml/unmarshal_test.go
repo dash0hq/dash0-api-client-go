@@ -182,3 +182,51 @@ spec:
 	require.NoError(t, err)
 	assert.JSONEq(t, wantAnnotations, string(got))
 }
+
+func TestUnmarshal_ScheduledSilenceRoundTrip(t *testing.T) {
+	const input = `apiVersion: dash0.com/v1alpha1
+kind: Dash0ScheduledSilence
+metadata:
+  name: patch-host-17
+  labels:
+    dash0.com/id: scheduled_silence_01
+    dash0.com/origin: tf_patch-host-17
+    dash0.com/dataset: production
+    dash0.com/source: terraform
+    dash0.com/version: "3"
+    team: platform
+  annotations:
+    dash0.com/created-at: "2026-12-14T09:15:00Z"
+    dash0.com/created-by: user_1
+    dash0.com/creator-avatar-url: https://example.com/a.png
+    dash0.com/creator-name: Ada
+    dash0.com/deleted-at: "2026-12-16T09:15:00Z"
+    dash0.com/display-name: Patch host 17
+    dash0.com/updated-at: "2026-12-15T09:15:00Z"
+    owner: platform
+spec:
+  reason: Weekly host patching
+  filter:
+    - key: host.name
+      operator: is
+      value: host-17
+  schedule:
+    timeZone: Europe/Berlin
+    start: "2027-01-04T02:00"
+    duration: 50m
+    recurrenceRule: FREQ=WEEKLY;BYDAY=MO
+    until: "2027-06-28"
+    skipDates:
+      - "2027-04-05"
+`
+	want, err := ToJSON([]byte(input))
+	require.NoError(t, err)
+	var silence dash0.ScheduledSilenceDefinition
+	require.NoError(t, Unmarshal([]byte(input), &silence))
+	assert.Equal(t, map[string]string{"owner": "platform"}, silence.Metadata.Annotations.AdditionalProperties)
+	encoded, err := sigsyaml.Marshal(silence)
+	require.NoError(t, err)
+	got, err := ToJSON(encoded)
+	require.NoError(t, err)
+	assert.JSONEq(t, string(want), string(got))
+}

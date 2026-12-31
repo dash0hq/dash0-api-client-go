@@ -52,6 +52,15 @@ type Client interface {
 	DeleteSLO(ctx context.Context, originOrID string, dataset *string) error
 	ListSLOsIter(ctx context.Context, dataset *string, opts ...ListOption) *Iter[SloDefinition]
 
+	// Scheduled Silences
+	ListScheduledSilences(ctx context.Context, dataset *string, opts ...ListOption) ([]*ScheduledSilenceDefinition, error)
+	GetScheduledSilence(ctx context.Context, originOrID string, dataset *string) (*ScheduledSilenceDefinition, error)
+	CreateScheduledSilence(ctx context.Context, silence *ScheduledSilenceDefinition, dataset *string) (*ScheduledSilenceDefinition, error)
+	UpdateScheduledSilence(ctx context.Context, originOrID string, silence *ScheduledSilenceDefinition, dataset *string) (*ScheduledSilenceDefinition, error)
+	DeleteScheduledSilence(ctx context.Context, originOrID string, dataset *string) error
+	ListScheduledSilencesIter(ctx context.Context, dataset *string, opts ...ListOption) *Iter[ScheduledSilenceDefinition]
+	PreviewScheduledSilence(ctx context.Context, request *ScheduledSilencePreviewRequest, dataset *string) (*ScheduledSilencePreviewResponse, error)
+
 	// Datasets
 	ListDatasets(ctx context.Context) ([]*DatasetDefinition, error)
 	GetDataset(ctx context.Context, originOrID string) (*DatasetDefinition, error)

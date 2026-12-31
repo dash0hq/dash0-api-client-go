@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"log/slog"
 	"net/http"
@@ -1327,6 +1328,15 @@ func ExampleWithOriginPrefix() {
 	// Output: dash0-operator_abc_
 }
 
+func ExampleWithScheduledSilenceState() {
+	// Pass the option to a list call to have the server filter the result:
+	//
+	//	silences, err := client.ListScheduledSilences(ctx, dash0.Ptr("default"), dash0.WithScheduledSilenceState(dash0.ScheduledSilenceStateCompleted))
+	opts := dash0.NewListOptions(dash0.WithScheduledSilenceState(dash0.ScheduledSilenceStateCompleted))
+	fmt.Println(*opts.ScheduledSilenceState)
+	// Output: completed
+}
+
 func ExampleWithSignalToMetricsName() {
 	// Pass the option to a signal-to-metrics list call to search the display name, output metric name, and ID:
 	//
@@ -1404,6 +1414,289 @@ func ExampleSetSyntheticCheckID() {
 	dash0.SetSyntheticCheckID(check, "sc-7")
 	fmt.Println(*check.Metadata.Labels.Dash0Comid)
 	// Output: sc-7
+}
+
+// Scheduled silences
+
+const scheduledSilenceExampleBody = `{
+	"apiVersion": "dash0.com/v1alpha1",
+	"kind": "Dash0ScheduledSilence",
+	"metadata": {
+		"name": "patch-host-17",
+		"labels": {"dash0.com/id": "scheduled_silence_01", "dash0.com/origin": "patch-host-17", "dash0.com/dataset": "production", "dash0.com/version": "3"},
+		"annotations": {"dash0.com/display-name": "Patch host 17"}
+	},
+	"spec": {
+		"reason": "Host patching",
+		"filter": [{"key": "host.name", "operator": "is", "value": "host-17"}],
+		"schedule": {"start": "2027-01-04T02:00", "duration": "50m", "timeZone": "Europe/Berlin"}
+	},
+	"status": {"state": "scheduled"}
+}`
+
+func ExampleClient_ListScheduledSilences() {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = fmt.Fprintf(w, `{"scheduledSilences": [%s], "hasMore": false}`, scheduledSilenceExampleBody)
+	}))
+	defer server.Close()
+
+	client, err := dash0.NewClient(dash0.WithApiUrl(server.URL), dash0.WithAuthToken("auth_yourtoken"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() { _ = client.Close(context.Background()) }()
+
+	silences, err := client.ListScheduledSilences(context.Background(), dash0.Ptr("production"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, silence := range silences {
+		fmt.Println(dash0.GetScheduledSilenceName(silence), silence.Status.State)
+	}
+	// Output: Patch host 17 scheduled
+}
+
+func ExampleClient_ListScheduledSilencesIter() {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = fmt.Fprintf(w, `{"scheduledSilences": [%s], "hasMore": false}`, scheduledSilenceExampleBody)
+	}))
+	defer server.Close()
+
+	client, err := dash0.NewClient(dash0.WithApiUrl(server.URL), dash0.WithAuthToken("auth_yourtoken"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() { _ = client.Close(context.Background()) }()
+
+	iter := client.ListScheduledSilencesIter(context.Background(), dash0.Ptr("production"))
+	for iter.Next() {
+		fmt.Println(dash0.GetScheduledSilenceName(iter.Current()))
+	}
+	if err := iter.Err(); err != nil {
+		log.Fatal(err)
+	}
+	// Output: Patch host 17
+}
+
+func ExampleClient_GetScheduledSilence() {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(scheduledSilenceExampleBody))
+	}))
+	defer server.Close()
+
+	client, err := dash0.NewClient(dash0.WithApiUrl(server.URL), dash0.WithAuthToken("auth_yourtoken"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() { _ = client.Close(context.Background()) }()
+
+	silence, err := client.GetScheduledSilence(context.Background(), "patch-host-17", dash0.Ptr("production"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(silence.Spec.Schedule.Start, silence.Spec.Schedule.Duration)
+	// Output: 2027-01-04T02:00 50m
+}
+
+func ExampleClient_CreateScheduledSilence() {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(scheduledSilenceExampleBody))
+	}))
+	defer server.Close()
+
+	client, err := dash0.NewClient(dash0.WithApiUrl(server.URL), dash0.WithAuthToken("auth_yourtoken"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() { _ = client.Close(context.Background()) }()
+
+	host := dash0.AttributeFilter{Key: "host.name", Operator: dash0.AttributeFilterOperatorIs, Value: &dash0.AttributeFilter_Value{}}
+	if err := host.Value.FromAttributeFilterStringValue("host-17"); err != nil {
+		log.Fatal(err)
+	}
+	created, err := client.CreateScheduledSilence(context.Background(), &dash0.ScheduledSilenceDefinition{
+		ApiVersion: dash0.ScheduledSilenceApiVersionDash0Comv1alpha1,
+		Kind:       dash0.Dash0ScheduledSilence,
+		Metadata:   dash0.ScheduledSilenceMetadata{Name: dash0.Ptr("patch-host-17")},
+		Spec: dash0.ScheduledSilenceSpec{
+			Filter:   dash0.FilterCriteria{host},
+			Reason:   "Host patching",
+			Schedule: dash0.ScheduledSilenceSchedule{Start: "2027-01-04T02:00", Duration: "50m", TimeZone: dash0.Ptr("Europe/Berlin")},
+		},
+	}, dash0.Ptr("production"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(dash0.GetScheduledSilenceID(created))
+	// Output: scheduled_silence_01
+}
+
+func ExampleClient_UpdateScheduledSilence() {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method == http.MethodGet {
+			_, _ = w.Write([]byte(scheduledSilenceExampleBody))
+			return
+		}
+		_, _ = io.Copy(w, r.Body)
+	}))
+	defer server.Close()
+
+	client, err := dash0.NewClient(dash0.WithApiUrl(server.URL), dash0.WithAuthToken("auth_yourtoken"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() { _ = client.Close(context.Background()) }()
+
+	silence, err := client.GetScheduledSilence(context.Background(), "patch-host-17", dash0.Ptr("production"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Keep the version, so the update fails if the scheduled silence changed since the read.
+	version := silence.Metadata.Labels.Dash0Comversion
+	dash0.StripScheduledSilenceServerFields(silence)
+	silence.Metadata.Labels.Dash0Comversion = version
+	silence.Spec.Schedule.Duration = "2h"
+	updated, err := client.UpdateScheduledSilence(context.Background(), "patch-host-17", silence, dash0.Ptr("production"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(updated.Spec.Schedule.Duration)
+	// Output: 2h
+}
+
+func ExampleClient_DeleteScheduledSilence() {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer server.Close()
+
+	client, err := dash0.NewClient(dash0.WithApiUrl(server.URL), dash0.WithAuthToken("auth_yourtoken"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() { _ = client.Close(context.Background()) }()
+
+	if err := client.DeleteScheduledSilence(context.Background(), "patch-host-17", dash0.Ptr("production")); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("deleted")
+	// Output: deleted
+}
+
+func ExampleClient_PreviewScheduledSilence() {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{
+			"from": "2027-01-01T00:00:00Z", "to": "2027-01-31T00:00:00Z", "timeZone": "Europe/Berlin",
+			"occurrences": [{"date": "2027-01-04", "start": "2027-01-04T01:00:00Z", "end": "2027-01-04T01:50:00Z", "skipped": false}]
+		}`))
+	}))
+	defer server.Close()
+
+	client, err := dash0.NewClient(dash0.WithApiUrl(server.URL), dash0.WithAuthToken("auth_yourtoken"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() { _ = client.Close(context.Background()) }()
+
+	preview, err := client.PreviewScheduledSilence(context.Background(), &dash0.ScheduledSilencePreviewRequest{
+		Schedule: dash0.ScheduledSilenceSchedule{Start: "2027-01-04T02:00", Duration: "50m", TimeZone: dash0.Ptr("Europe/Berlin")},
+	}, dash0.Ptr("production"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, occurrence := range preview.Occurrences {
+		fmt.Println(occurrence.Start.Format(time.RFC3339), occurrence.Skipped)
+	}
+	// Output: 2027-01-04T01:00:00Z false
+}
+
+func ExampleStripScheduledSilenceServerFields() {
+	var silence dash0.ScheduledSilenceDefinition
+	if err := json.Unmarshal([]byte(scheduledSilenceExampleBody), &silence); err != nil {
+		log.Fatal(err)
+	}
+	dash0.StripScheduledSilenceServerFields(&silence)
+	fmt.Println(dash0.GetScheduledSilenceOrigin(&silence), dash0.GetScheduledSilenceID(&silence) == "", silence.Status == nil)
+	// Output: patch-host-17 true true
+}
+
+func ExampleGetScheduledSilenceID() {
+	var silence dash0.ScheduledSilenceDefinition
+	if err := json.Unmarshal([]byte(scheduledSilenceExampleBody), &silence); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(dash0.GetScheduledSilenceID(&silence))
+	// Output: scheduled_silence_01
+}
+
+func ExampleGetScheduledSilenceOrigin() {
+	var silence dash0.ScheduledSilenceDefinition
+	if err := json.Unmarshal([]byte(scheduledSilenceExampleBody), &silence); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(dash0.GetScheduledSilenceOrigin(&silence))
+	// Output: patch-host-17
+}
+
+func ExampleGetScheduledSilenceDataset() {
+	var silence dash0.ScheduledSilenceDefinition
+	if err := json.Unmarshal([]byte(scheduledSilenceExampleBody), &silence); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(dash0.GetScheduledSilenceDataset(&silence))
+	// Output: production
+}
+
+func ExampleGetScheduledSilenceName() {
+	var silence dash0.ScheduledSilenceDefinition
+	if err := json.Unmarshal([]byte(scheduledSilenceExampleBody), &silence); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(dash0.GetScheduledSilenceName(&silence))
+	// Output: Patch host 17
+}
+
+func ExampleSetScheduledSilenceDataset() {
+	silence := &dash0.ScheduledSilenceDefinition{}
+	dash0.SetScheduledSilenceDataset(silence, "production")
+	fmt.Println(dash0.GetScheduledSilenceDataset(silence))
+	// Output: production
+}
+
+func ExampleSetScheduledSilenceID() {
+	silence := &dash0.ScheduledSilenceDefinition{}
+	dash0.SetScheduledSilenceID(silence, "scheduled_silence_01")
+	dash0.SetScheduledSilenceID(silence, "scheduled_silence_02")
+	fmt.Println(dash0.GetScheduledSilenceID(silence))
+	// Output: scheduled_silence_02
+}
+
+func ExampleSetScheduledSilenceIDIfAbsent() {
+	silence := &dash0.ScheduledSilenceDefinition{
+		Metadata: dash0.ScheduledSilenceMetadata{
+			Labels: &dash0.ScheduledSilenceLabels{Dash0Comorigin: dash0.Ptr("patch-host-17")},
+		},
+	}
+	dash0.SetScheduledSilenceIDIfAbsent(silence, "scheduled_silence_01")
+	dash0.SetScheduledSilenceIDIfAbsent(silence, "scheduled_silence_02")
+	fmt.Println(dash0.GetScheduledSilenceID(silence), dash0.GetScheduledSilenceOrigin(silence))
+	// Output: scheduled_silence_01 patch-host-17
+}
+
+func ExampleClearScheduledSilenceID() {
+	var silence dash0.ScheduledSilenceDefinition
+	if err := json.Unmarshal([]byte(scheduledSilenceExampleBody), &silence); err != nil {
+		log.Fatal(err)
+	}
+	dash0.ClearScheduledSilenceID(&silence)
+	fmt.Println(dash0.GetScheduledSilenceID(&silence) == "")
+	// Output: true
 }
 
 // SLO helpers
