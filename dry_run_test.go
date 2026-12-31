@@ -198,6 +198,12 @@ func TestWithDryRun_UnsupportedWriteIsNotSent(t *testing.T) {
 	if _, err := client.CreateScheduledSilence(ctx, &ScheduledSilenceDefinition{}, nil); !errors.Is(err, ErrDryRunNotSupported) {
 		t.Fatalf("CreateScheduledSilence error = %v, want ErrDryRunNotSupported", err)
 	}
+	if _, err := client.UpdateScheduledSilence(ctx, "my-silence", &ScheduledSilenceDefinition{}, nil); !errors.Is(err, ErrDryRunNotSupported) {
+		t.Fatalf("UpdateScheduledSilence error = %v, want ErrDryRunNotSupported", err)
+	}
+	if err := client.DeleteScheduledSilence(ctx, "my-silence", nil); !errors.Is(err, ErrDryRunNotSupported) {
+		t.Fatalf("DeleteScheduledSilence error = %v, want ErrDryRunNotSupported", err)
+	}
 	if err := client.DeleteDarkplaneRepositorySettings(ctx, "my-repository"); !errors.Is(err, ErrDryRunNotSupported) {
 		t.Fatalf("DeleteDarkplaneRepositorySettings error = %v, want ErrDryRunNotSupported", err)
 	}
