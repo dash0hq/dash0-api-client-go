@@ -16,7 +16,7 @@ import (
 const testEvaluationID = "5f0c2a9e-7b1d-4c3e-8a6f-1e2d3c4b5a69"
 
 // completedEvaluationJSON is a completed evaluation that approved but withheld its action, with
-// every field the spec defines set to a value that differs from its zero value.
+// every evaluation field the spec defines set to a value that differs from its zero value.
 const completedEvaluationJSON = `{
   "evaluation": {
     "apiVersion": "dash0.com/v1alpha1",

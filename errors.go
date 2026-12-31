@@ -35,7 +35,7 @@ type APIError struct {
 	// a known Dash0 prefix.
 	Hint string
 
-	// RetryAfter is how long the API asked the caller to wait before trying again, from a Retry-After header given in seconds, or 0 when the response had none.
+	// RetryAfter is how long the API asked the caller to wait before trying again, from a Retry-After header given in seconds, or 0 when the header is absent or not a positive number of seconds.
 	// A 429 from [Client.TriggerAutoMergeEvaluation] sets it.
 	RetryAfter time.Duration
 }

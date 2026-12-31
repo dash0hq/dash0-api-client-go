@@ -10,9 +10,9 @@ import (
 // Poll [Client.GetAutoMergeEvaluation] until the evaluation's status is no longer running.
 // While an evaluation of the head commit is running, the server may answer with that evaluation's ID instead of starting another.
 //
-// The client does not resend the request after a 429 or a 5xx response, because an accepted run would use up the repository's manual evaluation limit.
-// Over that limit, the error is an [*APIError] for which [IsRateLimited] reports true, with [APIError.RetryAfter] set.
-// When no evaluation can start, [IsConflict] reports true, and [IsAutoMergeDisabled] tells when AutoMerge is off for the organization.
+// The request is a POST, so the client does not resend it after a 429, a 5xx, or a transport error.
+// Over the repository's manual evaluation limit, the error is an [*APIError] for which [IsRateLimited] reports true, with [APIError.RetryAfter] set.
+// When the API answers 409 because no evaluation can start, [IsConflict] reports true, and [IsAutoMergeDisabled] tells when AutoMerge is off for the organization.
 // After a 500 or a 503, [IsServerError] reports true, and the caller decides whether to retry.
 // The API documents a 503 as evaluations not being available in the region, which retrying does not change.
 func (c *client) TriggerAutoMergeEvaluation(ctx context.Context, repositoryID string, pullRequestNumber int32) (*TriggerAutoMergeEvaluationResponse, error) {
