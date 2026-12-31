@@ -24880,7 +24880,8 @@ type RepositorySettingsSpec struct {
 	// FastTrackReverts When `true`, a pull request that exactly reverts a pull request the
 	// bot approved, merged within `revertAgeWindowMinutes`, is approved by a
 	// deterministic revert check instead of LLM scoring. Anything else is
-	// evaluated normally. When `false` or omitted, an exact revert is scored
+	// evaluated normally, unless `fastTrackHumanApprovedReverts` applies.
+	// When `false` or omitted, an exact revert is scored
 	// like any other pull request; `revertAgeWindowMinutes` applies either way.
 	// Defaults to `false`.
 	FastTrackReverts *bool `json:"fastTrackReverts,omitempty"`
@@ -24955,7 +24956,8 @@ type RepositorySettingsSpec struct {
 	// merge to the moment the bot acts. At or beyond the window, or when the
 	// original merge time is unknown, the revert is held for human review whatever
 	// its score, Ginmi evidence or `fastTrackReverts`. Applies to every exact
-	// revert, whether or not the bot approved the original. In Auto-merge mode
+	// revert, and to a revert of a merged pull request whose diff could not be
+	// proven exact, whether or not the bot approved the original. In Auto-merge mode
 	// on GitHub and GitLab, the bot merges an exact revert only when the provider
 	// merges it at once; it turns armed auto-merge off again rather than leave
 	// it on. Defaults to 60.
